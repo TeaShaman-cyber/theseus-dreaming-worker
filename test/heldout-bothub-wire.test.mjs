@@ -18,3 +18,12 @@ test('unexpected alias is retained but cannot enter parser as requested model',a
   assert.equal(rows[0].body,body);
  }
 });
+
+test('observed Gemini namespace exception is exact, not a wildcard',async()=>{
+ const gemini={id:'gemini-bothub',model:'gemini-3.1-flash-lite',owner:'google-gemini'};
+ const body=JSON.stringify({...payload,model:'google/gemini-3.1-flash-lite'});
+ const out=await captureBothubResponse(new Response(body),gemini,()=>{});
+ assert.equal((await out.response.json()).model,gemini.model);
+ await assert.rejects(captureBothubResponse(new Response(JSON.stringify({...payload,model:'google/gemini-3.1-pro'})),gemini,()=>{}),/PAID_MODEL_IDENTITY/);
+ await assert.rejects(captureBothubResponse(new Response(body),{...gemini,owner:'other'},()=>{}),/PAID_MODEL_IDENTITY/);
+});
