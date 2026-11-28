@@ -10,12 +10,13 @@ import {createPostgresPoolJournalStore,createPostgresWorkStore} from '../../../s
 import {createOpenAIChatInference} from '../../../src/dreaming/openai-provider-adapter.ts';
 import {sha256Fingerprint} from '../../../src/dreaming/proposal-schema.ts';
 import {runLiveCritique} from '../../../src/dreaming/pilot2-critique-live.ts';
+import {captureBothubResponse} from './bothub-wire.mjs';
 import {captureInference} from './raw-custody.mjs';
 import {prepareCompletedCritique,verifyCompleteCustody} from './complete-custody.mjs';
 
 const FIXTURE_SHA='a933a58167902c34dfa36c150bb37d3836fdafe494901829f0fc026767e0de39';
 const TASK='Held-out synthetic Birch hypothesis.';
-const VERSION='live-birch-124-v7-bothub-exception';
+const VERSION='live-birch-124-v7-bothub-exception-r2';
 const BASE='https://bothub-api.int.exe.xyz/v1';
 const ANALYSIS=[
  ['deepseek-bothub','deepseek-v4.1-flash','deepseek'],
@@ -54,6 +55,8 @@ export async function runHeldoutComplete({connectionString,logFile,fetchImpl}){
   assert.ok(response.ok);
   const model=(await response.json()).data.find(m=>m.id===route.model);
   assert.equal(model?.id,route.model);
+  assert.ok(typeof model.owned_by==='string'&&model.owned_by.length>0);
+  route.owner=model.owned_by;
   const pricing=await fetchImpl('https://bothub.chat/api/v2/pricing/models?platform=API_COMPLETIONS&modelId='+encodeURIComponent(route.model),{signal:AbortSignal.timeout(10000)});
   assert.ok(pricing.ok);
   const tariff=await pricing.json();
@@ -66,7 +69,7 @@ export async function runHeldoutComplete({connectionString,logFile,fetchImpl}){
   const output=Math.max(...all.filter(p=>p.key==='output').map(p=>p.rub));
   assert.ok(Number.isFinite(input)&&Number.isFinite(output)&&input>0&&output>0);
   rates.set(route.model,{input,output});
-  record('catalog',{route:route.id,model:route.model,tariff:row,rates:{input,output}});
+  record('catalog',{route:route.id,model:route.model,catalogOwner:route.owner,tariff:row,rates:{input,output}});
 
  }
  const root=await store.initialize(intent);
@@ -100,12 +103,12 @@ export async function runHeldoutComplete({connectionString,logFile,fetchImpl}){
   stopPaid=true;
   const request=route.provider==='nous'?{...opts,body:JSON.stringify({...body,tags:['user=theseus-review']})}:opts;
   const response=await fetchImpl(url,request);
-  const raw=await response.clone().json().catch(()=>({}));
+  const captured=await captureBothubResponse(response,route,record);
+  const raw=captured.raw??{};
   const cost=raw.usage?.cost??raw.cost??null;
   record('transport',{phase,route:route.id,status:response.status,model:raw.model??null,provider:raw.provider??null,finish:raw.choices?.[0]?.finish_reason??null,cost,usage:raw.usage??null});
   const u=raw.usage;
   if(response.ok){
-   assert.equal(raw.model,route.model,'PAID_MODEL_IDENTITY');
    assert.ok(Number.isSafeInteger(u?.prompt_tokens)&&u.prompt_tokens>=0&&u.prompt_tokens<=maxInput,'PAID_INPUT_USAGE');
    assert.ok(Number.isSafeInteger(u?.completion_tokens)&&u.completion_tokens>=0&&u.completion_tokens<=route.maxOutputTokens,'PAID_OUTPUT_USAGE');
    const estimate=(u.prompt_tokens*rate.input+u.completion_tokens*rate.output)/1e6;
@@ -113,10 +116,10 @@ export async function runHeldoutComplete({connectionString,logFile,fetchImpl}){
    record('cost-estimate',{route:route.id,estimateRub:estimate,cumulativeRub:estimatedRub,reportedCost:cost});
    stopPaid=false;
   }
-  return response;
+  return captured.response;
  };
  try{
-  const routes=ANALYSIS.map(({baseURL,maxOutputTokens,timeoutMs,...route})=>({...route,admission:'PAID_BIRCH_V7_EXCEPTION',qualifiedTasks:['birch-v7-paid-exception'],catalog:'PRESENT',catalogValidUntilMs:Date.now()+300000,
+  const routes=ANALYSIS.map(({baseURL,maxOutputTokens,timeoutMs,owner,...route})=>({...route,admission:'PAID_BIRCH_V7_EXCEPTION',qualifiedTasks:['birch-v7-paid-exception'],catalog:'PRESENT',catalogValidUntilMs:Date.now()+300000,
    infer:captureInference(route.id,createOpenAIChatInference({baseURL,maxOutputTokens,timeoutMs,configuredProvider:route.provider,configuredModel:route.model,configuredModelFamily:route.modelFamily,responseFormat:'json_object'}),row=>record('raw-final',{row})),
   }));
   const policy={routes,taskClass:'birch-v7-paid-exception',maxAttempts:2,maxInvocations:2,rotation:0,cooldowns:[],clock:Date.now};
@@ -153,7 +156,7 @@ export async function runHeldoutComplete({connectionString,logFile,fetchImpl}){
   assert.equal(blockedDispatches,0);assert.equal(replay.receiptFingerprint,observed.sourceReceipt.receiptFingerprint);assert.equal(replay.tipFingerprint,replay.receiptFingerprint);
   assert.deepEqual(await readback(),observed);
   phase='critique';
-  const critique={...await runLiveCritique(bound.input,CRITIC),completionFingerprint:bound.completionFingerprint,inputFingerprint:sha256Fingerprint(JSON.stringify(bound.input))};
+  const critique={...await runLiveCritique(bound.input,Object.fromEntries(Object.entries(CRITIC).filter(([k])=>k!=='owner'))),completionFingerprint:bound.completionFingerprint,inputFingerprint:sha256Fingerprint(JSON.stringify(bound.input))};
   record('critique',{critique});
   assert.equal(calls.length,3);assert.equal(blockedDispatches,0);
   assert.deepEqual(await readback(),observed,'CRITIQUE_STORAGE_UNCHANGED');
