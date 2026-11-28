@@ -408,3 +408,26 @@ test('admission budget is immutable and START readback must name the admitted at
     assert.deepEqual(calls,[],fault);
   }
 });
+
+test('attempt identity follows the provider-model pair across renamed routes',async()=>{
+  for(const [provider,model,expected] of [
+    ['provider-a','model-a','INSUFFICIENT_ELIGIBILITY'],
+    ['provider-a','another-model','COMMITTED'],
+    ['another-provider','model-a','COMMITTED'],
+    ['another-provider','another-model','COMMITTED'],
+  ]){
+    const calls=[],store=fake();
+    const first=await store.run(policy([route('b',calls),route('a',calls,'wrong-model'),route('c',calls)],{maxInvocations:2}));
+    assert.equal(first.decision,'BUDGET_EXHAUSTED');
+    assert.deepEqual(calls,['b','a']);
+    const frozen=structuredClone(store.state.validated[0]);
+    const candidate=route('renamed',calls,'success',{provider,model,
+      async infer(){calls.push('renamed');return {provider,model,finishReason:'stop',text:body};},
+    });
+    const resumed=await store.run(policy([candidate],{maxInvocations:1}));
+    assert.equal(resumed.decision,expected,provider+'/'+model);
+    assert.equal(resumed.attemptedPasses,expected==='COMMITTED'?1:0);
+    assert.deepEqual(calls,expected==='COMMITTED'?['b','a','renamed']:['b','a']);
+    assert.deepEqual(store.state.validated[0],frozen);
+  }
+});

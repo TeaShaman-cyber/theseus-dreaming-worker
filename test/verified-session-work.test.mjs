@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { prepareVerifiedSessionWork } from '../src/dreaming/verified-session-work.ts';
+import { parseVerifiedSessionPage, prepareVerifiedSessionWork } from '../src/dreaming/verified-session-work.ts';
 import { prepareCheckpointedPilot2 } from '../src/dreaming/checkpoint-pilot2.ts';
 import { runDurablePilot2 } from '../src/dreaming/durable-pilot2.ts';
 import { sha256Fingerprint } from '../src/dreaming/proposal-schema.ts';
@@ -317,4 +317,39 @@ test('empty final page cannot discard indexed messages',()=>{
   const x=input();
   x.pages=[{...x.pages[0],messages:[],has_more:false,next_position:null,next_cursor:null}];
   assert.throws(()=>prepareVerifiedSessionWork(x),/VERIFIED_SESSION_EMPTY_PAGE/);
+});
+
+test('page schema rejects entire families of malformed hashes and blank identities',()=>{
+  const page=input().pages[0];
+  const valid=page.generation_id;
+  for(const malformed of ['x'+valid,valid+'x',valid.slice(1),valid.toUpperCase(),'g'.repeat(64),'']){
+    assert.throws(()=>parseVerifiedSessionPage({...page,generation_id:malformed}),
+      error=>error.issues?.some(issue=>issue.path.join('.')==='generation_id'));
+  }
+  for(const field of ['provider','shard_id','session_id']){
+    for(const blank of ['',' ','\t\n','\u00a0','\u3000']){
+      assert.throws(()=>parseVerifiedSessionPage({...page,[field]:blank}),
+        error=>error.issues?.some(issue=>issue.path.join('.')===field));
+    }
+  }
+  for(const field of ['message_id','role']){
+    for(const blank of ['',' ','\t\n','\u00a0','\u3000']){
+      const x=structuredClone(page);
+      x.messages[0][field]=blank;
+      assert.throws(()=>parseVerifiedSessionPage(x),
+        error=>error.issues?.some(issue=>issue.path.join('.')==='messages.0.'+field));
+    }
+  }
+  for(const search_class of ['dialogue','evidence','trace']){
+    const x=structuredClone(page);
+    x.messages[0].search_class=search_class;
+    assert.equal(parseVerifiedSessionPage(x).messages[0].search_class,search_class);
+  }
+  for(const search_class of ['', 'other']){
+    const x=structuredClone(page);
+    x.messages[0].search_class=search_class;
+    assert.throws(()=>parseVerifiedSessionPage(x),
+      error=>error.issues?.some(issue=>issue.path.join('.')==='messages.0.search_class'));
+  }
+  assert.deepEqual(parseVerifiedSessionPage(page),page);
 });
