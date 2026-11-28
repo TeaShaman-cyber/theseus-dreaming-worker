@@ -104,3 +104,12 @@ test('exhaustive small-state feasibility against enumerated time oracle', () => 
     }
   assert.equal(scenarios,10368);
 });
+
+test('isolated Birch paid exception is not a general paid admission',()=>{
+  const task='birch-v7-paid-exception';
+  const routes=[route('d','deepseek','bothub',{model:'deepseek-v4.1-flash',admission:'PAID_BIRCH_V7_EXCEPTION',qualifiedTasks:[task]}),route('q','qwen','bothub',{model:'qwen3.8-flash',admission:'PAID_BIRCH_V7_EXCEPTION',qualifiedTasks:[task]})];
+  assert.equal(selectModelPool(input({routes,taskClass:task})).status,'READY');
+  assert.equal(selectModelPool(input({routes})).status,'INSUFFICIENT_ELIGIBILITY');
+  assert.equal(selectModelPool(input({routes:[routes[0],{...routes[1],model:'other-paid'}],taskClass:task})).status,'INSUFFICIENT_ELIGIBILITY');
+  assert.equal(selectModelPool(input({routes,taskClass:task,unresolvedAttempt:true})).status,'BLOCKED_UNKNOWN');
+});

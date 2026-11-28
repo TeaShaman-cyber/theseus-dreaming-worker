@@ -10,18 +10,21 @@ import {createPostgresPoolJournalStore,createPostgresWorkStore} from '../../../s
 import {createOpenAIChatInference} from '../../../src/dreaming/openai-provider-adapter.ts';
 import {sha256Fingerprint} from '../../../src/dreaming/proposal-schema.ts';
 import {runLiveCritique} from '../../../src/dreaming/pilot2-critique-live.ts';
-import {heldoutCritiqueRoute} from './run-heldout-critique.mjs';
 import {captureInference} from './raw-custody.mjs';
 import {prepareCompletedCritique,verifyCompleteCustody} from './complete-custody.mjs';
 
 const FIXTURE_SHA='a933a58167902c34dfa36c150bb37d3836fdafe494901829f0fc026767e0de39';
 const TASK='Held-out synthetic Birch hypothesis.';
-const VERSION='live-birch-124-v7-complete';
+const VERSION='live-birch-124-v7-bothub-exception';
+const BASE='https://bothub-api.int.exe.xyz/v1';
 const ANALYSIS=[
- ['solar-nous','upstage/solar-mini4:free','solar4'],
- ['step-nous','stepfun/step-3.7-flash:free','step3'],
-].map(([id,model,modelFamily])=>({id,provider:'nous',model,modelFamily,baseURL:'https://nous.int.exe.xyz/v1',maxOutputTokens:8192,timeoutMs:60000}));
-const CRITIC=heldoutCritiqueRoute(8192);
+ ['deepseek-bothub','deepseek-v4.1-flash','deepseek'],
+ ['qwen-bothub','qwen3.8-flash','qwen'],
+].map(([id,model,modelFamily])=>({id,provider:'bothub',model,modelFamily,baseURL:BASE,maxOutputTokens:8192,timeoutMs:90000}));
+const CRITIC={id:'gemini-bothub',provider:'bothub',model:'gemini-3.1-flash-lite',modelFamily:'gemini',baseURL:BASE,maxOutputTokens:8192,timeoutMs:90000};
+const BUDGET_RUB=15;
+const rates=new Map();
+
 
 export async function runHeldoutComplete({connectionString,logFile,fetchImpl}){
  const mode=fetchImpl===undefined?'LIVE_PROVIDER':'INJECTED_TRANSPORT';
@@ -41,7 +44,7 @@ export async function runHeldoutComplete({connectionString,logFile,fetchImpl}){
   const fd=openSync(logFile,'a');
   try{appendFileSync(fd,JSON.stringify({kind,...payload})+'\n');fsyncSync(fd);}finally{closeSync(fd);}
  };
- record('experiment',{mode,analysisVersion:VERSION,fixtureSha256:FIXTURE_SHA});
+ record('experiment',{mode,analysisVersion:VERSION,fixtureSha256:FIXTURE_SHA,authorization:'ONE_RUN_MAINTAINER_PAID_EXCEPTION',estimatedBudgetRub:BUDGET_RUB});
  const options={connectionString};
  const store=createPostgresSourceBatchStore(options);
  const intent={candidate:f.candidate,expected:f.expected,task:TASK,analysisVersion:VERSION};
@@ -50,9 +53,21 @@ export async function runHeldoutComplete({connectionString,logFile,fetchImpl}){
   const response=await fetchImpl(route.baseURL+'/models',{signal:AbortSignal.timeout(10000)});
   assert.ok(response.ok);
   const model=(await response.json()).data.find(m=>m.id===route.model);
-  assert.ok(model?.pricing&&['prompt','completion'].every(k=>model.pricing[k]===0||model.pricing[k]==='0'));
-  assert.ok(Object.values(model.pricing).every(v=>v===0||v==='0'));
-  record('catalog',{route:route.id,model:route.model,pricing:model.pricing});
+  assert.equal(model?.id,route.model);
+  const pricing=await fetchImpl('https://bothub.chat/api/v2/pricing/models?platform=API_COMPLETIONS&modelId='+encodeURIComponent(route.model),{signal:AbortSignal.timeout(10000)});
+  assert.ok(pricing.ok);
+  const tariff=await pricing.json();
+  assert.equal(tariff.platform,'API_COMPLETIONS');
+  assert.equal(tariff.models.length,1);
+  const row=tariff.models[0];assert.equal(row.id,route.model);
+  const all=[row.prices,...(row.schedule??[]).map(s=>s.prices)].flat();
+  assert.ok(all.length&&all.every(p=>p.unit==='per_1m_tokens'&&Number.isFinite(p.rub)&&p.rub>=0));
+  const input=Math.max(...all.filter(p=>['input','cache_read','cache_write'].includes(p.key)).map(p=>p.rub));
+  const output=Math.max(...all.filter(p=>p.key==='output').map(p=>p.rub));
+  assert.ok(Number.isFinite(input)&&Number.isFinite(output)&&input>0&&output>0);
+  rates.set(route.model,{input,output});
+  record('catalog',{route:route.id,model:route.model,tariff:row,rates:{input,output}});
+
  }
  const root=await store.initialize(intent);
  assert.equal(root.status,'ACKNOWLEDGED');
@@ -65,6 +80,7 @@ export async function runHeldoutComplete({connectionString,logFile,fetchImpl}){
  const work=prepared[0].input;
  const allowed=new Map([...ANALYSIS,CRITIC].map(r=>[r.model,r]));
  const calls=[];
+ let reservedRub=0,estimatedRub=0,stopPaid=false;
  let phase='analysis',blockedDispatches=0;
  const original=globalThis.fetch;
  globalThis.fetch=async(url,opts={})=>{
@@ -73,20 +89,37 @@ export async function runHeldoutComplete({connectionString,logFile,fetchImpl}){
   if(!route||!permitted.includes(route)||calls.includes(route.id)||String(url)!==route.baseURL+'/chat/completions'||body.max_tokens!==route.maxOutputTokens){
    blockedDispatches++;throw Error('COMPLETE_DISPATCH_BOUND');
   }
-  calls.push(route.id);record('attempt',{phase,route:route.id,n:calls.length});
+  assert.equal(stopPaid,false,'PAID_STOP');
+  const rate=rates.get(route.model);
+  const maxInput=Buffer.byteLength(String(opts.body),'utf8')+2048;
+  assert.ok(maxInput<=65536,'PAID_INPUT_BOUND');
+  const reserve=(maxInput*rate.input+route.maxOutputTokens*rate.output)/1e6;
+  assert.ok(reservedRub+reserve<=BUDGET_RUB,'PAID_ESTIMATE_BOUND');
+  reservedRub+=reserve;
+  calls.push(route.id);record('attempt',{phase,route:route.id,n:calls.length,reserveRub:reserve});
+  stopPaid=true;
   const request=route.provider==='nous'?{...opts,body:JSON.stringify({...body,tags:['user=theseus-review']})}:opts;
   const response=await fetchImpl(url,request);
   const raw=await response.clone().json().catch(()=>({}));
   const cost=raw.usage?.cost??raw.cost??null;
   record('transport',{phase,route:route.id,status:response.status,model:raw.model??null,provider:raw.provider??null,finish:raw.choices?.[0]?.finish_reason??null,cost,usage:raw.usage??null});
-  if(cost===null||Number(cost)!==0)throw Error('ZERO_COST_NOT_CONFIRMED');
+  const u=raw.usage;
+  if(response.ok){
+   assert.equal(raw.model,route.model,'PAID_MODEL_IDENTITY');
+   assert.ok(Number.isSafeInteger(u?.prompt_tokens)&&u.prompt_tokens>=0&&u.prompt_tokens<=maxInput,'PAID_INPUT_USAGE');
+   assert.ok(Number.isSafeInteger(u?.completion_tokens)&&u.completion_tokens>=0&&u.completion_tokens<=route.maxOutputTokens,'PAID_OUTPUT_USAGE');
+   const estimate=(u.prompt_tokens*rate.input+u.completion_tokens*rate.output)/1e6;
+   estimatedRub+=estimate;
+   record('cost-estimate',{route:route.id,estimateRub:estimate,cumulativeRub:estimatedRub,reportedCost:cost});
+   stopPaid=false;
+  }
   return response;
  };
  try{
-  const routes=ANALYSIS.map(({baseURL,maxOutputTokens,timeoutMs,...route})=>({...route,admission:'FREE_RESEARCH',qualifiedTasks:['analysis'],catalog:'PRESENT',catalogValidUntilMs:Date.now()+300000,
+  const routes=ANALYSIS.map(({baseURL,maxOutputTokens,timeoutMs,...route})=>({...route,admission:'PAID_BIRCH_V7_EXCEPTION',qualifiedTasks:['birch-v7-paid-exception'],catalog:'PRESENT',catalogValidUntilMs:Date.now()+300000,
    infer:captureInference(route.id,createOpenAIChatInference({baseURL,maxOutputTokens,timeoutMs,configuredProvider:route.provider,configuredModel:route.model,configuredModelFamily:route.modelFamily,responseFormat:'json_object'}),row=>record('raw-final',{row})),
   }));
-  const policy={routes,taskClass:'analysis',maxAttempts:2,maxInvocations:2,rotation:0,cooldowns:[],clock:Date.now};
+  const policy={routes,taskClass:'birch-v7-paid-exception',maxAttempts:2,maxInvocations:2,rotation:0,cooldowns:[],clock:Date.now};
   const transport=async request=>{
    assert.equal(request.session_id,entry.sessionId);assert.equal(request.shard_id,entry.index.shard_id);
    assert.equal(request.generation_id,entry.index.generation_id);assert.equal(request.cursor,undefined);
@@ -127,12 +160,12 @@ export async function runHeldoutComplete({connectionString,logFile,fetchImpl}){
   if(critique.outcome!=='CRITIQUED')return {status:'CRITIQUE_FAILED',physicalCalls:calls.length};
   const verified=await verifyCompleteCustody({...data,replay,critique});
   record('verified',verified);
-  return {...verified,mode,physicalCalls:calls.length};
+  return {...verified,mode,physicalCalls:calls.length,estimatedRub,reservedRub};
  }finally{globalThis.fetch=original;}
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
- assert.equal(process.argv[2],'--live','explicit live invocation required');
+ assert.equal(process.argv[2],'--paid-bothub-once','explicit paid exception required');
  const result=await runHeldoutComplete({connectionString:process.env.LEDGER_DATABASE_URL,logFile:process.argv[3]});
  console.log(JSON.stringify(result));
  if(result.status!=='OFFLINE_COMPOSITION_VERIFIED')process.exitCode=2;

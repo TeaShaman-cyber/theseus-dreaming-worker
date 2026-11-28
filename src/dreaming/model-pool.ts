@@ -6,7 +6,7 @@ const identity = z.object({
   id, provider: id, model: id, modelFamily: z.string().trim().min(1).max(256),
 }).strict();
 const candidate = identity.extend({
-  admission: z.enum(['FREE_RESEARCH', 'NOT_AUTHORIZED', 'UNKNOWN']),
+  admission: z.enum(['FREE_RESEARCH', 'PAID_BIRCH_V7_EXCEPTION', 'NOT_AUTHORIZED', 'UNKNOWN']),
   qualifiedTasks: z.array(id).max(64),
   catalog: z.enum(['PRESENT', 'ABSENT', 'UNKNOWN']),
   catalogValidUntilMs: time,
@@ -50,7 +50,9 @@ export function selectModelPool(raw: ModelPoolInput): ModelPoolSelection {
   const rotated = count ? p.routes.map((_, i) => (p.rotation % count + i) % count) : [];
   const eligible = rotated.flatMap(index => {
     const r = p.routes[index];
-    if (r.admission !== 'FREE_RESEARCH' || r.catalog !== 'PRESENT'
+    const paidException = p.taskClass === 'birch-v7-paid-exception' && r.admission === 'PAID_BIRCH_V7_EXCEPTION'
+      && r.provider === 'bothub' && ['deepseek-v4.1-flash','qwen3.8-flash'].includes(r.model);
+    if ((r.admission !== 'FREE_RESEARCH' && !paidException) || r.catalog !== 'PRESENT'
       || !r.qualifiedTasks.includes(p.taskClass) || tried.has(r.id)
       || (p.frozen && (family(r) === family(p.frozen) || r.id === p.frozen.id
         || (r.provider === p.frozen.provider && r.model === p.frozen.model)))) return [];
