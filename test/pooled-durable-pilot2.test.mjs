@@ -431,3 +431,40 @@ test('attempt identity follows the provider-model pair across renamed routes',as
     assert.deepEqual(store.state.validated[0],frozen);
   }
 });
+
+test('retry hints preserve the safe numeric domain and never shorten a provider restriction',async()=>{
+  const limit=Number.MAX_SAFE_INTEGER;
+  const cases=[
+    [-1,undefined,limit],[NaN,undefined,limit],[Infinity,undefined,limit],
+    [limit+1,undefined,limit],[0,0,100],[0.25,0.25,101],[limit,limit,limit],
+  ];
+  for(const [hint,accepted,deadline] of cases){
+    const calls=[],store=fake();
+    const a=route('a',calls,'success',{async infer(){
+      calls.push('a');
+      throw new ProviderAdapterError('RATE_LIMITED','synthetic rate limit',{status:429,retryAfterMs:hint,providerState:'RESPONDED'});
+    }});
+    assert.equal((await store.run(policy([a,route('b',calls),route('c',calls)]))).decision,'COMMITTED',String(hint));
+    assert.deepEqual(calls,['a','b','c']);
+    const event=store.state.failures[0].result;
+    assert.equal(event.retryAfterMs,accepted,String(hint));
+    assert.deepEqual(event.cooldown,{scope:'provider',key:'provider-a',notBeforeMs:deadline},String(hint));
+  }
+});
+
+test('missing and non-string response content never freezes a perspective',async()=>{
+  for(const [text,expected] of [[undefined,'EMPTY_FINAL_CONTENT'],[null,'EMPTY_FINAL_CONTENT'],['','EMPTY_FINAL_CONTENT'],[123,'EXECUTION_UNKNOWN']]){
+    const calls=[],store=fake();
+    const a=route('a',calls,'success',{async infer(){calls.push('a');return {provider:'provider-a',model:'model-a',finishReason:'stop',text};}});
+    const out=await store.run(policy([a,route('b',calls),route('c',calls)]));
+    if(expected==='EXECUTION_UNKNOWN'){
+      assert.equal(out.decision,'BLOCKED_UNKNOWN');
+      assert.equal(store.state.entries.at(-1).event.code,expected);
+      assert.deepEqual(calls,['a']);
+    }else{
+      assert.equal(out.decision,'COMMITTED');
+      assert.equal(store.state.failures[0].result.code,expected);
+      assert.deepEqual(calls,['a','b','c']);
+    }
+  }
+});
