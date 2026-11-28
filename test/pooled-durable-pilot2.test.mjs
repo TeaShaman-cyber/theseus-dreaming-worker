@@ -338,3 +338,73 @@ test('insufficient budgets and unresolved journal do not depend on a cooldown re
   assert.equal(spent.state.remainingAttempts,2);
   assert.equal(spent.state.validated.length,1);
 });
+
+test('durable completion custody matrix refuses contradictory observations without dispatch',async()=>{
+  // Two independently committed journals for the same work have distinct tips.
+  const seed=fake(),other=fake();
+  const seedPolicy=policy([route('a',[]),route('b',[])]);
+  const first=await seed.run(seedPolicy),second=await other.run(seedPolicy);
+  assert.equal(first.decision,'COMMITTED');
+  assert.equal(second.decision,'COMMITTED');
+  assert.notEqual(first.completion.projectionFingerprint,second.completion.projectionFingerprint);
+  const completeState=seed.state;
+  const incompleteState=replayPoolJournal(preparePoolJournal(request),completeState.entries.slice(0,1));
+  // Independent decision table: an existing verified completion may be reused
+  // only with a matching journal or the legacy completion marker.
+  const cases=[
+    ['legacy completed','COMPLETION_EXISTS',false,null,first.completion,'ALREADY_PROCESSED'],
+    ['legacy missing','COMPLETION_EXISTS',false,null,null,'STORAGE_UNKNOWN'],
+    ['legacy reservation','LEGACY_UNRESOLVED',false,null,null,'LEGACY_UNRESOLVED'],
+    ['legacy contradiction','LEGACY_UNRESOLVED',false,null,first.completion,'STORAGE_UNKNOWN'],
+    ['absent contradiction','ABSENT',false,null,first.completion,'STORAGE_UNKNOWN'],
+    ['exact pooled','JOURNAL',true,completeState,first.completion,'ALREADY_PROCESSED'],
+    ['different projection','JOURNAL',true,completeState,second.completion,'STORAGE_UNKNOWN'],
+    ['missing projection','JOURNAL',true,completeState,null,'STORAGE_UNKNOWN'],
+    ['unmarked completion','JOURNAL',false,completeState,first.completion,'STORAGE_UNKNOWN'],
+    ['incomplete journal','JOURNAL',true,incompleteState,first.completion,'STORAGE_UNKNOWN'],
+  ];
+  for(const [label,status,completionExists,state,completion,expected] of cases){
+    const calls=[],store=fake();
+    let writes=0;
+    store.journal.read=async()=>status==='JOURNAL'
+      ?{status,completionExists,state,ownerToken:'11111111-1111-4111-8111-111111111111'}:{status};
+    store.workStore.readCompletion=async()=>structuredClone(completion);
+    store.journal.admit=async()=>{writes++;throw Error('unexpected admit');};
+    store.journal.append=async()=>{writes++;throw Error('unexpected append');};
+    store.workStore.complete=async()=>{writes++;throw Error('unexpected complete');};
+    const out=await store.run(policy([route('a',calls),route('b',calls)]));
+    assert.equal(out.decision,expected,label);
+    assert.equal(out.attemptedPasses,0,label);
+    assert.deepEqual(calls,[],label);
+    assert.equal(writes,0,label);
+    assert.deepEqual(out.completion,expected==='ALREADY_PROCESSED'?completion:null,label);
+  }
+});
+
+test('admission budget is immutable and START readback must name the admitted attempt',async()=>{
+  for(const originalBudget of [2,4,200]){
+    for(const requestedBudget of [2,4,200]){
+      const calls=[],store=fake();
+      await store.journal.admit(request,originalBudget,'11111111-1111-4111-8111-111111111111');
+      const out=await store.run(policy([route('a',calls),route('b',calls)],{maxAttempts:requestedBudget}));
+      assert.equal(out.decision,requestedBudget===originalBudget?'COMMITTED':'POLICY_CONFLICT');
+      assert.equal(calls.length,requestedBudget===originalBudget?2:0);
+    }
+  }
+  for(const fault of ['missing','different','throw']){
+    const calls=[],store=fake(),append=store.journal.append;
+    store.journal.append=async(raw,tip,event)=>{
+      const actual=await append(raw,tip,event);
+      if(event.kind!=='START')return actual;
+      if(fault==='throw')throw Error('uncertain acknowledgement');
+      return {...actual,pending:fault==='missing'?null:{...actual.pending,attemptId:'22222222-2222-4222-8222-222222222222'}};
+    };
+    const p=policy([route('a',calls),route('b',calls)]);
+    const first=await store.run(p);
+    assert.equal(first.decision,'STORAGE_UNKNOWN',fault);
+    assert.equal(first.attemptedPasses,0,fault);
+    assert.equal(store.state.attempts.length,1,fault);
+    assert.equal((await store.run(p)).decision,'BLOCKED_UNKNOWN',fault);
+    assert.deepEqual(calls,[],fault);
+  }
+});
