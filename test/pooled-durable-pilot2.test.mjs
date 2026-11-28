@@ -270,3 +270,71 @@ test('unclassified failure after receiving malformed adapter value remains unkno
   assert.equal((await store.run(p)).attemptedPasses,0);
   assert.deepEqual(calls,['a']);
 });
+
+test('cooldown merge obeys max deadline independently of input order and duplication',async()=>{
+  // Independent oracle: both routes must be available; no third route exists.
+  for(const scope of ['route','provider']){
+    const key=scope==='route'?'a':'provider-a';
+    for(const [external,shared] of [[200,300],[300,200],[300,300],[200,200]]){
+      for(const duplicate of [false,true]){
+        const deadline=Math.max(external,shared);
+        for(const now of [deadline-1,deadline,deadline+1]){
+          const calls=[],store=fake();
+          const restriction={scope,key,notBeforeMs:external};
+          const p=policy([route('a',calls),route('b',calls)],{
+            clock:()=>now,cooldowns:duplicate?[restriction,restriction]:[restriction],
+          });
+          store.journal.readCooldowns=async()=>[{scope,key,notBeforeMs:shared}];
+          const out=await store.run(p);
+          if(now<deadline){
+            assert.equal(out.decision,'DEFERRED');
+            assert.equal(out.wakeAtMs,deadline);
+            assert.equal(out.attemptedPasses,0);
+            assert.deepEqual(calls,[]);
+            assert.equal((await store.journal.read(request)).status,'ABSENT');
+          }else{
+            assert.equal(out.decision,'COMMITTED');
+            assert.equal(out.attemptedPasses,2);
+            assert.equal(calls.length,2);
+          }
+        }
+      }
+    }
+  }
+});
+
+test('insufficient budgets and unresolved journal do not depend on a cooldown read',async()=>{
+  // A read fault must not change a decision already forced by durable state or budget.
+  for(const maxInvocations of [0,1,2]){
+    const calls=[],store=fake();
+    store.journal.readCooldowns=async()=>{throw Error('synthetic cooldown read outage');};
+    const out=await store.run(policy([route('a',calls),route('b',calls)],{maxInvocations}));
+    assert.equal(out.decision,maxInvocations<2?'BUDGET_EXHAUSTED':'STORAGE_UNKNOWN');
+    assert.equal(out.attemptedPasses,0);
+    assert.deepEqual(calls,[]);
+  }
+  const calls=[],store=fake(),p=policy([route('a',calls,'unknown'),route('b',calls)]);
+  assert.equal((await store.run(p)).decision,'BLOCKED_UNKNOWN');
+  store.journal.readCooldowns=async()=>{throw Error('synthetic cooldown read outage');};
+  for(const maxInvocations of [0,1,2,4]){
+    const out=await store.run({...p,maxInvocations});
+    assert.equal(out.decision,'BLOCKED_UNKNOWN');
+    assert.equal(out.attemptedPasses,0);
+  }
+  assert.deepEqual(calls,['a']);
+
+  // The invocation budget also applies after callbacks, independently of
+  // the remaining durable budget. An unnecessary read must not mask it.
+  const spentCalls=[],spent=fake();
+  const spentPolicy=policy([route('a',spentCalls),route('b',spentCalls,'429'),route('c',spentCalls)],{maxInvocations:2});
+  spent.journal.readCooldowns=async()=>{
+    if(spentCalls.length===2)throw Error('synthetic cooldown read outage');
+    return [];
+  };
+  const exhausted=await spent.run(spentPolicy);
+  assert.equal(exhausted.decision,'BUDGET_EXHAUSTED');
+  assert.equal(exhausted.attemptedPasses,2);
+  assert.deepEqual(spentCalls,['a','b']);
+  assert.equal(spent.state.remainingAttempts,2);
+  assert.equal(spent.state.validated.length,1);
+});
