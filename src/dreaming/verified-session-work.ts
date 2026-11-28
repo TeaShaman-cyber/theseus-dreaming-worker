@@ -130,28 +130,30 @@ export function prepareVerifiedSessionWork(raw: IndexInput & { pages: unknown[] 
       parts.push(m.text);
       offset += chars;
       last = { ordinal: m.ordinal, message_id: m.message_id, offset: m.complete_message ? 0 : offset };
-      if (m.complete_message) {
-        const text = parts.join('');
-        if (sha256Fingerprint(text).slice(7) !== expected.text_sha256) fail('TEXT_DIGEST');
-        if (text.trim()) evidence.push({
-          sourceRef: 'ss-message-v1:' + JSON.stringify([candidate.scope, candidate.provider, sessionId,
-            m.message_id, m.role, m.search_class]),
-          evidenceHash: 'sha256:' + expected.text_sha256, text,
-        });
-        messageIndex++;
-        offset = 0; textLength = null; parts = [];
-      } else if (m !== page.messages.at(-1)) fail('PARTIAL_NOT_LAST');
+      if (!m.complete_message) {
+        if (m !== page.messages.at(-1)) fail('PARTIAL_NOT_LAST');
+        continue;
+      }
+      const text = parts.join('');
+      if (sha256Fingerprint(text).slice(7) !== expected.text_sha256) fail('TEXT_DIGEST');
+      if (text.trim()) evidence.push({
+        sourceRef: 'ss-message-v1:' + JSON.stringify([candidate.scope, candidate.provider, sessionId,
+          m.message_id, m.role, m.search_class]),
+        evidenceHash: 'sha256:' + expected.text_sha256, text,
+      });
+      messageIndex++;
+      offset = 0; textLength = null; parts = [];
     }
     if (final) {
       if (page.next_cursor !== null || page.next_position !== null || textLength !== null
         || messageIndex !== selected.messages.length) fail('INCOMPLETE');
-    } else {
-      if (page.next_cursor === null || cursors.has(page.next_cursor) || !last
-        || !page.next_position || last.ordinal !== page.next_position.ordinal
-        || last.message_id !== page.next_position.message_id || last.offset !== page.next_position.offset
-        || messageIndex === selected.messages.length) return fail('CURSOR');
-      cursors.add(page.next_cursor);
+      continue;
     }
+    if (page.next_cursor === null || cursors.has(page.next_cursor) || !last
+      || !page.next_position || last.ordinal !== page.next_position.ordinal
+      || last.message_id !== page.next_position.message_id || last.offset !== page.next_position.offset
+      || messageIndex === selected.messages.length) return fail('CURSOR');
+    cursors.add(page.next_cursor);
   }
   const provenance = {
     candidate_sha256: candidate.candidate_sha256, scope: candidate.scope, provider: index.provider,
