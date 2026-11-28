@@ -63,6 +63,7 @@ export async function verifyCompleteCustody(data){
  assert.equal(r.canonicalWrites,0);
  const route=r.configuredRoute;
  assert.ok(route.modelFamily&&r.observedModel&&r.observedProvider);
+ assert.equal(r.observedModel,route.model,'COMPLETE_CRITIC_MODEL');
  for(const p of input.perspectives){
   assert.notEqual(route.modelFamily.toLowerCase(),p.route.modelFamily.toLowerCase(),'COMPLETE_CRITIC_FAMILY');
   assert.ok(route.provider!==p.route.provider||route.model!==p.route.model,'COMPLETE_CRITIC_ROUTE');

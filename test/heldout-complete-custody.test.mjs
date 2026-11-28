@@ -41,7 +41,7 @@ test('complete custody binds two raw perspectives, completion and source receipt
   x=>{x.completion.projectionFingerprint='sha256:'+'0'.repeat(64);},
   x=>{x.sourceReceipt.work[0].completionFingerprint='sha256:'+'0'.repeat(64);const {receiptFingerprint,...payload}=x.sourceReceipt;x.sourceReceipt.receiptFingerprint=sourceReceiptFingerprint(payload);},
   x=>{x.critique.completionFingerprint='wrong';},x=>{x.critique.inputFingerprint='wrong';},
-  x=>{x.critique.receipt.canonicalWrites=1;},x=>{x.critique.receipt.configuredRoute.modelFamily=bound.input.perspectives[0].route.modelFamily;},x=>{x.critique.rawModelOutput='{}';},
+  x=>{x.critique.receipt.canonicalWrites=1;},x=>{x.critique.receipt.observedModel='different-model';},x=>{x.critique.receipt.configuredRoute.modelFamily=bound.input.perspectives[0].route.modelFamily;},x=>{x.critique.rawModelOutput='{}';},
   x=>{x.replay.physicalCalls=1;},x=>{x.replay.tipFingerprint='wrong';}
  ]){
   const bad=structuredClone({...data,critique,replay});mutate(bad);

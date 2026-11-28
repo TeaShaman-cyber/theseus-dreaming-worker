@@ -185,3 +185,40 @@ for one real successful perspective, not full two-perspective raw custody,
 nor capture of rejected/truncated wire response bodies. The helper is a
 synthetic acceptance tool, not a new operational retention or logging policy.
 The v5 historical proof remains unchanged.
+
+### Birch v7 complete-custody candidate (pre-live)
+
+The experimental runner `run-heldout-complete.mjs` binds a fresh synthetic
+source-cycle, raw adapter finals captured before parsing, independently read
+journal/completion/source tip, zero-inference replay and one separate
+derived-only critique. It uses the existing execution and parser boundaries.
+The v5/v6 hashed source and evidence files are not modified.
+
+Run only against a freshly bootstrapped, disposable loopback PostgreSQL
+`dreaming_worker_contract` database, using the existing restricted runtime role.
+The explicit live command is
+`node research/model-pool/live-acceptance/run-heldout-complete.mjs --live <new-log-path>`.
+Set the database connection through the existing environment mechanism.
+Bound the outer invocation to 300 seconds. A fresh chain and exclusive log
+creation are required; do not rerun an ambiguous attempt as a fresh one.
+The three configured models must show zero prompt/completion pricing at
+preflight, and the transport must confirm zero reported cost. The ceiling is
+two analysis dispatches and one critique dispatch, no paid fallback. Partial
+analysis stops before critique; replay has zero budget and throwing adapters.
+The critic must be from a different configured family and the observed model
+must match its configured model.
+
+The network-free synthetic HTTP rehearsal is
+`node research/model-pool/live-acceptance/rehearse-heldout-complete.mjs <new-log-path>`.
+It requires the same disposable PostgreSQL fixture, not a production database.
+It invokes actual persistence, source-cycle and parsers, but supplies synthetic
+HTTP responses constructed from existing test material. Its logs are explicitly
+marked INJECTED_TRANSPORT; they are NOT historical raw provider output or live
+acceptance. Rehearsal verifies the full chain and refusal to start again on
+the same chain. Do not publish synthetic logs as live evidence.
+
+For live acceptance retain the fsynced log, independently exported SQL
+readback, exact runner/source revision, file hashes and bounded invocation
+receipt before removing the disposable database. A passed offline composition
+verifier establishes correspondence, not provider authenticity or semantic
+truth. The current v7 candidate has no live model evidence yet.
