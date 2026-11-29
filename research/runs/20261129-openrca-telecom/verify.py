@@ -3,6 +3,7 @@ import json, pathlib, hashlib
 root=pathlib.Path(__file__).resolve().parent
 manifest=json.loads((root.parent.parent/'openrca/manifest.json').read_text())
 aggregate=json.loads((root/'aggregate.json').read_text())
+pins=json.loads((root.parent.parent/'openrca/non-lfs-digests.json').read_text())
 assert aggregate['run']==46293736401
 assert aggregate['executed_sha']=='d115f7c176b5b960d98cd94a2e29719dc5bec7bf'
 days=sorted(k for k in manifest if k!='labels')
@@ -19,7 +20,25 @@ for day in days:
     for x in d['files']:
         e=expected[x['path']]
         if e.get('lfs'):assert x['sha256']==e['lfs']['oid']
+        else:
+            pin=pins[x['path']]
+            assert pin['oid']==e['oid'] and pin['size']==e['size']
+            assert x['sha256']==pin['sha256']
         assert len(bytes.fromhex(x['sha256']))==32
+    for row in d['rows']:
+        for arm in row['arms'].values():
+            total=row['gold_components']; eligible=arm['eligible']; full=arm['full']
+            assert type(total) is int and total>0
+            assert type(eligible) is int and eligible>=0 and arm['covered']==bool(eligible)
+            assert full['total']==total and 0<=full['hit']<=min(total,eligible)
+            assert full['all']==(full['hit']==total)
+            last_hit,last_bytes=0,2
+            for k,point in sorted(arm['curve'].items(),key=lambda kv:int(kv[0])):
+                assert point['total']==total and point['all']==(point['hit']==total)
+                assert type(point['hit']) is int and last_hit<=point['hit']<=min(int(k),full['hit'])
+                assert type(point['bytes']) is int and point['bytes']>=last_bytes
+                if int(k)>=eligible:assert point['hit']==full['hit']
+                last_hit,last_bytes=point['hit'],point['bytes']
     rows.extend((day,r) for r in d['rows'])
     values+=d['metric_values']
     download_bytes+=sum(x['size'] for x in d['files'])
