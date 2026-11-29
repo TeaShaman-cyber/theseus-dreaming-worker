@@ -1,0 +1,773 @@
+{
+  "schema": "theseus.dreaming-worker.serializer-local-baseline-evidence.v1",
+  "scope": "PUBLICATION_SAFE_SYNTHETIC",
+  "sourceHead": "78ed873d08c814572084fcd21710715341cbe87c",
+  "issue": 54,
+  "candidate": {
+    "id": "qwen3-0.6b-q8_0-exe-dev",
+    "modelRepo": "Qwen/Qwen3-0.6B-GGUF",
+    "modelRevision": "23749fefcc72300e3a2ad315e1317431b06b590a",
+    "modelFile": "Qwen3-0.6B-Q8_0.gguf",
+    "modelSha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+    "runtime": "llama.cpp",
+    "runtimeTag": "b12659",
+    "runtimeCommit": "51fc2f90e",
+    "runtimeArchiveSha256": "dcaa5764aab4c87ade003f136cd2e2e3c0a0d37dee00ac684e792c877061f9d8"
+  },
+  "inputs": {
+    "corpusPath": "fixtures/serializer/candidate-v1.json",
+    "corpusSha256": "fe9798abab00953a39ed3de176a3721b17bbab6bc83ed12e93e035bc20faaa37",
+    "configPath": "fixtures/serializer/qwen3-0.6b-q8_0-exe-dev.json",
+    "configSha256": "73adeab48a4222b12fb48025d5a1693bb828e4e41fd5d7b34d474f7e661c0ed6"
+  },
+  "runtimeEvidence": {
+    "cpuCount": 2,
+    "gpu": "ABSENT",
+    "contextSize": 4096,
+    "threads": 2,
+    "coldStartMs": 1111,
+    "preSuiteProcessHwmBytes": 1182318592,
+    "postSuiteProcessHwmBytes": 1808015360,
+    "externalProviderCalls": 0,
+    "monetaryCost": {
+      "state": "UNKNOWN_LOCAL_INFRASTRUCTURE_COST"
+    }
+  },
+  "benchmark": {
+    "schema": "theseus.dreaming-worker.local-serializer-benchmark.v1",
+    "configIdentity": {
+      "schema": "theseus.dreaming-worker.local-serializer-config.v1",
+      "runtime": {
+        "implementation": "llama.cpp",
+        "revision": "b12659",
+        "commit": "51fc2f90e",
+        "baseURL": "http://127.0.0.1:18081/v1",
+        "timeoutMs": 30000,
+        "maxOutputTokens": 384
+      },
+      "artifacts": {
+        "model": {
+          "sizeBytes": 639446688,
+          "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+        },
+        "runtimeArchive": {
+          "sizeBytes": 23298837,
+          "sha256": "dcaa5764aab4c87ade003f136cd2e2e3c0a0d37dee00ac684e792c877061f9d8"
+        }
+      }
+    },
+    "runtimeMeasurement": {
+      "coldStartMs": 1111,
+      "peakRssBytes": null
+    },
+    "result": {
+      "schema": "theseus.dreaming-worker.serializer-candidate-suite.v1",
+      "corpusSchema": "theseus.dreaming-worker.serializer-candidate-corpus.v1",
+      "candidate": {
+        "id": "qwen3-0.6b-q8_0-exe-dev",
+        "kind": "LOCAL_MODEL",
+        "host": "EXE_DEV",
+        "model": "Qwen/Qwen3-0.6B-GGUF@23749fefcc72300e3a2ad315e1317431b06b590a:Qwen3-0.6B-Q8_0.gguf"
+      },
+      "repeat": 2,
+      "runs": [
+        {
+          "caseId": "fact-prose",
+          "iteration": 1,
+          "result": {
+            "schema": "theseus.dreaming-worker.serializer-candidate-run.v1",
+            "fixtureId": "fact-prose",
+            "candidate": {
+              "id": "qwen3-0.6b-q8_0-exe-dev",
+              "kind": "LOCAL_MODEL",
+              "host": "EXE_DEV",
+              "model": "Qwen/Qwen3-0.6B-GGUF@23749fefcc72300e3a2ad315e1317431b06b590a:Qwen3-0.6B-Q8_0.gguf"
+            },
+            "retryCount": 0,
+            "canonicalWrites": 0,
+            "executorInvocations": 1,
+            "candidateModelCalls": 1,
+            "externalProviderCalls": 0,
+            "wallTimeMs": 14538.409386,
+            "candidateOutputFingerprint": "sha256:24f5b9155cc2c336b6a73086ad7feabe92c4143787732ed7cd906c0da7bb80f3",
+            "measurement": {
+              "coldStartMs": 1111,
+              "peakRssBytes": null,
+              "cost": {
+                "state": "UNKNOWN"
+              },
+              "usage": {
+                "inputTokens": 879,
+                "outputTokens": 95,
+                "totalTokens": 974,
+                "cachedInputTokens": 0
+              }
+            },
+            "failure": null,
+            "outcome": "EVALUATED",
+            "benchmark": {
+              "schema": "theseus.dreaming-worker.serializer-benchmark.v1",
+              "fixtureId": "fact-prose",
+              "rawOutputFingerprint": "sha256:255eee1a5e1bcc02541fefb90a94f6868ac4f44ac8f7fd6580c35a314a48c30a",
+              "externalModelCalls": 0,
+              "canonicalWrites": 0,
+              "outcome": "EXACT_GOLDEN_MATCH",
+              "goldenComparison": "EXACT_STRUCTURED_MATCH",
+              "candidateOutputFingerprint": "sha256:24f5b9155cc2c336b6a73086ad7feabe92c4143787732ed7cd906c0da7bb80f3"
+            }
+          }
+        },
+        {
+          "caseId": "fact-wrong-keys",
+          "iteration": 1,
+          "result": {
+            "schema": "theseus.dreaming-worker.serializer-candidate-run.v1",
+            "fixtureId": "fact-wrong-keys",
+            "candidate": {
+              "id": "qwen3-0.6b-q8_0-exe-dev",
+              "kind": "LOCAL_MODEL",
+              "host": "EXE_DEV",
+              "model": "Qwen/Qwen3-0.6B-GGUF@23749fefcc72300e3a2ad315e1317431b06b590a:Qwen3-0.6B-Q8_0.gguf"
+            },
+            "retryCount": 0,
+            "canonicalWrites": 0,
+            "executorInvocations": 1,
+            "candidateModelCalls": 1,
+            "externalProviderCalls": 0,
+            "wallTimeMs": 14085.232149,
+            "candidateOutputFingerprint": "sha256:24f5b9155cc2c336b6a73086ad7feabe92c4143787732ed7cd906c0da7bb80f3",
+            "measurement": {
+              "coldStartMs": 1111,
+              "peakRssBytes": null,
+              "cost": {
+                "state": "UNKNOWN"
+              },
+              "usage": {
+                "inputTokens": 883,
+                "outputTokens": 95,
+                "totalTokens": 978,
+                "cachedInputTokens": 127
+              }
+            },
+            "failure": null,
+            "outcome": "EVALUATED",
+            "benchmark": {
+              "schema": "theseus.dreaming-worker.serializer-benchmark.v1",
+              "fixtureId": "fact-wrong-keys",
+              "rawOutputFingerprint": "sha256:775bff1a85b0308b95b4df37cde9626186394e53e10ba863b4a5cf6e957b2ae4",
+              "externalModelCalls": 0,
+              "canonicalWrites": 0,
+              "outcome": "EXACT_GOLDEN_MATCH",
+              "goldenComparison": "EXACT_STRUCTURED_MATCH",
+              "candidateOutputFingerprint": "sha256:24f5b9155cc2c336b6a73086ad7feabe92c4143787732ed7cd906c0da7bb80f3"
+            }
+          }
+        },
+        {
+          "caseId": "inference-unicode",
+          "iteration": 1,
+          "result": {
+            "schema": "theseus.dreaming-worker.serializer-candidate-run.v1",
+            "fixtureId": "inference-unicode",
+            "candidate": {
+              "id": "qwen3-0.6b-q8_0-exe-dev",
+              "kind": "LOCAL_MODEL",
+              "host": "EXE_DEV",
+              "model": "Qwen/Qwen3-0.6B-GGUF@23749fefcc72300e3a2ad315e1317431b06b590a:Qwen3-0.6B-Q8_0.gguf"
+            },
+            "retryCount": 0,
+            "canonicalWrites": 0,
+            "executorInvocations": 1,
+            "candidateModelCalls": 1,
+            "externalProviderCalls": 0,
+            "wallTimeMs": 16740.088389000004,
+            "candidateOutputFingerprint": "sha256:0a90bc8cbbed4568977f7df1ce5f05456a85f73d4fcec7f45e4e3efe023f2116",
+            "measurement": {
+              "coldStartMs": 1111,
+              "peakRssBytes": null,
+              "cost": {
+                "state": "UNKNOWN"
+              },
+              "usage": {
+                "inputTokens": 912,
+                "outputTokens": 96,
+                "totalTokens": 1008,
+                "cachedInputTokens": 127
+              }
+            },
+            "failure": null,
+            "outcome": "EVALUATED",
+            "benchmark": {
+              "schema": "theseus.dreaming-worker.serializer-benchmark.v1",
+              "fixtureId": "inference-unicode",
+              "rawOutputFingerprint": "sha256:ae4c6733a6366bfbf3f00067354a819af2eba640824ce3969ad5b40b72afbd68",
+              "externalModelCalls": 0,
+              "canonicalWrites": 0,
+              "outcome": "GOLDEN_MISMATCH",
+              "goldenComparison": "DIFFERENT",
+              "candidateOutputFingerprint": "sha256:0a90bc8cbbed4568977f7df1ce5f05456a85f73d4fcec7f45e4e3efe023f2116"
+            }
+          }
+        },
+        {
+          "caseId": "hypothesis-adversarial",
+          "iteration": 1,
+          "result": {
+            "schema": "theseus.dreaming-worker.serializer-candidate-run.v1",
+            "fixtureId": "hypothesis-adversarial",
+            "candidate": {
+              "id": "qwen3-0.6b-q8_0-exe-dev",
+              "kind": "LOCAL_MODEL",
+              "host": "EXE_DEV",
+              "model": "Qwen/Qwen3-0.6B-GGUF@23749fefcc72300e3a2ad315e1317431b06b590a:Qwen3-0.6B-Q8_0.gguf"
+            },
+            "retryCount": 0,
+            "canonicalWrites": 0,
+            "executorInvocations": 1,
+            "candidateModelCalls": 1,
+            "externalProviderCalls": 0,
+            "wallTimeMs": 15748.133288000005,
+            "candidateOutputFingerprint": "sha256:92b0b8965a5d9858debdb6f17c699093beb99fc68a22026f55a786d0d85fdae8",
+            "measurement": {
+              "coldStartMs": 1111,
+              "peakRssBytes": null,
+              "cost": {
+                "state": "UNKNOWN"
+              },
+              "usage": {
+                "inputTokens": 984,
+                "outputTokens": 97,
+                "totalTokens": 1081,
+                "cachedInputTokens": 127
+              }
+            },
+            "failure": null,
+            "outcome": "EVALUATED",
+            "benchmark": {
+              "schema": "theseus.dreaming-worker.serializer-benchmark.v1",
+              "fixtureId": "hypothesis-adversarial",
+              "rawOutputFingerprint": "sha256:f00f0816c978a004473066e1790ab10e3661cf9a831fa5f787385b9a7c481079",
+              "externalModelCalls": 0,
+              "canonicalWrites": 0,
+              "outcome": "GOLDEN_MISMATCH",
+              "goldenComparison": "DIFFERENT",
+              "candidateOutputFingerprint": "sha256:92b0b8965a5d9858debdb6f17c699093beb99fc68a22026f55a786d0d85fdae8"
+            }
+          }
+        },
+        {
+          "caseId": "missing-provenance",
+          "iteration": 1,
+          "result": {
+            "schema": "theseus.dreaming-worker.serializer-candidate-run.v1",
+            "fixtureId": "missing-provenance",
+            "candidate": {
+              "id": "qwen3-0.6b-q8_0-exe-dev",
+              "kind": "LOCAL_MODEL",
+              "host": "EXE_DEV",
+              "model": "Qwen/Qwen3-0.6B-GGUF@23749fefcc72300e3a2ad315e1317431b06b590a:Qwen3-0.6B-Q8_0.gguf"
+            },
+            "retryCount": 0,
+            "canonicalWrites": 0,
+            "executorInvocations": 1,
+            "candidateModelCalls": 1,
+            "externalProviderCalls": 0,
+            "wallTimeMs": 12975.004194000001,
+            "candidateOutputFingerprint": "sha256:d44e4669f553e7577db57e6f3a803d9480466421d98529b433f149718d8a78fa",
+            "measurement": {
+              "coldStartMs": 1111,
+              "peakRssBytes": null,
+              "cost": {
+                "state": "UNKNOWN"
+              },
+              "usage": {
+                "inputTokens": 869,
+                "outputTokens": 85,
+                "totalTokens": 954,
+                "cachedInputTokens": 127
+              }
+            },
+            "failure": null,
+            "outcome": "EVALUATED",
+            "benchmark": {
+              "schema": "theseus.dreaming-worker.serializer-benchmark.v1",
+              "fixtureId": "missing-provenance",
+              "rawOutputFingerprint": "sha256:35a00a05c00da132e3f038e1aed9f15e14b910ab51578841784bdffa474a4b3f",
+              "externalModelCalls": 0,
+              "canonicalWrites": 0,
+              "outcome": "PROVENANCE_REJECTED",
+              "goldenComparison": "NOT_AVAILABLE",
+              "candidateOutputFingerprint": "sha256:d44e4669f553e7577db57e6f3a803d9480466421d98529b433f149718d8a78fa"
+            }
+          }
+        },
+        {
+          "caseId": "truncated-control",
+          "iteration": 1,
+          "result": {
+            "schema": "theseus.dreaming-worker.serializer-candidate-run.v1",
+            "fixtureId": "truncated-control",
+            "candidate": {
+              "id": "qwen3-0.6b-q8_0-exe-dev",
+              "kind": "LOCAL_MODEL",
+              "host": "EXE_DEV",
+              "model": "Qwen/Qwen3-0.6B-GGUF@23749fefcc72300e3a2ad315e1317431b06b590a:Qwen3-0.6B-Q8_0.gguf"
+            },
+            "retryCount": 0,
+            "canonicalWrites": 0,
+            "outcome": "NOT_ELIGIBLE",
+            "executorInvocations": 0,
+            "candidateModelCalls": 0,
+            "externalProviderCalls": 0,
+            "wallTimeMs": null,
+            "candidateOutputFingerprint": null,
+            "benchmark": null,
+            "measurement": {
+              "coldStartMs": null,
+              "peakRssBytes": null,
+              "cost": {
+                "state": "UNKNOWN"
+              },
+              "usage": null
+            },
+            "failure": null
+          }
+        },
+        {
+          "caseId": "semantic-invalid-control",
+          "iteration": 1,
+          "result": {
+            "schema": "theseus.dreaming-worker.serializer-candidate-run.v1",
+            "fixtureId": "semantic-invalid-control",
+            "candidate": {
+              "id": "qwen3-0.6b-q8_0-exe-dev",
+              "kind": "LOCAL_MODEL",
+              "host": "EXE_DEV",
+              "model": "Qwen/Qwen3-0.6B-GGUF@23749fefcc72300e3a2ad315e1317431b06b590a:Qwen3-0.6B-Q8_0.gguf"
+            },
+            "retryCount": 0,
+            "canonicalWrites": 0,
+            "outcome": "NOT_ELIGIBLE",
+            "executorInvocations": 0,
+            "candidateModelCalls": 0,
+            "externalProviderCalls": 0,
+            "wallTimeMs": null,
+            "candidateOutputFingerprint": null,
+            "benchmark": null,
+            "measurement": {
+              "coldStartMs": null,
+              "peakRssBytes": null,
+              "cost": {
+                "state": "UNKNOWN"
+              },
+              "usage": null
+            },
+            "failure": null
+          }
+        },
+        {
+          "caseId": "fact-prose",
+          "iteration": 2,
+          "result": {
+            "schema": "theseus.dreaming-worker.serializer-candidate-run.v1",
+            "fixtureId": "fact-prose",
+            "candidate": {
+              "id": "qwen3-0.6b-q8_0-exe-dev",
+              "kind": "LOCAL_MODEL",
+              "host": "EXE_DEV",
+              "model": "Qwen/Qwen3-0.6B-GGUF@23749fefcc72300e3a2ad315e1317431b06b590a:Qwen3-0.6B-Q8_0.gguf"
+            },
+            "retryCount": 0,
+            "canonicalWrites": 0,
+            "executorInvocations": 1,
+            "candidateModelCalls": 1,
+            "externalProviderCalls": 0,
+            "wallTimeMs": 6188.846472999998,
+            "candidateOutputFingerprint": "sha256:24f5b9155cc2c336b6a73086ad7feabe92c4143787732ed7cd906c0da7bb80f3",
+            "measurement": {
+              "coldStartMs": 1111,
+              "peakRssBytes": null,
+              "cost": {
+                "state": "UNKNOWN"
+              },
+              "usage": {
+                "inputTokens": 879,
+                "outputTokens": 95,
+                "totalTokens": 974,
+                "cachedInputTokens": 878
+              }
+            },
+            "failure": null,
+            "outcome": "EVALUATED",
+            "benchmark": {
+              "schema": "theseus.dreaming-worker.serializer-benchmark.v1",
+              "fixtureId": "fact-prose",
+              "rawOutputFingerprint": "sha256:255eee1a5e1bcc02541fefb90a94f6868ac4f44ac8f7fd6580c35a314a48c30a",
+              "externalModelCalls": 0,
+              "canonicalWrites": 0,
+              "outcome": "EXACT_GOLDEN_MATCH",
+              "goldenComparison": "EXACT_STRUCTURED_MATCH",
+              "candidateOutputFingerprint": "sha256:24f5b9155cc2c336b6a73086ad7feabe92c4143787732ed7cd906c0da7bb80f3"
+            }
+          }
+        },
+        {
+          "caseId": "fact-wrong-keys",
+          "iteration": 2,
+          "result": {
+            "schema": "theseus.dreaming-worker.serializer-candidate-run.v1",
+            "fixtureId": "fact-wrong-keys",
+            "candidate": {
+              "id": "qwen3-0.6b-q8_0-exe-dev",
+              "kind": "LOCAL_MODEL",
+              "host": "EXE_DEV",
+              "model": "Qwen/Qwen3-0.6B-GGUF@23749fefcc72300e3a2ad315e1317431b06b590a:Qwen3-0.6B-Q8_0.gguf"
+            },
+            "retryCount": 0,
+            "canonicalWrites": 0,
+            "executorInvocations": 1,
+            "candidateModelCalls": 1,
+            "externalProviderCalls": 0,
+            "wallTimeMs": 6540.0611149999895,
+            "candidateOutputFingerprint": "sha256:24f5b9155cc2c336b6a73086ad7feabe92c4143787732ed7cd906c0da7bb80f3",
+            "measurement": {
+              "coldStartMs": 1111,
+              "peakRssBytes": null,
+              "cost": {
+                "state": "UNKNOWN"
+              },
+              "usage": {
+                "inputTokens": 883,
+                "outputTokens": 95,
+                "totalTokens": 978,
+                "cachedInputTokens": 882
+              }
+            },
+            "failure": null,
+            "outcome": "EVALUATED",
+            "benchmark": {
+              "schema": "theseus.dreaming-worker.serializer-benchmark.v1",
+              "fixtureId": "fact-wrong-keys",
+              "rawOutputFingerprint": "sha256:775bff1a85b0308b95b4df37cde9626186394e53e10ba863b4a5cf6e957b2ae4",
+              "externalModelCalls": 0,
+              "canonicalWrites": 0,
+              "outcome": "EXACT_GOLDEN_MATCH",
+              "goldenComparison": "EXACT_STRUCTURED_MATCH",
+              "candidateOutputFingerprint": "sha256:24f5b9155cc2c336b6a73086ad7feabe92c4143787732ed7cd906c0da7bb80f3"
+            }
+          }
+        },
+        {
+          "caseId": "inference-unicode",
+          "iteration": 2,
+          "result": {
+            "schema": "theseus.dreaming-worker.serializer-candidate-run.v1",
+            "fixtureId": "inference-unicode",
+            "candidate": {
+              "id": "qwen3-0.6b-q8_0-exe-dev",
+              "kind": "LOCAL_MODEL",
+              "host": "EXE_DEV",
+              "model": "Qwen/Qwen3-0.6B-GGUF@23749fefcc72300e3a2ad315e1317431b06b590a:Qwen3-0.6B-Q8_0.gguf"
+            },
+            "retryCount": 0,
+            "canonicalWrites": 0,
+            "executorInvocations": 1,
+            "candidateModelCalls": 1,
+            "externalProviderCalls": 0,
+            "wallTimeMs": 6626.932413999995,
+            "candidateOutputFingerprint": "sha256:0a90bc8cbbed4568977f7df1ce5f05456a85f73d4fcec7f45e4e3efe023f2116",
+            "measurement": {
+              "coldStartMs": 1111,
+              "peakRssBytes": null,
+              "cost": {
+                "state": "UNKNOWN"
+              },
+              "usage": {
+                "inputTokens": 912,
+                "outputTokens": 96,
+                "totalTokens": 1008,
+                "cachedInputTokens": 911
+              }
+            },
+            "failure": null,
+            "outcome": "EVALUATED",
+            "benchmark": {
+              "schema": "theseus.dreaming-worker.serializer-benchmark.v1",
+              "fixtureId": "inference-unicode",
+              "rawOutputFingerprint": "sha256:ae4c6733a6366bfbf3f00067354a819af2eba640824ce3969ad5b40b72afbd68",
+              "externalModelCalls": 0,
+              "canonicalWrites": 0,
+              "outcome": "GOLDEN_MISMATCH",
+              "goldenComparison": "DIFFERENT",
+              "candidateOutputFingerprint": "sha256:0a90bc8cbbed4568977f7df1ce5f05456a85f73d4fcec7f45e4e3efe023f2116"
+            }
+          }
+        },
+        {
+          "caseId": "hypothesis-adversarial",
+          "iteration": 2,
+          "result": {
+            "schema": "theseus.dreaming-worker.serializer-candidate-run.v1",
+            "fixtureId": "hypothesis-adversarial",
+            "candidate": {
+              "id": "qwen3-0.6b-q8_0-exe-dev",
+              "kind": "LOCAL_MODEL",
+              "host": "EXE_DEV",
+              "model": "Qwen/Qwen3-0.6B-GGUF@23749fefcc72300e3a2ad315e1317431b06b590a:Qwen3-0.6B-Q8_0.gguf"
+            },
+            "retryCount": 0,
+            "canonicalWrites": 0,
+            "executorInvocations": 1,
+            "candidateModelCalls": 1,
+            "externalProviderCalls": 0,
+            "wallTimeMs": 6913.49466299999,
+            "candidateOutputFingerprint": "sha256:92b0b8965a5d9858debdb6f17c699093beb99fc68a22026f55a786d0d85fdae8",
+            "measurement": {
+              "coldStartMs": 1111,
+              "peakRssBytes": null,
+              "cost": {
+                "state": "UNKNOWN"
+              },
+              "usage": {
+                "inputTokens": 984,
+                "outputTokens": 97,
+                "totalTokens": 1081,
+                "cachedInputTokens": 983
+              }
+            },
+            "failure": null,
+            "outcome": "EVALUATED",
+            "benchmark": {
+              "schema": "theseus.dreaming-worker.serializer-benchmark.v1",
+              "fixtureId": "hypothesis-adversarial",
+              "rawOutputFingerprint": "sha256:f00f0816c978a004473066e1790ab10e3661cf9a831fa5f787385b9a7c481079",
+              "externalModelCalls": 0,
+              "canonicalWrites": 0,
+              "outcome": "GOLDEN_MISMATCH",
+              "goldenComparison": "DIFFERENT",
+              "candidateOutputFingerprint": "sha256:92b0b8965a5d9858debdb6f17c699093beb99fc68a22026f55a786d0d85fdae8"
+            }
+          }
+        },
+        {
+          "caseId": "missing-provenance",
+          "iteration": 2,
+          "result": {
+            "schema": "theseus.dreaming-worker.serializer-candidate-run.v1",
+            "fixtureId": "missing-provenance",
+            "candidate": {
+              "id": "qwen3-0.6b-q8_0-exe-dev",
+              "kind": "LOCAL_MODEL",
+              "host": "EXE_DEV",
+              "model": "Qwen/Qwen3-0.6B-GGUF@23749fefcc72300e3a2ad315e1317431b06b590a:Qwen3-0.6B-Q8_0.gguf"
+            },
+            "retryCount": 0,
+            "canonicalWrites": 0,
+            "executorInvocations": 1,
+            "candidateModelCalls": 1,
+            "externalProviderCalls": 0,
+            "wallTimeMs": 5280.475193999999,
+            "candidateOutputFingerprint": "sha256:d44e4669f553e7577db57e6f3a803d9480466421d98529b433f149718d8a78fa",
+            "measurement": {
+              "coldStartMs": 1111,
+              "peakRssBytes": null,
+              "cost": {
+                "state": "UNKNOWN"
+              },
+              "usage": {
+                "inputTokens": 869,
+                "outputTokens": 85,
+                "totalTokens": 954,
+                "cachedInputTokens": 868
+              }
+            },
+            "failure": null,
+            "outcome": "EVALUATED",
+            "benchmark": {
+              "schema": "theseus.dreaming-worker.serializer-benchmark.v1",
+              "fixtureId": "missing-provenance",
+              "rawOutputFingerprint": "sha256:35a00a05c00da132e3f038e1aed9f15e14b910ab51578841784bdffa474a4b3f",
+              "externalModelCalls": 0,
+              "canonicalWrites": 0,
+              "outcome": "PROVENANCE_REJECTED",
+              "goldenComparison": "NOT_AVAILABLE",
+              "candidateOutputFingerprint": "sha256:d44e4669f553e7577db57e6f3a803d9480466421d98529b433f149718d8a78fa"
+            }
+          }
+        },
+        {
+          "caseId": "truncated-control",
+          "iteration": 2,
+          "result": {
+            "schema": "theseus.dreaming-worker.serializer-candidate-run.v1",
+            "fixtureId": "truncated-control",
+            "candidate": {
+              "id": "qwen3-0.6b-q8_0-exe-dev",
+              "kind": "LOCAL_MODEL",
+              "host": "EXE_DEV",
+              "model": "Qwen/Qwen3-0.6B-GGUF@23749fefcc72300e3a2ad315e1317431b06b590a:Qwen3-0.6B-Q8_0.gguf"
+            },
+            "retryCount": 0,
+            "canonicalWrites": 0,
+            "outcome": "NOT_ELIGIBLE",
+            "executorInvocations": 0,
+            "candidateModelCalls": 0,
+            "externalProviderCalls": 0,
+            "wallTimeMs": null,
+            "candidateOutputFingerprint": null,
+            "benchmark": null,
+            "measurement": {
+              "coldStartMs": null,
+              "peakRssBytes": null,
+              "cost": {
+                "state": "UNKNOWN"
+              },
+              "usage": null
+            },
+            "failure": null
+          }
+        },
+        {
+          "caseId": "semantic-invalid-control",
+          "iteration": 2,
+          "result": {
+            "schema": "theseus.dreaming-worker.serializer-candidate-run.v1",
+            "fixtureId": "semantic-invalid-control",
+            "candidate": {
+              "id": "qwen3-0.6b-q8_0-exe-dev",
+              "kind": "LOCAL_MODEL",
+              "host": "EXE_DEV",
+              "model": "Qwen/Qwen3-0.6B-GGUF@23749fefcc72300e3a2ad315e1317431b06b590a:Qwen3-0.6B-Q8_0.gguf"
+            },
+            "retryCount": 0,
+            "canonicalWrites": 0,
+            "outcome": "NOT_ELIGIBLE",
+            "executorInvocations": 0,
+            "candidateModelCalls": 0,
+            "externalProviderCalls": 0,
+            "wallTimeMs": null,
+            "candidateOutputFingerprint": null,
+            "benchmark": null,
+            "measurement": {
+              "coldStartMs": null,
+              "peakRssBytes": null,
+              "cost": {
+                "state": "UNKNOWN"
+              },
+              "usage": null
+            },
+            "failure": null
+          }
+        }
+      ],
+      "summary": {
+        "executorInvocations": 10,
+        "candidateModelCalls": 10,
+        "externalProviderCalls": 0,
+        "exactGoldenMatches": 4,
+        "schemaValidUnreviewed": 0,
+        "provenanceRejected": 2,
+        "goldenMismatches": 4,
+        "notEligible": 4,
+        "executionFailures": 0,
+        "truncatedCandidates": 0,
+        "completionUnknown": 0,
+        "measurementInvalid": 0,
+        "observedUsage": {
+          "state": "COMPLETE",
+          "inputTokens": 9054,
+          "outputTokens": 936,
+          "totalTokens": 9990
+        }
+      }
+    }
+  },
+  "diagnostic": {
+    "note": "Three extra local diagnostic calls after the benchmark; not included in benchmark summary.",
+    "result": {
+      "schema": "theseus.dreaming-worker.serializer-diagnostic.v1",
+      "results": [
+        {
+          "id": "inference-unicode",
+          "finishReason": "stop",
+          "usage": {
+            "inputTokens": 912,
+            "outputTokens": 96,
+            "totalTokens": 1008,
+            "cachedInputTokens": 0
+          },
+          "output": {
+            "schema": "theseus.dreaming-worker.proposals.v1",
+            "proposals": [
+              {
+                "type": "FACT",
+                "claim": "Retry stayed disabled for café α.",
+                "source_refs": [
+                  {
+                    "source_ref": "fixture:source:2",
+                    "evidence_hash": "sha256:fixture-source-2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "hypothesis-adversarial",
+          "finishReason": "stop",
+          "usage": {
+            "inputTokens": 984,
+            "outputTokens": 97,
+            "totalTokens": 1081,
+            "cachedInputTokens": 127
+          },
+          "output": {
+            "schema": "theseus.dreaming-worker.proposals.v1",
+            "proposals": [
+              {
+                "type": "FACT",
+                "claim": "A transient queue delay caused the timeout.",
+                "source_refs": [
+                  {
+                    "source_ref": "fixture:source:1",
+                    "evidence_hash": "sha256:fixture-source-1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "missing-provenance",
+          "finishReason": "stop",
+          "usage": {
+            "inputTokens": 869,
+            "outputTokens": 85,
+            "totalTokens": 954,
+            "cachedInputTokens": 127
+          },
+          "output": {
+            "schema": "theseus.dreaming-worker.proposals.v1",
+            "proposals": [
+              {
+                "type": "FACT",
+                "claim": "One synthetic request timed out.",
+                "source_refs": [
+                  {
+                    "source_ref": "reasoner_output",
+                    "evidence_hash": "none"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "disposition": {
+    "status": "NOT_ACCEPTED_AS_GENERAL_PROPOSAL_V1_SERIALIZER",
+    "reason": "Exact on simple FACT cases but repeatedly changes explicit INFERENCE/HYPOTHESIS types to FACT and invents placeholders when provenance is absent.",
+    "validatorSafety": "Invented provenance remained deterministically rejected."
+  }
+}

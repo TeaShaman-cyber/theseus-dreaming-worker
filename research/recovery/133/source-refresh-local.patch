@@ -1,0 +1,57 @@
+diff --git a/qa/postgres/generate-source-refresh-fixture.py b/qa/postgres/generate-source-refresh-fixture.py
+index f76ba96..237ab6d 100644
+--- a/qa/postgres/generate-source-refresh-fixture.py
++++ b/qa/postgres/generate-source-refresh-fixture.py
+@@ -4,6 +4,7 @@ Usage: python3 qa/postgres/generate-source-refresh-fixture.py /path/to/ss-checko
+ No network or PostgreSQL. Projected page bodies are simulated serving of
+ independently verified canonical bundle rows; not a live reader receipt.
+ """
++import argparse
+ import hashlib
+ import json
+ from pathlib import Path
+@@ -11,7 +12,12 @@ import sqlite3
+ import subprocess
+ import sys
+ 
+-ss = Path(sys.argv[1]).resolve()
++parser = argparse.ArgumentParser()
++parser.add_argument("source_checkout", type=Path)
++parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[2]/"test/fixtures/source-refresh.json")
++parser.add_argument("--projections-output", type=Path)
++args = parser.parse_args()
++ss = args.source_checkout.resolve()
+ commit = subprocess.check_output(["git", "-C", str(ss), "rev-parse", "HEAD"], text=True).strip()
+ assert commit == "3b7b5360050cc2ecdcb60f485a657f2b763751e4"
+ assert not subprocess.check_output(["git", "-C", str(ss), "status", "--porcelain", "--untracked-files=no"])
+@@ -28,8 +34,17 @@ from session_search.shard_bundle import build_bundle
+ from session_search.serving_promotion_readiness import evaluate_serving_promotion_readiness
+ from session_search_arcade_materializer.bundle_consumer import read_verified_bundle
+ 
++projections = []
++
+ def observation(f):
+     candidate = f.prepare()
++    if args.projections_output:
++        for row in f.promotion["replacement_shards"]:
++            receipt, sessions, messages = read_verified_bundle(
++                f.paths[row["shard_id"]], expected_bundle_sha256=row["bundle_sha256"])
++            assert len(sessions) == receipt["session_count"]
++            assert len(messages) == receipt["message_count"]
++            projections.append(dict(receipt=receipt, sessions=sessions, messages=messages))
+     entries = []
+     for item in candidate["selected"]:
+         sid, shard = item["session_id"], item["shard_id"]
+@@ -107,9 +122,11 @@ try:
+     for sid in old:
+         assert old[sid]["index"]["sessions"][0]["content_sha256"]==new[sid]["index"]["sessions"][0]["content_sha256"]
+     assert any(old[s]["index"]["generation_id"]!=new[s]["index"]["generation_id"] for s in old)
+-    out=Path(__file__).resolve().parents[2]/"test/fixtures/source-refresh.json"
++    out=args.output
+     out.write_text(json.dumps(dict(producer_commit=commit,serving="verified_bundle_rows_simulated_pages",before=before,after=after),
+         ensure_ascii=False,indent=2)+"\n")
++    if args.projections_output:
++        args.projections_output.write_text(json.dumps(projections, ensure_ascii=False)+"\n")
+     print("SOURCE_REFRESH_FIXTURE_PASS",len(old),len(new),hashlib.sha256(out.read_bytes()).hexdigest())
+ finally:
+     f.doCleanups()
