@@ -1,5 +1,6 @@
 // Offline evidence composition only; never establishes provider authenticity or deploy authority.
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {preparePoolJournal,replayPoolJournal} from '../../../src/dreaming/pool-attempt-journal.ts';
 import {buildPoolCompletion} from '../../../src/dreaming/pool-completion.ts';
 import {sourceReceiptFingerprint} from '../../../src/dreaming/source-batch-receipt.ts';
@@ -62,12 +63,28 @@ export async function verifyCompleteCustody(data){
  assert.equal(r.memoryUsed,false);
  assert.equal(r.canonicalWrites,0);
  const route=r.configuredRoute;
- assert.ok(route.modelFamily&&r.observedModel&&r.observedProvider);
+ assert.ok(route.modelFamily&&r.observedModel);
+ let observedCriticProvider=r.observedProvider;
+ if(!observedCriticProvider){
+  // The provider field is optional in the production adapter. Missing metadata
+  // is not a fabricated provider identity; require the original wire witness.
+  const w=data.criticWire;
+  assert.ok(w&&w.route===route.id&&w.status===200,'COMPLETE_CRITIC_WIRE_REQUIRED');
+  assert.equal(createHash('sha256').update(w.body).digest('hex'),w.sha256);
+  const response=JSON.parse(w.body);
+  assert.ok(response.provider===undefined||response.provider===null,'COMPLETE_CRITIC_PROVIDER_CONTRADICTION');
+  assert.equal(response.model,r.observedModel);
+  assert.equal(response.choices[0].finish_reason,r.finishReason);
+  assert.equal(response.choices[0].message.content,critique.rawModelOutput);
+  const cost=response.usage?.cost??response.cost;
+  assert.ok((typeof cost==='number'||typeof cost==='string')&&String(cost).trim()!==''&&Number(cost)===0);
+  observedCriticProvider='UNKNOWN_NOT_REPORTED';
+ }
  assert.equal(r.observedModel,route.model,'COMPLETE_CRITIC_MODEL');
  for(const p of input.perspectives){
   assert.notEqual(route.modelFamily.toLowerCase(),p.route.modelFamily.toLowerCase(),'COMPLETE_CRITIC_FAMILY');
   assert.ok(route.provider!==p.route.provider||route.model!==p.route.model,'COMPLETE_CRITIC_ROUTE');
  }
  assert.deepEqual(parseCritiqueArtifact(critique.rawModelOutput,input),critique.artifact,'COMPLETE_CRITIQUE_ARTIFACT');
- return {status:'OFFLINE_COMPOSITION_VERIFIED',validated:2,completionFingerprint,sourceReceiptFingerprint:sourceReceipt.receiptFingerprint};
+ return {status:'OFFLINE_COMPOSITION_VERIFIED',validated:2,completionFingerprint,sourceReceiptFingerprint:sourceReceipt.receiptFingerprint,observedCriticProvider};
 }

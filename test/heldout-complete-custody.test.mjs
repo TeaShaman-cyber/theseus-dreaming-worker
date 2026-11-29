@@ -36,6 +36,20 @@ test('complete custody binds two raw perspectives, completion and source receipt
  const result=await verifyCompleteCustody({...data,critique,replay});
  assert.equal(result.status,'OFFLINE_COMPOSITION_VERIFIED');
  assert.equal(result.validated,2);
+ const missing=structuredClone({...data,critique,replay});
+ delete missing.critique.receipt.observedProvider;
+ await assert.rejects(verifyCompleteCustody(missing));
+ const wireBody=JSON.stringify({model:'critic',choices:[{finish_reason:'stop',message:{content:critique.rawModelOutput}}],usage:{cost:0}});
+ missing.criticWire={route:'test-critic',status:200,body:wireBody,sha256:createHash('sha256').update(wireBody).digest('hex')};
+ assert.equal((await verifyCompleteCustody(missing)).observedCriticProvider,'UNKNOWN_NOT_REPORTED');
+ for(const mutateWire of [
+  w=>{w.route='other';},w=>{w.sha256='bad';},
+  w=>{const body=JSON.stringify({...JSON.parse(w.body),provider:'other'});w.body=body;w.sha256=createHash('sha256').update(body).digest('hex');},
+  w=>{const body=JSON.stringify({...JSON.parse(w.body),model:'other'});w.body=body;w.sha256=createHash('sha256').update(body).digest('hex');}
+ ]){
+  const bad=structuredClone(missing);mutateWire(bad.criticWire);
+  await assert.rejects(verifyCompleteCustody(bad));
+ }
  for(const mutate of [
   x=>{x.raw.pop();},x=>{x.raw[1]=x.raw[0];},x=>{x.raw[0].text+=' ';},
   x=>{x.completion.projectionFingerprint='sha256:'+'0'.repeat(64);},
