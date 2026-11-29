@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { prepareVerifiedSessionWork } from '../src/dreaming/verified-session-work.ts';
+import { parseVerifiedSessionPage, prepareVerifiedSessionWork, verifySelectedSessionIndex } from '../src/dreaming/verified-session-work.ts';
 import { prepareCheckpointedPilot2 } from '../src/dreaming/checkpoint-pilot2.ts';
 import { runDurablePilot2 } from '../src/dreaming/durable-pilot2.ts';
 import { sha256Fingerprint } from '../src/dreaming/proposal-schema.ts';
@@ -317,4 +317,94 @@ test('empty final page cannot discard indexed messages',()=>{
   const x=input();
   x.pages=[{...x.pages[0],messages:[],has_more:false,next_position:null,next_cursor:null}];
   assert.throws(()=>prepareVerifiedSessionWork(x),/VERIFIED_SESSION_EMPTY_PAGE/);
+});
+
+test('page schema rejects entire families of malformed hashes and blank identities',()=>{
+  const page=input().pages[0];
+  const valid=page.generation_id;
+  for(const malformed of ['x'+valid,valid+'x',valid.slice(1),valid.toUpperCase(),'g'.repeat(64),'']){
+    assert.throws(()=>parseVerifiedSessionPage({...page,generation_id:malformed}),
+      error=>error.issues?.some(issue=>issue.path.join('.')==='generation_id'));
+  }
+  for(const field of ['provider','shard_id','session_id']){
+    for(const blank of ['',' ','\t\n','\u00a0','\u3000']){
+      assert.throws(()=>parseVerifiedSessionPage({...page,[field]:blank}),
+        error=>error.issues?.some(issue=>issue.path.join('.')===field));
+    }
+  }
+  for(const field of ['message_id','role']){
+    for(const blank of ['',' ','\t\n','\u00a0','\u3000']){
+      const x=structuredClone(page);
+      x.messages[0][field]=blank;
+      assert.throws(()=>parseVerifiedSessionPage(x),
+        error=>error.issues?.some(issue=>issue.path.join('.')==='messages.0.'+field));
+    }
+  }
+  for(const search_class of ['dialogue','evidence','trace']){
+    const x=structuredClone(page);
+    x.messages[0].search_class=search_class;
+    assert.equal(parseVerifiedSessionPage(x).messages[0].search_class,search_class);
+  }
+  for(const search_class of ['', 'other']){
+    const x=structuredClone(page);
+    x.messages[0].search_class=search_class;
+    assert.throws(()=>parseVerifiedSessionPage(x),
+      error=>error.issues?.some(issue=>issue.path.join('.')==='messages.0.search_class'));
+  }
+  assert.deepEqual(parseVerifiedSessionPage(page),page);
+});
+
+test('page stream must finish exactly the indexed message sequence',()=>{
+  const finalize=page=>Object.assign(page,{has_more:false,next_cursor:null,next_position:null});
+  const completeFirst=()=>{
+    const x=input();
+    x.pages=x.pages.slice(0,3);
+    x.pages[2].messages=x.pages[2].messages.slice(0,1);
+    return x;
+  };
+  const missing=completeFirst();
+  finalize(missing.pages.at(-1));
+  assert.throws(()=>prepareVerifiedSessionWork(missing),/VERIFIED_SESSION_INCOMPLETE/);
+  for(const n of [1,2,4,5]){
+    const x=input();x.pages=x.pages.slice(0,n);finalize(x.pages.at(-1));
+    assert.throws(()=>prepareVerifiedSessionWork(x),/VERIFIED_SESSION_INCOMPLETE/);
+  }
+  const extra=input();
+  const last=extra.pages.at(-1),m=last.messages.at(-1);
+  Object.assign(last,{has_more:true,next_cursor:'synthetic-extra',next_position:{ordinal:m.ordinal,message_id:m.message_id,offset:0}});
+  extra.pages.push({...structuredClone(last),messages:[structuredClone(m)],has_more:false,next_cursor:null,next_position:null});
+  assert.throws(()=>prepareVerifiedSessionWork(extra),/VERIFIED_SESSION_CURSOR/);
+  const noPages=input();noPages.pages=[];
+  assert.throws(()=>prepareVerifiedSessionWork(noPages),/VERIFIED_SESSION_PAGE_BUDGET/);
+  for(const pages of [null,{},'not-pages']){
+    const x=input();x.pages=pages;
+    assert.throws(()=>prepareVerifiedSessionWork(x),/VERIFIED_SESSION_PAGE_BUDGET/);
+  }
+  const wrongDigest=input();
+  wrongDigest.index.sessions[0].messages[0].text_sha256='0'.repeat(64);
+  assert.throws(()=>prepareVerifiedSessionWork(wrongDigest),/VERIFIED_SESSION_TEXT_DIGEST/);
+});
+
+test('selection requires changed membership and the exact selected session independent of index order',()=>{
+  const unchanged=input();
+  unchanged.candidate.previous_membership=structuredClone(unchanged.candidate.current_membership);
+  unchanged.expected.previousSnapshotSha256=unchanged.candidate.previous_membership.snapshot_sha256;
+  rehash(unchanged.candidate);
+  assert.throws(()=>verifySelectedSessionIndex(unchanged),/VERIFIED_SESSION_SELECTION/);
+
+  const absent=input();absent.sessionId='unselected';
+  assert.throws(()=>verifySelectedSessionIndex(absent),/VERIFIED_SESSION_SELECTION/);
+  const budget=input();budget.bounds.maxMessages=1;
+  assert.throws(()=>verifySelectedSessionIndex(budget),/VERIFIED_SESSION_MESSAGE_BUDGET_OR_SELECTION/);
+
+  const x=input(),original=x.index.sessions[0];
+  const other=structuredClone(original);other.session_id='another-selected-session';
+  const item=x.candidate.selected.find(row=>row.session_id===x.sessionId);
+  x.candidate.selected.unshift({...item,session_id:other.session_id});
+  rehash(x.candidate);
+  for(const sessions of [[other,original],[original,other]]){
+    x.index.sessions=sessions;
+    assert.deepEqual(verifySelectedSessionIndex(x).selected,original);
+    assert.deepEqual(prepareVerifiedSessionWork(x).provenance.session,original);
+  }
 });
