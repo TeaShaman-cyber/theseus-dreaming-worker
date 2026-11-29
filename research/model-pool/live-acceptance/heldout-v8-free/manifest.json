@@ -1,0 +1,104 @@
+{
+  "schema": "theseus.dw.synthetic-free-run.v1",
+  "scope": "synthetic fixture only",
+  "issue": 124,
+  "initialSource": "2e0f43e489855c55958bfbeba81ef9773ace6558",
+  "continuationSource": "6f452af4adccaef28ac2721b1e8e2ec73e5b5c61",
+  "verificationSource": "b770abfce573021555998ce2999fc8e54e5299bb",
+  "outcome": "two validated perspectives + zero-call replay + recovered free critique; not uninterrupted",
+  "reportedCost": 0,
+  "physicalCalls": 4,
+  "totalTokens": 35630,
+  "files": [
+    {
+      "path": "live.jsonl",
+      "sha256": "62cd3621da65f76f2a17db5e9390493e679112a77ed7a00409f9394333425d8a",
+      "bytes": 175626
+    },
+    {
+      "path": "continue.jsonl",
+      "sha256": "2c4ac46be1f269789bedd80660a9ce06242b5ff5486490b2edffa69c07934f12",
+      "bytes": 164325
+    },
+    {
+      "path": "source.sha",
+      "sha256": "78887485b88bbf6affeb0a482c9e7c6fac0ed940c01bc86df057c99b0d52e0b6",
+      "bytes": 41
+    },
+    {
+      "path": "continuation-source.sha",
+      "sha256": "d29fa31563f3b0624698b51e9f4839c9e2d1c7a3e4f326fb8014efdac41a2b90",
+      "bytes": 41
+    },
+    {
+      "path": "result.log",
+      "sha256": "f6930bf54ab84416862a2840f124885394b68d425198414f194b59e65b24bf2d",
+      "bytes": 47
+    },
+    {
+      "path": "continue-result.log",
+      "sha256": "051bb1af98b5d0b0d3101750d53670938063a3a7d46dc79ffed436012ce14a2d",
+      "bytes": 728
+    },
+    {
+      "path": "runner.exit",
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "bytes": 2
+    },
+    {
+      "path": "continue.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "path": "terminal",
+      "sha256": "d29712f0f228304d0cdfce7991a6caabde5a8fc86f8291877f87f1bd1909e6a9",
+      "bytes": 19
+    },
+    {
+      "path": "sql-proposal_records.json",
+      "sha256": "2850f2cb3f0111d715228984250a90533312f0a1bcdde79ddcf74e6d5589e0b6",
+      "bytes": 18372
+    },
+    {
+      "path": "sql-source_checkpoints.json",
+      "sha256": "c4b7f56fae4567404e9de2dde0fd18802281a5e726a14fb6b813a36876165f15",
+      "bytes": 11064
+    },
+    {
+      "path": "sql-source_plans.json",
+      "sha256": "0f21ef8d2898f6088730c09a4902bdccd775090a913bf8cbaf5ca8477ac463ca",
+      "bytes": 8560
+    },
+    {
+      "path": "sql-source_work_origins.json",
+      "sha256": "cc78c2a7737c06d2e34f902cc1b4831e13762a1970f4aad4c865daf5ac12f55e",
+      "bytes": 378
+    },
+    {
+      "path": "sql-supersession_events.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "sql-work_completions.json",
+      "sha256": "a839fdcfee485030362dae8d4571cff0ed3a8ff3204119bb3969dd57bba2ac36",
+      "bytes": 838
+    },
+    {
+      "path": "sql-work_membership.json",
+      "sha256": "f74df5d66d86e424c87fc8c23ecd9481df052f8ada6895111e8af5b2fdece05e",
+      "bytes": 1593
+    },
+    {
+      "path": "sql-work_pool_journal.json",
+      "sha256": "fdc487992e3d2d1b9d571e3b2110a0cfaece2104f54dee8cdfe772c303843737",
+      "bytes": 15286
+    },
+    {
+      "path": "sql-work_reservations.json",
+      "sha256": "02d5c3b6a172dfe1c68fd3b4567f632d28880509124a95518632fb2b3ab9bbdc",
+      "bytes": 153
+    }
+  ]
+}

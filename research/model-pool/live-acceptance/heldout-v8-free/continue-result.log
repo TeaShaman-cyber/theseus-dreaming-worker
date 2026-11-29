@@ -1,0 +1,20 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(route.modelFamily&&r.observedModel&&r.observedProvider)
+
+    at verifyCompleteCustody (file:///home/exedev/worktrees/dw-birch-complete-custody/research/model-pool/live-acceptance/complete-custody.mjs:65:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///home/exedev/worktrees/dw-birch-complete-custody/research/model-pool/live-acceptance/continue-free-v8.mjs:44:22 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.5
