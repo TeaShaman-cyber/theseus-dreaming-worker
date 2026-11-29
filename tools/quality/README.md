@@ -52,8 +52,11 @@ Sonar's native S3776 rule, not the CRAP cyclomatic metric.
 Scope is declared in sonar-project.properties: runtime, engineering tools,
 CI, SQL and tests. Coverage is measured for src only, with no runtime
 coverage exclusions; engineering tools are analyzed statically but their
-coverage is not measured by this c8 suite. Research archives and experimental
-scripts are outside this initial baseline, not counted as covered.
+coverage is not measured by this c8 suite. Research scripts and their verifiers are included in static analysis, with
+research tests classified as tests. Non-code research receipts, fixture data
+and documents are excluded from scanning; research code is outside the
+measured c8 coverage denominator. Do not compare project-wide issue totals
+across profile/scope changes as though the source alone changed.
 
 The scanner job consumes the same SHA-keyed artifact, rechecks its derived
 reports, and uses project-scoped short-lived GitHub OIDC authentication.

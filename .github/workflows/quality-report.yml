@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'src/**'
+      - 'research/**'
       - 'test/**'
       - 'test_py/**'
       - 'qa/**'
