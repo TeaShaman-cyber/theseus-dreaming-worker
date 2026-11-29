@@ -1,0 +1,18 @@
+{
+  "batch": {
+    "calls": 4,
+    "usage": 1366,
+    "latencyMs": 12361,
+    "queried": 16,
+    "exact": 15,
+    "correct": 3
+  },
+  "short": {
+    "calls": 11,
+    "usage": 2841,
+    "latencyMs": 29290,
+    "queried": 11,
+    "exact": 9,
+    "correct": 3
+  }
+}
