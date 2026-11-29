@@ -166,6 +166,21 @@
       "path": "crap-evidence.tar.gz",
       "sha256": "cbe918b67c1b129290d71d0014399d09b919df6e772716f0be75982ecd79999c",
       "bytes": 23580947
+    },
+    {
+      "path": "crap-source-coverage/coverage-final.json",
+      "sha256": "62af8c3831681cae445cfa391dfa17a2eeae65ae892f726c8894cc380281a929",
+      "bytes": 939279
+    },
+    {
+      "path": "crap-source-coverage/crap-combined.json",
+      "sha256": "f29c5c47c088810c4db3919bb1958ce2eb765473fd12d830ac47935b5d1ae327",
+      "bytes": 63070
+    },
+    {
+      "path": "crap-source-coverage/crap.json",
+      "sha256": "779eaa1899a8aae874594caf6833a02162b8522326b76d3395a2a099f3602423",
+      "bytes": 62916
     }
   ],
   "archiveMembers": [
