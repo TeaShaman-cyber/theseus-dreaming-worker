@@ -11,3 +11,12 @@ class TokenReceipt(unittest.TestCase):
         for k,v in [('tokens',257),('total',2),('cards',4),('all',False),('hit',0)]:
             a=deepcopy(self.arm);a['token_curve']['compact']['curve']['256'][k]=v
             with self.subTest(k=k),self.assertRaises(AssertionError):validate_token(a)
+
+    def test_unchanged_prefix_cannot_change_tokens(self):
+        import json
+        from pathlib import Path
+        archive=Path(__file__).resolve().parent.parent/'runs/20261129-openrca-token/2020_05_23.json'
+        a=deepcopy(next(r for r in json.loads(archive.read_text())['rows'] if r['row_id']==13)['arms']['retrospective']['T'])
+        validate_token(a)
+        a['token_curve']['verbose']['curve']['512']['tokens']=1
+        with self.assertRaises(AssertionError):validate_token(a)

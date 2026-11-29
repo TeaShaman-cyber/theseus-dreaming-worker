@@ -11,6 +11,7 @@ def validate_token(arm):
         assert type(rep['full_tokens']) is int and rep['full_tokens']>0
         assert type(rep['top10_tokens']) is int and rep['top10_tokens']>0
         prev_n=prev_hit=0
+        prev_tokens=None
         for b in TOKEN_LIMITS:
             v=rep['curve'][str(b)]
             assert all(type(v[k]) is int for k in ('tokens','cards','hit','total'))
@@ -24,7 +25,9 @@ def validate_token(arm):
                 if n>=v['cards']:assert hit>=v['hit']
             if v['cards']==arm['eligible']:assert v['tokens']==rep['full_tokens'] and v['hit']==arm['full']['hit']
             if v['cards']==min(10,arm['eligible']):assert v['tokens']==rep['top10_tokens']
-            prev_n,prev_hit=v['cards'],v['hit']
+            if prev_tokens is not None and v['cards']==prev_n:
+                assert v['tokens']==prev_tokens and v['hit']==prev_hit
+            prev_n,prev_hit,prev_tokens=v['cards'],v['hit'],v['tokens']
 
 def verify(root,previous):
     rows=[];info=None;seconds=0
