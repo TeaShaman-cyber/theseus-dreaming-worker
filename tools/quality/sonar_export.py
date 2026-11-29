@@ -34,6 +34,15 @@ def build(root, tracked, sha, coverage, lcov, report):
     inventory = json.loads(coverage)
     paths = [source_path(p, root, tracked) for p in inventory]
     require(set(paths) == expected and len(paths) == len(expected), "coverage JSON inventory mismatch")
+    normalized = normalize_lcov(root, tracked, expected, lcov)
+    issues = crap_findings(root, tracked, report)
+    return normalized, {"rules": [{
+        "id": RULE, "name": "Advisory CRAP score exceeds 30",
+        "description": "Measured cyclomatic complexity and coverage indicate elevated change risk. Unknown coverage is not scored.",
+        "engineId": "theseus-crap", "cleanCodeAttribute": "TESTED",
+        "impacts": [{"softwareQuality": "MAINTAINABILITY", "severity": "INFO"}]}], "issues": issues}
+
+def normalize_lcov(root, tracked, expected, lcov):
     records = lcov.split("end_of_record\n")
     require(not records[-1].strip(), "unterminated LCOV")
     seen, normalized = set(), []
@@ -47,6 +56,9 @@ def build(root, tracked, sha, coverage, lcov, report):
         normalized.extend("SF:" + path if line.startswith("SF:") else line for line in fields)
         normalized.append("end_of_record")
     require(seen == expected, "LCOV source inventory mismatch")
+    return "\n".join(normalized) + "\n"
+
+def crap_findings(root, tracked, report):
     issues, unknown = [], 0
     for m in report["methods"]:
         path = source_path(m["file"], root, tracked)
@@ -71,11 +83,8 @@ def build(root, tracked, sha, coverage, lcov, report):
             "filePath": path, "textRange": {"startLine": start, "endLine": end}}})
     require(report["total"] == len(report["methods"]) and report["unknown"] == unknown
             and report["above30"] == len(issues), "CRAP totals mismatch")
-    return "\n".join(normalized) + "\n", {"rules": [{
-        "id": RULE, "name": "Advisory CRAP score exceeds 30",
-        "description": "Measured cyclomatic complexity and coverage indicate elevated change risk. Unknown coverage is not scored.",
-        "engineId": "theseus-crap", "cleanCodeAttribute": "TESTED",
-        "impacts": [{"softwareQuality": "MAINTAINABILITY", "severity": "INFO"}]}], "issues": issues}
+    return issues
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
