@@ -1,0 +1,408 @@
+{
+  "schema": "theseus.dw.housekeeping.v1",
+  "issue": 133,
+  "worktreeRemoval": {
+    "removed": [
+      {
+        "path": "/home/exedev/work/dw-apache-license",
+        "head": "b4ab507732a3b746b1b762ecdcb3f93f6de57ccf",
+        "branch": "refs/heads/docs/apache-2-license",
+        "mb": 3
+      },
+      {
+        "path": "/home/exedev/work/dw-checkpoint-pilot2",
+        "head": "4e5fc0b9d31a7659f34592baee5c3832c6423543",
+        "branch": "refs/heads/feature/checkpoint-pilot2",
+        "mb": 3
+      },
+      {
+        "path": "/home/exedev/work/dw-completion-recovery",
+        "head": "c7fce12cad98e2e8e70fa7cbfa71672bd45672c9",
+        "branch": "refs/heads/feature/work-completion-recovery",
+        "mb": 3
+      },
+      {
+        "path": "/home/exedev/work/dw-ledger-acceptance",
+        "head": "f71c73522cbd497ad41f607aa80f7f4db4eb8f11",
+        "branch": "refs/heads/fix/ledger-acceptance",
+        "mb": 3
+      },
+      {
+        "path": "/home/exedev/work/dw-serializer-benchmark",
+        "head": "e08063282765cf56ca5120a1d6c1e2f467badab9",
+        "branch": "refs/heads/feature/serializer-benchmark-contract",
+        "mb": 2
+      },
+      {
+        "path": "/home/exedev/work/dw-serializer-boundary",
+        "head": "6af29eff0a810f539a497862460976264e6eafe4",
+        "branch": "refs/heads/feature/serializer-candidate-boundary",
+        "mb": 2
+      },
+      {
+        "path": "/home/exedev/work/dw-serializer-local",
+        "head": "e6609bc534bc50cc1e22e297d99c779f4c7041c0",
+        "branch": "refs/heads/feature/serializer-local-baseline",
+        "mb": 1173
+      },
+      {
+        "path": "/home/exedev/work/dw-serializer-runner",
+        "head": "855f409002d7308af0abddf6370d2835218bdcdf",
+        "branch": "refs/heads/feature/serializer-benchmark-runner",
+        "mb": 2
+      },
+      {
+        "path": "/home/exedev/work/dw-specd-audit-review",
+        "head": "3810ba81938dd0a56145e901b140602115d1bf8c",
+        "branch": "refs/heads/docs/specd-adoption-review",
+        "mb": 2
+      },
+      {
+        "path": "/home/exedev/work/dw-specd-diff-gate",
+        "head": "eaf64eaf8dbf6f4f03007ccce7a506627a5accb6",
+        "branch": "refs/heads/qa/specd-diff-gate",
+        "mb": 3
+      },
+      {
+        "path": "/home/exedev/work/dw-specd-hybrid-pilot",
+        "head": "998982215310745094752dda17261a0c3b834551",
+        "branch": "refs/heads/qa/specd-hybrid-pilot",
+        "mb": 2
+      },
+      {
+        "path": "/home/exedev/work/dw-specd-required-gate",
+        "head": "64eef757dbd85e645491eceafaf7b0fa65e27ea6",
+        "branch": "refs/heads/qa/specd-required-gate",
+        "mb": 604
+      },
+      {
+        "path": "/home/exedev/work/dw-structured-output-recovery",
+        "head": "725f4d4dc9c56c3c6a61ecb0f02c30c7605dd632",
+        "branch": "refs/heads/feature/structured-output-recovery",
+        "mb": 2
+      },
+      {
+        "path": "/home/exedev/work/dw-work-atomicity-pilot",
+        "head": "701d9e331d9842e09aeea854367048a135a51564",
+        "branch": "refs/heads/research/work-atomicity-pilot",
+        "mb": 3
+      },
+      {
+        "path": "/home/exedev/work/theseus-dreaming-worker-critique-live",
+        "head": "43b07f3fdf9ff343df8cb25bc493f477c4fb1c1f",
+        "branch": "refs/heads/feature/pilot2-live-critique",
+        "mb": 85
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-birch-preflight",
+        "head": "592c60470ca0eb6447a28c75b06a3444265dc6b9",
+        "branch": "refs/heads/qa/birch-heldout-preflight",
+        "mb": 89
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-bounded-pool-selection-89",
+        "head": "9ace4a1eccff44456dbcab766dc2e0dddb3fee80",
+        "branch": "refs/heads/feature/bounded-pool-selection-89",
+        "mb": 5
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-compact-evidence-89",
+        "head": "ce35e1bdc4f5108438ca928a733d68fd1b852e63",
+        "branch": "refs/heads/research/compact-evidence-89",
+        "mb": 4
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-crap-mutation",
+        "head": "f7d13d358bb263cded697a5eb4328e4257e38b6d",
+        "branch": "refs/heads/qa/journal-refactor-128",
+        "mb": 106
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-crap-report",
+        "head": "f1af95c487146122a72f8ec567776f6bd407cc9b",
+        "branch": "refs/heads/qa/crap-report-128",
+        "mb": 171
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-cycle-inspection",
+        "head": "5f0b044bdf5bd63b88ad98629234210a8f8443fe",
+        "branch": "refs/heads/feat/synthetic-cycle-inspection",
+        "mb": 89
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-decision-slicing-97",
+        "head": "18fe9e52746585cd31a2a31e480b11347c5a3526",
+        "branch": "refs/heads/research/decision-slicing-97",
+        "mb": 5
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-draft-mutation-feedback",
+        "head": "e86e596b0381d493feff7b92931677614961f1ad",
+        "branch": "refs/heads/qa/draft-mutation-feedback",
+        "mb": 89
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-explicit-builder-model",
+        "head": "b532d28638b22ebce8fd6d6a7e9789add00907e3",
+        "branch": "refs/heads/fix/explicit-builder-model",
+        "mb": 87
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-hyperdrive-canary",
+        "head": "1dc1387ce58a57afa09d6f2cc3280ec9ea7d7af4",
+        "branch": "refs/heads/qa/hyperdrive-canary",
+        "mb": 89
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-integrate-78",
+        "head": "00564533e96e396d06be9b581d846304d0ba15e4",
+        "branch": "refs/heads/integrate/source-batch-run-78",
+        "mb": 4
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-ledger-graph-replay",
+        "head": "229f1170764e8e0ce1647a8cc219a02dd9ea8e75",
+        "branch": "refs/heads/perf/ledger-graph-replay",
+        "mb": 89
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-ledger-replay",
+        "head": "681ec80f1d5428b13a2ae13404af1e0af4f945e4",
+        "branch": "refs/heads/perf/ledger-replay",
+        "mb": 89
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-ledger-shards",
+        "head": "8a65214c7e073cdadb0b9fac329a40caee35594b",
+        "branch": "refs/heads/qa/ledger-mutation-shards",
+        "mb": 89
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-linear-flow-pilot-128",
+        "head": "9120b696f64bab400cb157e2795b1be67bba2d6b",
+        "branch": "refs/heads/qa/linear-flow-pilot-128",
+        "mb": 7
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-live-pooled-analysis",
+        "head": "8077c3e980347931f6505fe297a545a034f934e3",
+        "branch": "refs/heads/research/live-pooled-analysis-124",
+        "mb": 89
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-mastra-builder-router",
+        "head": "866692a79657fdba8911e7dbf1cdc6d397f21470",
+        "branch": "refs/heads/docs/mastra-builder-router",
+        "mb": 3
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-model-pool-replay-89",
+        "head": "bc141eded7c1fcb775bb5858d9bfaa3c681652d7",
+        "branch": "refs/heads/research/model-pool-replay-89",
+        "mb": 4
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-mutation-shards111",
+        "head": "5d8d84763a8ce78d2c36bce22e3bb7b506581eec",
+        "branch": "refs/heads/qa/source-batch-shards-111",
+        "mb": 89
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-nim-quality-89",
+        "head": "3ccb013f1f2b573a07618a65048de4f43279cec6",
+        "branch": "refs/heads/research/nim-quality-89",
+        "mb": 4
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-nim-reasoning-budget-89",
+        "head": "b3526510fd218ac9a55dc1a46a8daf84b623c280",
+        "branch": "refs/heads/research/nim-reasoning-budget-89",
+        "mb": 4
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-policy-reuse-97",
+        "head": "e18663175385af48a9b3f865f096e8ee668d9b3c",
+        "branch": "refs/heads/research/policy-reuse-97",
+        "mb": 5
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-pool-allocation-89",
+        "head": "e01c150d0823fa2ea8e293bc1f74986b164128bb",
+        "branch": "refs/heads/research/pool-allocation-89",
+        "mb": 5
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-pool-attempt-journal-89",
+        "head": "9dbe1b4d55666efbdb7a161bd2adadbf86a8fa2b",
+        "branch": "refs/heads/feature/pool-attempt-journal-89",
+        "mb": 88
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-pool-completion-custody-89",
+        "head": "75513801daa6b55a8c40510f6731fc193d13d73e",
+        "branch": "refs/heads/feature/pool-completion-custody-89",
+        "mb": 5
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-pooled-batch-run-89",
+        "head": "da7ba22dee58198d1c19ee94dd606256008d0fbe",
+        "branch": "refs/heads/feature/pooled-batch-run-89",
+        "mb": 88
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-pooled-integration-89",
+        "head": "cbb1d6503d2a794e4e8154e70c852fdded8d0eaf",
+        "branch": "refs/heads/feature/pooled-integration-89",
+        "mb": 89
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-pooled-native-refresh",
+        "head": "c3d150f8c7f5faff47e97cb223077fdd94e0fac9",
+        "branch": "refs/heads/qa/pooled-native-refresh",
+        "mb": 89
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-pooled-source-cycle-89",
+        "head": "0a0993101355992d535e2090154492f862d2db78",
+        "branch": "refs/heads/feature/pooled-source-cycle-89",
+        "mb": 89
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-quality-fixtures-89",
+        "head": "abb0decd77d3f89316df0bef6d82929b8c1b9525",
+        "branch": "refs/heads/research/dw-quality-fixtures-89",
+        "mb": 4
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-source-batch-plan",
+        "head": "5447ae8791e40fcec85546f66eab4e76f0a5f619",
+        "branch": "refs/heads/feature/source-batch-plan",
+        "mb": 3
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-source-batch-receipt",
+        "head": "0e0f1107aebc8c2aef65b2ee5f07e7e6dfc959ba",
+        "branch": "refs/heads/feature/source-batch-receipt",
+        "mb": 86
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-source-batch-run",
+        "head": "a53a3ce1b518a196cee06d3416eddcfd7598688b",
+        "branch": "refs/heads/feature/source-batch-run",
+        "mb": 87
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-source-batch-store",
+        "head": "02ad834cb9d16cec2ec9bb4c642248e32b6689f6",
+        "branch": "refs/heads/feature/source-batch-store",
+        "mb": 86
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-source-checkpoint-reference",
+        "head": "11a3564c566d5c3935233737e509bd03c5318d72",
+        "branch": "refs/heads/research/source-checkpoint-reference",
+        "mb": 86
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-source-empty-ack",
+        "head": "59c1a7a8de8a9e28a9aa7b263a5c89da6a228bd4",
+        "branch": "refs/heads/feat/source-empty-ack",
+        "mb": 89
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-source-handoff-decoder",
+        "head": "56fa68aee27d00dbeec72df5625d7676dc638b59",
+        "branch": "refs/heads/feature/source-handoff-decoder",
+        "mb": 86
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-source-mutation-104",
+        "head": "d975846877b249bdce3314061a3b6341529e13b8",
+        "branch": "refs/heads/qa/source-mutation-104",
+        "mb": 89
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-source-pool-cooldown-89",
+        "head": "19dc02b189d594937f6eced7345a48f7d680d4ae",
+        "branch": "refs/heads/feature/source-pool-cooldown-89",
+        "mb": 88
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-source-pooled-admission-89",
+        "head": "7a89e9a1034bced6fcab9bdec2371ee340b0fb7c",
+        "branch": "refs/heads/feature/source-pooled-admission-89",
+        "mb": 5
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-source-process-loss",
+        "head": "3e1af705c290ee91d1d11efca2bdbc5567eb6e66",
+        "branch": "refs/heads/qa/source-process-loss",
+        "mb": 89
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-specd-graph-bootstrap",
+        "head": "b4e5d37253aabe420514b389d93e1ac7145e9676",
+        "branch": "refs/heads/fix/specd-graph-bootstrap",
+        "mb": 5
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-specd-trace-drift-83",
+        "head": "efeff8075e98268d647af31d0a30a474b0f88c27",
+        "branch": "refs/heads/fix/specd-trace-drift-83",
+        "mb": 5
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-synthetic-source-cycle",
+        "head": "24e3bba85af7447389f10a5c73718c935080632b",
+        "branch": "refs/heads/feature/synthetic-source-cycle",
+        "mb": 4
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-verified-session-work",
+        "head": "3a83ec4a8b14cfb6f1e5ecd0c5210f22994086ad",
+        "branch": "refs/heads/feature/verified-session-work",
+        "mb": 86
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-zero-pass-recovery",
+        "head": "33708d91171702deb26605baefe6b09c1e06b9d1",
+        "branch": "refs/heads/feature/source-zero-pass-recovery",
+        "mb": 4
+      },
+      {
+        "path": "/tmp/dw-crap-baseline.gTsSk0/source",
+        "head": "62b5fe07fc8193c782be635ae26dc5a3a16dd30a",
+        "branch": null,
+        "mb": 7
+      }
+    ],
+    "skipped": [],
+    "freeBefore": 6518800384,
+    "freeAfter": 10066497536,
+    "delta": 3547697152
+  },
+  "additionalRemoval": {
+    "removed": [
+      {
+        "path": "/home/exedev/work/theseus-dreaming-worker-critique",
+        "head": "4d084a622ead71731b6bbbf7b5dfeb440d43efe7"
+      },
+      {
+        "path": "/home/exedev/worktrees/dw-birch-v7-bothub",
+        "head": "7813631693f9954857be9c0ad49acb09f6d9c5bd"
+      }
+    ],
+    "removedDependency": "/tmp/dw119-clean.ctKE8B/node_modules",
+    "freeBefore": 11378180096,
+    "freeAfter": 11683139584,
+    "delta": 304959488
+  },
+  "verifiedDuplicateFilesRemoved": 379,
+  "duplicateBytesLogical": 153339345,
+  "duplicateFreeSpaceDelta": 154386432,
+  "notes": [
+    "Git branches preserved; no merge or production change.",
+    "Active main runtime, current research branches, shared dependency root and Studio local state retained.",
+    "Only byte-identical archived files removed from remaining temporary experiment directories; unknown, opaque or operational state not published."
+  ]
+}
