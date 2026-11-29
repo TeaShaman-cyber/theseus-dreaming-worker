@@ -35,6 +35,8 @@ def verify(root, previous, baseline):
                             point=old_arm['curve'][str(k)]
                             if point['bytes']<=budget:assert v['cards']>=min(k,arm['eligible'])
                             else:assert v['cards']<min(k,arm['eligible'])
+                        if last_bytes and v['cards']==last_cards:
+                            assert v['bytes']==last_bytes and v['hit']==last_hit
                         last_cards,last_hit,last_bytes=v['cards'],v['hit'],v['bytes']
             rows.append((day,row))
     assert sorted(r['row_id'] for _,r in rows)==list(range(51))

@@ -1,5 +1,5 @@
 """Verify token-budget receipts against the frozen previous byte experiment."""
-import argparse, json, pathlib
+import argparse, hashlib, json, pathlib
 from compact import TOKEN_LIMITS
 from batch import DAYS, KS
 from tokenizer_setup import REV, OID
@@ -23,6 +23,8 @@ def validate_token(arm):
                 n=min(k,arm['eligible']); hit=arm['curve'][str(k)]['hit']
                 if n<=v['cards']:assert hit<=v['hit']
                 if n>=v['cards']:assert hit>=v['hit']
+            if v['cards']+1==arm['eligible']:assert rep['full_tokens']>b
+            if v['cards']+1==min(10,arm['eligible']):assert rep['top10_tokens']>b
             if v['cards']==arm['eligible']:assert v['tokens']==rep['full_tokens'] and v['hit']==arm['full']['hit']
             if v['cards']==min(10,arm['eligible']):assert v['tokens']==rep['top10_tokens']
             if prev_tokens is not None and v['cards']==prev_n:
@@ -31,8 +33,12 @@ def validate_token(arm):
 
 def verify(root,previous):
     rows=[];info=None;seconds=0
+    pins=json.loads(pathlib.Path(__file__).with_name('token-receipt-pins.json').read_text())
+    assert set(pins)=={day+'.json' for day in DAYS}
     for day in DAYS:
-        d=json.loads((root/(day+'.json')).read_text())
+        raw=(root/(day+'.json')).read_bytes()
+        assert hashlib.sha256(raw).hexdigest()==pins[day+'.json'], 'frozen token receipt digest mismatch'
+        d=json.loads(raw)
         old=json.loads((previous/(day+'.json')).read_text())
         t=d['tokenizer']
         assert t['revision']==REV and t['oid']==OID and t['library']=='0.22.2'
