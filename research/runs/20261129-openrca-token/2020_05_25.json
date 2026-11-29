@@ -1,0 +1,4926 @@
+{
+  "day": "2020_05_25",
+  "revision": "07714872ea2cec77c13f9dec17a688e9df9621d1",
+  "files": [
+    {
+      "path": "Telecom/telemetry/2020_05_25/metric/metric_app.csv",
+      "size": 15636,
+      "sha256": "a4202795c5c86708ec65cf2af08cb321ee8c6438199c14ab2c4af2e54691f9cb"
+    },
+    {
+      "path": "Telecom/telemetry/2020_05_25/metric/metric_container.csv",
+      "size": 2066982,
+      "sha256": "1ed8ed241e9aeef07faf801a18f7f4b480d27b1ad8f2370b2188462d4df77f52"
+    },
+    {
+      "path": "Telecom/telemetry/2020_05_25/metric/metric_middleware.csv",
+      "size": 7187621,
+      "sha256": "ae7fb4f4cba1d1a0152c774a5ea05a3b2e2f6745e02db046f8c2c4d5fe2537f8"
+    },
+    {
+      "path": "Telecom/telemetry/2020_05_25/metric/metric_node.csv",
+      "size": 21148616,
+      "sha256": "4de5c28bcb77e69e47f9e2241bd8f48b65d40103ec8d4941647f3c2c5bb8803a"
+    },
+    {
+      "path": "Telecom/telemetry/2020_05_25/metric/metric_service.csv",
+      "size": 11770978,
+      "sha256": "acb0bb54294c3d11a9455ad0125aa31a24552f3b8e7db773488f802a9f1c5f20"
+    },
+    {
+      "path": "Telecom/query.csv",
+      "size": 20356,
+      "sha256": "c2726ea18183a05c83dfb22796d20cb7a371ce4db51ce3da3fda3f6e793735b5"
+    },
+    {
+      "path": "Telecom/record.csv",
+      "size": 3030,
+      "sha256": "a98aa504db6604d6008dc815d3a30babb96caedc199bffcaf70b6677da2f65e2"
+    },
+    {
+      "path": "Telecom/telemetry/2020_05_25/trace/trace_span.csv",
+      "size": 1190797020,
+      "sha256": "578dc8cff6d7061d7e6883c7a31ea928d4d9a0b3447a67e40f45a7fbe807ef97"
+    }
+  ],
+  "span_counts": {
+    "valid": 10188986,
+    "invalid": 0,
+    "jdbc_target": 4564453
+  },
+  "bucket_counts": {
+    "source": 12936,
+    "target": 1080
+  },
+  "series_counts": {
+    "M": 2060,
+    "T": 108,
+    "D": 9
+  },
+  "rows": [
+    {
+      "row_id": 19,
+      "arms": {
+        "retrospective": {
+          "M": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 443
+              },
+              "3": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1309
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4352
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 8649
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 22140
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 886,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1730,
+                "cards": 4
+              },
+              "4096": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 3905,
+                "cards": 9
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 7799,
+                "cards": 18
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 16008,
+                "cards": 37
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 10800,
+                "top10_tokens": 1898,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 198,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 393,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 5,
+                    "tokens": 953,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "2048": {
+                    "cards": 10,
+                    "tokens": 1898,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "4096": {
+                    "cards": 21,
+                    "tokens": 3941,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 7415,
+                "top10_tokens": 1321,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 170,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 3,
+                    "tokens": 433,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "1024": {
+                    "cards": 7,
+                    "tokens": 941,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "2048": {
+                    "cards": 15,
+                    "tokens": 1946,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "4096": {
+                    "cards": 32,
+                    "tokens": 4044,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              }
+            }
+          },
+          "T": {
+            "eligible": 10,
+            "full": {
+              "hit": 0,
+              "total": 1,
+              "all": false
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 509
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1510
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5069
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5069
+              },
+              "50": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5069
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1009,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1510,
+                "cards": 3
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3603,
+                "cards": 7
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5069,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5069,
+                "cards": 10
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 2558,
+                "top10_tokens": 2558,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 251,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 497,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 4,
+                    "tokens": 1023,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 7,
+                    "tokens": 1846,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 10,
+                    "tokens": 2558,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 1981,
+                "top10_tokens": 1981,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 223,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 408,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 5,
+                    "tokens": 1018,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 10,
+                    "tokens": 1981,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 10,
+                    "tokens": 1981,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              }
+            }
+          },
+          "D": {
+            "eligible": 3,
+            "full": {
+              "hit": 0,
+              "total": 1,
+              "all": false
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 474
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1414
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1414
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1414
+              },
+              "50": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1414
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 946,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1414,
+                "cards": 3
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1414,
+                "cards": 3
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1414,
+                "cards": 3
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1414,
+                "cards": 3
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 720,
+                "top10_tokens": 720,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 244,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 484,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 720,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 3,
+                    "tokens": 720,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 3,
+                    "tokens": 720,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 570,
+                "top10_tokens": 570,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 216,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 395,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 570,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 3,
+                    "tokens": 570,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 3,
+                    "tokens": 570,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              }
+            }
+          },
+          "MT": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 947
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 2834
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 8047
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 14056
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 27928
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 947,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1907,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3794,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 8047,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 16323,
+                "cards": 25
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 13978,
+                "top10_tokens": 3781,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 1,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 434,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 2,
+                    "tokens": 881,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 4,
+                    "tokens": 1785,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 11,
+                    "tokens": 3973,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 9733,
+                "top10_tokens": 2751,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 36,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 352,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 1006,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 6,
+                    "tokens": 2002,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 16,
+                    "tokens": 4057,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              }
+            }
+          },
+          "MTD": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 916
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 2773
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 8909
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 15410
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 29272
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 916,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1827,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3688,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 7477,
+                "cards": 8
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 16331,
+                "cards": 22
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 14683,
+                "top10_tokens": 4233,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 1,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 444,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 2,
+                    "tokens": 884,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 4,
+                    "tokens": 1752,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 9,
+                    "tokens": 4027,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 10261,
+                "top10_tokens": 3085,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 36,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 362,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 984,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 6,
+                    "tokens": 1949,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 14,
+                    "tokens": 4017,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "causal": {
+          "M": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 441
+              },
+              "3": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1309
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4360
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 8635
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 22038
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 888,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1750,
+                "cards": 4
+              },
+              "4096": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 3919,
+                "cards": 9
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 8191,
+                "cards": 19
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 15981,
+                "cards": 37
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 10712,
+                "top10_tokens": 1891,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 196,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 394,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 5,
+                    "tokens": 960,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "2048": {
+                    "cards": 10,
+                    "tokens": 1891,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "4096": {
+                    "cards": 22,
+                    "tokens": 4079,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 7327,
+                "top10_tokens": 1314,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 168,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 3,
+                    "tokens": 432,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "1024": {
+                    "cards": 7,
+                    "tokens": 936,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "2048": {
+                    "cards": 15,
+                    "tokens": 1932,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "4096": {
+                    "cards": 32,
+                    "tokens": 3993,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              }
+            }
+          },
+          "T": {
+            "eligible": 10,
+            "full": {
+              "hit": 0,
+              "total": 1,
+              "all": false
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 507
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1502
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5041
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5041
+              },
+              "50": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5041
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1004,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 2039,
+                "cards": 4
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3584,
+                "cards": 7
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5041,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5041,
+                "cards": 10
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 2536,
+                "top10_tokens": 2536,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 249,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 492,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 4,
+                    "tokens": 1012,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 7,
+                    "tokens": 1827,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 10,
+                    "tokens": 2536,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 1959,
+                "top10_tokens": 1959,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 221,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 403,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 5,
+                    "tokens": 1005,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 10,
+                    "tokens": 1959,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 10,
+                    "tokens": 1959,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              }
+            }
+          },
+          "D": {
+            "eligible": 3,
+            "full": {
+              "hit": 0,
+              "total": 1,
+              "all": false
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 471
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1407
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1407
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1407
+              },
+              "50": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1407
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 940,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1407,
+                "cards": 3
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1407,
+                "cards": 3
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1407,
+                "cards": 3
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1407,
+                "cards": 3
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 713,
+                "top10_tokens": 713,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 241,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 478,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 713,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 3,
+                    "tokens": 713,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 3,
+                    "tokens": 713,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 563,
+                "top10_tokens": 563,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 213,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 389,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 563,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 3,
+                    "tokens": 563,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 3,
+                    "tokens": 563,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              }
+            }
+          },
+          "MT": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 943
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 2829
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 8026
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 14035
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 27934
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 943,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1898,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3755,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 8026,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 16300,
+                "cards": 25
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 13868,
+                "top10_tokens": 3769,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 1,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 430,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 2,
+                    "tokens": 872,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 4,
+                    "tokens": 1799,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 10,
+                    "tokens": 3769,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 9623,
+                "top10_tokens": 2739,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 36,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 348,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 1006,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 6,
+                    "tokens": 1782,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 16,
+                    "tokens": 4045,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              }
+            }
+          },
+          "MTD": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 917
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 2735
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 8848
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 15366
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 29271
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 917,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1823,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3677,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 7887,
+                "cards": 9
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 16299,
+                "cards": 22
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 14566,
+                "top10_tokens": 4193,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 1,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 444,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 2,
+                    "tokens": 879,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 4,
+                    "tokens": 1740,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 9,
+                    "tokens": 3740,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 10144,
+                "top10_tokens": 3045,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 36,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 362,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 980,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 6,
+                    "tokens": 1941,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 14,
+                    "tokens": 4016,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": 20,
+      "arms": {
+        "retrospective": {
+          "M": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 443
+              },
+              "3": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1317
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4376
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 8649
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 22192
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 891,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1764,
+                "cards": 4
+              },
+              "4096": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 3935,
+                "cards": 9
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 7806,
+                "cards": 18
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 15991,
+                "cards": 37
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 10823,
+                "top10_tokens": 1908,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 198,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 392,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 5,
+                    "tokens": 971,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "2048": {
+                    "cards": 10,
+                    "tokens": 1908,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "4096": {
+                    "cards": 21,
+                    "tokens": 3944,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 7438,
+                "top10_tokens": 1331,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 170,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 3,
+                    "tokens": 435,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "1024": {
+                    "cards": 7,
+                    "tokens": 951,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "2048": {
+                    "cards": 15,
+                    "tokens": 1963,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "4096": {
+                    "cards": 32,
+                    "tokens": 4074,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              }
+            }
+          },
+          "T": {
+            "eligible": 10,
+            "full": {
+              "hit": 0,
+              "total": 1,
+              "all": false
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 481
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1494
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5015
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5015
+              },
+              "50": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5015
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 991,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 2028,
+                "cards": 4
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3585,
+                "cards": 7
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5015,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5015,
+                "cards": 10
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 2506,
+                "top10_tokens": 2506,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 229,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 481,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 4,
+                    "tokens": 1007,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 7,
+                    "tokens": 1834,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 10,
+                    "tokens": 2506,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 1929,
+                "top10_tokens": 1929,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 201,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 392,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 5,
+                    "tokens": 1012,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 10,
+                    "tokens": 1929,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 10,
+                    "tokens": 1929,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              }
+            }
+          },
+          "D": {
+            "eligible": 3,
+            "full": {
+              "hit": 0,
+              "total": 1,
+              "all": false
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 475
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1419
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1419
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1419
+              },
+              "50": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1419
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 949,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1419,
+                "cards": 3
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1419,
+                "cards": 3
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1419,
+                "cards": 3
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1419,
+                "cards": 3
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 725,
+                "top10_tokens": 725,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 245,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 487,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 725,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 3,
+                    "tokens": 725,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 3,
+                    "tokens": 725,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 575,
+                "top10_tokens": 575,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 217,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 398,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 575,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 3,
+                    "tokens": 575,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 3,
+                    "tokens": 575,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              }
+            }
+          },
+          "MT": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 967
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 2837
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 8048
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 14016
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 27847
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 967,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1895,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3302,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 8048,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 16293,
+                "cards": 25
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 13949,
+                "top10_tokens": 3793,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 1,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 451,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 2,
+                    "tokens": 866,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 5,
+                    "tokens": 1977,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 11,
+                    "tokens": 3997,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 9704,
+                "top10_tokens": 2763,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 36,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 369,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 968,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 7,
+                    "tokens": 1946,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 16,
+                    "tokens": 4025,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              }
+            }
+          },
+          "MTD": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 923
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 2784
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 8887
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 15359
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 29196
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 923,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1818,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3712,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 7958,
+                "cards": 9
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 16274,
+                "cards": 22
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 14659,
+                "top10_tokens": 4228,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 1,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 445,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 2,
+                    "tokens": 875,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 4,
+                    "tokens": 1739,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 9,
+                    "tokens": 3761,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 10237,
+                "top10_tokens": 3080,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 36,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 363,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 992,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 7,
+                    "tokens": 2039,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 14,
+                    "tokens": 4030,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "causal": {
+          "M": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 443
+              },
+              "3": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1310
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4369
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 8642
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 22172
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 884,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1757,
+                "cards": 4
+              },
+              "4096": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 3928,
+                "cards": 9
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 7799,
+                "cards": 18
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 15954,
+                "cards": 37
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 10823,
+                "top10_tokens": 1906,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 198,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 390,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 5,
+                    "tokens": 969,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "2048": {
+                    "cards": 10,
+                    "tokens": 1906,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "4096": {
+                    "cards": 21,
+                    "tokens": 3941,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 7438,
+                "top10_tokens": 1329,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 170,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 3,
+                    "tokens": 433,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "1024": {
+                    "cards": 7,
+                    "tokens": 949,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "2048": {
+                    "cards": 15,
+                    "tokens": 1961,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "4096": {
+                    "cards": 32,
+                    "tokens": 4062,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              }
+            }
+          },
+          "T": {
+            "eligible": 10,
+            "full": {
+              "hit": 0,
+              "total": 1,
+              "all": false
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 482
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1495
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5063
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5063
+              },
+              "50": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5063
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 992,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 2029,
+                "cards": 4
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3590,
+                "cards": 7
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5063,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5063,
+                "cards": 10
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 2553,
+                "top10_tokens": 2553,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 230,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 482,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 4,
+                    "tokens": 1008,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 7,
+                    "tokens": 1839,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 10,
+                    "tokens": 2553,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 1976,
+                "top10_tokens": 1976,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 202,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 393,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 5,
+                    "tokens": 1014,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 10,
+                    "tokens": 1976,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 10,
+                    "tokens": 1976,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              }
+            }
+          },
+          "D": {
+            "eligible": 3,
+            "full": {
+              "hit": 0,
+              "total": 1,
+              "all": false
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 475
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1418
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1418
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1418
+              },
+              "50": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1418
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 948,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1418,
+                "cards": 3
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1418,
+                "cards": 3
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1418,
+                "cards": 3
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1418,
+                "cards": 3
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 724,
+                "top10_tokens": 724,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 245,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 486,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 724,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 3,
+                    "tokens": 724,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 3,
+                    "tokens": 724,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 574,
+                "top10_tokens": 574,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 217,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 397,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 574,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 3,
+                    "tokens": 574,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 3,
+                    "tokens": 574,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              }
+            }
+          },
+          "MT": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 929
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 2863
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 8073
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 14084
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 27966
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 929,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1898,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3328,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 8073,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 16361,
+                "cards": 25
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 13996,
+                "top10_tokens": 3818,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 1,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 417,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 2,
+                    "tokens": 869,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 5,
+                    "tokens": 1999,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 11,
+                    "tokens": 4022,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 9751,
+                "top10_tokens": 2788,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 36,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 335,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 989,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 7,
+                    "tokens": 1967,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 16,
+                    "tokens": 4092,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              }
+            }
+          },
+          "MTD": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 915
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 2738
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 8908
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 15426
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 29314
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 915,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1810,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3650,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 7978,
+                "cards": 9
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 16341,
+                "cards": 22
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 14705,
+                "top10_tokens": 4249,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 1,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 442,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 2,
+                    "tokens": 872,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 4,
+                    "tokens": 1720,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 9,
+                    "tokens": 3781,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 10283,
+                "top10_tokens": 3101,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 36,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 360,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 955,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 6,
+                    "tokens": 1917,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 14,
+                    "tokens": 4054,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": 21,
+      "arms": {
+        "retrospective": {
+          "M": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 443
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1322
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 4383
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 8683
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 22242
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 888,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1765,
+                "cards": 4
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3936,
+                "cards": 9
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 7837,
+                "cards": 18
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 16027,
+                "cards": 37
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 10875,
+                "top10_tokens": 1918,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 198,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 389,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 5,
+                    "tokens": 969,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 10,
+                    "tokens": 1918,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 21,
+                    "tokens": 3962,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 7490,
+                "top10_tokens": 1341,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 170,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 3,
+                    "tokens": 437,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 7,
+                    "tokens": 953,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 15,
+                    "tokens": 1975,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 32,
+                    "tokens": 4079,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              }
+            }
+          },
+          "T": {
+            "eligible": 10,
+            "full": {
+              "hit": 0,
+              "total": 1,
+              "all": false
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 494
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1404
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5024
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5024
+              },
+              "50": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5024
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 937,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1848,
+                "cards": 4
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3974,
+                "cards": 8
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5024,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5024,
+                "cards": 10
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 2476,
+                "top10_tokens": 2476,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 236,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 430,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 4,
+                    "tokens": 817,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 8,
+                    "tokens": 1925,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 10,
+                    "tokens": 2476,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 1899,
+                "top10_tokens": 1899,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 208,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 3,
+                    "tokens": 485,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 5,
+                    "tokens": 820,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 10,
+                    "tokens": 1899,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 10,
+                    "tokens": 1899,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              }
+            }
+          },
+          "D": {
+            "eligible": 3,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 495
+              },
+              "3": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1439
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1439
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1439
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1439
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 969,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1439,
+                "cards": 3
+              },
+              "4096": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1439,
+                "cards": 3
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1439,
+                "cards": 3
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1439,
+                "cards": 3
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 735,
+                "top10_tokens": 735,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 255,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 497,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 735,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "2048": {
+                    "cards": 3,
+                    "tokens": 735,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "4096": {
+                    "cards": 3,
+                    "tokens": 735,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 585,
+                "top10_tokens": 585,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 227,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 408,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 585,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "2048": {
+                    "cards": 3,
+                    "tokens": 585,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "4096": {
+                    "cards": 3,
+                    "tokens": 585,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              }
+            }
+          },
+          "MT": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 933
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 2745
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 7976
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 14131
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 28017
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 933,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1824,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3683,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 7976,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 15957,
+                "cards": 24
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 13971,
+                "top10_tokens": 3635,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 1,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 420,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 2,
+                    "tokens": 803,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 5,
+                    "tokens": 1883,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 10,
+                    "tokens": 3635,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 9726,
+                "top10_tokens": 2605,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 36,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 338,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 871,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 7,
+                    "tokens": 1755,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 16,
+                    "tokens": 4068,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              }
+            }
+          },
+          "MTD": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 920
+              },
+              "3": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 2769
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 8824
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 15506
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 29386
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 920,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1852,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 3701,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 7821,
+                "cards": 9
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 15960,
+                "cards": 21
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 14691,
+                "top10_tokens": 4077,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 1,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 442,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 2,
+                    "tokens": 893,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "2048": {
+                    "cards": 4,
+                    "tokens": 1749,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "4096": {
+                    "cards": 10,
+                    "tokens": 4077,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 10269,
+                "top10_tokens": 2929,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 36,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 360,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 999,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "2048": {
+                    "cards": 6,
+                    "tokens": 1825,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "4096": {
+                    "cards": 13,
+                    "tokens": 3771,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "causal": {
+          "M": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 443
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1315
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 4376
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 8676
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 22252
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 881,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1758,
+                "cards": 4
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3929,
+                "cards": 9
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 7830,
+                "cards": 18
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 16020,
+                "cards": 37
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 10921,
+                "top10_tokens": 1916,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 198,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 387,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 5,
+                    "tokens": 967,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 10,
+                    "tokens": 1916,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 21,
+                    "tokens": 3960,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 7536,
+                "top10_tokens": 1339,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 170,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 3,
+                    "tokens": 435,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 7,
+                    "tokens": 951,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 15,
+                    "tokens": 1973,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 32,
+                    "tokens": 4077,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              }
+            }
+          },
+          "T": {
+            "eligible": 10,
+            "full": {
+              "hit": 0,
+              "total": 1,
+              "all": false
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 494
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1404
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5021
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5021
+              },
+              "50": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5021
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 937,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1848,
+                "cards": 4
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3975,
+                "cards": 8
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5021,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5021,
+                "cards": 10
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 2473,
+                "top10_tokens": 2473,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 236,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 430,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 4,
+                    "tokens": 817,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 8,
+                    "tokens": 1922,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 10,
+                    "tokens": 2473,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 1896,
+                "top10_tokens": 1896,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 208,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 3,
+                    "tokens": 485,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 5,
+                    "tokens": 821,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 10,
+                    "tokens": 1896,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 10,
+                    "tokens": 1896,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              }
+            }
+          },
+          "D": {
+            "eligible": 3,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 495
+              },
+              "3": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1439
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1439
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1439
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1439
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 969,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1439,
+                "cards": 3
+              },
+              "4096": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1439,
+                "cards": 3
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1439,
+                "cards": 3
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1439,
+                "cards": 3
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 735,
+                "top10_tokens": 735,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 255,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 497,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 735,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "2048": {
+                    "cards": 3,
+                    "tokens": 735,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "4096": {
+                    "cards": 3,
+                    "tokens": 735,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 585,
+                "top10_tokens": 585,
+                "curve": {
+                  "256": {
+                    "cards": 1,
+                    "tokens": 227,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "512": {
+                    "cards": 2,
+                    "tokens": 408,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 585,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "2048": {
+                    "cards": 3,
+                    "tokens": 585,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "4096": {
+                    "cards": 3,
+                    "tokens": 585,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              }
+            }
+          },
+          "MT": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 954
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 2772
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 7996
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 14147
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 28036
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 954,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1845,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3711,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 7996,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 15973,
+                "cards": 24
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 14014,
+                "top10_tokens": 3655,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 1,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 436,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 2,
+                    "tokens": 819,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 5,
+                    "tokens": 1906,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 10,
+                    "tokens": 3655,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 9769,
+                "top10_tokens": 2625,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 36,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 354,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 893,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "2048": {
+                    "cards": 7,
+                    "tokens": 1776,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "4096": {
+                    "cards": 16,
+                    "tokens": 4084,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  }
+                }
+              }
+            }
+          },
+          "MTD": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 913
+              },
+              "3": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 2762
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 8844
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 15522
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 29405
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 913,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1845,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 3715,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 7842,
+                "cards": 9
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 15976,
+                "cards": 21
+              }
+            },
+            "token_curve": {
+              "verbose": {
+                "full_tokens": 14734,
+                "top10_tokens": 4097,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 1,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 440,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 2,
+                    "tokens": 891,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "2048": {
+                    "cards": 4,
+                    "tokens": 1763,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "4096": {
+                    "cards": 9,
+                    "tokens": 3617,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              },
+              "compact": {
+                "full_tokens": 10312,
+                "top10_tokens": 2949,
+                "curve": {
+                  "256": {
+                    "cards": 0,
+                    "tokens": 36,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "512": {
+                    "cards": 1,
+                    "tokens": 358,
+                    "hit": 0,
+                    "total": 1,
+                    "all": false
+                  },
+                  "1024": {
+                    "cards": 3,
+                    "tokens": 997,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "2048": {
+                    "cards": 6,
+                    "tokens": 1845,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  },
+                  "4096": {
+                    "cards": 13,
+                    "tokens": 3790,
+                    "hit": 1,
+                    "total": 1,
+                    "all": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seconds": 54.62685819199999,
+  "tokenizer": {
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "oid": "443909a61d429dff23010e5bddd28ff530edda00",
+    "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "library": "0.22.2"
+  }
+}
