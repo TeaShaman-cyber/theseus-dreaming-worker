@@ -8,14 +8,21 @@ import {cleanExecutionSha} from './source-custody.mjs';
 
 test('future model execution requires clean tracked and untracked source',()=>{
   const root=mkdtempSync(join(tmpdir(),'dw-source-custody-'));
-  const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+  const git=(...args)=>execFileSync('/usr/bin/git',args,{cwd:root,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
   const source=join(root,'source.mjs');
   try{
     git('init','-q');
     writeFileSync(source,'export const value=1;\n');
     git('add','source.mjs');
     git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','fixture');
-    assert.equal(cleanExecutionSha(root),git('rev-parse','HEAD'));
+    const savedPath=process.env.PATH;
+    try{
+      process.env.PATH=root;
+      assert.equal(cleanExecutionSha(root),git('rev-parse','HEAD'));
+    }finally{
+      if(savedPath===undefined)delete process.env.PATH;
+      else process.env.PATH=savedPath;
+    }
     writeFileSync(source,'export const value=2;\n');
     assert.throws(()=>cleanExecutionSha(root),/dirty execution checkout/);
     git('add','source.mjs');

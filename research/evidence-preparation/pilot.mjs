@@ -1,3 +1,4 @@
+import {compareCodeUnits} from './ordering.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -15,10 +16,10 @@ const fixtureSha=sha(JSON.stringify(cases));
 const meanings={A:'Independent replay of exact artifact succeeds.',B:'Independent digest check of exact artifact matches.',C:'Independent source inspection establishes provenance of exact artifact.'};
 const system='Classify each requested obligation T (established), F (explicitly refuted), or U (unknown). Only use sources with matching subject/revision, matching independent-atom role, fresh timestamp in inclusive [now-maxAge,now], and supported schema receipt/1 or text/1. Receipt status passed=T, failed=F, pending=U. Interpret eligible prose in context. Missing, pending, or contradictory eligible observations are U, not F. Cite all eligible source IDs for each requested atom, or [] if none. Return exactly {"premises":[{"id":"A","state":"T","refs":["s1"]}]} with each requested atom once, no other fields. Example is format only. Do not infer final decision.';
 const schema=z.object({premises:z.array(z.object({id:z.enum(['A','B','C']),state:z.enum(['T','F','U']),refs:z.array(z.string())}).strict())}).strict();
-const canonical=ps=>[...ps].map(p=>({...p,refs:[...p.refs].sort()})).sort((a,b)=>a.id.localeCompare(b.id));
+const canonical=ps=>[...ps].map(p=>({...p,refs:[...p.refs].sort(compareCodeUnits)})).sort((a,b)=>a.id.localeCompare(b.id));
 function parse(raw,ids,sources){
   const ps=canonical(schema.parse(parseStrictModelJson(raw)).premises);
-  assert.deepEqual(ps.map(p=>p.id),[...ids].sort());
+  assert.deepEqual(ps.map(p=>p.id),[...ids].sort(compareCodeUnits));
   for(const p of ps)assert.ok(new Set(p.refs).size===p.refs.length&&p.refs.every(id=>sources.some(s=>s.id===id&&s.atom===p.id)));
   return ps;
 }

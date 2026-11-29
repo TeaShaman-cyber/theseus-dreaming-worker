@@ -1,8 +1,9 @@
+import {compareCodeUnits} from './ordering.mjs';
 // Synthetic, fixture-owned source metadata. No authentication or production claim.
 const context={subject:'artifact',revision:'r7',now:1000,maxAge:100};
 const r=(id,atom,status,extra={})=>({id,atom,kind:'receipt',role:'independent-'+atom,subject:'artifact',revision:'r7',observedAt:950,schema:'receipt/1',status,...extra});
 const t=(id,atom,text,extra={})=>({id,atom,kind:'text',role:'independent-'+atom,subject:'artifact',revision:'r7',observedAt:950,schema:'text/1',text,...extra});
-const p=(id,state,...refs)=>({id,state,refs:refs.sort()});
+const p=(id,state,...refs)=>({id,state,refs:refs.sort(compareCodeUnits)});
 const a=r('s1','A','passed'), b=r('s2','B','passed'), c=r('s3','C','passed');
 const examples=[
  ['all-verified',[a,b,c],[p('A','T','s1'),p('B','T','s2'),p('C','T','s3')],'ALLOW'],

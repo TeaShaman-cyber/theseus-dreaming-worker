@@ -1,3 +1,4 @@
+import {compareCodeUnits} from './ordering.mjs';
 import assert from 'node:assert/strict';
 export const atoms=['A','B','C'];
 const status={passed:'T',failed:'F',pending:'U'};
@@ -20,13 +21,13 @@ export function prepare(context,sources){
       unresolved.push(id);semantic.push(...valid);continue;
     }
     const states=new Set(valid.map(s=>status[s.status]));
-    bound.push({id,state:states.size===1?[...states][0]:'U',refs:valid.map(s=>s.id).sort()});
+    bound.push({id,state:states.size===1?[...states][0]:'U',refs:valid.map(s=>s.id).sort(compareCodeUnits)});
   }
   return {bound,unresolved,semantic,rejected};
 }
 export function verdict(premises){
   if(premises.length!==atoms.length)return null;
-  assert.deepEqual(premises.map(x=>x.id).sort(),atoms);
+  assert.deepEqual(premises.map(x=>x.id).sort(compareCodeUnits),atoms);
   assert.ok(premises.every(p=>['T','F','U'].includes(p.state)));
   return premises.some(p=>p.state==='F')?'DENIED':premises.every(p=>p.state==='T')?'ALLOW':'DEFER';
 }
