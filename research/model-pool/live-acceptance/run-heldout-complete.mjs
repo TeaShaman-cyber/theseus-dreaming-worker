@@ -11,16 +11,17 @@ import {createOpenAIChatInference} from '../../../src/dreaming/openai-provider-a
 import {sha256Fingerprint} from '../../../src/dreaming/proposal-schema.ts';
 import {runLiveCritique} from '../../../src/dreaming/pilot2-critique-live.ts';
 import {heldoutCritiqueRoute} from './run-heldout-critique.mjs';
+import {captureFreeWire} from './free-wire.mjs';
 import {captureInference} from './raw-custody.mjs';
 import {prepareCompletedCritique,verifyCompleteCustody} from './complete-custody.mjs';
 
 const FIXTURE_SHA='a933a58167902c34dfa36c150bb37d3836fdafe494901829f0fc026767e0de39';
 const TASK='Held-out synthetic Birch hypothesis.';
-const VERSION='live-birch-124-v7-complete';
+const VERSION='live-birch-124-v8-free';
 const ANALYSIS=[
- ['solar-nous','upstage/solar-mini4:free','solar4'],
- ['step-nous','stepfun/step-3.7-flash:free','step3'],
-].map(([id,model,modelFamily])=>({id,provider:'nous',model,modelFamily,baseURL:'https://nous.int.exe.xyz/v1',maxOutputTokens:8192,timeoutMs:60000}));
+ ['solar-nous','nous','upstage/solar-mini4:free','solar4','https://nous.int.exe.xyz/v1'],
+ ['ernie-openrouter','openrouter','baidu/ernie-5.5-flash-preview:free','ernie5','https://openrouter.int.exe.xyz/api/v1'],
+].map(([id,provider,model,modelFamily,baseURL])=>({id,provider,model,modelFamily,baseURL,maxOutputTokens:8192,timeoutMs:90000}));
 const CRITIC=heldoutCritiqueRoute(8192);
 
 export async function runHeldoutComplete({connectionString,logFile,fetchImpl}){
@@ -74,12 +75,13 @@ export async function runHeldoutComplete({connectionString,logFile,fetchImpl}){
    blockedDispatches++;throw Error('COMPLETE_DISPATCH_BOUND');
   }
   calls.push(route.id);record('attempt',{phase,route:route.id,n:calls.length});
-  const request=route.provider==='nous'?{...opts,body:JSON.stringify({...body,tags:['user=theseus-review']})}:opts;
+  assert.ok(route.model.endsWith(':free'));
+  const request={...opts,body:JSON.stringify(route.provider==='nous'?{...body,tags:['user=theseus-review']}:{...body,provider:{allow_fallbacks:false,max_price:{prompt:0,completion:0}}})};
   const response=await fetchImpl(url,request);
+  await captureFreeWire(response,route,record);
   const raw=await response.clone().json().catch(()=>({}));
   const cost=raw.usage?.cost??raw.cost??null;
   record('transport',{phase,route:route.id,status:response.status,model:raw.model??null,provider:raw.provider??null,finish:raw.choices?.[0]?.finish_reason??null,cost,usage:raw.usage??null});
-  if(cost===null||Number(cost)!==0)throw Error('ZERO_COST_NOT_CONFIRMED');
   return response;
  };
  try{

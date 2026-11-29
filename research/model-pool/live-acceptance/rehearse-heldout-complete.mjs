@@ -5,6 +5,9 @@ import {readFileSync} from 'node:fs';
 import {runHeldoutComplete} from './run-heldout-complete.mjs';
 const db=JSON.parse(readFileSync(new URL('heldout-live-v5-readback.json',import.meta.url)));
 const replies=new Map(db.journal.filter(j=>j.entry.event.kind==='VALIDATED').map(j=>[j.entry.event.receipt.model,j.entry.event.proposalSet]));
+// The old synthetic response shape is reused, never attributed to a live ERNIE call.
+replies.set('baidu/ernie-5.5-flash-preview:free',replies.get('stepfun/step-3.7-flash:free'));
+replies.delete('stepfun/step-3.7-flash:free');
 const critic='particle-ai/particle-1:free';
 const models=[...replies.keys(),critic];
 const requests=[];
