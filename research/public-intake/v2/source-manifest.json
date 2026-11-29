@@ -1,0 +1,31 @@
+{
+  "schema": "theseus.dw.public-intake.v1",
+  "repository": "TeaShaman-cyber/theseus-session-search-lab",
+  "visibility": "PUBLIC",
+  "readmeCommit": "b505f0bb0ec015488bb4d95341d18cad76db4fc3",
+  "issueSnapshots": [
+    {
+      "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/5",
+      "number": 5,
+      "updatedAt": "2026-09-21T19:43:37Z",
+      "state": "closed",
+      "fullBodySha256": "sha256:f6f68f9f1c7203c7366400501349f41935d4a8f251fbaf11fd6162383ab98dfb"
+    },
+    {
+      "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/44",
+      "number": 44,
+      "updatedAt": "2026-11-01T22:23:34Z",
+      "state": "open",
+      "fullBodySha256": "sha256:6e1f2e40d1eeae23d21c6e83f8d998ae87b3f21d2046b8c5e215c318b5463dac"
+    },
+    {
+      "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/61",
+      "number": 61,
+      "updatedAt": "2026-11-07T17:13:20Z",
+      "state": "open",
+      "fullBodySha256": "sha256:fca66331a4fca3f6c7c473b5ee283d08efe4f0779fb9a72f0c7d93fe561aaa4c"
+    }
+  ],
+  "scope": "public project records only; not historical conversation bodies or accepted-source delta",
+  "packetSha256": "8b91e8cb1fc823c227edbb8c8741a95a50edb3c48220d4e1695543c2a3d6c27a"
+}
