@@ -1,6 +1,6 @@
 """Aggregate verified daily trace receipts, checking exact parity with frozen metric arm."""
 import argparse, json, pathlib, math
-from batch import DAYS, KS, REV
+from batch import DAYS, KS, REV, expected_digest
 
 def validate_curve(arm,total):
     assert type(total) is int and total>0
@@ -26,6 +26,7 @@ def aggregate(root,baseline):
     here=pathlib.Path(__file__).parent
     manifests=json.loads((here/'manifest.json').read_text())
     traces=json.loads((here/'trace-manifest.json').read_text())
+    pins=json.loads((here/'non-lfs-digests.json').read_text())
     rows=[];counts={'valid':0,'invalid':0,'jdbc_target':0};nbytes=0;seconds=0
     for day in DAYS:
         d=json.loads((root/(day+'.json')).read_text())
@@ -36,8 +37,7 @@ def aggregate(root,baseline):
         assert {x['path']:x['size'] for x in d['files']}=={p:x['size'] for p,x in expected.items()}
         for x in d['files']:
             e=expected[x['path']]
-            assert len(bytes.fromhex(x['sha256']))==32
-            if e.get('lfs'):assert x['sha256']==e['lfs']['oid']
+            assert x['sha256']==expected_digest(e,pins)
         previous={x['path']:x['sha256'] for x in old['files']}
         assert all(x['sha256']==previous[x['path']] for x in d['files'] if x['path'] in previous)
         assert [r['row_id'] for r in d['rows']]==[r['row_id'] for r in old['rows']]

@@ -20,3 +20,22 @@ class VerifyCurve(unittest.TestCase):
         a={'eligible':0,'full':{'hit':0,'total':1,'all':False},
            'curve':{str(k):{'hit':0,'total':1,'all':False,'bytes':2} for k in KS}}
         validate_curve(a,1)
+
+class VerifyInputIdentity(unittest.TestCase):
+    def test_reject_coordinated_digest_forgery(self):
+        import json, pathlib, shutil, tempfile
+        from verify_trace import aggregate
+        root=pathlib.Path(__file__).resolve().parent.parent/'runs'
+        with tempfile.TemporaryDirectory() as td:
+            baseline=pathlib.Path(td)/'baseline'
+            trace=pathlib.Path(td)/'trace'
+            shutil.copytree(root/'20261129-openrca-telecom',baseline)
+            shutil.copytree(root/'20261129-openrca-trace',trace)
+            aggregate(trace,baseline)
+            for d in (baseline,trace):
+                p=d/'2020_04_11.json'
+                r=json.loads(p.read_text())
+                next(x for x in r['files'] if x['path']=='Telecom/query.csv')['sha256']='0'*64
+                p.write_text(json.dumps(r))
+            with self.assertRaises((AssertionError,ValueError)):
+                aggregate(trace,baseline)
