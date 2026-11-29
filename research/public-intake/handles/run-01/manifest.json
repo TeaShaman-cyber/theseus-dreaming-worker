@@ -1,0 +1,40 @@
+{
+  "schema": "theseus.dw.public-handle-comparison.v1",
+  "issue": 54,
+  "relatedIssue": 134,
+  "executionSource": "13329062d798249d6c924ea1f00937a32427bb6c",
+  "scope": "PUBLICATION_SAFE frozen public project records only",
+  "outcome": "ONE_VALIDATED_ONE_INVALID_ONE_RATE_LIMITED",
+  "physicalAttempts": 3,
+  "completedResponseTokens": 12125,
+  "reportedCompletedResponseCost": 0,
+  "rateLimitedUsage": "UNKNOWN",
+  "ledgerWrites": 0,
+  "files": [
+    {
+      "path": "live.jsonl",
+      "sha256": "9b9e38d7e7906bc9c47af708b79d9b61c7bc60d80155cece1eef97a9a36bfc48",
+      "bytes": 145435
+    },
+    {
+      "path": "source.sha",
+      "sha256": "6a8003e3dee5dce92d50c9cb764fd188cea54725ae6685545ca35c6da86a2e09",
+      "bytes": 41
+    },
+    {
+      "path": "result.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "runner.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "verified.json",
+      "sha256": "238b254692bfc2032c75b23d9261bab1fbcc7fc624820e5e63e33d28dfd6adbb",
+      "bytes": 584
+    }
+  ]
+}
