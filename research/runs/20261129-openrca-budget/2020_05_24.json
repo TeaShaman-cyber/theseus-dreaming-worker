@@ -1,0 +1,2400 @@
+{
+  "day": "2020_05_24",
+  "revision": "07714872ea2cec77c13f9dec17a688e9df9621d1",
+  "files": [
+    {
+      "path": "Telecom/telemetry/2020_05_24/metric/metric_app.csv",
+      "size": 15770,
+      "sha256": "77d9775eb0c716091c4578d177ed686df48ef541580592142036065ad4ad28b1"
+    },
+    {
+      "path": "Telecom/telemetry/2020_05_24/metric/metric_container.csv",
+      "size": 2108741,
+      "sha256": "54cf7f8e5c40281651e73e579a78b2ac25146c09752f40bf9219d0916f848c16"
+    },
+    {
+      "path": "Telecom/telemetry/2020_05_24/metric/metric_middleware.csv",
+      "size": 7187868,
+      "sha256": "f2164ae65b3661c95423222743a0e865649843af99268b5fcc8f95ffa3960993"
+    },
+    {
+      "path": "Telecom/telemetry/2020_05_24/metric/metric_node.csv",
+      "size": 21117936,
+      "sha256": "8fb7353d3606dca7ebc711944d3f6ce95eed3d8e77dda364c6d2168cbd7a4ddc"
+    },
+    {
+      "path": "Telecom/telemetry/2020_05_24/metric/metric_service.csv",
+      "size": 11757247,
+      "sha256": "939dcb60a6808165c6dbeb9a95e14a40de3af4ff18e894d10fce97eeb98e96a7"
+    },
+    {
+      "path": "Telecom/query.csv",
+      "size": 20356,
+      "sha256": "c2726ea18183a05c83dfb22796d20cb7a371ce4db51ce3da3fda3f6e793735b5"
+    },
+    {
+      "path": "Telecom/record.csv",
+      "size": 3030,
+      "sha256": "a98aa504db6604d6008dc815d3a30babb96caedc199bffcaf70b6677da2f65e2"
+    },
+    {
+      "path": "Telecom/telemetry/2020_05_24/trace/trace_span.csv",
+      "size": 1190669846,
+      "sha256": "268aeaa17fbabe3a0cf31eb1e87de4f976a32cf3b54cd9f84d4525c8da65560a"
+    }
+  ],
+  "span_counts": {
+    "valid": 10189197,
+    "invalid": 0,
+    "jdbc_target": 4559473
+  },
+  "bucket_counts": {
+    "source": 12669,
+    "target": 1076
+  },
+  "series_counts": {
+    "M": 2063,
+    "T": 108,
+    "D": 9
+  },
+  "rows": [
+    {
+      "row_id": 16,
+      "arms": {
+        "retrospective": {
+          "M": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 441
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1313
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 4369
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 8673
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 22267
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 865,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1747,
+                "cards": 4
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3942,
+                "cards": 9
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 7823,
+                "cards": 18
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 16039,
+                "cards": 37
+              }
+            }
+          },
+          "T": {
+            "eligible": 10,
+            "full": {
+              "hit": 0,
+              "total": 1,
+              "all": false
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 484
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1450
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5008
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5008
+              },
+              "50": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5008
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 967,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1934,
+                "cards": 4
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 4000,
+                "cards": 8
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5008,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5008,
+                "cards": 10
+              }
+            }
+          },
+          "D": {
+            "eligible": 3,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 492
+              },
+              "3": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1440
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1440
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1440
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1440
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 967,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1440,
+                "cards": 3
+              },
+              "4096": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1440,
+                "cards": 3
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1440,
+                "cards": 3
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1440,
+                "cards": 3
+              }
+            }
+          },
+          "MT": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 946
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 2834
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 8026
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 14037
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 27975
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 946,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1890,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3766,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 8026,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 16318,
+                "cards": 25
+              }
+            }
+          },
+          "MTD": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 922
+              },
+              "3": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 2773
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 8422
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 15433
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 29345
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 922,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1860,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 3718,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 7448,
+                "cards": 9
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 16338,
+                "cards": 22
+              }
+            }
+          }
+        },
+        "causal": {
+          "M": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 439
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1308
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 4343
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 8620
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 22082
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 862,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1753,
+                "cards": 4
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3918,
+                "cards": 9
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 7776,
+                "cards": 18
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 15979,
+                "cards": 37
+              }
+            }
+          },
+          "T": {
+            "eligible": 10,
+            "full": {
+              "hit": 0,
+              "total": 1,
+              "all": false
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 482
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1444
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5074
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5074
+              },
+              "50": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5074
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 963,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1926,
+                "cards": 4
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 4024,
+                "cards": 8
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5074,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 5074,
+                "cards": 10
+              }
+            }
+          },
+          "D": {
+            "eligible": 3,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 491
+              },
+              "3": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1434
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1434
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1434
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1434
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 962,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1434,
+                "cards": 3
+              },
+              "4096": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1434,
+                "cards": 3
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1434,
+                "cards": 3
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1434,
+                "cards": 3
+              }
+            }
+          },
+          "MT": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 920
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 2818
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 8451
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 14028
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 27945
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 920,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1859,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3759,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 7523,
+                "cards": 9
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 16309,
+                "cards": 25
+              }
+            }
+          },
+          "MTD": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 919
+              },
+              "3": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 2761
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 8872
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 15422
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 29309
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 919,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1854,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 3680,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 7908,
+                "cards": 9
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 16319,
+                "cards": 22
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": 17,
+      "arms": {
+        "retrospective": {
+          "M": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 441
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1303
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 4368
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 8672
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 22169
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 889,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1746,
+                "cards": 4
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3933,
+                "cards": 9
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 7817,
+                "cards": 18
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 15990,
+                "cards": 37
+              }
+            }
+          },
+          "T": {
+            "eligible": 10,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 436
+              },
+              "3": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1491
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4703
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4703
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4703
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 975,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1991,
+                "cards": 4
+              },
+              "4096": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 3806,
+                "cards": 8
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4703,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4703,
+                "cards": 10
+              }
+            }
+          },
+          "D": {
+            "eligible": 3,
+            "full": {
+              "hit": 0,
+              "total": 1,
+              "all": false
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 473
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420
+              },
+              "50": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 945,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420,
+                "cards": 3
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420,
+                "cards": 3
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420,
+                "cards": 3
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420,
+                "cards": 3
+              }
+            }
+          },
+          "MT": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 848
+              },
+              "3": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 2783
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 7791
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 13676
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 27588
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 848,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1848,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 3246,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 7791,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 15959,
+                "cards": 25
+              }
+            }
+          },
+          "MTD": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 921
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 2682
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 8749
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 15035
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 28938
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 921,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1835,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3595,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 7861,
+                "cards": 9
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 15952,
+                "cards": 22
+              }
+            }
+          }
+        },
+        "causal": {
+          "M": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 441
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1303
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 4368
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 8655
+              },
+              "50": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 22167
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 889,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1746,
+                "cards": 4
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3933,
+                "cards": 9
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 7801,
+                "cards": 18
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 16367,
+                "cards": 38
+              }
+            }
+          },
+          "T": {
+            "eligible": 10,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 436
+              },
+              "3": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1488
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4704
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4704
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4704
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 973,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1988,
+                "cards": 4
+              },
+              "4096": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 3807,
+                "cards": 8
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4704,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4704,
+                "cards": 10
+              }
+            }
+          },
+          "D": {
+            "eligible": 3,
+            "full": {
+              "hit": 0,
+              "total": 1,
+              "all": false
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 476
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420
+              },
+              "50": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 946,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420,
+                "cards": 3
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420,
+                "cards": 3
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420,
+                "cards": 3
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420,
+                "cards": 3
+              }
+            }
+          },
+          "MT": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 848
+              },
+              "3": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 2781
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 7816
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 13720
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 27616
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 848,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1847,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 3670,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 7816,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 16003,
+                "cards": 25
+              }
+            }
+          },
+          "MTD": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 924
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 2683
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 8773
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 15078
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 28966
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 924,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1836,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3594,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 7839,
+                "cards": 9
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 15995,
+                "cards": 22
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "row_id": 18,
+      "arms": {
+        "retrospective": {
+          "M": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 443
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1335
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 4423
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 8744
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 22285
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 887,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1785,
+                "cards": 4
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3988,
+                "cards": 9
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 7894,
+                "cards": 18
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 16071,
+                "cards": 37
+              }
+            }
+          },
+          "T": {
+            "eligible": 10,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 470
+              },
+              "3": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1545
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4863
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4863
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4863
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1010,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1545,
+                "cards": 3
+              },
+              "4096": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 3927,
+                "cards": 8
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4863,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4863,
+                "cards": 10
+              }
+            }
+          },
+          "D": {
+            "eligible": 3,
+            "full": {
+              "hit": 0,
+              "total": 1,
+              "all": false
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 474
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420
+              },
+              "50": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 948,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420,
+                "cards": 3
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420,
+                "cards": 3
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420,
+                "cards": 3
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420,
+                "cards": 3
+              }
+            }
+          },
+          "MT": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 886
+              },
+              "3": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 2859
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 7924
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 13892
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 27807
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 886,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1887,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 3793,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 7924,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 16196,
+                "cards": 25
+              }
+            }
+          },
+          "MTD": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 923
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 2733
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 8419
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 15240
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 29157
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 923,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1817,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3618,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 7952,
+                "cards": 9
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 16153,
+                "cards": 22
+              }
+            }
+          }
+        },
+        "causal": {
+          "M": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 443
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1335
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 4423
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 8743
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 22192
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 887,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1785,
+                "cards": 4
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3988,
+                "cards": 9
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 7893,
+                "cards": 18
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 16010,
+                "cards": 37
+              }
+            }
+          },
+          "T": {
+            "eligible": 10,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 470
+              },
+              "3": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1548
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4860
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4860
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4860
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1011,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1548,
+                "cards": 3
+              },
+              "4096": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 3935,
+                "cards": 8
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4860,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 4860,
+                "cards": 10
+              }
+            }
+          },
+          "D": {
+            "eligible": 3,
+            "full": {
+              "hit": 0,
+              "total": 1,
+              "all": false
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 475
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420
+              },
+              "10": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420
+              },
+              "20": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420
+              },
+              "50": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 948,
+                "cards": 2
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420,
+                "cards": 3
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420,
+                "cards": 3
+              },
+              "8192": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420,
+                "cards": 3
+              },
+              "16384": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1420,
+                "cards": 3
+              }
+            }
+          },
+          "MT": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 886
+              },
+              "3": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 2865
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 7946
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 13910
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 27804
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 886,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 1888,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 3828,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 7946,
+                "cards": 10
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 16214,
+                "cards": 25
+              }
+            }
+          },
+          "MTD": {
+            "eligible": 56,
+            "full": {
+              "hit": 1,
+              "total": 1,
+              "all": true
+            },
+            "curve": {
+              "1": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 921
+              },
+              "3": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 2733
+              },
+              "10": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 8834
+              },
+              "20": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 15258
+              },
+              "50": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 29154
+              }
+            },
+            "budget_curve": {
+              "1024": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 921,
+                "cards": 1
+              },
+              "2048": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 1838,
+                "cards": 2
+              },
+              "4096": {
+                "hit": 0,
+                "total": 1,
+                "all": false,
+                "bytes": 3618,
+                "cards": 4
+              },
+              "8192": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 7957,
+                "cards": 9
+              },
+              "16384": {
+                "hit": 1,
+                "total": 1,
+                "all": true,
+                "bytes": 16171,
+                "cards": 22
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "seconds": 35.542367893
+}
