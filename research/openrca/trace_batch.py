@@ -2,6 +2,7 @@
 import argparse, collections, csv, json, math, pathlib, shutil, tempfile, time
 from batch import DAYS, KS, REV, download, load_series, recall, ranked_curve, windows_for
 from slice import card
+from budget import BUDGETS, prefix, encoded_size
 
 def aggregate_spans(rows):
     source=collections.defaultdict(lambda:[0,0.,0])
@@ -90,6 +91,14 @@ def run(day,out):
                     names=[x['component'] for x in cards]
                     result[mode][name]={'eligible':len(names),'full':recall(names,expected,len(names)),
                         'curve':{str(k):{**recall(names,expected,k),'bytes':len(json.dumps(cards[:k],separators=(',',':'),allow_nan=False).encode())} for k in KS}}
+                    budget_curve={}
+                    for limit in BUDGETS:
+                        selected=prefix(cards,limit)
+                        used=encoded_size(selected)
+                        assert used<=limit
+                        assert len(selected)==len(cards) or encoded_size(cards[:len(selected)+1])>limit
+                        budget_curve[str(limit)]={**recall(names,expected,len(selected)),'bytes':used,'cards':len(selected)}
+                    result[mode][name]['budget_curve']=budget_curve
             rows.append({'row_id':i,'arms':result})
         output={'day':day,'revision':REV,'files':files,'span_counts':stats,'bucket_counts':{'source':len(source),'target':len(target)},'series_counts':{k:len(v) for k,v in series.items()},'rows':rows,'seconds':time.monotonic()-begin}
     out.write_text(json.dumps(output,indent=2,allow_nan=False)+'\n')
