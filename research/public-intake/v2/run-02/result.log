@@ -1,0 +1,83 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    canonicalWrites: 0,
++   evidenceCount: 4,
+    evidenceFingerprint: 'sha256:4a564c1b892f9260055544bf5c443974d96c8b382c50a468a0cd48da9edb8736',
+    externalModelCalls: 1,
+    finishReason: 'stop',
+    memoryUsed: false,
+    model: 'baidu/ernie-5.5-flash-preview:free',
++   outputNormalization: undefined,
+    packetId: 'sha256:d2cf318bf88bfca56d7649252116cc312a8c0cdce9e9e93b691be323b0d345fe',
+    provider: 'Baidu',
+    requestFingerprint: 'sha256:ac671ff4cc35cfe207a01b7289e1507f109a1b43a3fd436f6922e2c9a154a07e',
++   runId: 'gen-1795950549-jZMNxCypQNIKqSUYl8bC',
++   runtimeWitness: 'CALLER_OBSERVED',
++   schema: 'theseus.dreaming-worker.pilot1-receipt.v1',
++   scope: 'PUBLICATION_SAFE',
+    toolsUsed: 0,
++   traceId: undefined,
++   usage: {
++     cachedInputTokens: 0,
++     inputTokens: 2052,
++     outputTokens: 4809,
++     reasoningTokens: 3439,
++     totalTokens: 6861
++   },
++   workspaceActionsObserved: null
+  }
+
+    at file:///home/exedev/worktrees/dw-public-intake-134/research/public-intake/v2/run.mjs:73:62
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    schema: 'theseus.dreaming-worker.pilot1-receipt.v1',
+    scope: 'PUBLICATION_SAFE',
+    packetId: 'sha256:d2cf318bf88bfca56d7649252116cc312a8c0cdce9e9e93b691be323b0d345fe',
+    evidenceFingerprint: 'sha256:4a564c1b892f9260055544bf5c443974d96c8b382c50a468a0cd48da9edb8736',
+    requestFingerprint: 'sha256:ac671ff4cc35cfe207a01b7289e1507f109a1b43a3fd436f6922e2c9a154a07e',
+    evidenceCount: 4,
+    toolsUsed: 0,
+    memoryUsed: false,
+    canonicalWrites: 0,
+    externalModelCalls: 1,
+    runtimeWitness: 'CALLER_OBSERVED',
+    workspaceActionsObserved: null,
+    provider: 'Baidu',
+    model: 'baidu/ernie-5.5-flash-preview:free',
+    finishReason: 'stop',
+    usage: {
+      inputTokens: 2052,
+      outputTokens: 4809,
+      totalTokens: 6861,
+      reasoningTokens: 3439,
+      cachedInputTokens: 0
+    },
+    runId: 'gen-1795950549-jZMNxCypQNIKqSUYl8bC',
+    traceId: undefined,
+    outputNormalization: undefined
+  },
+  expected: {
+    packetId: 'sha256:d2cf318bf88bfca56d7649252116cc312a8c0cdce9e9e93b691be323b0d345fe',
+    requestFingerprint: 'sha256:ac671ff4cc35cfe207a01b7289e1507f109a1b43a3fd436f6922e2c9a154a07e',
+    evidenceFingerprint: 'sha256:4a564c1b892f9260055544bf5c443974d96c8b382c50a468a0cd48da9edb8736',
+    provider: 'Baidu',
+    model: 'baidu/ernie-5.5-flash-preview:free',
+    finishReason: 'stop',
+    externalModelCalls: 1,
+    toolsUsed: 0,
+    memoryUsed: false,
+    canonicalWrites: 0
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.5

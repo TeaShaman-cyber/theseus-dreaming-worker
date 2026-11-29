@@ -1,0 +1,93 @@
+{
+  "schema": "theseus.dw.public-pilot-evidence.v1",
+  "issue": 134,
+  "executionSource": "eca36bb3521e9c0b5019acbb11ec74ffbe8d4a18",
+  "scope": "PUBLICATION_SAFE only; no private transcript",
+  "outcome": "COMMITTED",
+  "runnerExit": 1,
+  "runnerFailure": "post-commit experimental receipt comparison used full receipt rather than journal projection",
+  "recoveryVerification": "independent SQL and wire replay verified; restored PostgreSQL replay returned ALREADY_PROCESSED, zero inference and unchanged rows",
+  "physicalCalls": 3,
+  "totalTokens": 22858,
+  "reportedCost": 0,
+  "acceptedPerspectives": 2,
+  "durableCompletions": 1,
+  "proposalRecords": 8,
+  "files": [
+    {
+      "path": "live.jsonl",
+      "sha256": "ded36c1caa5e8e7f08c6ecf96a7c79ecf2b27324ae9807cf6631cea119e5bdde",
+      "bytes": 222908
+    },
+    {
+      "path": "source.sha",
+      "sha256": "88f89b415a208a4ad1ed9aeeb620bcd5dcde9651454d33e2e5b752bc3c1d2863",
+      "bytes": 41
+    },
+    {
+      "path": "result.log",
+      "sha256": "c8fed8e93c23a63f720a28cafbc8b144a82439f008e007342f6b7e8c997b6f12",
+      "bytes": 2840
+    },
+    {
+      "path": "runner.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "bytes": 2
+    },
+    {
+      "path": "terminal",
+      "sha256": "95f034d8b0f650739820a48877f071a2a99fab394519440cbaf75ece5fad54a5",
+      "bytes": 19
+    },
+    {
+      "path": "restored-replay.json",
+      "sha256": "5ac6aeddd6675c0606a16c7f0cc50275d5eeb4c50483153cc2857ff1918b4c8b",
+      "bytes": 269
+    },
+    {
+      "path": "sql-proposal_records.json",
+      "sha256": "5008b75b07dda277d905e9a7144620f4d8d4f35468c46b614b79649d27b061a7",
+      "bytes": 19740
+    },
+    {
+      "path": "sql-source_checkpoints.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "sql-source_plans.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "sql-source_work_origins.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "sql-supersession_events.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "sql-work_completions.json",
+      "sha256": "24922ab5a76227a89f52c12879b23ee129c3070fe0dfe91d729d34059a8e2099",
+      "bytes": 836
+    },
+    {
+      "path": "sql-work_membership.json",
+      "sha256": "6efc4dfcfd0377f475a525619b7d806e9d11c90f1e2efdeee189afe5b5e289cf",
+      "bytes": 1593
+    },
+    {
+      "path": "sql-work_pool_journal.json",
+      "sha256": "073220ec409bedf59732a1fe0428cb1d3b28b8bee297a53a281583312fc9a708",
+      "bytes": 18051
+    },
+    {
+      "path": "sql-work_reservations.json",
+      "sha256": "d654c22cd70f996e021f2aaabd0ab110695824392adf12d339b95a4253040178",
+      "bytes": 153
+    }
+  ]
+}
