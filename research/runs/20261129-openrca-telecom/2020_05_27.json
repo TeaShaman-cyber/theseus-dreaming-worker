@@ -1,0 +1,862 @@
+{
+  "day": "2020_05_27",
+  "revision": "07714872ea2cec77c13f9dec17a688e9df9621d1",
+  "files": [
+    {
+      "path": "Telecom/telemetry/2020_05_27/metric/metric_app.csv",
+      "size": 15877,
+      "sha256": "45e8bba605f2bfa10162044bb569436b6923892fe4033e633243924c761fa11a"
+    },
+    {
+      "path": "Telecom/telemetry/2020_05_27/metric/metric_container.csv",
+      "size": 2001204,
+      "sha256": "4b09e34189203bd3de2a938f093598831fe28333339300640a7cb3f00f2923f1"
+    },
+    {
+      "path": "Telecom/telemetry/2020_05_27/metric/metric_middleware.csv",
+      "size": 6947537,
+      "sha256": "a1d742358d64f2e6e365a4869c792c258ac90e9468c2f6d5d9bb9b950dc14678"
+    },
+    {
+      "path": "Telecom/telemetry/2020_05_27/metric/metric_node.csv",
+      "size": 20414523,
+      "sha256": "7730290d1b1bf140f7240ba1c336970a091447bfc140cccb83d8636e0b042c8c"
+    },
+    {
+      "path": "Telecom/telemetry/2020_05_27/metric/metric_service.csv",
+      "size": 11347923,
+      "sha256": "2a38e49df439cd716986da5174c1309c39b4c2a4adf07a1b63ba96763dcab6f9"
+    },
+    {
+      "path": "Telecom/query.csv",
+      "size": 20356,
+      "sha256": "c2726ea18183a05c83dfb22796d20cb7a371ce4db51ce3da3fda3f6e793735b5"
+    },
+    {
+      "path": "Telecom/record.csv",
+      "size": 3030,
+      "sha256": "a98aa504db6604d6008dc815d3a30babb96caedc199bffcaf70b6677da2f65e2"
+    }
+  ],
+  "counts": {
+    "metric_app.csv": {
+      "rows": 379,
+      "invalid_values": 0
+    },
+    "metric_container.csv": {
+      "rows": 24165,
+      "invalid_values": 0
+    },
+    "metric_middleware.csv": {
+      "rows": 91833,
+      "invalid_values": 0
+    },
+    "metric_node.csv": {
+      "rows": 291575,
+      "invalid_values": 0
+    },
+    "metric_service.csv": {
+      "rows": 165939,
+      "invalid_values": 0
+    }
+  },
+  "series": 2060,
+  "metric_values": 575028,
+  "rows": [
+    {
+      "row_id": 29,
+      "gold_components": 1,
+      "arms": {
+        "retrospective": {
+          "eligible": 56,
+          "covered": true,
+          "curve": {
+            "1": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 444
+            },
+            "3": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 1327
+            },
+            "10": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 4368
+            },
+            "20": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 8655
+            },
+            "50": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 22200
+            },
+            "56": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 25057
+            }
+          },
+          "full": {
+            "hit": 1,
+            "total": 1,
+            "all": true
+          }
+        },
+        "causal": {
+          "eligible": 0,
+          "covered": false,
+          "curve": {
+            "1": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 2
+            },
+            "3": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 2
+            },
+            "10": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 2
+            },
+            "20": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 2
+            },
+            "50": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 2
+            }
+          },
+          "full": {
+            "hit": 0,
+            "total": 1,
+            "all": false
+          }
+        }
+      }
+    },
+    {
+      "row_id": 30,
+      "gold_components": 1,
+      "arms": {
+        "retrospective": {
+          "eligible": 56,
+          "covered": true,
+          "curve": {
+            "1": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 441
+            },
+            "3": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 1307
+            },
+            "10": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 4348
+            },
+            "20": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 8622
+            },
+            "50": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 22105
+            },
+            "56": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 24988
+            }
+          },
+          "full": {
+            "hit": 1,
+            "total": 1,
+            "all": true
+          }
+        },
+        "causal": {
+          "eligible": 56,
+          "covered": true,
+          "curve": {
+            "1": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 445
+            },
+            "3": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 1331
+            },
+            "10": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 4345
+            },
+            "20": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 8667
+            },
+            "50": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 22048
+            },
+            "56": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 24898
+            }
+          },
+          "full": {
+            "hit": 1,
+            "total": 1,
+            "all": true
+          }
+        }
+      }
+    },
+    {
+      "row_id": 31,
+      "gold_components": 1,
+      "arms": {
+        "retrospective": {
+          "eligible": 56,
+          "covered": true,
+          "curve": {
+            "1": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 441
+            },
+            "3": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 1291
+            },
+            "10": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 4311
+            },
+            "20": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 8643
+            },
+            "50": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 22112
+            },
+            "56": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 24997
+            }
+          },
+          "full": {
+            "hit": 1,
+            "total": 1,
+            "all": true
+          }
+        },
+        "causal": {
+          "eligible": 56,
+          "covered": true,
+          "curve": {
+            "1": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 445
+            },
+            "3": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 1319
+            },
+            "10": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 4343
+            },
+            "20": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 8648
+            },
+            "50": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 22051
+            },
+            "56": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 24908
+            }
+          },
+          "full": {
+            "hit": 1,
+            "total": 1,
+            "all": true
+          }
+        }
+      }
+    },
+    {
+      "row_id": 32,
+      "gold_components": 1,
+      "arms": {
+        "retrospective": {
+          "eligible": 56,
+          "covered": true,
+          "curve": {
+            "1": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 422
+            },
+            "3": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 1292
+            },
+            "10": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 4279
+            },
+            "20": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 8612
+            },
+            "50": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 22167
+            },
+            "56": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 25062
+            }
+          },
+          "full": {
+            "hit": 1,
+            "total": 1,
+            "all": true
+          }
+        },
+        "causal": {
+          "eligible": 56,
+          "covered": true,
+          "curve": {
+            "1": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 421
+            },
+            "3": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 1289
+            },
+            "10": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 4272
+            },
+            "20": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 8614
+            },
+            "50": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 22072
+            },
+            "56": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 24866
+            }
+          },
+          "full": {
+            "hit": 1,
+            "total": 1,
+            "all": true
+          }
+        }
+      }
+    },
+    {
+      "row_id": 33,
+      "gold_components": 1,
+      "arms": {
+        "retrospective": {
+          "eligible": 56,
+          "covered": true,
+          "curve": {
+            "1": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 446
+            },
+            "3": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 1312
+            },
+            "10": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 4353
+            },
+            "20": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 8706
+            },
+            "50": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 22164
+            },
+            "56": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 25013
+            }
+          },
+          "full": {
+            "hit": 1,
+            "total": 1,
+            "all": true
+          }
+        },
+        "causal": {
+          "eligible": 56,
+          "covered": true,
+          "curve": {
+            "1": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 447
+            },
+            "3": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 1312
+            },
+            "10": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 4345
+            },
+            "20": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 8649
+            },
+            "50": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 22106
+            },
+            "56": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 24920
+            }
+          },
+          "full": {
+            "hit": 1,
+            "total": 1,
+            "all": true
+          }
+        }
+      }
+    },
+    {
+      "row_id": 34,
+      "gold_components": 1,
+      "arms": {
+        "retrospective": {
+          "eligible": 56,
+          "covered": true,
+          "curve": {
+            "1": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 446
+            },
+            "3": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 1320
+            },
+            "10": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 4361
+            },
+            "20": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 8657
+            },
+            "50": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 22262
+            },
+            "56": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 25067
+            }
+          },
+          "full": {
+            "hit": 1,
+            "total": 1,
+            "all": true
+          }
+        },
+        "causal": {
+          "eligible": 56,
+          "covered": true,
+          "curve": {
+            "1": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 447
+            },
+            "3": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 1319
+            },
+            "10": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 4352
+            },
+            "20": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 8641
+            },
+            "50": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 22247
+            },
+            "56": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 24982
+            }
+          },
+          "full": {
+            "hit": 1,
+            "total": 1,
+            "all": true
+          }
+        }
+      }
+    },
+    {
+      "row_id": 35,
+      "gold_components": 1,
+      "arms": {
+        "retrospective": {
+          "eligible": 56,
+          "covered": true,
+          "curve": {
+            "1": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 446
+            },
+            "3": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 1302
+            },
+            "10": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 4338
+            },
+            "20": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 8663
+            },
+            "50": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 22180
+            },
+            "56": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 25080
+            }
+          },
+          "full": {
+            "hit": 1,
+            "total": 1,
+            "all": true
+          }
+        },
+        "causal": {
+          "eligible": 56,
+          "covered": true,
+          "curve": {
+            "1": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 446
+            },
+            "3": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 1302
+            },
+            "10": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 4338
+            },
+            "20": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 8663
+            },
+            "50": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 22070
+            },
+            "56": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 25018
+            }
+          },
+          "full": {
+            "hit": 1,
+            "total": 1,
+            "all": true
+          }
+        }
+      }
+    },
+    {
+      "row_id": 36,
+      "gold_components": 1,
+      "arms": {
+        "retrospective": {
+          "eligible": 56,
+          "covered": true,
+          "curve": {
+            "1": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 446
+            },
+            "3": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 1292
+            },
+            "10": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 4327
+            },
+            "20": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 8628
+            },
+            "50": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 22083
+            },
+            "56": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 24977
+            }
+          },
+          "full": {
+            "hit": 1,
+            "total": 1,
+            "all": true
+          }
+        },
+        "causal": {
+          "eligible": 56,
+          "covered": true,
+          "curve": {
+            "1": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 446
+            },
+            "3": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 1292
+            },
+            "10": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 4327
+            },
+            "20": {
+              "hit": 0,
+              "total": 1,
+              "all": false,
+              "bytes": 8628
+            },
+            "50": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 22083
+            },
+            "56": {
+              "hit": 1,
+              "total": 1,
+              "all": true,
+              "bytes": 24977
+            }
+          },
+          "full": {
+            "hit": 1,
+            "total": 1,
+            "all": true
+          }
+        }
+      }
+    }
+  ],
+  "seconds": 4.331397678999998
+}
