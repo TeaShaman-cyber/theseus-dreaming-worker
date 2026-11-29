@@ -25,3 +25,5 @@ From this directory with Node 24, run:
 Receipt bytes and execution SHA pinned; replay checks requests, order and outcomes. No network needed for verification. Archive integrity is not evidence truth.
 
 Next: held-out paraphrases and independently labeled public typed evidence; measure actual coverage and conditional semantic quality. Separate bounded OpenRCA telemetry experiment. No production/authority/storage/dependency changes.
+
+Corrective SpecD review: the native lifecycle was added after the initial experiment in response to PR #137 review. It does not retroactively certify the initial run. Future --run requires a clean Git checkout (tracked and untracked status), exact HEAD before the first network call and recheck before receipt creation. Use output paths outside the checkout. This is a source-custody guard, not a concurrency lock or verification of installed dependencies. Historical receipts remain unchanged.

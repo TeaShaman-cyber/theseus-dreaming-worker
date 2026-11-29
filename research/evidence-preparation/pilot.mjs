@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {cleanExecutionSha} from './source-custody.mjs';
 import {z} from 'zod';
 import {cases} from './fixtures.mjs';
 import {atoms,prepare,verdict} from './prepare.mjs';
@@ -80,11 +81,13 @@ if(mode==='--verify'){
   console.log(JSON.stringify(result));process.exit(0);
 }
 assert.equal(mode,'--run');
+const checkout=fileURLToPath(new URL('../../',import.meta.url));
+const sourceSha=cleanExecutionSha(checkout);
 const catalog=await fetch(baseURL+'/models',{signal:AbortSignal.timeout(10000)});
 assert.ok(catalog.ok);
 const entry=(await catalog.json()).data.find(x=>x.id===model);
 assert.ok(entry?.pricing&&Object.values(entry.pricing).every(v=>Number(v)===0));
-const sourceSha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+assert.equal(cleanExecutionSha(checkout),sourceSha,'execution source changed before receipt');
 writeFileSync(file,JSON.stringify({id,fixtureSha,sourceSha})+'\n',{flag:'wx',mode:0o600});
 const emit=r=>appendFileSync(file,JSON.stringify(r)+'\n');
 const original=globalThis.fetch;
