@@ -3,6 +3,7 @@ import argparse, collections, csv, json, math, pathlib, shutil, tempfile, time
 from batch import DAYS, KS, REV, download, load_series, recall, ranked_curve, windows_for
 from slice import card
 from budget import BUDGETS, prefix, encoded_size
+from compact import measure
 
 def aggregate_spans(rows):
     source=collections.defaultdict(lambda:[0,0.,0])
@@ -51,7 +52,17 @@ def cards_for(series,start,end,causal):
         if c is not None:cards.append(dict(file=file,component=component,metric=metric,**c))
     return ranked_curve(cards)
 
-def run(day,out):
+def run(day,out,tokenizer_path=None):
+    count=None
+    tokenizer_info=None
+    if tokenizer_path is not None:
+        import hashlib, tokenizers
+        from tokenizer_setup import REV as TOKEN_REV, OID, SIZE
+        b=tokenizer_path.read_bytes()
+        assert len(b)==SIZE and hashlib.sha1(('blob %d\0'%SIZE).encode()+b).hexdigest()==OID
+        tokenizer=tokenizers.Tokenizer.from_file(str(tokenizer_path))
+        count=lambda text:len(tokenizer.encode(text,add_special_tokens=False).ids)
+        tokenizer_info=dict(revision=TOKEN_REV,oid=OID,sha256=hashlib.sha256(b).hexdigest(),library=tokenizers.__version__)
     begin=time.monotonic()
     root=pathlib.Path(__file__).parent
     manifest=json.loads((root/'manifest.json').read_text())
@@ -99,11 +110,19 @@ def run(day,out):
                         assert len(selected)==len(cards) or encoded_size(cards[:len(selected)+1])>limit
                         budget_curve[str(limit)]={**recall(names,expected,len(selected)),'bytes':used,'cards':len(selected)}
                     result[mode][name]['budget_curve']=budget_curve
+                    if count is not None:
+                        measured=measure(cards,count)
+                        for arm in measured.values():
+                            for v in arm['curve'].values():
+                                v.update(recall(names,expected,v['cards']))
+                        result[mode][name]['token_curve']=measured
             rows.append({'row_id':i,'arms':result})
         output={'day':day,'revision':REV,'files':files,'span_counts':stats,'bucket_counts':{'source':len(source),'target':len(target)},'series_counts':{k:len(v) for k,v in series.items()},'rows':rows,'seconds':time.monotonic()-begin}
+    if tokenizer_info is not None:output['tokenizer']=tokenizer_info
     out.write_text(json.dumps(output,indent=2,allow_nan=False)+'\n')
     print(day,stats,'queries',len(rows),'seconds',round(output['seconds'],2))
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--day',choices=DAYS,required=True);p.add_argument('--out',type=pathlib.Path,required=True)
-    a=p.parse_args();run(a.day,a.out)
+    p.add_argument('--tokenizer',type=pathlib.Path)
+    a=p.parse_args();run(a.day,a.out,a.tokenizer)
