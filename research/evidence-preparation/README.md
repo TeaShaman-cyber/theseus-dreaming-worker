@@ -1,0 +1,27 @@
+# Typed evidence preparation pilot (#97)
+
+Approved scope: https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/97#issuecomment-7259879493
+Preregistration: https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/97#issuecomment-7259897575
+
+Independent implementation inspired by EviRCA and Progressive Crystallization; no unlicensed source copied. OpenRCA is an independent benchmark reference; neither its data nor scorer was used in this synthetic experiment.
+
+Eight frozen synthetic snapshots, three obligations per case, manual gold state and evidence references. Same policy and fixture-owned metadata for both arms. Validate typed records against subject/revision, source role, freshness, schema version and status vocabulary. Missing eligible observations, pending or conflicting records produce U, not F. Eligible prose and any receipts about the same obligation remain unresolved and are sent together in one model call. No call when all obligations are resolved. Fixture metadata is not authentication; model interpretations remain advisory.
+
+Executed SHA: 2aa3cc8063cd3c48c5bd1a2ed3f22fedb90e26f2. HY4 Flash free via Nous, temperature 0, reasoning disabled, cap 512, 20s deadline, no retries. All 12 calls HTTP200, reported cost zero.
+
+| Arm | Correct decisions | Exact state/ref | Resolved | Calls | Tokens | Sum latency ms |
+|---|---:|---:|---:|---:|---:|---:|
+| Raw | 8/8 | 24/24 | 8/8 | 8 | 3596 | 22306 |
+| Deterministic | 4/8 | 19/24 | 4/8 | 0 | 0 | 0 |
+| Hybrid | 8/8 | 24/24 | 8/8 | 4 | 1299 | 9344 |
+
+Zero unsupported ALLOW in all arms. Token reduction 63.9%, call reduction 50%. Deterministic-only abstains on four mixed cases. Small designed fixtures, not a held-out real corpus; 50% fully structured coverage by construction. No claim of general extraction reliability, production savings, source authentication or safe promotion. Provider metrics are recorded, not independently billed/verified.
+
+From this directory with Node 24, run:
+- node --test test-prepare.mjs test-receipt.mjs
+- for f in observations/*.jsonl; do node pilot.mjs --verify "$(basename "$f" .jsonl)" "$f"; done
+- (cd observations && sha256sum -c SHA256SUMS)
+
+Receipt bytes and execution SHA pinned; replay checks requests, order and outcomes. No network needed for verification. Archive integrity is not evidence truth.
+
+Next: held-out paraphrases and independently labeled public typed evidence; measure actual coverage and conditional semantic quality. Separate bounded OpenRCA telemetry experiment. No production/authority/storage/dependency changes.

@@ -53,10 +53,22 @@ async function experiment(c,call){
 const [mode,id,file]=process.argv.slice(2);
 const c=cases.find(x=>x.id===id);assert.ok(c&&file);
 if(mode==='--verify'){
-  const rows=readFileSync(file,'utf8').trim().split('\n').map(parseStrictModelJson);
+  const pinned={
+  "all-verified": "0af4ab2a7d71981c4dcf904688cb993a21ee8d90b50fa00bcf6e6edcd7c6d023",
+  "conflicting-replay": "1a284e2d02c705ce25b74846948dd119d1e2233af45bcc26211f0cb177ae70ac",
+  "mixed-conflict": "eea466e5716b992e6df1a0d247e1e7946fd5fb997e1f64ae915103415159d33a",
+  "pending-replay": "a17b79dfa38a82fd30a5cb3229b9df82511f4feaf17d5e0383dbc25fd1f0fb89",
+  "text-confirmed": "ce847e87c2482264650bb29a5df22ebd9af7d7aadb66ef7f0321d2e23396c0b8",
+  "text-negative": "c9488b32fc484ed825957e10c4454b1edfb8950b3d2834d63e3148bb48e6db7d",
+  "text-pending": "d8a4511fba7037a3f0fe4bbc2ad9a3929a4a87dc1f53315641c7593a8b5888a6",
+  "wrong-identity": "074de45965710a998e8df71ba16532c95017f7435eafc5e366a2c10c215d07b7"
+};
+  const receipt=readFileSync(file);
+  assert.equal(sha(receipt),pinned[id],'receipt digest mismatch');
+  const rows=receipt.toString('utf8').trim().split('\n').map(parseStrictModelJson);
   const header=rows.shift();
   assert.equal(header.fixtureSha,fixtureSha);assert.equal(header.id,id);
-  assert.match(header.sourceSha,/^[0-9a-f]{40}$/);
+  assert.equal(header.sourceSha,"2aa3cc8063cd3c48c5bd1a2ed3f22fedb90e26f2");
   let index=0;
   const result=await experiment(c,async(arm,payload)=>{
     const row=rows[index++];
