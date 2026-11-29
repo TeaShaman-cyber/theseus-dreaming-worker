@@ -1,3 +1,4 @@
+import {observedTokens} from './usage.mjs';
 import {validatePremises,assertFreePricing} from './admission.mjs';
 import {compareCodeUnits} from './ordering.mjs';
 import assert from 'node:assert/strict';
@@ -42,7 +43,7 @@ async function experiment(c,call){
     if(stopped){arms[mode]={status:'NOT_ATTEMPTED',calls:0,...score(c,bound)};continue;}
     if(ids.length===0){arms[mode]={status:'VALIDATED',calls:0,tokens:0,latencyMs:0,...score(c,bound)};continue;}
     const row=await call(mode,request(c,ids,sources));
-    const ok=row.status===200&&row.cost===0&&row.model===model;
+    const ok=row.status===200&&row.cost===0&&row.model===model&&observedTokens(row.tokens)!==null;
     if(!ok)stopped=true;
     let ps=bound,status=ok?'REJECTED':'TRANSPORT_BLOCKED';
     if(ok&&row.finish==='stop'&&!row.error){
@@ -93,14 +94,14 @@ writeFileSync(file,JSON.stringify({id,fixtureSha,sourceSha})+'\n',{flag:'wx',mod
 const emit=r=>appendFileSync(file,JSON.stringify(r)+'\n');
 const original=globalThis.fetch;
 const result=await experiment(c,async(arm,payload)=>{
-  const start=Date.now();let wire={},error=null,raw=null,tokens=0;
+  const start=Date.now();let wire={},error=null,raw=null,tokens=null;
   globalThis.fetch=async(url,opts)=>{
     assert.equal(String(url),baseURL+'/chat/completions');
     assert.equal(JSON.parse(opts.body).model,model);
     const res=await original(url,{...opts,body:JSON.stringify(payload)});
     const d=await res.clone().json().catch(()=>({}));
     wire={status:res.status,cost:d.usage?.cost??null,model:d.model??null,finish:d.choices?.[0]?.finish_reason??null};
-    tokens=d.usage?.total_tokens??0;return res;
+    tokens=observedTokens(d.usage?.total_tokens);return res;
   };
   try{
     const response=await executeOpenAIChatTransport({baseURL,configuredProvider:'nous',configuredModel:model,timeoutMs:20000,maxOutputTokens:512,responseFormat:'json_object',messages:payload.messages});

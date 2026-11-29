@@ -43,3 +43,11 @@ explicit zero prompt and completion prices and zero values for every additional
 catalog price field; absent, malformed or nonzero prices block dispatch. This
 is catalog evidence, not an independent billing guarantee. The receipt test
 passes --experimental-strip-types for the declared Node 22 minimum.
+
+Future calls with absent or malformed total token usage retain null and stop
+the comparison rather than recording a fabricated zero. A zero-call arm
+still records zero. The existing eight measured receipts are unchanged.
+SpecD schema-std 0.1.1 deliberately normalizes checked task boxes before
+hashing (tasks.preHashCleanup normalize-checkboxes); raw tasks.md SHA256 is
+not the validatedHash. Native CLI 0.2.0 status on an isolated copy of the
+corrective archive confirmed all five artifacts complete, no blockers.
