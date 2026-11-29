@@ -4,6 +4,7 @@ from batch import DAYS, KS, REV, download, load_series, recall, ranked_curve, wi
 from slice import card
 from budget import BUDGETS, prefix, encoded_size
 from compact import measure
+from scratch import scratch_file, write_new
 
 def aggregate_spans(rows):
     source=collections.defaultdict(lambda:[0,0.,0])
@@ -53,14 +54,15 @@ def cards_for(series,start,end,causal):
     return ranked_curve(cards)
 
 def run(day,out,tokenizer_path=None):
+    out=scratch_file("summary.json",out)
     count=None
     tokenizer_info=None
     if tokenizer_path is not None:
         import hashlib, tokenizers
-        from tokenizer_setup import REV as TOKEN_REV, OID, SIZE
-        b=tokenizer_path.read_bytes()
-        assert len(b)==SIZE and hashlib.sha1(('blob %d\0'%SIZE).encode()+b).hexdigest()==OID
-        tokenizer=tokenizers.Tokenizer.from_file(str(tokenizer_path))
+        from tokenizer_setup import REV as TOKEN_REV, OID, verify_bytes
+        b=scratch_file("tokenizer.json",tokenizer_path).read_bytes()
+        verify_bytes(b)
+        tokenizer=tokenizers.Tokenizer.from_str(b.decode('utf-8'))
         count=lambda text:len(tokenizer.encode(text,add_special_tokens=False).ids)
         tokenizer_info=dict(revision=TOKEN_REV,oid=OID,sha256=hashlib.sha256(b).hexdigest(),library=tokenizers.__version__)
     begin=time.monotonic()
@@ -119,7 +121,7 @@ def run(day,out,tokenizer_path=None):
             rows.append({'row_id':i,'arms':result})
         output={'day':day,'revision':REV,'files':files,'span_counts':stats,'bucket_counts':{'source':len(source),'target':len(target)},'series_counts':{k:len(v) for k,v in series.items()},'rows':rows,'seconds':time.monotonic()-begin}
     if tokenizer_info is not None:output['tokenizer']=tokenizer_info
-    out.write_text(json.dumps(output,indent=2,allow_nan=False)+'\n')
+    write_new(out,(json.dumps(output,indent=2,allow_nan=False)+'\n').encode())
     print(day,stats,'queries',len(rows),'seconds',round(output['seconds'],2))
 
 if __name__=='__main__':

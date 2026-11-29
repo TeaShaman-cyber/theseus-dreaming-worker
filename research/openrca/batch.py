@@ -1,6 +1,7 @@
 """Pinned, bounded OpenRCA metric replay; no raw data in result artifacts."""
 import argparse, collections, csv, datetime, hashlib, json, math, pathlib, re, shutil, tempfile, time, urllib.request
 from slice import card, rank, TZ
+from scratch import scratch_file, write_new
 
 REV='07714872ea2cec77c13f9dec17a688e9df9621d1'
 BASE='https://huggingface.co/datasets/tracer-cloud/opensre/resolve/'+REV+'/'
@@ -29,20 +30,32 @@ def ranked_curve(rows):
     result=[dict(component=k,metrics=v[:2]) for k,v in sorted(groups.items(),key=lambda kv:(-kv[1][0]['score'],kv[0]))]
     assert result[:10]==rank(rows)
     return result
+def expected_digest(item,pins):
+    if item.get('lfs'):
+        pin=item['lfs']
+        if pin['size']!=item['size']:raise ValueError('LFS size mismatch')
+        digest=pin['oid']
+    else:
+        pin=pins.get(item['path'])
+        if not pin or pin['oid']!=item['oid'] or pin['size']!=item['size']:
+            raise ValueError('missing or mismatched independently verified blob pin')
+        digest=pin['sha256']
+    if not re.fullmatch('[a-f0-9]{64}',digest):raise ValueError('invalid SHA256 pin')
+    return digest
+
 def download(item,root):
     path=root/pathlib.Path(item['path']).name
     h=hashlib.sha256()
-    git=hashlib.sha1(('blob %d\0'%item['size']).encode())
+    pins=json.loads(pathlib.Path(__file__).with_name('non-lfs-digests.json').read_text())
+    digest=expected_digest(item,pins)
     n=0
     with urllib.request.urlopen(BASE+item['path'],timeout=60) as r,path.open('xb') as f:
         while b:=r.read(1024*1024):
             n+=len(b)
             if n>item['size']:raise ValueError('size overrun')
-            h.update(b);git.update(b);f.write(b)
+            h.update(b);f.write(b)
     if n!=item['size']:raise ValueError('truncated file')
-    if item.get('lfs'):
-        if h.hexdigest()!=item['lfs']['oid']:raise ValueError('LFS digest mismatch')
-    elif git.hexdigest()!=item['oid']:raise ValueError('git blob mismatch')
+    if h.hexdigest()!=digest:raise ValueError('SHA256 mismatch')
     return {'path':item['path'],'size':n,'sha256':h.hexdigest()}
 def load_series(root):
     series=collections.defaultdict(list);counts={}
@@ -64,6 +77,7 @@ def load_series(root):
         counts[f.name]={'rows':n,'invalid_values':bad}
     return series,counts
 def run(day,out):
+    out=scratch_file("summary.json",out)
     begin=time.monotonic()
     manifest=json.loads(pathlib.Path(__file__).with_name('manifest.json').read_text())
     items=manifest[day]+manifest['labels']
@@ -103,7 +117,7 @@ def run(day,out):
                     results[mode]['curve'][str(k)]={**recall(names,expected,k),'bytes':len(json.dumps(cards[:k],separators=(',',':'),allow_nan=False).encode())}
             rows.append({'row_id':i,'gold_components':len(expected),'arms':results})
         result={'day':day,'revision':REV,'files':files,'counts':counts,'series':len(series),'metric_values':sum(map(len,series.values())),'rows':rows,'seconds':time.monotonic()-begin}
-    out.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
+    write_new(out,(json.dumps(result,indent=2,allow_nan=False)+'\n').encode())
     print(day,'queries',len(rows),'values',result['metric_values'],'seconds',round(result['seconds'],2))
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--day',choices=DAYS,required=True);p.add_argument('--out',type=pathlib.Path,required=True)
