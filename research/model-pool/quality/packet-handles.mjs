@@ -18,8 +18,9 @@ export function strictParse(raw){
   assert.equal(guard.status,0,'strict JSON guard rejected response');
   return JSON.parse(raw);
 }
-export function makeContext(request){
-  assert.equal(request.scope,'SYNTHETIC_FIXTURE');
+export function makeContext(request,{allowPublicationSafe=false}={}){
+  const publicResearch=allowPublicationSafe===true&&request.scope==='PUBLICATION_SAFE';
+  assert.ok(request.scope==='SYNTHETIC_FIXTURE'||publicResearch,'research scope rejected');
   const snapshot=structuredClone(request);
   const gate=runPilot0(snapshot.packet);
   assert.equal(gate.outcome,'PROCESSED');
@@ -44,7 +45,7 @@ export function makeContext(request){
   }
   const compactInput={task:snapshot.task,packet:{...snapshot.packet,evidence}};
   const messages=[
-    {role:'system',content:'Return one JSON object matching this schema. source_refs are exact packet-local handles; choose only sources supporting the claim. Do not invent or copy hashes. '+JSON.stringify(schema)},
+    {role:'system',content:'Return one JSON object matching this schema. source_refs are exact packet-local handles; choose only sources supporting the claim. Do not invent or copy hashes. '+(publicResearch?'Do not use E-number handles anywhere outside source_refs; describe sources or missing evidence in words. ':'')+JSON.stringify(schema)},
     {role:'user',content:JSON.stringify(compactInput)},
   ];
   const wireFingerprint='sha256:'+createHash('sha256').update(JSON.stringify({messages,schema})).digest('hex');
@@ -62,7 +63,15 @@ export function makeContext(request){
         return {...map.get(h)};
       })};
     })};
-    return parseProposalSet(JSON.stringify(expanded),snapshot.packet);
+    const canonical=parseProposalSet(JSON.stringify(expanded),snapshot.packet);
+    if(publicResearch){
+      // Packet-local labels must not escape into durable free-text fields.
+      // Conservative research guard; not semantic entailment or a general grammar.
+      for(const {source_refs,...semantic} of canonical.proposals){
+        assert.ok(!/\bE[0-9]+\b/.test(JSON.stringify(semantic)),'local handle in semantic text');
+      }
+    }
+    return canonical;
   }
   function compactForComparison(proposals){
     // Only already-validated historical artifacts, never repair failed output.
