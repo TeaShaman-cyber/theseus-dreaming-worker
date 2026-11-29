@@ -38,3 +38,44 @@ main pushes and manual dispatch. It uses the existing runner PostgreSQL
 fixture and uploads the combined JSON coverage and per-function report for
 14 days, keyed by the measured commit. High CRAP scores do not fail the job.
 Existing required test and mutation gates are unchanged.
+
+## SonarQube Cloud integration (#139)
+
+Reuse the combined coverage measurement above; c8 writes LCOV in the same
+run. The export verifies exact source commit, combined receipt, JSON digest
+and all tracked runtime TypeScript paths. It normalizes LCOV paths and
+exports measured CRAP >30 findings through Sonar's generic external-issue
+format (INFO maintainability). Unknown scores stay unknown in crap.json.
+No custom server metric or Sonar plugin is needed. Cognitive complexity is
+Sonar's native S3776 rule, not the CRAP cyclomatic metric.
+
+Scope is declared in sonar-project.properties: runtime, engineering tools,
+CI, SQL and tests. Coverage is measured for src only, with no runtime
+coverage exclusions; engineering tools are analyzed statically but their
+coverage is not measured by this c8 suite. Research scripts and their verifiers are included in static analysis, with
+research tests classified as tests. Non-code research receipts, fixture data
+and documents are excluded from scanning; research code is outside the
+measured c8 coverage denominator. Do not compare project-wide issue totals
+across profile/scope changes as though the source alone changed.
+
+The scanner job consumes the same SHA-keyed artifact, rechecks its derived
+reports, and uses project-scoped short-lived GitHub OIDC authentication.
+It does not run a second coverage suite. External forks do not receive an
+OIDC analysis job. This report is advisory and does not replace required
+repository QA or mutation tests. No quality gate is added to branch protection.
+
+Desired project-specific settings (organization teashaman-cyber):
+- Project TeaShaman-cyber_theseus-dreaming-worker, existing GitHub binding.
+- Automatic analysis off (CI analysis replaces it).
+- GitHub repository variable SONAR_CI_ENABLED=true.
+- Built-in Sonar way extended profile for TypeScript, JavaScript and Python;
+  S3776 threshold 15. Other profiles and the built-in Sonar way quality gate
+  remain unchanged. No organization default/profile/gate edits.
+- Rollback: set SONAR_CI_ENABLED=false, restore previous project profile
+  associations (Core), re-enable automatic analysis. Keep prior receipts.
+- See #139 for measured scan and settings readback. A successful scanner
+  submission is not evidence of a completed server-side analysis.
+
+External issues do not become native profile rules or custom numeric
+metrics. CRAP >30 is a triage signal, not an acceptance threshold; use
+crap.json for complete per-method measurements and uncertainty.
