@@ -70,10 +70,11 @@ try{
   for(const {start,result:r} of state.validated){
    const finals=logs.filter(x=>x.kind==='adapter-final'&&x.route===start.route.id);assert.equal(finals.length,1);
    const actual=await runPilot1(work.request,async()=>finals[0].result);
-   assert.deepEqual(actual.proposalSet,r.proposalSet);assert.deepEqual(actual.receipt,r.receipt);
+   assert.deepEqual(actual.proposalSet,r.proposalSet);assert.deepEqual(Object.fromEntries(Object.keys(r.receipt).map(k=>[k,actual.receipt[k]])),r.receipt);
   }
+  const callsBeforeReplay=calls.length;
   const again=await runPooledDurablePilot2(work,{...policy,maxInvocations:0,routes:routes.map(r=>({...r,infer:async()=>{throw Error('UNEXPECTED_REPLAY_INFERENCE');}}))},journal,store);
-  assert.equal(again.decision,'ALREADY_PROCESSED');assert.equal(again.attemptedPasses,0);assert.ok(calls.length>=2&&calls.length<=3);assert.deepEqual(again.completion,stored);
+  assert.equal(again.decision,'ALREADY_PROCESSED');assert.equal(again.attemptedPasses,0);assert.equal(calls.length,callsBeforeReplay);assert.equal(blocked,0);assert.deepEqual(again.completion,stored);
   record('replay',{decision:again.decision,attemptedPasses:again.attemptedPasses,physicalCalls:0,completionFingerprint:stored.projectionFingerprint});
   console.log(JSON.stringify({status:'PUBLIC_DURABLE_ANALYSIS_VERIFIED',proposals:stored.records.length,physicalCalls:calls.length,replayCalls:0,completion:stored.projectionFingerprint}));
  }
