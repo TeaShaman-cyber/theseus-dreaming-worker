@@ -143,3 +143,11 @@ test('the exact maximum-length journal of 200 known failures is still replayable
   assert.equal(state.remainingAttempts,0);
   assert.equal(state.unresolved,false);
 });
+
+test('model family independence uses lowercase normalization including Unicode distinctions',()=>{
+  for(const [first,second,distinct] of [['FAMILY','family',false],['Σ','σ',false],['ß','SS',true],['σ','ς',true]]){
+    const a=start('a',0,first),b=start('b',1,second);
+    if(distinct)assert.equal(replay([a,success(a),b]).pending.attemptId,b.attemptId);
+    else assert.throws(()=>replay([a,success(a),b]),/POOL_JOURNAL_START_REJECTED/);
+  }
+});

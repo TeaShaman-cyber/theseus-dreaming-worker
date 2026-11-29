@@ -270,3 +270,201 @@ test('unclassified failure after receiving malformed adapter value remains unkno
   assert.equal((await store.run(p)).attemptedPasses,0);
   assert.deepEqual(calls,['a']);
 });
+
+test('cooldown merge obeys max deadline independently of input order and duplication',async()=>{
+  // Independent oracle: both routes must be available; no third route exists.
+  for(const scope of ['route','provider']){
+    const key=scope==='route'?'a':'provider-a';
+    for(const [external,shared] of [[200,300],[300,200],[300,300],[200,200]]){
+      for(const duplicate of [false,true]){
+        const deadline=Math.max(external,shared);
+        for(const now of [deadline-1,deadline,deadline+1]){
+          const calls=[],store=fake();
+          const restriction={scope,key,notBeforeMs:external};
+          const p=policy([route('a',calls),route('b',calls)],{
+            clock:()=>now,cooldowns:duplicate?[restriction,restriction]:[restriction],
+          });
+          store.journal.readCooldowns=async()=>[{scope,key,notBeforeMs:shared}];
+          const out=await store.run(p);
+          if(now<deadline){
+            assert.equal(out.decision,'DEFERRED');
+            assert.equal(out.wakeAtMs,deadline);
+            assert.equal(out.attemptedPasses,0);
+            assert.deepEqual(calls,[]);
+            assert.equal((await store.journal.read(request)).status,'ABSENT');
+          }else{
+            assert.equal(out.decision,'COMMITTED');
+            assert.equal(out.attemptedPasses,2);
+            assert.equal(calls.length,2);
+          }
+        }
+      }
+    }
+  }
+});
+
+test('insufficient budgets and unresolved journal do not depend on a cooldown read',async()=>{
+  // A read fault must not change a decision already forced by durable state or budget.
+  for(const maxInvocations of [0,1,2]){
+    const calls=[],store=fake();
+    store.journal.readCooldowns=async()=>{throw Error('synthetic cooldown read outage');};
+    const out=await store.run(policy([route('a',calls),route('b',calls)],{maxInvocations}));
+    assert.equal(out.decision,maxInvocations<2?'BUDGET_EXHAUSTED':'STORAGE_UNKNOWN');
+    assert.equal(out.attemptedPasses,0);
+    assert.deepEqual(calls,[]);
+  }
+  const calls=[],store=fake(),p=policy([route('a',calls,'unknown'),route('b',calls)]);
+  assert.equal((await store.run(p)).decision,'BLOCKED_UNKNOWN');
+  store.journal.readCooldowns=async()=>{throw Error('synthetic cooldown read outage');};
+  for(const maxInvocations of [0,1,2,4]){
+    const out=await store.run({...p,maxInvocations});
+    assert.equal(out.decision,'BLOCKED_UNKNOWN');
+    assert.equal(out.attemptedPasses,0);
+  }
+  assert.deepEqual(calls,['a']);
+
+  // The invocation budget also applies after callbacks, independently of
+  // the remaining durable budget. An unnecessary read must not mask it.
+  const spentCalls=[],spent=fake();
+  const spentPolicy=policy([route('a',spentCalls),route('b',spentCalls,'429'),route('c',spentCalls)],{maxInvocations:2});
+  spent.journal.readCooldowns=async()=>{
+    if(spentCalls.length===2)throw Error('synthetic cooldown read outage');
+    return [];
+  };
+  const exhausted=await spent.run(spentPolicy);
+  assert.equal(exhausted.decision,'BUDGET_EXHAUSTED');
+  assert.equal(exhausted.attemptedPasses,2);
+  assert.deepEqual(spentCalls,['a','b']);
+  assert.equal(spent.state.remainingAttempts,2);
+  assert.equal(spent.state.validated.length,1);
+});
+
+test('durable completion custody matrix refuses contradictory observations without dispatch',async()=>{
+  // Two independently committed journals for the same work have distinct tips.
+  const seed=fake(),other=fake();
+  const seedPolicy=policy([route('a',[]),route('b',[])]);
+  const first=await seed.run(seedPolicy),second=await other.run(seedPolicy);
+  assert.equal(first.decision,'COMMITTED');
+  assert.equal(second.decision,'COMMITTED');
+  assert.notEqual(first.completion.projectionFingerprint,second.completion.projectionFingerprint);
+  const completeState=seed.state;
+  const incompleteState=replayPoolJournal(preparePoolJournal(request),completeState.entries.slice(0,1));
+  // Independent decision table: an existing verified completion may be reused
+  // only with a matching journal or the legacy completion marker.
+  const cases=[
+    ['legacy completed','COMPLETION_EXISTS',false,null,first.completion,'ALREADY_PROCESSED'],
+    ['legacy missing','COMPLETION_EXISTS',false,null,null,'STORAGE_UNKNOWN'],
+    ['legacy reservation','LEGACY_UNRESOLVED',false,null,null,'LEGACY_UNRESOLVED'],
+    ['legacy contradiction','LEGACY_UNRESOLVED',false,null,first.completion,'STORAGE_UNKNOWN'],
+    ['absent contradiction','ABSENT',false,null,first.completion,'STORAGE_UNKNOWN'],
+    ['exact pooled','JOURNAL',true,completeState,first.completion,'ALREADY_PROCESSED'],
+    ['different projection','JOURNAL',true,completeState,second.completion,'STORAGE_UNKNOWN'],
+    ['missing projection','JOURNAL',true,completeState,null,'STORAGE_UNKNOWN'],
+    ['unmarked completion','JOURNAL',false,completeState,first.completion,'STORAGE_UNKNOWN'],
+    ['incomplete journal','JOURNAL',true,incompleteState,first.completion,'STORAGE_UNKNOWN'],
+  ];
+  for(const [label,status,completionExists,state,completion,expected] of cases){
+    const calls=[],store=fake();
+    let writes=0;
+    store.journal.read=async()=>status==='JOURNAL'
+      ?{status,completionExists,state,ownerToken:'11111111-1111-4111-8111-111111111111'}:{status};
+    store.workStore.readCompletion=async()=>structuredClone(completion);
+    store.journal.admit=async()=>{writes++;throw Error('unexpected admit');};
+    store.journal.append=async()=>{writes++;throw Error('unexpected append');};
+    store.workStore.complete=async()=>{writes++;throw Error('unexpected complete');};
+    const out=await store.run(policy([route('a',calls),route('b',calls)]));
+    assert.equal(out.decision,expected,label);
+    assert.equal(out.attemptedPasses,0,label);
+    assert.deepEqual(calls,[],label);
+    assert.equal(writes,0,label);
+    assert.deepEqual(out.completion,expected==='ALREADY_PROCESSED'?completion:null,label);
+  }
+});
+
+test('admission budget is immutable and START readback must name the admitted attempt',async()=>{
+  for(const originalBudget of [2,4,200]){
+    for(const requestedBudget of [2,4,200]){
+      const calls=[],store=fake();
+      await store.journal.admit(request,originalBudget,'11111111-1111-4111-8111-111111111111');
+      const out=await store.run(policy([route('a',calls),route('b',calls)],{maxAttempts:requestedBudget}));
+      assert.equal(out.decision,requestedBudget===originalBudget?'COMMITTED':'POLICY_CONFLICT');
+      assert.equal(calls.length,requestedBudget===originalBudget?2:0);
+    }
+  }
+  for(const fault of ['missing','different','throw']){
+    const calls=[],store=fake(),append=store.journal.append;
+    store.journal.append=async(raw,tip,event)=>{
+      const actual=await append(raw,tip,event);
+      if(event.kind!=='START')return actual;
+      if(fault==='throw')throw Error('uncertain acknowledgement');
+      return {...actual,pending:fault==='missing'?null:{...actual.pending,attemptId:'22222222-2222-4222-8222-222222222222'}};
+    };
+    const p=policy([route('a',calls),route('b',calls)]);
+    const first=await store.run(p);
+    assert.equal(first.decision,'STORAGE_UNKNOWN',fault);
+    assert.equal(first.attemptedPasses,0,fault);
+    assert.equal(store.state.attempts.length,1,fault);
+    assert.equal((await store.run(p)).decision,'BLOCKED_UNKNOWN',fault);
+    assert.deepEqual(calls,[],fault);
+  }
+});
+
+test('attempt identity follows the provider-model pair across renamed routes',async()=>{
+  for(const [provider,model,expected] of [
+    ['provider-a','model-a','INSUFFICIENT_ELIGIBILITY'],
+    ['provider-a','another-model','COMMITTED'],
+    ['another-provider','model-a','COMMITTED'],
+    ['another-provider','another-model','COMMITTED'],
+  ]){
+    const calls=[],store=fake();
+    const first=await store.run(policy([route('b',calls),route('a',calls,'wrong-model'),route('c',calls)],{maxInvocations:2}));
+    assert.equal(first.decision,'BUDGET_EXHAUSTED');
+    assert.deepEqual(calls,['b','a']);
+    const frozen=structuredClone(store.state.validated[0]);
+    const candidate=route('renamed',calls,'success',{provider,model,
+      async infer(){calls.push('renamed');return {provider,model,finishReason:'stop',text:body};},
+    });
+    const resumed=await store.run(policy([candidate],{maxInvocations:1}));
+    assert.equal(resumed.decision,expected,provider+'/'+model);
+    assert.equal(resumed.attemptedPasses,expected==='COMMITTED'?1:0);
+    assert.deepEqual(calls,expected==='COMMITTED'?['b','a','renamed']:['b','a']);
+    assert.deepEqual(store.state.validated[0],frozen);
+  }
+});
+
+test('retry hints preserve the safe numeric domain and never shorten a provider restriction',async()=>{
+  const limit=Number.MAX_SAFE_INTEGER;
+  const cases=[
+    [-1,undefined,limit],[NaN,undefined,limit],[Infinity,undefined,limit],
+    [limit+1,undefined,limit],[0,0,100],[0.25,0.25,101],[limit,limit,limit],
+  ];
+  for(const [hint,accepted,deadline] of cases){
+    const calls=[],store=fake();
+    const a=route('a',calls,'success',{async infer(){
+      calls.push('a');
+      throw new ProviderAdapterError('RATE_LIMITED','synthetic rate limit',{status:429,retryAfterMs:hint,providerState:'RESPONDED'});
+    }});
+    assert.equal((await store.run(policy([a,route('b',calls),route('c',calls)]))).decision,'COMMITTED',String(hint));
+    assert.deepEqual(calls,['a','b','c']);
+    const event=store.state.failures[0].result;
+    assert.equal(event.retryAfterMs,accepted,String(hint));
+    assert.deepEqual(event.cooldown,{scope:'provider',key:'provider-a',notBeforeMs:deadline},String(hint));
+  }
+});
+
+test('missing and non-string response content never freezes a perspective',async()=>{
+  for(const [text,expected] of [[undefined,'EMPTY_FINAL_CONTENT'],[null,'EMPTY_FINAL_CONTENT'],['','EMPTY_FINAL_CONTENT'],[123,'EXECUTION_UNKNOWN']]){
+    const calls=[],store=fake();
+    const a=route('a',calls,'success',{async infer(){calls.push('a');return {provider:'provider-a',model:'model-a',finishReason:'stop',text};}});
+    const out=await store.run(policy([a,route('b',calls),route('c',calls)]));
+    if(expected==='EXECUTION_UNKNOWN'){
+      assert.equal(out.decision,'BLOCKED_UNKNOWN');
+      assert.equal(store.state.entries.at(-1).event.code,expected);
+      assert.deepEqual(calls,['a']);
+    }else{
+      assert.equal(out.decision,'COMMITTED');
+      assert.equal(store.state.failures[0].result.code,expected);
+      assert.deepEqual(calls,['a','b','c']);
+    }
+  }
+});
