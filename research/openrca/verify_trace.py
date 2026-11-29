@@ -2,6 +2,26 @@
 import argparse, json, pathlib, math
 from batch import DAYS, KS, REV
 
+def validate_curve(arm,total):
+    assert type(total) is int and total>0
+    eligible=arm['eligible']
+    assert type(eligible) is int and eligible>=0
+    def point(p):
+        assert type(p['total']) is int and p['total']==total
+        assert type(p['hit']) is int and 0<=p['hit']<=min(total,eligible)
+        assert type(p['all']) is bool and p['all']==(p['hit']==total)
+    point(arm['full'])
+    assert set(arm['curve'])=={str(k) for k in KS}
+    last_hit,last_bytes=0,2
+    for k in KS:
+        p=arm['curve'][str(k)]
+        point(p)
+        assert last_hit<=p['hit']<=min(k,arm['full']['hit'])
+        assert type(p['bytes']) is int and p['bytes']>=last_bytes
+        if not eligible:assert p['bytes']==2
+        if eligible<=k:assert p['hit']==arm['full']['hit']
+        last_hit,last_bytes=p['hit'],p['bytes']
+
 def aggregate(root,baseline):
     here=pathlib.Path(__file__).parent
     manifests=json.loads((here/'manifest.json').read_text())
@@ -29,11 +49,7 @@ def aggregate(root,baseline):
                 assert all(m['curve'][str(k)]==o['arms'][mode]['curve'][str(k)] for k in KS)
                 for name,a in r['arms'][mode].items():
                     assert name in ('M','T','D','MT','MTD')
-                    assert a['full']['total']==m['full']['total']
-                    assert 0<=a['full']['hit']<=a['full']['total']
-                    assert a['full']['all']==(a['full']['hit']==a['full']['total'])
-                    hits=[a['curve'][str(k)]['hit'] for k in KS]
-                    assert hits==sorted(hits) and hits[-1]<=a['full']['hit']
+                    validate_curve(a,m['full']['total'])
             rows.append((day,r))
         assert d['span_counts']['valid']>0
         assert 0<=d['span_counts']['jdbc_target']<=d['span_counts']['valid']
