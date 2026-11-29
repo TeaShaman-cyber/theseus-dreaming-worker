@@ -288,3 +288,21 @@ replays semantics. Fifteen deliberately modified receipts are rejected by the
 pinned-byte boundary. This establishes consistency and custody of the retained
 artifact, not independent upstream authentication of usage or billing. No
 historical observation bytes changed, no repeated model calls.
+
+## Decision-only short-circuit binding (2026-11-29)
+
+Protocol: #97 comment 7259162182. Executed 0653e483aaf8a8591d8d629bc8a55d078aa318ab on frozen original and changed Ash/Birch evidence, exact previously reviewed rule artifacts, HY4 Flash free via Nous, temperature 0, reasoning disabled, 512 output token cap, 20s per-call deadline. Counterbalanced arm order; no retries. The model only binds supplied atoms to evidence; the planner computes an advisory decision and stops when every T/F/U completion agrees. Unassessed atoms are not unknown atoms. A minimax query tree breaks equal worst-case costs lexicographically; no expected-cost optimization or calibrated confidence.
+
+Five focused tests include all 162 complete assignments of the two policies and independent decision formulas. Oracle short-circuit uses 12 of 16 premise assessments; the live short arm uses 11 (one premature stop caused by erroneous binding).
+
+| Arm | Calls | Total tokens | Summed latency ms | Exact premise/ref pairs | Correct decisions |
+|---|---:|---:|---:|---:|---:|
+| Batch | 4 | 1366 | 12361 | 15/16 | 3/4 |
+| Sequential short | 11 | 2841 | 29290 | 9/11 | 3/4 |
+
+All 15 requests HTTP200, reported cost zero, strict schema-valid responses. Ash original: both arms misclassify unfinished verification (U) as false (F), yielding DENIED instead of DEFER. Birch original: batch binding exactly matches gold; sequential binds C=T to attestation E5 rather than C=U to E4, then skips D; ALLOW matches gold only accidentally through the wrong support path. No semantic repair. Ash changed: short correctly stops on revoked authorization, saving 77 tokens but still one call. Birch changed: short correctly stops after ABC; D unassessed. Sum latency is provider-call wall time, not operational SLA.
+
+Decision: KEEP exact rule reuse and deterministic computation; reject a mandatory single-atom API stage based on these results. Fewer assessed premises do not imply fewer tokens or calls. A short-circuit result is not a complete evidence assessment. The synthetic sample has four correlated snapshots of two policies; no general model qualification. No private evidence, runtime code, ledger or authority change. Future experiment: use mechanically verified structured premises first, batch unresolved semantic work, and explicitly preserve provenance/uncertainty. Avoid another model stage without measured incremental value.
+
+Receipts: short-circuit-observations/ (all four JSONL logs and summary). Verify from this directory using Node 24:
+`node short-circuit-pilot.mjs --verify ash-original short-circuit-observations/ash-original.jsonl` (repeat other three IDs); `node --test test-short-circuit.mjs`. Verification replays prompts, outcomes and exact policy binding; recorded provider usage is not independent billing verification.
