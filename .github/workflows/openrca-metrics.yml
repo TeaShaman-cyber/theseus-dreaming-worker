@@ -2,7 +2,7 @@ name: OpenRCA metrics research
 on:
   push:
     branches: [research/openrca-metrics-97]
-    paths: [research/openrca/**, .github/workflows/openrca-metrics.yml]
+    paths: [research/openrca/batch.py, research/openrca/slice.py, research/openrca/manifest.json, research/openrca/test_batch.py, research/openrca/test_slice.py, .github/workflows/openrca-metrics.yml]
 permissions:
   contents: read
 jobs:
