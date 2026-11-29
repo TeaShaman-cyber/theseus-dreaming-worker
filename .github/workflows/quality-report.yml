@@ -4,14 +4,20 @@ on:
   pull_request:
     paths:
       - 'src/**'
+      - 'research/**'
       - 'test/**'
-      - 'qa/postgres/**'
-      - 'infra/postgres/**'
-      - 'tools/quality/**'
-      - 'tools/ci/heavy-postgres'
+      - 'test_py/**'
+      - 'qa/**'
+      - 'infra/**'
+      - 'tools/**'
+      - 'scripts/**'
+      - 'cloudflare.config.ts'
+      - 'vite.config.ts'
+      - 'tsconfig*.json'
+      - 'sonar-project.properties'
       - 'package.json'
       - 'pnpm-lock.yaml'
-      - '.github/workflows/quality-report.yml'
+      - '.github/workflows/**'
   push:
     branches: [main]
   workflow_dispatch:
@@ -71,9 +77,69 @@ jobs:
           PGDATABASE: dreaming_worker_contract
         run: tools/quality/run combined
 
+      - name: Export Sonar evidence from measured checkout
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 -B tools/quality/sonar_export.py reports/quality --expected-sha "$EXPECTED_SHA"
+
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: quality-report-${{ github.event.pull_request.head.sha || github.sha }}
           path: reports/quality/
           if-no-files-found: error
           retention-days: 14
+
+  sonar-advisory:
+    if: >-
+      vars.SONAR_CI_ENABLED == 'true' &&
+      (github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name == github.repository)
+    needs: quality-report
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+        with:
+          run_install: false
+      - name: Install locked dependencies for TypeScript analysis
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: quality-report-${{ github.event.pull_request.head.sha || github.sha }}
+          path: reports/quality
+      - name: Verify exact source and reports
+        id: evidence
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -eu
+          python3 -B tools/quality/sonar_export.py reports/quality --expected-sha "$EXPECTED_SHA" --verify
+          set -- reports/quality/combined.*
+          test "$#" -eq 1
+          printf 'directory=%s\n' "$1" >> "$GITHUB_OUTPUT"
+      - uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad
+        id: auth
+        with:
+          project-key: TeaShaman-cyber_theseus-dreaming-worker
+          export-env: false
+      - uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16
+        env:
+          SONAR_TOKEN: ${{ steps.auth.outputs.sonar-token }}
+        with:
+          args: >-
+            -Dsonar.scm.revision=${{ github.event.pull_request.head.sha || github.sha }}
+            -Dsonar.javascript.lcov.reportPaths=${{ steps.evidence.outputs.directory }}/sonar-lcov.info
+            -Dsonar.externalIssuesReportPaths=${{ steps.evidence.outputs.directory }}/sonar-crap.json
+            -Dsonar.qualitygate.wait=false
