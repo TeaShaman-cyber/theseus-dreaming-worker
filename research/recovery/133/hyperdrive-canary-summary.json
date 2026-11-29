@@ -1,0 +1,64 @@
+{
+  "schema": "theseus.dw.recovery.canary.v1",
+  "scope": "synthetic canary; database identity/role omitted",
+  "originalSha256": "f87a44d3b870b5052973439fb5000d23ba18bba56bf5947fa1ea710d34e762bd",
+  "observations": [
+    {
+      "canaryId": "hyperdrive-synthetic-6198dc3d2c4849a389ae4033e4dfd12b",
+      "phase": "planned",
+      "source": "05b8b1fadc1106ceff9f202240b07a010e175543"
+    },
+    {
+      "phase": "preview-created",
+      "canaryId": "hyperdrive-synthetic-6198dc3d2c4849a389ae4033e4dfd12b"
+    },
+    {
+      "phase": "probe",
+      "http": 200
+    },
+    {
+      "phase": "start",
+      "http": 200,
+      "status": "BUDGET_EXHAUSTED",
+      "attemptedPasses": 2,
+      "calls": 2,
+      "pages": 12,
+      "root": "sha256:839c1e1fef97a30b0f2effb5409d1101da85ddcff9cb277d8fb8475c8f32e8eb",
+      "tip": "sha256:839c1e1fef97a30b0f2effb5409d1101da85ddcff9cb277d8fb8475c8f32e8eb",
+      "receipt": null,
+      "canaryId": "hyperdrive-synthetic-6198dc3d2c4849a389ae4033e4dfd12b"
+    },
+    {
+      "phase": "resume",
+      "http": 200,
+      "status": "ACKNOWLEDGED",
+      "attemptedPasses": 2,
+      "calls": 2,
+      "pages": 12,
+      "root": "sha256:839c1e1fef97a30b0f2effb5409d1101da85ddcff9cb277d8fb8475c8f32e8eb",
+      "tip": "sha256:2dd41a9c5eb4687241ab1beeb71d0a24970c95fbc9964bc091d735007501dec5",
+      "receipt": "sha256:2dd41a9c5eb4687241ab1beeb71d0a24970c95fbc9964bc091d735007501dec5",
+      "canaryId": "hyperdrive-synthetic-6198dc3d2c4849a389ae4033e4dfd12b"
+    },
+    {
+      "phase": "replay",
+      "http": 200,
+      "status": "ALREADY_ACKNOWLEDGED",
+      "attemptedPasses": 0,
+      "calls": 0,
+      "pages": 12,
+      "root": "sha256:839c1e1fef97a30b0f2effb5409d1101da85ddcff9cb277d8fb8475c8f32e8eb",
+      "tip": "sha256:2dd41a9c5eb4687241ab1beeb71d0a24970c95fbc9964bc091d735007501dec5",
+      "receipt": "sha256:2dd41a9c5eb4687241ab1beeb71d0a24970c95fbc9964bc091d735007501dec5",
+      "canaryId": "hyperdrive-synthetic-6198dc3d2c4849a389ae4033e4dfd12b"
+    },
+    {
+      "phase": "complete",
+      "status": "REMOTE_CANARY_PASS",
+      "canaryId": "hyperdrive-synthetic-6198dc3d2c4849a389ae4033e4dfd12b",
+      "externalModelCalls": 0
+    }
+  ],
+  "sourceRef": "05b8b1fadc1106ceff9f202240b07a010e175543",
+  "portableCandidateRef": "1dc1387ce58a57afa09d6f2cc3280ec9ea7d7af4"
+}

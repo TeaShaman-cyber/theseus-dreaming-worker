@@ -181,6 +181,16 @@
       "path": "crap-source-coverage/crap.json",
       "sha256": "779eaa1899a8aae874594caf6833a02162b8522326b76d3395a2a099f3602423",
       "bytes": 62916
+    },
+    {
+      "path": "hyperdrive-canary-summary.json",
+      "sha256": "83eecc3909d61ea3cf9f7f63d24eaa3b39ecda29a18bc3fea95e58337a6b13b4",
+      "bytes": 2317
+    },
+    {
+      "path": "studio-failure-summary.json",
+      "sha256": "8ef66f635c9882c14ac667c791774365172ac2e8fc95fa3712bb82fc72a80461",
+      "bytes": 1113
     }
   ],
   "archiveMembers": [

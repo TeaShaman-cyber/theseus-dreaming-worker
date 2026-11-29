@@ -1,0 +1,33 @@
+{
+  "schema": "theseus.dw.recovery.studio.v1",
+  "scope": "synthetic preview failure summary; opaque database snapshots not published",
+  "sourceRef": "1ffcbc71230f786e6bc1b6845fa3b8858774adb7",
+  "snapshots": [
+    {
+      "workflow": "dreaming-source-preview",
+      "snapshotBytes": 781,
+      "snapshotSha256": "cb642bc3259aec665ae4d1f912c46818ffb53431e5384a5b96ce605ea1c926b4"
+    },
+    {
+      "workflow": "dreaming-source-preview",
+      "snapshotBytes": 1350,
+      "snapshotSha256": "af27f9b5ba0a0ba03a3b9df7aadb70828e074de4bc424a013be8daf6c9a19ff5"
+    }
+  ],
+  "spans": [
+    {
+      "name": "workflow run: 'dreaming-source-preview'",
+      "spanType": "workflow_run",
+      "outcome": "error",
+      "stopReason": "runtime_error",
+      "errorPreview": "ENOENT: no such file or directory, open 'test/fixtures/source-reader.json'"
+    },
+    {
+      "name": "workflow step: 'verify-source'",
+      "spanType": "workflow_step",
+      "outcome": "error",
+      "stopReason": "runtime_error",
+      "errorPreview": "ENOENT: no such file or directory, open 'test/fixtures/source-reader.json'"
+    }
+  ]
+}
