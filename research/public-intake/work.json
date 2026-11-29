@@ -1,0 +1,39 @@
+{
+  "acceptedSourceFingerprint": "sha256:d2cf318bf88bfca56d7649252116cc312a8c0cdce9e9e93b691be323b0d345fe",
+  "analysisVersion": "public-intake-134-v1",
+  "request": {
+    "scope": "PUBLICATION_SAFE",
+    "task": "Review the publicly documented Session Search architecture evolution. Which original failure-domain and portability concerns are resolved in design, which remain empirically unverified, and what smallest measurements or counterexamples could distinguish them? Do not infer actual deployment or current latency from a README, a closed issue or an open issue. Distinguish historical motivation, design commitments and observations; cite only evidence provided. Produce at most six proposals.",
+    "packet": {
+      "schema": "theseus-evidence-packet-v1",
+      "packetId": "sha256:d2cf318bf88bfca56d7649252116cc312a8c0cdce9e9e93b691be323b0d345fe",
+      "acceptedNewEvidence": true,
+      "coverage": {
+        "state": "PARTIAL",
+        "currentness": "UNKNOWN"
+      },
+      "evidence": [
+        {
+          "sourceRef": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/blob/b505f0bb0ec015488bb4d95341d18cad76db4fc3/README.md#L62-L76",
+          "text": "## Runtime boundary\n\n```text\nreplaceable capture adapter\n  -> replaceable transport/storage adapter\n  -> portable session artifact\n  -> importer/normalizer\n  -> regeneratable search projection\n  -> assistant session_search\n```\n\nThe first development prototype used Barn Doctor, Google Drive, and MarcoPolo. **MarcoPolo is not a runtime dependency.** Barn Doctor and Google Drive are current adapter choices, not architectural requirements.\n\nA deterministic standalone Python runtime can be built with `python3 scripts/build_portable_runtime.py ...`; its contract is documented in [Portable runtime](docs/portable-runtime.md). Hosted acceptance builds the ZIP in one GitHub Actions job and consumes it in a fresh job that does not checkout this repository.",
+          "evidenceHash": "sha256:48bb536347cd14a612e829caaea665cf6ecb898796818fa3b34a82741b10682b"
+        },
+        {
+          "sourceRef": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/5#issue-body-and-state",
+          "text": "Title: Package a standalone portable session-search runtime artifact\nState at capture: closed\n\nProduce and verify a portable runtime artifact that can consume supported session exports and build/search a local corpus without MarcoPolo. The artifact should have a minimal documented runtime dependency set, deterministic verification, versioned provenance, and a simple local invocation path. Google Drive may remain a transport adapter but must not be compiled into the core runtime contract.",
+          "evidenceHash": "sha256:486ea6ed7c6abd8517f328ac5ab19d827118b962c7213dfa9bf129daa93f5888"
+        },
+        {
+          "sourceRef": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/44#issue-body-and-state",
+          "text": "Title: Audit: agent UX and interactive latency in MarcoPolo workflows\nState at capture: open\n\n## Motivation / current evidence\n\nSession Search is now a durable continuity layer, but the interactive agent workflow still often requires multiple MarcoPolo/GitHub/repository hops to answer ordinary continuation questions. MarcoPolo transport timeouts, persistent-storage latency, wrapper discovery, large search output, and repeated currentness checks can make a correct system ergonomically expensive.\n\nThis issue is an audit first. It does not presuppose a hot-context capsule, daemon, cache, new index, or API.",
+          "evidenceHash": "sha256:fe4492105081c58fc6ee41287148febf8df9f82d4ffadf69a25bdce8c4ac7091"
+        },
+        {
+          "sourceRef": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/61#issue-body-and-state",
+          "text": "Title: Research: evaluate SQLite vs Postgres/Neon as Session Search projection backend\nState at capture: open\n\n## Hypothesis\n\nSQLite may now be an architectural bottleneck for Session Search rather than only a local performance issue.\n\nThe current corpus has grown to hundreds of artifacts and hundreds of thousands of rows. Recent refresh and verification runs show multi-gigabyte repeated I/O and long-running full-corpus operations. #59 and the verifier-performance work should reduce unnecessary recomputation, but there is a separate question:\n\n> Should the derived projection/search backend remain SQLite/FTS5, move to PostgreSQL (potentially Neon/Lakebase Postgres), or become a hybrid with immutable evidence local and a remote Postgres projection?\n\nThis is a research/benchmark issue, **not a migration decision**.\n\n## Existing invariants to preserve\n\n- accepted session history/artifacts are evidence and remain authority;\n- search indexes/projections are disposable derived state;\n- immutable accepted evidence must remain independently rebuildable;\n- private corpus data must not be made public;\n- rebuild/verification semantics must remain deterministic;\n- offline/local recovery should not silently disappear unless explicitly accepted.",
+          "evidenceHash": "sha256:39ded535824faf2361b9fd679ad6a1e1025794a3987241d4859da92abef53fa6"
+        }
+      ]
+    }
+  }
+}
