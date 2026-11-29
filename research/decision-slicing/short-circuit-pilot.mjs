@@ -86,9 +86,17 @@ if(mode==='--oracle'){console.log(JSON.stringify(jobs.map(oracle),null,2));proce
 const j=jobs.find(x=>x.id===id);assert.ok(j&&file);
 const header={kind:'header',id,model,cap,timeoutMs,hashes,...j.receipt};
 if(mode==='--verify'){
-  const rows=readFileSync(file,'utf8').trim().split('\n').map(parseStrictModelJson);
+  const pinned={
+  "ash-changed": "0e4e506681eaf42335460f0a5b147c49c1a34c027f390f360979dacd10e37148",
+  "ash-original": "fabe857aeba127be3f63cd9ac3a7b7003029bc86abeca9e5c3f9473fd6444d99",
+  "birch-changed": "f7a69d1d41e39bcefad968d3405052373a350f5612d6d27d522634d9c8ddc8f0",
+  "birch-original": "5104b30d30af1e45f7bfc0ff6e99a088a95665654bb48c3e700db5ca9b6a8d64"
+};
+  const receipt=readFileSync(file);
+  assert.equal(sha(receipt),pinned[id],'receipt digest mismatch');
+  const rows=receipt.toString('utf8').trim().split('\n').map(parseStrictModelJson);
   const actual=rows.shift();assert.deepEqual({...actual,sourceSha:undefined},{...header,sourceSha:undefined});
-  assert.match(actual.sourceSha,/^[0-9a-f]{40}$/);
+  assert.equal(actual.sourceSha,"0653e483aaf8a8591d8d629bc8a55d078aa318ab");
   let cursor=0;
   const result=await experiment(j,async(arm,ids)=>{
     const row=rows[cursor++];assert.equal(row.kind,'call');
