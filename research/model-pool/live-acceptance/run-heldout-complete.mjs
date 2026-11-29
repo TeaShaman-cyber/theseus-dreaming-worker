@@ -127,7 +127,8 @@ export async function runHeldoutComplete({connectionString,logFile,fetchImpl}){
   assert.equal(calls.length,3);assert.equal(blockedDispatches,0);
   assert.deepEqual(await readback(),observed,'CRITIQUE_STORAGE_UNCHANGED');
   if(critique.outcome!=='CRITIQUED')return {status:'CRITIQUE_FAILED',physicalCalls:calls.length};
-  const verified=await verifyCompleteCustody({...data,replay,critique});
+  const criticWire=readFileSync(logFile,'utf8').trim().split('\n').map(JSON.parse).find(x=>x.kind==='wire-response'&&x.route===CRITIC.id);
+ const verified=await verifyCompleteCustody({...data,replay,critique,criticWire});
   record('verified',verified);
   return {...verified,mode,physicalCalls:calls.length};
  }finally{globalThis.fetch=original;}

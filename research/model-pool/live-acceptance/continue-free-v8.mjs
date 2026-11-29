@@ -41,5 +41,5 @@ try{
  record('critique',{critique});
  assert.equal(calls,1);
  if(critique.outcome!=='CRITIQUED'){console.log(JSON.stringify({status:'CRITIQUE_CONTINUATION_FAILED',calls,failure:critique.failure}));process.exitCode=2;}
- else{const verified=await verifyCompleteCustody({...data,replay,critique});record('verified',verified);console.log(JSON.stringify({status:'LIVE_FREE_CRITIQUE_CONTINUATION_VERIFIED',calls,verified,relations:critique.artifact.relations.length}));}
+ else{const criticWire=readFileSync(log,'utf8').trim().split('\n').map(JSON.parse).find(x=>x.kind==='wire-response');const verified=await verifyCompleteCustody({...data,replay,critique,criticWire});record('verified',verified);console.log(JSON.stringify({status:'LIVE_FREE_CRITIQUE_CONTINUATION_VERIFIED',calls,verified,relations:critique.artifact.relations.length}));}
 }finally{globalThis.fetch=original;}
