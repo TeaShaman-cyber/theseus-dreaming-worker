@@ -39,3 +39,18 @@ class VerifyInputIdentity(unittest.TestCase):
                 p.write_text(json.dumps(r))
             with self.assertRaises((AssertionError,ValueError)):
                 aggregate(trace,baseline)
+
+    def test_span_counts_are_integral(self):
+        import json, pathlib, shutil, tempfile
+        from verify_trace import aggregate
+        root=pathlib.Path(__file__).resolve().parent.parent/'runs'
+        with tempfile.TemporaryDirectory() as td:
+            trace=pathlib.Path(td)/'trace'
+            shutil.copytree(root/'20261129-openrca-trace',trace)
+            p=trace/'2020_04_11.json'
+            original=p.read_bytes()
+            for key in ('valid','invalid','jdbc_target'):
+                d=json.loads(original);d['span_counts'][key]+=0.5
+                p.write_text(json.dumps(d))
+                with self.subTest(key=key),self.assertRaises(AssertionError):
+                    aggregate(trace,root/'20261129-openrca-telecom')

@@ -54,7 +54,7 @@ def aggregate(root,baseline):
         assert d['span_counts']['valid']>0
         assert 0<=d['span_counts']['jdbc_target']<=d['span_counts']['valid']
         for k in counts:
-            assert d['span_counts'][k]>=0
+            assert type(d['span_counts'][k]) is int and d['span_counts'][k]>=0
             counts[k]+=d['span_counts'][k]
         assert math.isfinite(d['seconds']) and d['seconds']>=0
         seconds+=d['seconds'];nbytes+=sum(x['size'] for x in d['files'])

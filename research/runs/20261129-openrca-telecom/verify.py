@@ -1,5 +1,5 @@
 """Recompute aggregate from archived daily summaries; no network."""
-import json, pathlib, hashlib
+import json, pathlib, hashlib, math
 root=pathlib.Path(__file__).resolve().parent
 manifest=json.loads((root.parent.parent/'openrca/manifest.json').read_text())
 aggregate=json.loads((root/'aggregate.json').read_text())
@@ -32,16 +32,29 @@ for day in days:
             assert type(eligible) is int and eligible>=0 and arm['covered']==bool(eligible)
             assert full['total']==total and 0<=full['hit']<=min(total,eligible)
             assert full['all']==(full['hit']==total)
-            last_hit,last_bytes=0,2
+            last_hit,last_bytes,last_n=0,2,0
             for k,point in sorted(arm['curve'].items(),key=lambda kv:int(kv[0])):
                 assert point['total']==total and point['all']==(point['hit']==total)
                 assert type(point['hit']) is int and last_hit<=point['hit']<=min(int(k),full['hit'])
                 assert type(point['bytes']) is int and point['bytes']>=last_bytes
                 if int(k)>=eligible:assert point['hit']==full['hit']
-                last_hit,last_bytes=point['hit'],point['bytes']
+                n=min(int(k),eligible)
+                if n==last_n:assert point['bytes']==last_bytes and point['hit']==last_hit
+                last_hit,last_bytes,last_n=point['hit'],point['bytes'],n
     rows.extend((day,r) for r in d['rows'])
-    values+=d['metric_values']
+    expected_counts={pathlib.Path(x['path']).name for x in manifest[day]}
+    assert set(d['counts'])==expected_counts
+    derived=0
+    for name,count in d['counts'].items():
+        assert type(count['rows']) is int and count['rows']>=0
+        attempted=count['rows']*(4 if name=='metric_app.csv' else 1)
+        invalid=count['invalid_values']
+        assert type(invalid) is int and 0<=invalid<=attempted
+        derived+=attempted-invalid
+    assert type(d['metric_values']) is int and d['metric_values']==derived
+    values+=derived
     download_bytes+=sum(x['size'] for x in d['files'])
+    assert type(d['seconds']) in (int,float) and math.isfinite(d['seconds']) and d['seconds']>=0
     seconds+=d['seconds']
 assert sorted(r['row_id'] for _,r in rows)==list(range(51))
 assert (aggregate['days'],aggregate['queries'],aggregate['metric_values'],aggregate['download_bytes_including_repeated_labels'],aggregate['sum_seconds'])==(len(days),len(rows),values,download_bytes,seconds)
