@@ -12,3 +12,5 @@ test('research ordering and frozen fixture identity are locale-independent',()=>
   assert.equal(createHash('sha256').update(JSON.stringify(cases)).digest('hex'),
     '612a444d9bd3996fa2d3c13e9d63dd870d9df2f2c9a780581f23165aa4318621');
 });
+
+import '../research/evidence-preparation/test-admission.mjs';

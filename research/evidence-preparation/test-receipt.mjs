@@ -10,7 +10,7 @@ test('archive rejects coordinated usage and latency tampering',()=>{
   try {
     const id='all-verified';
     const path=new URL('./observations/'+id+'.jsonl',import.meta.url);
-    const run=file=>spawnSync(process.execPath,[new URL('./pilot.mjs',import.meta.url).pathname,'--verify',id,file],{encoding:'utf8'});
+    const run=file=>spawnSync(process.execPath,['--experimental-strip-types',new URL('./pilot.mjs',import.meta.url).pathname,'--verify',id,file],{encoding:'utf8'});
     assert.equal(run(path.pathname).status,0);
     const rows=readFileSync(path,'utf8').trim().split('\n').map(JSON.parse);
     const row=rows.find(r=>r.arm==='raw');

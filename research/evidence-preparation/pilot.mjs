@@ -1,3 +1,4 @@
+import {validatePremises,assertFreePricing} from './admission.mjs';
 import {compareCodeUnits} from './ordering.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
@@ -17,10 +18,9 @@ const meanings={A:'Independent replay of exact artifact succeeds.',B:'Independen
 const system='Classify each requested obligation T (established), F (explicitly refuted), or U (unknown). Only use sources with matching subject/revision, matching independent-atom role, fresh timestamp in inclusive [now-maxAge,now], and supported schema receipt/1 or text/1. Receipt status passed=T, failed=F, pending=U. Interpret eligible prose in context. Missing, pending, or contradictory eligible observations are U, not F. Cite all eligible source IDs for each requested atom, or [] if none. Return exactly {"premises":[{"id":"A","state":"T","refs":["s1"]}]} with each requested atom once, no other fields. Example is format only. Do not infer final decision.';
 const schema=z.object({premises:z.array(z.object({id:z.enum(['A','B','C']),state:z.enum(['T','F','U']),refs:z.array(z.string())}).strict())}).strict();
 const canonical=ps=>[...ps].map(p=>({...p,refs:[...p.refs].sort(compareCodeUnits)})).sort((a,b)=>a.id.localeCompare(b.id));
-function parse(raw,ids,sources){
+function parse(raw,ids,context,sources){
   const ps=canonical(schema.parse(parseStrictModelJson(raw)).premises);
-  assert.deepEqual(ps.map(p=>p.id),[...ids].sort(compareCodeUnits));
-  for(const p of ps)assert.ok(new Set(p.refs).size===p.refs.length&&p.refs.every(id=>sources.some(s=>s.id===id&&s.atom===p.id)));
+  validatePremises(ps,ids,context,sources);
   return ps;
 }
 function request(c,ids,sources){
@@ -46,7 +46,7 @@ async function experiment(c,call){
     if(!ok)stopped=true;
     let ps=bound,status=ok?'REJECTED':'TRANSPORT_BLOCKED';
     if(ok&&row.finish==='stop'&&!row.error){
-      try{ps=[...bound,...parse(row.raw,ids,sources)];status='VALIDATED';}catch{}
+      try{ps=[...bound,...parse(row.raw,ids,c.context,sources)];status='VALIDATED';}catch{}
     }
     arms[mode]={status,calls:1,tokens:row.tokens,latencyMs:row.latencyMs,...score(c,ps)};
   }
@@ -87,7 +87,7 @@ const sourceSha=cleanExecutionSha(checkout);
 const catalog=await fetch(baseURL+'/models',{signal:AbortSignal.timeout(10000)});
 assert.ok(catalog.ok);
 const entry=(await catalog.json()).data.find(x=>x.id===model);
-assert.ok(entry?.pricing&&Object.values(entry.pricing).every(v=>Number(v)===0));
+assertFreePricing(entry?.pricing);
 assert.equal(cleanExecutionSha(checkout),sourceSha,'execution source changed before receipt');
 writeFileSync(file,JSON.stringify({id,fixtureSha,sourceSha})+'\n',{flag:'wx',mode:0o600});
 const emit=r=>appendFileSync(file,JSON.stringify(r)+'\n');

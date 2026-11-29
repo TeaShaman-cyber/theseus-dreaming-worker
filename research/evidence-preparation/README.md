@@ -33,3 +33,13 @@ Linux runner instead of searching PATH. Other platforms without this executable
 are unsupported by this research harness. Explicit code-unit ordering preserves
 the existing fixture digest and archived receipt/wire identity; it is not a
 locale-dependent alphabetical sort. No historical receipt changed.
+
+Admission follow-up: both arms now require exactly the eligible reference set
+for each requested atom. When typed evidence alone decides a premise, the
+raw model response must also match its deterministic state to be admitted;
+semantic interpretation remains advisory. All eight pinned historical receipts
+replay unchanged under this stricter check. Future free-only calls require
+explicit zero prompt and completion prices and zero values for every additional
+catalog price field; absent, malformed or nonzero prices block dispatch. This
+is catalog evidence, not an independent billing guarantee. The receipt test
+passes --experimental-strip-types for the declared Node 22 minimum.
