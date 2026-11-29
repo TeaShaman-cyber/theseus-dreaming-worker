@@ -1,0 +1,93 @@
+{
+  "schema": "theseus.dw.public-pilot-evidence.v1",
+  "issue": 134,
+  "executionSource": "1f7e9e87d2294496d5c1e14920306f2f0995e1c0",
+  "scope": "PUBLICATION_SAFE only; no private transcript",
+  "outcome": "BUDGET_EXHAUSTED",
+  "failure": "INVALID_SCHEMA",
+  "schemaError": {
+    "proposalIndex": 4,
+    "type": "UNKNOWN",
+    "unexpectedKeys": [
+      "competing_explanations",
+      "uncertainty"
+    ]
+  },
+  "physicalCalls": 1,
+  "totalTokens": 4885,
+  "reportedCost": 0,
+  "acceptedPerspectives": 0,
+  "durableCompletions": 0,
+  "files": [
+    {
+      "path": "live.jsonl",
+      "sha256": "b8c137b9eeacced0c467f5f67da94eab9db1ff34602de0eb3a1acb8387c30aff",
+      "bytes": 26880
+    },
+    {
+      "path": "source.sha",
+      "sha256": "aacf1a3b700f02999877bf478061d70b3bd020783fb950de5b8f3ce07f7e6509",
+      "bytes": 41
+    },
+    {
+      "path": "result.log",
+      "sha256": "b0c39f48e1384b53a2fbd034c8426a85579a941d4374f026094d14906cc1808c",
+      "bytes": 40
+    },
+    {
+      "path": "runner.exit",
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+      "bytes": 2
+    },
+    {
+      "path": "terminal",
+      "sha256": "d29712f0f228304d0cdfce7991a6caabde5a8fc86f8291877f87f1bd1909e6a9",
+      "bytes": 19
+    },
+    {
+      "path": "sql-proposal_records.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "sql-source_checkpoints.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "sql-source_plans.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "sql-source_work_origins.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "sql-supersession_events.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "sql-work_completions.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "sql-work_membership.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "sql-work_pool_journal.json",
+      "sha256": "4ec8434adc417564077c06b58826f4be921da0c530d4adb070924a286710a14c",
+      "bytes": 2146
+    },
+    {
+      "path": "sql-work_reservations.json",
+      "sha256": "892f74911bd483da4941981043244b6c63b905a1a754a99250baf7946283a38f",
+      "bytes": 153
+    }
+  ]
+}
