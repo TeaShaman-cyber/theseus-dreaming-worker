@@ -1,0 +1,224 @@
+{
+  "name": "verified-session-work-design-path-correction",
+  "createdAt": "2026-11-29T22:51:48.094Z",
+  "description": "Correct exact design path syntax for #141; previous local archive failed diff gate",
+  "schema": {
+    "name": "schema-std",
+    "version": 1
+  },
+  "specIds": [
+    "default:intake/session-search-boundary"
+  ],
+  "artifacts": [
+    {
+      "type": "proposal",
+      "optional": false,
+      "requires": [],
+      "state": "complete",
+      "files": [
+        {
+          "key": "proposal",
+          "filename": "proposal.md",
+          "state": "complete",
+          "validatedHash": "sha256:9e355987b44609c273f8b3782ac38dc22b7ed806ff97cc67b7aeb51bdc3324d7"
+        }
+      ]
+    },
+    {
+      "type": "specs",
+      "optional": false,
+      "requires": [
+        "proposal"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "default:intake/session-search-boundary",
+          "filename": "deltas/default/intake/session-search-boundary/spec.md.delta.yaml",
+          "state": "complete",
+          "validatedHash": "sha256:507529f4e868a8ef048c8ea7ed3be3aa34c5feff8b9dd641d25558b58e881b74"
+        }
+      ]
+    },
+    {
+      "type": "verify",
+      "optional": false,
+      "requires": [
+        "specs"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "default:intake/session-search-boundary",
+          "filename": "deltas/default/intake/session-search-boundary/verify.md.delta.yaml",
+          "state": "complete",
+          "validatedHash": "sha256:507529f4e868a8ef048c8ea7ed3be3aa34c5feff8b9dd641d25558b58e881b74"
+        }
+      ]
+    },
+    {
+      "type": "design",
+      "optional": false,
+      "requires": [
+        "proposal",
+        "specs",
+        "verify"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "design",
+          "filename": "design.md",
+          "state": "complete",
+          "validatedHash": "sha256:a65f1945704ddeef36ad85ad5c36da65d236a615aa910da5327ef90c86d54caf"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "optional": false,
+      "requires": [
+        "specs",
+        "design"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "tasks",
+          "filename": "tasks.md",
+          "state": "complete",
+          "validatedHash": "sha256:16068ff5199bbf1ce6636149e6767ad1ecfc67fede8afadbfcb6a71c8b05f8c8"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "type": "created",
+      "at": "2026-11-29T22:51:48.094Z",
+      "by": {
+        "name": "Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "specIds": [
+        "default:intake/session-search-boundary"
+      ],
+      "schemaName": "schema-std",
+      "schemaVersion": 1
+    },
+    {
+      "type": "artifacts-synced",
+      "at": "2026-11-29T22:51:48.116Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "typesAdded": [
+        "proposal",
+        "specs",
+        "verify",
+        "design",
+        "tasks"
+      ],
+      "typesRemoved": [],
+      "filesAdded": [
+        {
+          "type": "proposal",
+          "key": "proposal"
+        },
+        {
+          "type": "specs",
+          "key": "default:intake/session-search-boundary"
+        },
+        {
+          "type": "verify",
+          "key": "default:intake/session-search-boundary"
+        },
+        {
+          "type": "design",
+          "key": "design"
+        },
+        {
+          "type": "tasks",
+          "key": "tasks"
+        }
+      ],
+      "filesRemoved": []
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T22:51:48.571Z",
+      "by": {
+        "name": "Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "drafting",
+      "to": "designing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T22:51:52.398Z",
+      "by": {
+        "name": "Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "designing",
+      "to": "ready"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T22:51:53.011Z",
+      "by": {
+        "name": "Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "ready",
+      "to": "implementing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T22:51:53.390Z",
+      "by": {
+        "name": "Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "implementing",
+      "to": "verifying"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T22:51:53.962Z",
+      "by": {
+        "name": "Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "verifying",
+      "to": "done"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T22:51:54.365Z",
+      "by": {
+        "name": "Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "done",
+      "to": "archivable"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T22:51:54.902Z",
+      "by": {
+        "name": "Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "archivable",
+      "to": "archiving"
+    }
+  ],
+  "archivedAt": "2026-11-29T22:51:55.758Z",
+  "archivedBy": {
+    "name": "Jester",
+    "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+  }
+}
