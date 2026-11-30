@@ -121,3 +121,16 @@ efficiency. No deployment recommendation. All 17 original payload files
 and manifest independently hash-verified, exact summaries replayed;
 separate Python calculation confirmed admission, state/ref and decisions.
 Archive: research/runs/20261130-heldout-premise-phi4.
+
+## Conditional semantic interpretation refresh (#97)
+
+Model Usage Lab #30/#31 missing-edge and exact QA scope controls motivated
+a separate scripted semantic refresh control. Exact atom-local input
+identity versus full replay: 30 vs 42 interpretation requests, zero
+premise/decision mismatches over 26 snapshots (four blocked); whole snapshot
+38 requests; cited-source-only 18 requests but 13 stale hits, one rejected
+incomplete candidate. Roster checks require exact per-atom links and scope,
+not only matching source ID sets. Preserve all sources and alternatives.
+This proves only conditional request identity and fixture parity; admission
+cannot guarantee semantic correctness, and real model savings are unmeasured.
+See research/runs/20261201-semantic-refresh for limitations and exact replay.

@@ -8,6 +8,7 @@ on:
       - research/runs/20261130-graph-frontier/**
       - research/runs/20261130-minimal-certificates/**
       - research/runs/20261130-incremental-certificates/**
+      - research/runs/20261201-dependent-hypotheses/**
       - research/runs/20261201-relation-specialization/**
       - research/runs/20261201-insufficient-evidence/**
       - .github/workflows/evidence-workspace-cpu.yml
@@ -18,6 +19,7 @@ on:
       - research/runs/20261130-graph-frontier/**
       - research/runs/20261130-minimal-certificates/**
       - research/runs/20261130-incremental-certificates/**
+      - research/runs/20261201-dependent-hypotheses/**
       - research/runs/20261201-relation-specialization/**
       - research/runs/20261201-insufficient-evidence/**
       - .github/workflows/evidence-workspace-cpu.yml
