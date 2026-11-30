@@ -1,0 +1,2 @@
+- op: no-op
+  description: Preserve existing verified selected session evidence requirements and verification.

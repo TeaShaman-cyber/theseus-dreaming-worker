@@ -50,6 +50,138 @@ def _safe_watch_pattern(value: object) -> bool:
     return not path.is_absolute() and ".." not in path.parts and "\\" not in value
 
 
+def _validate_invariant_fields(raw, invariant_id, errors):
+    unexpected = sorted(set(raw) - INVARIANT_FIELDS)
+    if unexpected:
+        errors.append(
+            f"{invariant_id} contains unsupported fields: "
+            + ", ".join(unexpected)
+        )
+
+    for field in ("title", "human_promise", "why"):
+        if not _nonempty_string(raw.get(field)):
+            errors.append(f"{invariant_id} {field} must be non-empty string")
+
+    status = raw.get("status")
+    if not isinstance(status, str) or status not in VALID_STATUSES:
+        errors.append(f"{invariant_id} status must be one of {sorted(VALID_STATUSES)}")
+
+
+def _validate_evidence(raw, invariant_id, errors):
+    evidence = raw.get("evidence")
+    if not isinstance(evidence, list) or not evidence:
+        errors.append(f"{invariant_id} evidence must be non-empty list")
+        return
+    for index, item in enumerate(evidence):
+        if not isinstance(item, Mapping):
+            errors.append(f"{invariant_id} evidence[{index}] must be object")
+            continue
+        unexpected_evidence = sorted(set(item) - EVIDENCE_FIELDS)
+        if unexpected_evidence:
+            errors.append(
+                f"{invariant_id} evidence[{index}] contains unsupported fields: "
+                + ", ".join(unexpected_evidence)
+            )
+        if not isinstance(item.get("kind"), str) or item.get("kind") not in VALID_EVIDENCE_KINDS:
+            errors.append(
+                f"{invariant_id} evidence[{index}] has invalid kind: "
+                f"{item.get('kind')!r}"
+            )
+        for field in ("ref", "supports"):
+            if not _nonempty_string(item.get(field)):
+                errors.append(
+                    f"{invariant_id} evidence[{index}] {field} "
+                    "must be non-empty string"
+                )
+
+
+def _validate_watch_paths(raw, invariant_id, errors):
+    watch_paths = raw.get("watch_paths")
+    if not isinstance(watch_paths, list) or not watch_paths:
+        errors.append(f"{invariant_id} watch_paths must be non-empty list")
+        return
+    seen_patterns: set[str] = set()
+    for pattern in watch_paths:
+        if not _safe_watch_pattern(pattern):
+            errors.append(
+                f"{invariant_id} watch path must be safe relative pattern: "
+                f"{pattern!r}"
+            )
+            continue
+        assert isinstance(pattern, str)
+        if pattern in seen_patterns:
+            errors.append(f"{invariant_id} duplicate watch path: {pattern}")
+        seen_patterns.add(pattern)
+
+
+def _validate_watch_terms(raw, invariant_id, errors):
+    watch_terms = raw.get("watch_terms")
+    if not isinstance(watch_terms, list) or not watch_terms:
+        errors.append(f"{invariant_id} watch_terms must be non-empty list")
+        return
+    seen_terms: set[str] = set()
+    for term in watch_terms:
+        if not _nonempty_string(term):
+            errors.append(
+                f"{invariant_id} watch term must be non-empty string: {term!r}"
+            )
+            continue
+        assert isinstance(term, str)
+        if term in seen_terms:
+            errors.append(f"{invariant_id} duplicate watch term: {term}")
+        seen_terms.add(term)
+
+
+def _validate_proof_checks(raw, invariant_id, errors):
+    proof_checks = raw.get("proof_checks")
+    if proof_checks is not None:
+        if not isinstance(proof_checks, list) or not proof_checks:
+            errors.append(f"{invariant_id} proof_checks must be non-empty list")
+        else:
+            seen_refs: set[str] = set()
+            for index, check in enumerate(proof_checks):
+                if not isinstance(check, Mapping):
+                    errors.append(
+                        f"{invariant_id} proof_checks[{index}] must be object"
+                    )
+                    continue
+                _validate_proof_check(check, index, invariant_id, seen_refs, errors)
+
+
+def _validate_proof_check(check, index, invariant_id, seen_refs, errors):
+    unexpected_check = sorted(set(check) - PROOF_CHECK_FIELDS)
+    if unexpected_check:
+        errors.append(
+            f"{invariant_id} proof_checks[{index}] contains unsupported fields: "
+            + ", ".join(unexpected_check)
+        )
+    ref = check.get("ref")
+    if not _nonempty_string(ref):
+        errors.append(
+            f"{invariant_id} proof_checks[{index}] ref "
+            "must be non-empty string"
+        )
+    elif isinstance(ref, str):
+        if ref in seen_refs:
+            errors.append(
+                f"{invariant_id} duplicate proof check ref: {ref}"
+            )
+        seen_refs.add(ref)
+    contains_all = check.get("contains_all")
+    if not isinstance(contains_all, list) or not contains_all:
+        errors.append(
+            f"{invariant_id} proof_checks[{index}] contains_all "
+            "must be non-empty list"
+        )
+    else:
+        for term in contains_all:
+            if not _nonempty_string(term):
+                errors.append(
+                    f"{invariant_id} proof_checks[{index}] contains_all "
+                    f"term must be non-empty string: {term!r}"
+                )
+
+
 def validate_contract(document: Mapping[str, object]) -> list[str]:
     errors: list[str] = []
 
@@ -84,123 +216,11 @@ def validate_contract(document: Mapping[str, object]) -> list[str]:
             errors.append(f"duplicate invariant id: {invariant_id}")
         seen.add(invariant_id)
 
-        unexpected = sorted(set(raw) - INVARIANT_FIELDS)
-        if unexpected:
-            errors.append(
-                f"{invariant_id} contains unsupported fields: "
-                + ", ".join(unexpected)
-            )
-
-        for field in ("title", "human_promise", "why"):
-            if not _nonempty_string(raw.get(field)):
-                errors.append(f"{invariant_id} {field} must be non-empty string")
-
-        status = raw.get("status")
-        if status not in VALID_STATUSES:
-            errors.append(f"{invariant_id} status must be one of {sorted(VALID_STATUSES)}")
-
-        evidence = raw.get("evidence")
-        if not isinstance(evidence, list) or not evidence:
-            errors.append(f"{invariant_id} evidence must be non-empty list")
-        else:
-            for index, item in enumerate(evidence):
-                if not isinstance(item, Mapping):
-                    errors.append(f"{invariant_id} evidence[{index}] must be object")
-                    continue
-                unexpected_evidence = sorted(set(item) - EVIDENCE_FIELDS)
-                if unexpected_evidence:
-                    errors.append(
-                        f"{invariant_id} evidence[{index}] contains unsupported fields: "
-                        + ", ".join(unexpected_evidence)
-                    )
-                if item.get("kind") not in VALID_EVIDENCE_KINDS:
-                    errors.append(
-                        f"{invariant_id} evidence[{index}] has invalid kind: "
-                        f"{item.get('kind')!r}"
-                    )
-                for field in ("ref", "supports"):
-                    if not _nonempty_string(item.get(field)):
-                        errors.append(
-                            f"{invariant_id} evidence[{index}] {field} "
-                            "must be non-empty string"
-                        )
-
-        watch_paths = raw.get("watch_paths")
-        if not isinstance(watch_paths, list) or not watch_paths:
-            errors.append(f"{invariant_id} watch_paths must be non-empty list")
-        else:
-            seen_patterns: set[str] = set()
-            for pattern in watch_paths:
-                if not _safe_watch_pattern(pattern):
-                    errors.append(
-                        f"{invariant_id} watch path must be safe relative pattern: "
-                        f"{pattern!r}"
-                    )
-                    continue
-                assert isinstance(pattern, str)
-                if pattern in seen_patterns:
-                    errors.append(f"{invariant_id} duplicate watch path: {pattern}")
-                seen_patterns.add(pattern)
-
-        watch_terms = raw.get("watch_terms")
-        if not isinstance(watch_terms, list) or not watch_terms:
-            errors.append(f"{invariant_id} watch_terms must be non-empty list")
-        else:
-            seen_terms: set[str] = set()
-            for term in watch_terms:
-                if not _nonempty_string(term):
-                    errors.append(
-                        f"{invariant_id} watch term must be non-empty string: {term!r}"
-                    )
-                    continue
-                assert isinstance(term, str)
-                if term in seen_terms:
-                    errors.append(f"{invariant_id} duplicate watch term: {term}")
-                seen_terms.add(term)
-
-        proof_checks = raw.get("proof_checks")
-        if proof_checks is not None:
-            if not isinstance(proof_checks, list) or not proof_checks:
-                errors.append(f"{invariant_id} proof_checks must be non-empty list")
-            else:
-                seen_refs: set[str] = set()
-                for index, check in enumerate(proof_checks):
-                    if not isinstance(check, Mapping):
-                        errors.append(
-                            f"{invariant_id} proof_checks[{index}] must be object"
-                        )
-                        continue
-                    unexpected_check = sorted(set(check) - PROOF_CHECK_FIELDS)
-                    if unexpected_check:
-                        errors.append(
-                            f"{invariant_id} proof_checks[{index}] contains unsupported fields: "
-                            + ", ".join(unexpected_check)
-                        )
-                    ref = check.get("ref")
-                    if not _nonempty_string(ref):
-                        errors.append(
-                            f"{invariant_id} proof_checks[{index}] ref "
-                            "must be non-empty string"
-                        )
-                    elif isinstance(ref, str):
-                        if ref in seen_refs:
-                            errors.append(
-                                f"{invariant_id} duplicate proof check ref: {ref}"
-                            )
-                        seen_refs.add(ref)
-                    contains_all = check.get("contains_all")
-                    if not isinstance(contains_all, list) or not contains_all:
-                        errors.append(
-                            f"{invariant_id} proof_checks[{index}] contains_all "
-                            "must be non-empty list"
-                        )
-                    else:
-                        for term in contains_all:
-                            if not _nonempty_string(term):
-                                errors.append(
-                                    f"{invariant_id} proof_checks[{index}] contains_all "
-                                    f"term must be non-empty string: {term!r}"
-                                )
+        _validate_invariant_fields(raw, invariant_id, errors)
+        _validate_evidence(raw, invariant_id, errors)
+        _validate_watch_paths(raw, invariant_id, errors)
+        _validate_watch_terms(raw, invariant_id, errors)
+        _validate_proof_checks(raw, invariant_id, errors)
 
     return errors
 
@@ -321,62 +341,49 @@ def evaluate_proof_witnesses(
 
     invariants = document["invariants"]
     assert isinstance(invariants, list)
-    results: list[dict[str, object]] = []
+    return [_evaluate_witness(raw, files) for raw in invariants]
 
-    for raw in invariants:
-        assert isinstance(raw, Mapping)
-        checks = raw.get("proof_checks")
-        if checks is None:
-            results.append(
-                {
-                    "id": raw["id"],
-                    "witness_status": "NO_DECLARED_MACHINE_WITNESS",
-                    "missing_refs": [],
-                    "missing_terms": {},
-                }
-            )
+
+def _evaluate_witness(raw, files):
+    assert isinstance(raw, Mapping)
+    checks = raw.get("proof_checks")
+    if checks is None:
+        return {
+            "id": raw["id"],
+            "witness_status": "NO_DECLARED_MACHINE_WITNESS",
+            "missing_refs": [],
+            "missing_terms": {},
+        }
+
+    assert isinstance(checks, list)
+    missing_refs: list[str] = []
+    missing_terms: dict[str, list[str]] = {}
+    for check in checks:
+        assert isinstance(check, Mapping)
+        ref = check["ref"]
+        contains_all = check["contains_all"]
+        assert isinstance(ref, str)
+        assert isinstance(contains_all, list)
+
+        content = files.get(ref)
+        if content is None:
+            missing_refs.append(ref)
             continue
+        absent = [term for term in contains_all
+                  if isinstance(term, str) and term not in content]
+        if absent:
+            missing_terms[ref] = absent
 
-        assert isinstance(checks, list)
-        missing_refs: list[str] = []
-        missing_terms: dict[str, list[str]] = {}
-        for check in checks:
-            assert isinstance(check, Mapping)
-            ref = check["ref"]
-            contains_all = check["contains_all"]
-            assert isinstance(ref, str)
-            assert isinstance(contains_all, list)
+    status = ("DECLARED_WITNESSES_PRESENT"
+              if not missing_refs and not missing_terms
+              else "DECLARED_WITNESS_MISSING")
+    return {
+        "id": raw["id"],
+        "witness_status": status,
+        "missing_refs": sorted(missing_refs),
+        "missing_terms": {ref: missing_terms[ref] for ref in sorted(missing_terms)},
+    }
 
-            content = files.get(ref)
-            if content is None:
-                missing_refs.append(ref)
-                continue
-
-            absent = [
-                term
-                for term in contains_all
-                if isinstance(term, str) and term not in content
-            ]
-            if absent:
-                missing_terms[ref] = absent
-
-        status = (
-            "DECLARED_WITNESSES_PRESENT"
-            if not missing_refs and not missing_terms
-            else "DECLARED_WITNESS_MISSING"
-        )
-        results.append(
-            {
-                "id": raw["id"],
-                "witness_status": status,
-                "missing_refs": sorted(missing_refs),
-                "missing_terms": {
-                    ref: missing_terms[ref] for ref in sorted(missing_terms)
-                },
-            }
-        )
-
-    return results
 
 def build_proof_matrix(
     document: Mapping[str, object],
@@ -410,50 +417,18 @@ def build_proof_matrix(
         evidence = raw["evidence"]
         assert isinstance(evidence, list)
 
-        evidence_refs: list[str] = []
-        changed_evidence_refs: list[str] = []
-        missing_evidence_refs: list[str] = []
-        changed_test_refs: list[str] = []
-        unchanged_test_refs: list[str] = []
-        changed_implementation_refs: list[str] = []
-
-        for item in evidence:
-            assert isinstance(item, Mapping)
-            ref = item.get("ref")
-            kind = item.get("kind")
-            if not isinstance(ref, str):
-                continue
-            evidence_refs.append(ref)
-
-            is_local_file_evidence = kind in {"code", "test", "doc", "workflow"}
-            if is_local_file_evidence and ref not in files:
-                missing_evidence_refs.append(ref)
-                continue
-
-            if ref in changed_paths:
-                changed_evidence_refs.append(ref)
-                if kind == "test":
-                    changed_test_refs.append(ref)
-                elif kind in {"code", "workflow"}:
-                    changed_implementation_refs.append(ref)
-            elif kind == "test":
-                unchanged_test_refs.append(ref)
+        (evidence_refs, changed_evidence_refs, missing_evidence_refs,
+         changed_test_refs, unchanged_test_refs, changed_implementation_refs) = (
+            _classify_matrix_evidence(evidence, changed_paths, files)
+        )
 
         witness = witnesses[invariant_id]
         witness_status = witness["witness_status"]
 
-        if witness_status == "DECLARED_WITNESS_MISSING":
-            review_state = "DECLARED_WITNESS_MISSING"
-        elif missing_evidence_refs:
-            review_state = "DECLARED_EVIDENCE_MISSING"
-        elif witness_status == "NO_DECLARED_MACHINE_WITNESS":
-            review_state = "SEMANTIC_REVIEW_REQUIRED"
-        elif changed_implementation_refs and unchanged_test_refs and not changed_test_refs:
-            review_state = "IMPLEMENTATION_CHANGED_TEST_EVIDENCE_UNCHANGED"
-        elif changed_evidence_refs:
-            review_state = "EVIDENCE_CHANGED_RECHECK_SEMANTICS"
-        else:
-            review_state = "IMPACT_WITHOUT_DECLARED_EVIDENCE_CHANGE"
+        review_state = _matrix_review_state(
+            witness_status, missing_evidence_refs, changed_implementation_refs,
+            unchanged_test_refs, changed_test_refs, changed_evidence_refs,
+        )
 
         matrix.append(
             {
@@ -475,3 +450,51 @@ def build_proof_matrix(
         )
 
     return matrix
+
+
+def _classify_matrix_evidence(evidence, changed_paths, files):
+    evidence_refs: list[str] = []
+    changed_evidence_refs: list[str] = []
+    missing_evidence_refs: list[str] = []
+    changed_test_refs: list[str] = []
+    unchanged_test_refs: list[str] = []
+    changed_implementation_refs: list[str] = []
+
+    for item in evidence:
+        assert isinstance(item, Mapping)
+        ref = item.get("ref")
+        kind = item.get("kind")
+        if not isinstance(ref, str):
+            continue
+        evidence_refs.append(ref)
+
+        is_local_file_evidence = kind in {"code", "test", "doc", "workflow"}
+        if is_local_file_evidence and ref not in files:
+            missing_evidence_refs.append(ref)
+            continue
+
+        if ref in changed_paths:
+            changed_evidence_refs.append(ref)
+            if kind == "test":
+                changed_test_refs.append(ref)
+            elif kind in {"code", "workflow"}:
+                changed_implementation_refs.append(ref)
+        elif kind == "test":
+            unchanged_test_refs.append(ref)
+    return (evidence_refs, changed_evidence_refs, missing_evidence_refs,
+            changed_test_refs, unchanged_test_refs, changed_implementation_refs)
+
+
+def _matrix_review_state(witness_status, missing_evidence_refs, changed_implementation_refs,
+                         unchanged_test_refs, changed_test_refs, changed_evidence_refs):
+    if witness_status == "DECLARED_WITNESS_MISSING":
+        return "DECLARED_WITNESS_MISSING"
+    if missing_evidence_refs:
+        return "DECLARED_EVIDENCE_MISSING"
+    if witness_status == "NO_DECLARED_MACHINE_WITNESS":
+        return "SEMANTIC_REVIEW_REQUIRED"
+    if changed_implementation_refs and unchanged_test_refs and not changed_test_refs:
+        return "IMPLEMENTATION_CHANGED_TEST_EVIDENCE_UNCHANGED"
+    if changed_evidence_refs:
+        return "EVIDENCE_CHANGED_RECHECK_SEMANTICS"
+    return "IMPACT_WITHOUT_DECLARED_EVIDENCE_CHANGE"

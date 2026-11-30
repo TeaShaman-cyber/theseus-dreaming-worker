@@ -59,7 +59,7 @@ for (const path of required) {
   if (!existsSync(path)) throw new Error('REPO_VERIFY_FAIL missing: ' + path);
 }
 
-const tracked = execFileSync('git', ['ls-files'], { encoding: 'utf8' })
+const tracked = execFileSync('/usr/bin/git', ['ls-files'], { encoding: 'utf8' })
   .split('\n')
   .filter(Boolean);
 

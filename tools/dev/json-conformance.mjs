@@ -1,17 +1,19 @@
+import {compareCodeUnits} from '../../scripts/compare-code-units.mjs';
 // Verify the actual runtime parser against a pinned external conformance corpus.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { parseStrictModelJson } from '../../src/dreaming/strict-model-json.ts';
 
 const revision = '1ef36fa01286573e846ac449e8683f8833c5b26a';
-const root = process.argv[2];
-assert.ok(root, 'JSONTestSuite checkout required');
-assert.equal(execFileSync('git', ['-C', root, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), revision);
-assert.equal(execFileSync('git', ['-C', root, 'status', '--porcelain', '--untracked-files=all'], { encoding: 'utf8' }).trim(), '');
+assert.equal(process.argv.length, 2, 'PINNED_CORPUS_ONLY');
+const root = fileURLToPath(new URL('../../.qa-json-testsuite/', import.meta.url));
+assert.equal(execFileSync('/usr/bin/git', ['-C', root, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), revision);
+assert.equal(execFileSync('/usr/bin/git', ['-C', root, 'status', '--porcelain', '--untracked-files=all'], { encoding: 'utf8' }).trim(), '');
 const dir = join(root, 'test_parsing');
-const files = readdirSync(dir).filter(name => /^[yni]_.*\.json$/.test(name)).sort();
+const files = readdirSync(dir).filter(name => /^[yni]_.*\.json$/.test(name)).sort(compareCodeUnits);
 const duplicatePolicy = new Set(['y_object_duplicated_key.json', 'y_object_duplicated_key_and_value.json']);
 const deepInvalid = new Set(['n_structure_100000_opening_arrays.json', 'n_structure_open_array_object.json']);
 const counts = { resourceRejected: 0, y: 0, n: 0, i: 0, accepted: 0, policyRejected: 0, invalidRejected: 0, implementationDefinedAccepted: 0 };
