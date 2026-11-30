@@ -1,0 +1,38 @@
+{
+  "status": "COMPLETE",
+  "source_sha": "218dc2d67ddb5efd8a1adc6a7568ae6f2619864c",
+  "result": {
+    "complete": true,
+    "pairs": 6,
+    "arms": {
+      "verbose": {
+        "attempted": 6,
+        "valid": 0,
+        "rejected": 6,
+        "length": 0,
+        "correct": 0,
+        "total": 24,
+        "exact": 0,
+        "prompt_tokens": 2819,
+        "completion_tokens": 344
+      },
+      "compact": {
+        "attempted": 6,
+        "valid": 0,
+        "rejected": 6,
+        "length": 0,
+        "correct": 0,
+        "total": 24,
+        "exact": 0,
+        "prompt_tokens": 2428,
+        "completion_tokens": 253
+      }
+    },
+    "discordance": {
+      "compact_only": 0,
+      "verbose_only": 0,
+      "both_correct": 0,
+      "both_wrong": 24
+    }
+  }
+}

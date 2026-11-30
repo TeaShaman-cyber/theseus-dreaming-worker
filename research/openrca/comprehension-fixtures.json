@@ -1,0 +1,176 @@
+[
+  {
+    "id": "flat-binding",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What is the median of cpu on api-a?"
+      },
+      {
+        "id": "q2",
+        "text": "What is the peak_value of latency on api-a2?"
+      },
+      {
+        "id": "q3",
+        "text": "Which component has the greater cpu score: api-a or api-a2?"
+      },
+      {
+        "id": "q4",
+        "text": "What is the score of disk on api-a?"
+      }
+    ],
+    "gold": {
+      "q1": 17.5,
+      "q2": 103.75,
+      "q3": "api-a2",
+      "q4": null
+    },
+    "verbose": "[{\"component\":\"api-a\",\"metrics\":[{\"component\":\"api-a\",\"file\":\"metric.csv\",\"metric\":\"cpu\",\"score\":8.5,\"baseline_n\":20,\"window_n\":4,\"median\":17.5,\"mad\":0.25,\"peak_time\":1700000000,\"peak_value\":91.25},{\"component\":\"api-a\",\"file\":\"metric.csv\",\"metric\":\"latency\",\"score\":2.2,\"baseline_n\":20,\"window_n\":4,\"median\":1.5,\"mad\":0.25,\"peak_time\":1700000000,\"peak_value\":44}]},{\"component\":\"api-a2\",\"metrics\":[{\"component\":\"api-a2\",\"file\":\"metric.csv\",\"metric\":\"cpu\",\"score\":9.5,\"baseline_n\":20,\"window_n\":4,\"median\":1.5,\"mad\":0.25,\"peak_time\":1700000000,\"peak_value\":72},{\"component\":\"api-a2\",\"file\":\"metric.csv\",\"metric\":\"latency\",\"score\":3.3,\"baseline_n\":20,\"window_n\":4,\"median\":1.5,\"mad\":0.25,\"peak_time\":1700000000,\"peak_value\":103.75}]},{\"component\":\"db\",\"metrics\":[{\"component\":\"db\",\"file\":\"metric.csv\",\"metric\":\"cpu\",\"score\":7.0,\"baseline_n\":20,\"window_n\":4,\"median\":1.5,\"mad\":0.25,\"peak_time\":1700000000,\"peak_value\":87},{\"component\":\"db\",\"file\":\"metric.csv\",\"metric\":\"disk\",\"score\":1.25,\"baseline_n\":20,\"window_n\":4,\"median\":1.5,\"mad\":0.25,\"peak_time\":1700000000,\"peak_value\":19}]}]",
+    "compact": "{\"card_columns\":[\"component\",\"metrics\"],\"metric_columns\":[\"file\",\"metric\",\"score\",\"baseline_n\",\"window_n\",\"median\",\"mad\",\"peak_time\",\"peak_value\"],\"cards\":[[\"api-a\",[[\"metric.csv\",\"cpu\",8.5,20,4,17.5,0.25,1700000000,91.25],[\"metric.csv\",\"latency\",2.2,20,4,1.5,0.25,1700000000,44]]],[\"api-a2\",[[\"metric.csv\",\"cpu\",9.5,20,4,1.5,0.25,1700000000,72],[\"metric.csv\",\"latency\",3.3,20,4,1.5,0.25,1700000000,103.75]]],[\"db\",[[\"metric.csv\",\"cpu\",7.0,20,4,1.5,0.25,1700000000,87],[\"metric.csv\",\"disk\",1.25,20,4,1.5,0.25,1700000000,19]]]]}"
+  },
+  {
+    "id": "numeric-decoys",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What is peak_value for requests, not requests_error, on edge?"
+      },
+      {
+        "id": "q2",
+        "text": "What is median for requests on edge?"
+      },
+      {
+        "id": "q3",
+        "text": "What is peak_time for requests_error on edge?"
+      },
+      {
+        "id": "q4",
+        "text": "What is window_n for requests on edge-old?"
+      }
+    ],
+    "gold": {
+      "q1": -7.125,
+      "q2": 0.0,
+      "q3": 1700000099,
+      "q4": 2
+    },
+    "verbose": "[{\"component\":\"edge\",\"metrics\":[{\"component\":\"edge\",\"file\":\"metric.csv\",\"metric\":\"requests\",\"score\":2.5,\"baseline_n\":19,\"window_n\":3,\"median\":0.0,\"mad\":0.25,\"peak_time\":1700000037,\"peak_value\":-7.125},{\"component\":\"edge\",\"file\":\"metric.csv\",\"metric\":\"requests_error\",\"score\":8.25,\"baseline_n\":21,\"window_n\":5,\"median\":-1.25,\"mad\":0.25,\"peak_time\":1700000099,\"peak_value\":4.0}]},{\"component\":\"edge-old\",\"metrics\":[{\"component\":\"edge-old\",\"file\":\"metric.csv\",\"metric\":\"requests\",\"score\":2.5,\"baseline_n\":42,\"window_n\":2,\"median\":3.0,\"mad\":0.25,\"peak_time\":1700000011,\"peak_value\":99.0}]},{\"component\":\"cache\",\"metrics\":[{\"component\":\"cache\",\"file\":\"metric.csv\",\"metric\":\"requests\",\"score\":1.75,\"baseline_n\":20,\"window_n\":4,\"median\":6,\"mad\":0.25,\"peak_time\":1700000000,\"peak_value\":8}]}]",
+    "compact": "{\"card_columns\":[\"component\",\"metrics\"],\"metric_columns\":[\"file\",\"metric\",\"score\",\"baseline_n\",\"window_n\",\"median\",\"mad\",\"peak_time\",\"peak_value\"],\"cards\":[[\"edge\",[[\"metric.csv\",\"requests\",2.5,19,3,0.0,0.25,1700000037,-7.125],[\"metric.csv\",\"requests_error\",8.25,21,5,-1.25,0.25,1700000099,4.0]]],[\"edge-old\",[[\"metric.csv\",\"requests\",2.5,42,2,3.0,0.25,1700000011,99.0]]],[\"cache\",[[\"metric.csv\",\"requests\",1.75,20,4,6,0.25,1700000000,8]]]]}"
+  },
+  {
+    "id": "fused-sources",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What is the T rank for api-a?"
+      },
+      {
+        "id": "q2",
+        "text": "What is peak_value of latency in source T for api-a?"
+      },
+      {
+        "id": "q3",
+        "text": "What is score of latency in source M for api-a?"
+      },
+      {
+        "id": "q4",
+        "text": "What is the T rank of api-a2?"
+      }
+    ],
+    "gold": {
+      "q1": 1,
+      "q2": 61,
+      "q3": 7.5,
+      "q4": null
+    },
+    "verbose": "[{\"component\":\"api-a\",\"ranks\":{\"M\":3,\"T\":1},\"evidence\":{\"M\":[{\"component\":\"api-a\",\"file\":\"metric_app.csv\",\"metric\":\"latency\",\"score\":7.5,\"baseline_n\":20,\"window_n\":4,\"median\":1.5,\"mad\":0.25,\"peak_time\":1700000000,\"peak_value\":23}],\"T\":[{\"component\":\"api-a\",\"file\":\"trace_source\",\"metric\":\"latency\",\"score\":2.5,\"baseline_n\":20,\"window_n\":4,\"median\":1.5,\"mad\":0.25,\"peak_time\":1700000000,\"peak_value\":61}]}},{\"component\":\"api-a2\",\"ranks\":{\"M\":1,\"D\":2},\"evidence\":{\"M\":[{\"component\":\"api-a2\",\"file\":\"metric_app.csv\",\"metric\":\"latency\",\"score\":9.5,\"baseline_n\":20,\"window_n\":4,\"median\":1.5,\"mad\":0.25,\"peak_time\":1700000000,\"peak_value\":100}],\"D\":[{\"component\":\"api-a2\",\"file\":\"jdbc_target\",\"metric\":\"latency\",\"score\":4.5,\"baseline_n\":20,\"window_n\":4,\"median\":1.5,\"mad\":0.25,\"peak_time\":1700000000,\"peak_value\":42}]}},{\"component\":\"db\",\"ranks\":{\"T\":2},\"evidence\":{\"T\":[{\"component\":\"db\",\"file\":\"trace_source\",\"metric\":\"latency\",\"score\":6.25,\"baseline_n\":20,\"window_n\":4,\"median\":1.5,\"mad\":0.25,\"peak_time\":1700000000,\"peak_value\":11}]}}]",
+    "compact": "{\"card_columns\":[\"component\",\"sources\"],\"source_columns\":[\"source\",\"rank\",\"metrics\"],\"metric_columns\":[\"file\",\"metric\",\"score\",\"baseline_n\",\"window_n\",\"median\",\"mad\",\"peak_time\",\"peak_value\"],\"cards\":[[\"api-a\",[[\"M\",3,[[\"metric_app.csv\",\"latency\",7.5,20,4,1.5,0.25,1700000000,23]]],[\"T\",1,[[\"trace_source\",\"latency\",2.5,20,4,1.5,0.25,1700000000,61]]]]],[\"api-a2\",[[\"M\",1,[[\"metric_app.csv\",\"latency\",9.5,20,4,1.5,0.25,1700000000,100]]],[\"D\",2,[[\"jdbc_target\",\"latency\",4.5,20,4,1.5,0.25,1700000000,42]]]]],[\"db\",[[\"T\",2,[[\"trace_source\",\"latency\",6.25,20,4,1.5,0.25,1700000000,11]]]]]]}"
+  },
+  {
+    "id": "fused-order",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "Which component comes first in the packet, ignoring ranks?"
+      },
+      {
+        "id": "q2",
+        "text": "Which has the later D duration peak_time: db-b or db-a?"
+      },
+      {
+        "id": "q3",
+        "text": "What is the D rank for db-a?"
+      },
+      {
+        "id": "q4",
+        "text": "What is baseline_n of duration in source M for api?"
+      }
+    ],
+    "gold": {
+      "q1": "db-b",
+      "q2": "db-a",
+      "q3": 2,
+      "q4": 31
+    },
+    "verbose": "[{\"component\":\"db-b\",\"ranks\":{\"D\":1,\"T\":3},\"evidence\":{\"D\":[{\"component\":\"db-b\",\"file\":\"jdbc_target\",\"metric\":\"duration\",\"score\":8.75,\"baseline_n\":20,\"window_n\":4,\"median\":1.5,\"mad\":0.25,\"peak_time\":1700000088,\"peak_value\":22}],\"T\":[{\"component\":\"db-b\",\"file\":\"trace_source\",\"metric\":\"duration\",\"score\":2.75,\"baseline_n\":20,\"window_n\":4,\"median\":1.5,\"mad\":0.25,\"peak_time\":1700000055,\"peak_value\":19}]}},{\"component\":\"db-a\",\"ranks\":{\"T\":1,\"D\":2},\"evidence\":{\"T\":[{\"component\":\"db-a\",\"file\":\"trace_source\",\"metric\":\"duration\",\"score\":6.0,\"baseline_n\":20,\"window_n\":4,\"median\":1.5,\"mad\":0.25,\"peak_time\":1700000011,\"peak_value\":41}],\"D\":[{\"component\":\"db-a\",\"file\":\"jdbc_target\",\"metric\":\"duration\",\"score\":3.0,\"baseline_n\":20,\"window_n\":4,\"median\":1.5,\"mad\":0.25,\"peak_time\":1700000099,\"peak_value\":39}]}},{\"component\":\"api\",\"ranks\":{\"M\":1},\"evidence\":{\"M\":[{\"component\":\"api\",\"file\":\"metric_app.csv\",\"metric\":\"duration\",\"score\":9.0,\"baseline_n\":31,\"window_n\":4,\"median\":1.5,\"mad\":0.25,\"peak_time\":1700000000,\"peak_value\":80}]}}]",
+    "compact": "{\"card_columns\":[\"component\",\"sources\"],\"source_columns\":[\"source\",\"rank\",\"metrics\"],\"metric_columns\":[\"file\",\"metric\",\"score\",\"baseline_n\",\"window_n\",\"median\",\"mad\",\"peak_time\",\"peak_value\"],\"cards\":[[\"db-b\",[[\"D\",1,[[\"jdbc_target\",\"duration\",8.75,20,4,1.5,0.25,1700000088,22]]],[\"T\",3,[[\"trace_source\",\"duration\",2.75,20,4,1.5,0.25,1700000055,19]]]]],[\"db-a\",[[\"T\",1,[[\"trace_source\",\"duration\",6.0,20,4,1.5,0.25,1700000011,41]]],[\"D\",2,[[\"jdbc_target\",\"duration\",3.0,20,4,1.5,0.25,1700000099,39]]]]],[\"api\",[[\"M\",1,[[\"metric_app.csv\",\"duration\",9.0,31,4,1.5,0.25,1700000000,80]]]]]]}"
+  },
+  {
+    "id": "singleton",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "How many component cards are present?"
+      },
+      {
+        "id": "q2",
+        "text": "What is the cpu median on solo?"
+      },
+      {
+        "id": "q3",
+        "text": "What is the cpu score on solo?"
+      },
+      {
+        "id": "q4",
+        "text": "What is the score of cpu on solo-2?"
+      }
+    ],
+    "gold": {
+      "q1": 1,
+      "q2": -2.0,
+      "q3": 0.0,
+      "q4": null
+    },
+    "verbose": "[{\"component\":\"solo\",\"metrics\":[{\"component\":\"solo\",\"file\":\"metric.csv\",\"metric\":\"cpu\",\"score\":0.0,\"baseline_n\":8,\"window_n\":1,\"median\":-2.0,\"mad\":0.25,\"peak_time\":1700000000,\"peak_value\":-0.0}]}]",
+    "compact": "{\"card_columns\":[\"component\",\"metrics\"],\"metric_columns\":[\"file\",\"metric\",\"score\",\"baseline_n\",\"window_n\",\"median\",\"mad\",\"peak_time\",\"peak_value\"],\"cards\":[[\"solo\",[[\"metric.csv\",\"cpu\",0.0,8,1,-2.0,0.25,1700000000,-0.0]]]]}"
+  },
+  {
+    "id": "empty",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "How many component cards are present?"
+      },
+      {
+        "id": "q2",
+        "text": "What is the first component in the packet?"
+      },
+      {
+        "id": "q3",
+        "text": "What is the cpu peak_value of api-a?"
+      },
+      {
+        "id": "q4",
+        "text": "What is the T rank of db?"
+      }
+    ],
+    "gold": {
+      "q1": 0,
+      "q2": null,
+      "q3": null,
+      "q4": null
+    },
+    "verbose": "[]",
+    "compact": "{\"card_columns\":[\"component\",\"metrics\"],\"metric_columns\":[\"file\",\"metric\",\"score\",\"baseline_n\",\"window_n\",\"median\",\"mad\",\"peak_time\",\"peak_value\"],\"cards\":[]}"
+  }
+]
