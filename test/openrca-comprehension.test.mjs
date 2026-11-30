@@ -42,3 +42,15 @@ test('incomplete and rejected arms remain distinguishable',async()=>{
   assert.equal(blocked.complete,false);
   assert.equal(blocked.arms.compact.status,'TRANSPORT_BLOCKED');
 });
+
+test('alternate model is explicit and original frozen requests are unchanged',async()=>{
+  const {MODEL,ALTERNATE_MODEL,makePayload,summarize}=await import('../research/openrca/comprehension.mjs');
+  const a=makePayload(fixture,'verbose'),b=makePayload(fixture,'verbose',ALTERNATE_MODEL);
+  assert.equal(a.model,MODEL);
+  assert.equal(b.model,'stepfun/step-3.7-flash:free');
+  assert.deepEqual({...b,model:MODEL},a);
+  assert.throws(()=>makePayload(fixture,'verbose','unapproved-paid-model'));
+  const attempt={arm:'verbose',status:200,model:ALTERNATE_MODEL,usage:{prompt:2,completion:3,total:5,cost:0},error:null,finish:'stop',raw:'{"q1":0,"q2":null}',latencyMs:1};
+  assert.equal(summarize(fixture,[attempt],ALTERNATE_MODEL).arms.verbose.score.exact,true);
+  assert.equal(summarize(fixture,[attempt],MODEL).arms.verbose.status,'TRANSPORT_BLOCKED');
+});
