@@ -37,3 +37,17 @@ class ArchiveIntegrity(unittest.TestCase):
                 a[field]=1
                 p.write_text(json.dumps(d))
                 with self.subTest(field=field),self.assertRaises((AssertionError,ValueError)):verify_tokens(root,BUDGET)
+
+    def test_fixed_budget_counts_are_integers(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=pathlib.Path(td)/'budget'
+            shutil.copytree(BUDGET,root)
+            p=root/'2020_05_31.json'
+            original=p.read_bytes()
+            for field,value in [('cards',2.5),('bytes',True),('hit',False),('total',True),('all',1)]:
+                d=json.loads(original)
+                a=next(r for r in d['rows'] if r['row_id']==47)['arms']['retrospective']['M']['budget_curve']['1024']
+                a[field]=value
+                p.write_text(json.dumps(d))
+                with self.subTest(field=field),self.assertRaises(AssertionError):
+                    verify(root,TRACE,METRIC)

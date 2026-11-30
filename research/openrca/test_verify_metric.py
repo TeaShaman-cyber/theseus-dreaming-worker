@@ -35,7 +35,7 @@ class MetricArchive(unittest.TestCase):
             agg=archive/'aggregate.json'
             original=target.read_bytes()
             original_agg=agg.read_bytes()
-            for kind in ('empty_prefix','values','seconds'):
+            for kind in ('empty_prefix','values','seconds','series_negative','series_positive'):
                 d=json.loads(original);a=json.loads(original_agg)
                 if kind=='empty_prefix':
                     d['rows'][0]['arms']['causal']['curve']['50']['bytes']=3
@@ -43,6 +43,8 @@ class MetricArchive(unittest.TestCase):
                 elif kind=='values':
                     d['metric_values']+=1
                     a['metric_values']+=1
+                elif kind.startswith('series_'):
+                    d['series']=-1 if kind=='series_negative' else d['series']+1
                 else:
                     d['seconds']=-1
                     a['sum_seconds']=sum(d['seconds'] if p==target else json.loads(p.read_text())['seconds'] for p in sorted(archive.glob('2020*.json')))

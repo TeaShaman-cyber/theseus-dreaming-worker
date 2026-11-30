@@ -24,6 +24,8 @@ def verify(root, previous, baseline):
                     last_cards=last_hit=last_bytes=0
                     for budget in BUDGETS:
                         v=arm['budget_curve'][str(budget)]
+                        assert all(type(v[k]) is int for k in ('cards','hit','total','bytes'))
+                        assert type(v['all']) is bool
                         lo,hi=bounds(old_arm,budget)
                         assert lo<=v['hit']<=hi
                         assert v['total']==arm['full']['total']

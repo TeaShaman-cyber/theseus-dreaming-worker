@@ -7,6 +7,9 @@ pins=json.loads((root.parent.parent/'openrca/non-lfs-digests.json').read_text())
 assert aggregate['run']==46293736401
 assert aggregate['executed_sha']=='d115f7c176b5b960d98cd94a2e29719dc5bec7bf'
 days=sorted(k for k in manifest if k!='labels')
+# Series counts independently read back from frozen archive commit 0ad29d7f4f96f3c38c9d909d1ce20dad7d1884f8
+series_pins={'2020_04_11': 2060, '2020_05_22': 1652, '2020_05_23': 2060, '2020_05_24': 2063, '2020_05_25': 2060, '2020_05_26': 2060, '2020_05_27': 2060, '2020_05_28': 2073, '2020_05_29': 2047, '2020_05_30': 2060, '2020_05_31': 2060}
+assert set(series_pins)==set(days)
 rows=[]
 values=download_bytes=0
 seconds=0
@@ -52,6 +55,7 @@ for day in days:
         assert type(invalid) is int and 0<=invalid<=attempted
         derived+=attempted-invalid
     assert type(d['metric_values']) is int and d['metric_values']==derived
+    assert type(d['series']) is int and d['series']>=0 and d['series']==series_pins[day]
     values+=derived
     download_bytes+=sum(x['size'] for x in d['files'])
     assert type(d['seconds']) in (int,float) and math.isfinite(d['seconds']) and d['seconds']>=0

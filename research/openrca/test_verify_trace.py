@@ -54,3 +54,16 @@ class VerifyInputIdentity(unittest.TestCase):
                 p.write_text(json.dumps(d))
                 with self.subTest(key=key),self.assertRaises(AssertionError):
                     aggregate(trace,root/'20261129-openrca-telecom')
+
+    def test_boolean_duration_is_not_a_number(self):
+        import json, pathlib, shutil, tempfile
+        from verify_trace import aggregate
+        root=pathlib.Path(__file__).resolve().parent.parent/'runs'
+        with tempfile.TemporaryDirectory() as td:
+            trace=pathlib.Path(td)/'trace'
+            shutil.copytree(root/'20261129-openrca-trace',trace)
+            p=trace/'2020_04_11.json'
+            d=json.loads(p.read_text());d['seconds']=True
+            p.write_text(json.dumps(d))
+            with self.assertRaises(AssertionError):
+                aggregate(trace,root/'20261129-openrca-telecom')

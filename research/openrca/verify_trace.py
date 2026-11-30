@@ -56,7 +56,7 @@ def aggregate(root,baseline):
         for k in counts:
             assert type(d['span_counts'][k]) is int and d['span_counts'][k]>=0
             counts[k]+=d['span_counts'][k]
-        assert math.isfinite(d['seconds']) and d['seconds']>=0
+        assert type(d['seconds']) in (int,float) and math.isfinite(d['seconds']) and d['seconds']>=0
         seconds+=d['seconds'];nbytes+=sum(x['size'] for x in d['files'])
     assert sorted(r['row_id'] for _,r in rows)==list(range(51))
     groups={}
