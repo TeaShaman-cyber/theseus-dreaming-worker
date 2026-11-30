@@ -52,3 +52,15 @@ python -B research/evidence-workspace/pilot.py simulate
 Offline actual receipt replay: python -B research/evidence-workspace/pilot.py verify < receipt.jsonl.
 CPU run is explicit commit marker [run-workspace-cpu] on the research branch;
 the independent verify job runs for relevant changes, not inference.
+
+## Observed outcome
+
+Run 46508504115 complete, all 18 cells, 18 actual local calls, no lookup
+selected by Phi4. Full/scoped/adaptive prompt tokens 5793/2637/2453;
+raw correct 2/6,2/6,3/6; guarded 2/6 each; false ALLOW 0/1/2;
+unsupported ALLOW 0/1/3, blocked by deterministic verification.
+Ideal deterministic controller recovers all decisions, but cumulative
+row bytes 4720 vs 3462 scoped. No model incremental value on these typed
+cases; shorter context alone is not an accuracy or efficiency guarantee.
+Exact original archive, independent replay and limitations:
+research/runs/20261130-duckdb-evidence-workspace.

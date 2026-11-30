@@ -12,6 +12,8 @@ No production inference or tool authority, canonical data writes, external datab
 - research/evidence-workspace/pilot.py: full/scoped/adaptive prompt and receipt/replay.
 - research/evidence-workspace/test_pilot.py: offline protocol tests.
 - research/evidence-workspace/requirements.txt: pinned isolated binary wheel.
+- research/evidence-workspace/test_archive.py: exact original archive and replay regression.
+- research/runs/20261130-duckdb-evidence-workspace/: original deterministic/hosted results and independent calculation.
 - research/evidence-workspace/README.md: protocols, provenance and limitations.
 - .github/workflows/evidence-workspace-cpu.yml: public hosted CPU execution, opt-in marker and small receipts.
 
