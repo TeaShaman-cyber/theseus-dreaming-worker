@@ -104,3 +104,33 @@ before adoption. No graph database or extension in production.
 Prioritize graph/temporal queries and structured projections, then
 benchmark FTS/VSS only for unresolved retrieval tasks. No production
 change; only the graph smoke and existing evidence workspace were run.
+
+## Replay of existing decision-slicing fixtures
+
+Optional probe graph_policy_probe.py, tested with the same signed pinned
+extension and engine. Run from an isolated scratch directory containing the
+exact pinned duckpgq.duckdb_extension, using the pinned Python environment
+and the absolute repository script path. It checks all three source fixture
+hashes and extension bytes before execution; no install or inference.
+
+Existing #97 manual gold: Maple, Linden, Ash, Birch and the changed Ash/Birch
+snapshots. Graph nodes are namespaced by snapshot; decision -> alternative
+support set -> required atom -> exact cited reference. PGQ and ordinary
+recursive CTE recover the same 23/23 reference identities over six snapshots.
+No claim of automatic semantic edge extraction.
+
+SQL grouping by alternative support-set ID, with three-valued AND within a
+set and OR across sets, agrees with an independent Python formula on all
+432 assignments across the six snapshots (270 unique policy assignments;
+two policies repeated). Flattening the alternatives into one conjunction
+misclassifies 200/432 (114/270 distinct policy assignments). This is an
+exhaustive check of authored rules, not model accuracy or independent
+validation of real policy translation.
+
+Temporal control: ASOF LEFT JOIN scoped by revision gives NULL for absent r6
+and one r7 row at time 20 for a request at 22. Two conflicting statuses exist
+at that same timestamp. ASOF returned passed in this run; the choice must
+not be treated as tie resolution or absence of counterevidence. Separate
+GROUP BY / list(DISTINCT status) retains both failed and passed. Native
+LIST/STRUCT/to_json projection preserves all four synthetic check rows.
+Thus ASOF and nested types are now smoke-tested, not just documented.
