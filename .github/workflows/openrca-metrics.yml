@@ -1,0 +1,40 @@
+name: OpenRCA metrics research
+on:
+  push:
+    branches: [research/openrca-metrics-97]
+    paths: [research/openrca/scratch.py, research/openrca/non-lfs-digests.json, research/openrca/test_io_boundary.py, research/openrca/batch.py, research/openrca/slice.py, research/openrca/manifest.json, research/openrca/test_batch.py, research/openrca/test_slice.py, .github/workflows/openrca-metrics.yml]
+permissions:
+  contents: read
+jobs:
+  day:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        day: ['2020_04_11', '2020_05_22', '2020_05_23', '2020_05_24', '2020_05_25', '2020_05_26', '2020_05_27', '2020_05_28', '2020_05_29', '2020_05_30', '2020_05_31']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Resource preflight and unit checks
+        run: |
+          df -h "${RUNNER_TEMP}"
+          free -m
+          nproc
+          cd research/openrca
+          python -B -m unittest test_io_boundary test_slice test_batch
+      - name: Pinned daily metric replay
+        env:
+          DAY: ${{ matrix.day }}
+        run: python -B research/openrca/batch.py --day "$DAY" --out "${RUNNER_TEMP}/summary.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: openrca-${{ matrix.day }}
+          path: ${{ runner.temp }}/summary.json
+          retention-days: 3
+          if-no-files-found: error

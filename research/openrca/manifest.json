@@ -1,0 +1,500 @@
+{
+  "2020_04_11": [
+    {
+      "type": "file",
+      "oid": "82810fe70d0c0f2aa9aea69894261764a5ddf2f0",
+      "size": 15952,
+      "path": "Telecom/telemetry/2020_04_11/metric/metric_app.csv"
+    },
+    {
+      "type": "file",
+      "oid": "de0334517ad352de8b81eff58c0c12dcf4e929da",
+      "size": 2118854,
+      "path": "Telecom/telemetry/2020_04_11/metric/metric_container.csv"
+    },
+    {
+      "type": "file",
+      "oid": "9bb543851624f142b6c6882d8729e3ba6d45571d",
+      "size": 7186364,
+      "path": "Telecom/telemetry/2020_04_11/metric/metric_middleware.csv"
+    },
+    {
+      "type": "file",
+      "oid": "26ae4572725083112534bd320911cb4dbfc78fd9",
+      "size": 21179793,
+      "lfs": {
+        "oid": "cccab03a25d59345e16d27d66d63debf8d227194f3ff46dcd82a2188eaa40893",
+        "size": 21179793,
+        "pointerSize": 133
+      },
+      "xetHash": "f7eabebe070913cb99a182b8d3169588f2bece902e24332b26a9c79fe85ace8a",
+      "path": "Telecom/telemetry/2020_04_11/metric/metric_node.csv"
+    },
+    {
+      "type": "file",
+      "oid": "0857f6591b6aee044377c39d2ee137b6d6a47866",
+      "size": 11777056,
+      "lfs": {
+        "oid": "a8af8349c6419e98333f586d4584e20a330544ed11136670eecdf6167f4a8d2b",
+        "size": 11777056,
+        "pointerSize": 133
+      },
+      "xetHash": "5deb6abc0230d14d569cd35792cd65264052c73733637093bfc0ba59d2cc8be9",
+      "path": "Telecom/telemetry/2020_04_11/metric/metric_service.csv"
+    }
+  ],
+  "2020_05_22": [
+    {
+      "type": "file",
+      "oid": "e057fa88751ab0b5d4101dd650fc80276b9e8826",
+      "size": 17962,
+      "path": "Telecom/telemetry/2020_05_22/metric/metric_app.csv"
+    },
+    {
+      "type": "file",
+      "oid": "a7096f5a39bc7ec00df4a09c993ec79068960a73",
+      "size": 1622035,
+      "path": "Telecom/telemetry/2020_05_22/metric/metric_container.csv"
+    },
+    {
+      "type": "file",
+      "oid": "ebe1839949d4211039a1ab5a3fdecffc42a3b66d",
+      "size": 6686539,
+      "path": "Telecom/telemetry/2020_05_22/metric/metric_middleware.csv"
+    },
+    {
+      "type": "file",
+      "oid": "61feeb309d949677b2084411f02afb4a1594e6ff",
+      "size": 12937905,
+      "lfs": {
+        "oid": "0d5ddced052c1414f6d20b34f5639aed84d94dcc816ece19c9d4014e8416399b",
+        "size": 12937905,
+        "pointerSize": 133
+      },
+      "xetHash": "6846e2a52f2229d16b4d9a5d40a5be6a81f380ae3744e3c6412f0e2ba23f9e08",
+      "path": "Telecom/telemetry/2020_05_22/metric/metric_node.csv"
+    },
+    {
+      "type": "file",
+      "oid": "ce115b351e9de4278f1c0575cdde8fc57fbe5828",
+      "size": 10976584,
+      "lfs": {
+        "oid": "c494d91320de75c5a6a526aa3cd4c878a285279f133721f102762f5b0969cf3b",
+        "size": 10976584,
+        "pointerSize": 133
+      },
+      "xetHash": "8a2a47fba3a8cb073b6d3b33fb16f0f3ddbc9200451593bf1aaeb33c2c65d3c0",
+      "path": "Telecom/telemetry/2020_05_22/metric/metric_service.csv"
+    }
+  ],
+  "2020_05_23": [
+    {
+      "type": "file",
+      "oid": "745bd10ed3e8b8f999d6f7247ac3ddb717242c86",
+      "size": 16009,
+      "path": "Telecom/telemetry/2020_05_23/metric/metric_app.csv"
+    },
+    {
+      "type": "file",
+      "oid": "b7fe66e749b8a0ddcaae0fd3a9037047bc896595",
+      "size": 1946498,
+      "path": "Telecom/telemetry/2020_05_23/metric/metric_container.csv"
+    },
+    {
+      "type": "file",
+      "oid": "d22fc9c964a9b070f4b0d75e5fcf2689401df1ec",
+      "size": 7188932,
+      "path": "Telecom/telemetry/2020_05_23/metric/metric_middleware.csv"
+    },
+    {
+      "type": "file",
+      "oid": "0e66b2f729a1fb88f94e6024f9eb8a82e385a5a0",
+      "size": 21115243,
+      "lfs": {
+        "oid": "9fd796c099f19eb1948c9b99456afd2209a98ede80feeba6685d7517f3954e15",
+        "size": 21115243,
+        "pointerSize": 133
+      },
+      "xetHash": "d89280a66c49da07ae1d0ef7a3aa504bd7a1b7b4a462e542a5b67f6e6ccb6888",
+      "path": "Telecom/telemetry/2020_05_23/metric/metric_node.csv"
+    },
+    {
+      "type": "file",
+      "oid": "a914d8883205a0b57675bdd02e19091884559a03",
+      "size": 11753490,
+      "lfs": {
+        "oid": "7775ed2c5b3dcec49e050f17820eb1d944a77e4ceec741e4bcb2a7c07725fc0a",
+        "size": 11753490,
+        "pointerSize": 133
+      },
+      "xetHash": "86dd2f030ba9eba28047bf621f87e0486dd9daa2f4a5d6f53e348b1fd9e20b4b",
+      "path": "Telecom/telemetry/2020_05_23/metric/metric_service.csv"
+    }
+  ],
+  "2020_05_24": [
+    {
+      "type": "file",
+      "oid": "8edeb2bd3bf39ee66e560dd064d4715920e97b90",
+      "size": 15770,
+      "path": "Telecom/telemetry/2020_05_24/metric/metric_app.csv"
+    },
+    {
+      "type": "file",
+      "oid": "542d6f2026956865c47b022de3911df8a887dc98",
+      "size": 2108741,
+      "path": "Telecom/telemetry/2020_05_24/metric/metric_container.csv"
+    },
+    {
+      "type": "file",
+      "oid": "803df228c894face5c3f72461e72567a99989bf3",
+      "size": 7187868,
+      "path": "Telecom/telemetry/2020_05_24/metric/metric_middleware.csv"
+    },
+    {
+      "type": "file",
+      "oid": "a7f449e4e171e846c00e54d90717e0d26b1cd522",
+      "size": 21117936,
+      "lfs": {
+        "oid": "8fb7353d3606dca7ebc711944d3f6ce95eed3d8e77dda364c6d2168cbd7a4ddc",
+        "size": 21117936,
+        "pointerSize": 133
+      },
+      "xetHash": "ea1b5255bb623a15ec9d0624f1afb2f420ea70af03248b36d32650a65d3fd204",
+      "path": "Telecom/telemetry/2020_05_24/metric/metric_node.csv"
+    },
+    {
+      "type": "file",
+      "oid": "7e9d1b57afacc97adda2e6133b47baf7d1fa8631",
+      "size": 11757247,
+      "lfs": {
+        "oid": "939dcb60a6808165c6dbeb9a95e14a40de3af4ff18e894d10fce97eeb98e96a7",
+        "size": 11757247,
+        "pointerSize": 133
+      },
+      "xetHash": "b8eb85f3405774502c005db9f4feb653d5002218c2ab5dd323de767237b4b03d",
+      "path": "Telecom/telemetry/2020_05_24/metric/metric_service.csv"
+    }
+  ],
+  "2020_05_25": [
+    {
+      "type": "file",
+      "oid": "0749778738f7df51251cb19965033cefdeffe78a",
+      "size": 15636,
+      "path": "Telecom/telemetry/2020_05_25/metric/metric_app.csv"
+    },
+    {
+      "type": "file",
+      "oid": "5957bad5bdff82f80a2a67818c910d24f552f365",
+      "size": 2066982,
+      "path": "Telecom/telemetry/2020_05_25/metric/metric_container.csv"
+    },
+    {
+      "type": "file",
+      "oid": "be166a64aa2571768b82a7e9c15c999cb1827031",
+      "size": 7187621,
+      "path": "Telecom/telemetry/2020_05_25/metric/metric_middleware.csv"
+    },
+    {
+      "type": "file",
+      "oid": "1960a3ce416e243a8f670f25aa6933d4c55d83ef",
+      "size": 21148616,
+      "lfs": {
+        "oid": "4de5c28bcb77e69e47f9e2241bd8f48b65d40103ec8d4941647f3c2c5bb8803a",
+        "size": 21148616,
+        "pointerSize": 133
+      },
+      "xetHash": "80da6f0014c460e260e44cab3019a925afb3b9c9375b4bade51ef684741a0e14",
+      "path": "Telecom/telemetry/2020_05_25/metric/metric_node.csv"
+    },
+    {
+      "type": "file",
+      "oid": "972e08f90c7a04f701dc4ef2af9e7277216a1b24",
+      "size": 11770978,
+      "lfs": {
+        "oid": "acb0bb54294c3d11a9455ad0125aa31a24552f3b8e7db773488f802a9f1c5f20",
+        "size": 11770978,
+        "pointerSize": 133
+      },
+      "xetHash": "0931e2a2c50680f40ba355de025aa10800a99136426964a91abf4168ef6c9e00",
+      "path": "Telecom/telemetry/2020_05_25/metric/metric_service.csv"
+    }
+  ],
+  "2020_05_26": [
+    {
+      "type": "file",
+      "oid": "ed8dbd990d72d9fd3fbff79a1a385f7fdb3ac635",
+      "size": 15865,
+      "path": "Telecom/telemetry/2020_05_26/metric/metric_app.csv"
+    },
+    {
+      "type": "file",
+      "oid": "7a70dc057fc97781f6d1c356a07add695cb3cdcc",
+      "size": 2017925,
+      "path": "Telecom/telemetry/2020_05_26/metric/metric_container.csv"
+    },
+    {
+      "type": "file",
+      "oid": "51e66afe4038f6112f55c4b9d454f74b113afff4",
+      "size": 7186317,
+      "path": "Telecom/telemetry/2020_05_26/metric/metric_middleware.csv"
+    },
+    {
+      "type": "file",
+      "oid": "20eb22f520930ae0f5bab24e349688ed73ea7873",
+      "size": 21262436,
+      "lfs": {
+        "oid": "8374318f95676f7948ac3abb4d6300a628f5feb43c33038a3a4a7e92e7bc40fd",
+        "size": 21262436,
+        "pointerSize": 133
+      },
+      "xetHash": "f1f06308de7cab7c4d302a8d2cb1bc97b2c6563666b9229433482ece4eba7a87",
+      "path": "Telecom/telemetry/2020_05_26/metric/metric_node.csv"
+    },
+    {
+      "type": "file",
+      "oid": "e808626d32e483570c205cb0b2c9b2b90b29f4bb",
+      "size": 11806043,
+      "lfs": {
+        "oid": "f0430f25afd4261975dbe917a9a127151f084f4433bdcc0edb71f76273f0bfeb",
+        "size": 11806043,
+        "pointerSize": 133
+      },
+      "xetHash": "424ab104148cf2306aa27b11cdc336dffa957e22518a97feff77f71ffccaacbe",
+      "path": "Telecom/telemetry/2020_05_26/metric/metric_service.csv"
+    }
+  ],
+  "2020_05_27": [
+    {
+      "type": "file",
+      "oid": "b11bdf05ba00743088279c3dc8e903e1cac8d779",
+      "size": 15877,
+      "path": "Telecom/telemetry/2020_05_27/metric/metric_app.csv"
+    },
+    {
+      "type": "file",
+      "oid": "569e1bf92fb79be75c13f20eb089625921923abc",
+      "size": 2001204,
+      "path": "Telecom/telemetry/2020_05_27/metric/metric_container.csv"
+    },
+    {
+      "type": "file",
+      "oid": "c818507597f321c2f55439bb9a20f6b4f3a75f81",
+      "size": 6947537,
+      "path": "Telecom/telemetry/2020_05_27/metric/metric_middleware.csv"
+    },
+    {
+      "type": "file",
+      "oid": "2c8131bf2f0f7d9f6abfe2896528d8120a2e92bb",
+      "size": 20414523,
+      "lfs": {
+        "oid": "7730290d1b1bf140f7240ba1c336970a091447bfc140cccb83d8636e0b042c8c",
+        "size": 20414523,
+        "pointerSize": 133
+      },
+      "xetHash": "8285fa71184df50997973288c80ccdfa52cecadf9fe605b4d36bfd2f94cddde0",
+      "path": "Telecom/telemetry/2020_05_27/metric/metric_node.csv"
+    },
+    {
+      "type": "file",
+      "oid": "97fd45df52b5d7b78d304bc6b5f1eb1303d788fb",
+      "size": 11347923,
+      "lfs": {
+        "oid": "2a38e49df439cd716986da5174c1309c39b4c2a4adf07a1b63ba96763dcab6f9",
+        "size": 11347923,
+        "pointerSize": 133
+      },
+      "xetHash": "e0f82217bc6a7c9024d19fc08c72265d565409c16d6f59cbe35d50411d19ce80",
+      "path": "Telecom/telemetry/2020_05_27/metric/metric_service.csv"
+    }
+  ],
+  "2020_05_28": [
+    {
+      "type": "file",
+      "oid": "0bea6575d7d3b10f7210f54cbd365f8f644f94c3",
+      "size": 15858,
+      "path": "Telecom/telemetry/2020_05_28/metric/metric_app.csv"
+    },
+    {
+      "type": "file",
+      "oid": "46ff5580d78c809fecf1ed15db87820937046235",
+      "size": 2017250,
+      "path": "Telecom/telemetry/2020_05_28/metric/metric_container.csv"
+    },
+    {
+      "type": "file",
+      "oid": "2b4276d70a0adfc035fc3c95be02ad123b15cace",
+      "size": 7188383,
+      "path": "Telecom/telemetry/2020_05_28/metric/metric_middleware.csv"
+    },
+    {
+      "type": "file",
+      "oid": "bc719a765960f98104f74dcf9fb665c1c50d9608",
+      "size": 21111174,
+      "lfs": {
+        "oid": "eac287de4004974ce73eed23f8ea63bfc7f1d4f325a711ef4f2d68cc021e6314",
+        "size": 21111174,
+        "pointerSize": 133
+      },
+      "xetHash": "dc499dbde757b65e513cb28d2f6660830b192f0f1f786e35be52921d1c01eeef",
+      "path": "Telecom/telemetry/2020_05_28/metric/metric_node.csv"
+    },
+    {
+      "type": "file",
+      "oid": "b39223a4d6db1f8d15cea4979c1d46bf24a3ab45",
+      "size": 11768264,
+      "lfs": {
+        "oid": "09c8f273fd07f031b3971f755c2473e19aa433fa3a697e86635def00d75b14fb",
+        "size": 11768264,
+        "pointerSize": 133
+      },
+      "xetHash": "11222ea5be8bc94c458b5a2180434962b296c22e448773c89c71f13944dac784",
+      "path": "Telecom/telemetry/2020_05_28/metric/metric_service.csv"
+    }
+  ],
+  "2020_05_29": [
+    {
+      "type": "file",
+      "oid": "cac84456a37f5d5a72e55ef8a1d7c66fbce89cc7",
+      "size": 23979,
+      "path": "Telecom/telemetry/2020_05_29/metric/metric_app.csv"
+    },
+    {
+      "type": "file",
+      "oid": "5cf79f5a56e94348918211b8c56469483891ce02",
+      "size": 1641978,
+      "path": "Telecom/telemetry/2020_05_29/metric/metric_container.csv"
+    },
+    {
+      "type": "file",
+      "oid": "4ff60ba9587d4ec30df5d1cdd80aef50c498de70",
+      "size": 7157702,
+      "path": "Telecom/telemetry/2020_05_29/metric/metric_middleware.csv"
+    },
+    {
+      "type": "file",
+      "oid": "0ae0ab397343e73d8bc779c49807139e73eaa0e3",
+      "size": 14011423,
+      "lfs": {
+        "oid": "70e33029e00521bd6090498cdd0cf0c2456030a89eff3a7ea9de24fae5c8083d",
+        "size": 14011423,
+        "pointerSize": 133
+      },
+      "xetHash": "cbb18261559bf2a12302e01dac2bac7b821cf5d200b56645ee38c1d20eb31c99",
+      "path": "Telecom/telemetry/2020_05_29/metric/metric_node.csv"
+    },
+    {
+      "type": "file",
+      "oid": "de7d5ef05fee95d18c2609e4f8b6f70ca226a49b",
+      "size": 11633424,
+      "lfs": {
+        "oid": "6e87f90651472ebcd5748e6c0c2fea2130c16e298616b8f1c55d9fcc53477609",
+        "size": 11633424,
+        "pointerSize": 133
+      },
+      "xetHash": "3a7cf9f41bd7ecd9f9cbd4bb166f99953c971de13b73817230360a5532d785c6",
+      "path": "Telecom/telemetry/2020_05_29/metric/metric_service.csv"
+    }
+  ],
+  "2020_05_30": [
+    {
+      "type": "file",
+      "oid": "c97bc60abe144eb61a1138b6e4dc79361c8b581d",
+      "size": 15978,
+      "path": "Telecom/telemetry/2020_05_30/metric/metric_app.csv"
+    },
+    {
+      "type": "file",
+      "oid": "0b039ba512e3b509e0be02db1696dd745252554c",
+      "size": 1961345,
+      "path": "Telecom/telemetry/2020_05_30/metric/metric_container.csv"
+    },
+    {
+      "type": "file",
+      "oid": "0184b709fe17bf5a7f40d579a926a920b58d8996",
+      "size": 7187000,
+      "path": "Telecom/telemetry/2020_05_30/metric/metric_middleware.csv"
+    },
+    {
+      "type": "file",
+      "oid": "5370dd29ccee1c892e8d50ad0f83f5646063b3f6",
+      "size": 21195609,
+      "lfs": {
+        "oid": "542e6d94994cf94e7a107400a98ab591f4a40ae4b8323fd420a1244ae3d66560",
+        "size": 21195609,
+        "pointerSize": 133
+      },
+      "xetHash": "ce50be8a04a83c64a2104752f89db29bb1b1bd7f9bb1531648c4476a67e24ae9",
+      "path": "Telecom/telemetry/2020_05_30/metric/metric_node.csv"
+    },
+    {
+      "type": "file",
+      "oid": "ce15fada13f4f040078112b82857ca5274ffd5ef",
+      "size": 11789828,
+      "lfs": {
+        "oid": "028b29e61a20e23ca830e7f854c214759fed314ecb0620abbad9ff30670c4fc5",
+        "size": 11789828,
+        "pointerSize": 133
+      },
+      "xetHash": "1d999c619bea8bfe995e304658469c4b8158cf108e65d98ae5f6450bab317dcd",
+      "path": "Telecom/telemetry/2020_05_30/metric/metric_service.csv"
+    }
+  ],
+  "2020_05_31": [
+    {
+      "type": "file",
+      "oid": "32cd3d8503b725c3ed2b3aa2c4e9b8f41f6e4ad4",
+      "size": 15976,
+      "path": "Telecom/telemetry/2020_05_31/metric/metric_app.csv"
+    },
+    {
+      "type": "file",
+      "oid": "5db6f9e19937c077710b0901ea4bf2c6e061ef32",
+      "size": 2044645,
+      "path": "Telecom/telemetry/2020_05_31/metric/metric_container.csv"
+    },
+    {
+      "type": "file",
+      "oid": "5f52593c2cb32291019dbf0a516f6ddce67b45cf",
+      "size": 6936259,
+      "path": "Telecom/telemetry/2020_05_31/metric/metric_middleware.csv"
+    },
+    {
+      "type": "file",
+      "oid": "13bc223cb8978d67480fe1610d915da6ce86c2d5",
+      "size": 20425418,
+      "lfs": {
+        "oid": "487c3d77f42c265945fd309b527dea3e7e16f9322a648b2458c55f5624cb6c9e",
+        "size": 20425418,
+        "pointerSize": 133
+      },
+      "xetHash": "0af6267fa97a2e611fbd88d362737f5cb7a1d505a7f7e5e90bece08b03aaa542",
+      "path": "Telecom/telemetry/2020_05_31/metric/metric_node.csv"
+    },
+    {
+      "type": "file",
+      "oid": "448f55da5fecd04f2b3ee24c6635fff8f9885120",
+      "size": 11348801,
+      "lfs": {
+        "oid": "3e965331347c9810aa107b69e8389342dc0dfdc2473aaa4b36f1b3233b8285cd",
+        "size": 11348801,
+        "pointerSize": 133
+      },
+      "xetHash": "55245740b770744a77509a7c884042a1b1b61234205a4a68e4c54118e1c96fb9",
+      "path": "Telecom/telemetry/2020_05_31/metric/metric_service.csv"
+    }
+  ],
+  "labels": [
+    {
+      "type": "file",
+      "oid": "862571db0c39b510132dc8edccd141919b84c145",
+      "size": 20356,
+      "path": "Telecom/query.csv"
+    },
+    {
+      "type": "file",
+      "oid": "f250cf627cbf84eafa35d98f5b3d372ee38e9776",
+      "size": 3030,
+      "path": "Telecom/record.csv"
+    }
+  ]
+}

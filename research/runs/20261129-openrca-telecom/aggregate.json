@@ -1,0 +1,151 @@
+{
+  "run": 46293736401,
+  "executed_sha": "d115f7c176b5b960d98cd94a2e29719dc5bec7bf",
+  "days": 11,
+  "queries": 51,
+  "metric_values": 6260685,
+  "download_bytes_including_repeated_labels": 443679801,
+  "sum_seconds": 60.477109964,
+  "groups": {
+    "all": {
+      "retrospective": {
+        "queries": 51,
+        "covered": 51,
+        "components": 51,
+        "full_hit": 51,
+        "full_all": 51,
+        "curve": {
+          "1": {
+            "hit": 1,
+            "all_queries": 1,
+            "bytes": 22528
+          },
+          "3": {
+            "hit": 7,
+            "all_queries": 7,
+            "bytes": 67117
+          },
+          "10": {
+            "hit": 15,
+            "all_queries": 15,
+            "bytes": 222571
+          },
+          "20": {
+            "hit": 22,
+            "all_queries": 22,
+            "bytes": 442013
+          },
+          "50": {
+            "hit": 47,
+            "all_queries": 47,
+            "bytes": 1120249
+          }
+        }
+      },
+      "causal": {
+        "queries": 51,
+        "covered": 46,
+        "components": 51,
+        "full_hit": 46,
+        "full_all": 46,
+        "curve": {
+          "1": {
+            "hit": 1,
+            "all_queries": 1,
+            "bytes": 20317
+          },
+          "3": {
+            "hit": 5,
+            "all_queries": 5,
+            "bytes": 60466
+          },
+          "10": {
+            "hit": 11,
+            "all_queries": 11,
+            "bytes": 200515
+          },
+          "20": {
+            "hit": 18,
+            "all_queries": 18,
+            "bytes": 398019
+          },
+          "50": {
+            "hit": 43,
+            "all_queries": 43,
+            "bytes": 1008588
+          }
+        }
+      }
+    },
+    "excluding_discovery_day": {
+      "retrospective": {
+        "queries": 45,
+        "covered": 45,
+        "components": 45,
+        "full_hit": 45,
+        "full_all": 45,
+        "curve": {
+          "1": {
+            "hit": 0,
+            "all_queries": 0,
+            "bytes": 19884
+          },
+          "3": {
+            "hit": 6,
+            "all_queries": 6,
+            "bytes": 59194
+          },
+          "10": {
+            "hit": 14,
+            "all_queries": 14,
+            "bytes": 196329
+          },
+          "20": {
+            "hit": 19,
+            "all_queries": 19,
+            "bytes": 389984
+          },
+          "50": {
+            "hit": 41,
+            "all_queries": 41,
+            "bytes": 987984
+          }
+        }
+      },
+      "causal": {
+        "queries": 45,
+        "covered": 41,
+        "components": 45,
+        "full_hit": 41,
+        "full_all": 41,
+        "curve": {
+          "1": {
+            "hit": 0,
+            "all_queries": 0,
+            "bytes": 18116
+          },
+          "3": {
+            "hit": 4,
+            "all_queries": 4,
+            "bytes": 53858
+          },
+          "10": {
+            "hit": 10,
+            "all_queries": 10,
+            "bytes": 178729
+          },
+          "20": {
+            "hit": 15,
+            "all_queries": 15,
+            "bytes": 354736
+          },
+          "50": {
+            "hit": 38,
+            "all_queries": 38,
+            "bytes": 898233
+          }
+        }
+      }
+    }
+  }
+}
