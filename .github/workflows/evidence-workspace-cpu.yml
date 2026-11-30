@@ -8,6 +8,7 @@ on:
       - research/runs/20261130-graph-frontier/**
       - research/runs/20261130-minimal-certificates/**
       - research/runs/20261130-incremental-certificates/**
+      - research/runs/20261201-dependent-hypotheses/**
       - .github/workflows/evidence-workspace-cpu.yml
   pull_request:
     paths:
@@ -16,6 +17,7 @@ on:
       - research/runs/20261130-graph-frontier/**
       - research/runs/20261130-minimal-certificates/**
       - research/runs/20261130-incremental-certificates/**
+      - research/runs/20261201-dependent-hypotheses/**
       - .github/workflows/evidence-workspace-cpu.yml
 permissions:
   contents: read
