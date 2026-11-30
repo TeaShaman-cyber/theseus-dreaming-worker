@@ -1,7 +1,8 @@
 import {compareCodeUnits} from '../../scripts/compare-code-units.mjs';
 // Bounded research replay only. Model interpretations never establish authority.
 import assert from 'node:assert/strict';
-import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
+import {openResearchReceipt,requireReceiptFilename} from '../../scripts/research-receipt.mjs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {z} from 'zod';
@@ -84,16 +85,17 @@ function oracle(j){
 }
 const [mode,id,file]=process.argv.slice(2);
 if(mode==='--oracle'){console.log(JSON.stringify(jobs.map(oracle),null,2));process.exit(0);}
-const j=jobs.find(x=>x.id===id);assert.ok(j&&file);
+const j=jobs.find(x=>x.id===id);assert.ok(j);
 const header={kind:'header',id,model,cap,timeoutMs,hashes,...j.receipt};
 if(mode==='--verify'){
+  assert.equal(process.argv.length,4,'VERIFY_STDIN_ONLY');
   const pinned={
   "ash-changed": "0e4e506681eaf42335460f0a5b147c49c1a34c027f390f360979dacd10e37148",
   "ash-original": "fabe857aeba127be3f63cd9ac3a7b7003029bc86abeca9e5c3f9473fd6444d99",
   "birch-changed": "f7a69d1d41e39bcefad968d3405052373a350f5612d6d27d522634d9c8ddc8f0",
   "birch-original": "5104b30d30af1e45f7bfc0ff6e99a088a95665654bb48c3e700db5ca9b6a8d64"
 };
-  const receipt=readFileSync(file);
+  const receipt=readFileSync(0);
   assert.equal(sha(receipt),pinned[id],'receipt digest mismatch');
   const rows=receipt.toString('utf8').trim().split('\n').map(parseStrictModelJson);
   const actual=rows.shift();assert.deepEqual({...actual,sourceSha:undefined},{...header,sourceSha:undefined});
@@ -110,13 +112,17 @@ if(mode==='--verify'){
   console.log(JSON.stringify({id,...result}));process.exit(0);
 }
 assert.equal(mode,'--run');
+assert.equal(process.argv.length,5);
+requireReceiptFilename(file);
 const catalog=await fetch(baseURL+'/models',{signal:AbortSignal.timeout(10000)});
 assert.ok(catalog.ok);
 const entry=(await catalog.json()).data.find(x=>x.id===model);
 assert.ok(entry?.pricing&&Object.values(entry.pricing).every(v=>Number(v)===0));
 const sourceSha=execFileSync('/usr/bin/git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-writeFileSync(file,JSON.stringify({...header,sourceSha})+'\n',{flag:'wx',mode:0o600});
-const emit=row=>appendFileSync(file,JSON.stringify(row)+'\n');
+const receipt=openResearchReceipt(file);
+try{
+const emit=row=>receipt.append(JSON.stringify(row));
+emit({...header,sourceSha});
 const nativeFetch=globalThis.fetch;
 const result=await experiment(j,async(arm,ids)=>{
   const payload=wire(j,ids);let transport=null;const start=Date.now();let raw=null,usage=null,error=null;
@@ -137,3 +143,4 @@ const result=await experiment(j,async(arm,ids)=>{
   emit(row);console.log(JSON.stringify({id,arm,ids,transport,usage,error}),{depth:1});return row;
 });
 emit({kind:'end',...result});console.log(JSON.stringify({id,...result}));if(result.stopped)process.exitCode=2;
+}finally{receipt.close();}

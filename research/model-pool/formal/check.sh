@@ -17,7 +17,7 @@ grep -F "'PoolJournal.frozen_first' depends on axioms: [propext]" trace.log
 grep -F "'PoolJournal.unknown_absorbing' depends on axioms: [propext]" trace.log
 grep -F "'PoolJournal.pending_blocks_start' depends on axioms: [propext]" trace.log
 test "$(grep -c 'depends on axioms:' trace.log)" = 4
-node "$dir/compare-traces.mjs" trace.log
+node "$dir/compare-traces.mjs" < trace.log
 sed 's/s.used < s.cap ∧ s.second = none/s.second = none/' PoolJournal.lean > NoBudget.lean
 sed 's/| .ready, .start f =>/| .ready, .start f | .unknown, .start f =>/' PoolJournal.lean > UnknownRetry.lean
 for name in NoBudget UnknownRetry; do
