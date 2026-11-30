@@ -6,12 +6,16 @@ on:
       - research/evidence-workspace/**
       - research/runs/20261130-duckdb-evidence-workspace/**
       - research/runs/20261130-graph-frontier/**
+      - research/runs/20261130-minimal-certificates/**
+      - research/runs/20261130-incremental-certificates/**
       - .github/workflows/evidence-workspace-cpu.yml
   pull_request:
     paths:
       - research/evidence-workspace/**
       - research/runs/20261130-duckdb-evidence-workspace/**
       - research/runs/20261130-graph-frontier/**
+      - research/runs/20261130-minimal-certificates/**
+      - research/runs/20261130-incremental-certificates/**
       - .github/workflows/evidence-workspace-cpu.yml
 permissions:
   contents: read
