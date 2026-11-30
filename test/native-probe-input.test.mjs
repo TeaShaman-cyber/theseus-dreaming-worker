@@ -32,3 +32,29 @@ test('direct child invocation never imports a caller-selected module',async()=>{
   assert.match(r.stderr,/NATIVE_CHECKOUT_ONLY/);
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+for(const script of ['pooled-native-refresh-probe','three-stage-native-probe']){
+ test(script+' rejects fixture file arguments before opening any checkout',()=>{
+  const file=fileURLToPath(new URL('../qa/'+script+'.mjs',import.meta.url));
+  const r=spawnSync(process.execPath,[file,'.qa-session-search-native','nonexistent.json'],{input:'{}',encoding:'utf8',timeout:10000});
+  assert.ifError(r.error);
+  assert.notEqual(r.status,0);
+  assert.match(r.stderr,/FIXTURE_STDIN_ONLY/);
+ });
+}
+
+test('three-stage fixture is validated from stdin before opening any checkout',()=>{
+ const file=fileURLToPath(new URL('../qa/three-stage-native-probe.mjs',import.meta.url));
+ const r=spawnSync(process.execPath,[file,'.qa-session-search-native'],{input:'{"producer_commit":"not-the-pinned-producer"}',encoding:'utf8',timeout:10000});
+ assert.ifError(r.error);
+ assert.notEqual(r.status,0);
+ assert.match(r.stderr,/3b7b5360050cc2ecdcb60f485a657f2b763751e4/);
+});
+
+test('sequential fixture is parsed from stdin before opening any checkout',()=>{
+ const file=fileURLToPath(new URL('../qa/pooled-native-refresh-probe.mjs',import.meta.url));
+ const r=spawnSync(process.execPath,[file,'.qa-session-search-native','--sequential'],{input:'not-json',encoding:'utf8',timeout:10000});
+ assert.ifError(r.error);
+ assert.notEqual(r.status,0);
+ assert.match(r.stderr,/SyntaxError/);
+});
