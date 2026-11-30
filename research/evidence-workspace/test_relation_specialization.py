@@ -73,3 +73,19 @@ class RelationTest(unittest.TestCase):
             finally:
                 pass
         importlib.reload(rel)
+
+    def test_frozen_protocol_limits_and_model_are_independent(self):
+        from unittest.mock import patch
+        import pilot
+        rows=perfect()
+        h=dict(kind="header",**HEADER,source_sha="a"*40,run_id="12",run_attempt="1")
+        def encode(rs):
+            return b"\n".join(wire(r) for r in [h,*rs,dict(kind="summary",result=summarize(rs))])+b"\n"
+        data=encode(rows)
+        with patch.dict(pilot.HEADER,{"model":"other-model"}), patch.object(pilot,"MAX_PROMPT",1), patch.object(pilot,"MAX_OUTPUT",1):
+            self.assertEqual(verify(data)["status"],"COMPLETE")
+        for p,o in ((4097,2),(100,9)):
+            bad=[dict(rows[0],prompt_tokens=p,preflight_tokens=p,output_tokens=o,total_tokens=p+o)]
+            with patch.object(pilot,"MAX_PROMPT",8192),patch.object(pilot,"MAX_OUTPUT",32):
+                with self.assertRaises(ValueError):
+                    verify(encode(bad))
