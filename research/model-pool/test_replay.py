@@ -87,6 +87,33 @@ class ReplayTest(unittest.TestCase):
         self.assertFalse(any(m in ("a","b") for t,m in trace[1:]))
         self.assertEqual(x["counts"]["complete"], 3)
 
+    def test_attempt_effects_preserve_cost_and_unknown_semantics(self):
+        for event, expected_cost, unknown in (
+            ("PROVIDER_OUTAGE", 2., 0),
+            ("PROVIDER_429", 2., 0),
+            ("MODEL_429", 2., 0),
+            ("INVALID_ARTIFACT", 5., 0),
+            ("UNKNOWN_TIMEOUT", 3., 1),
+        ):
+            with self.subTest(event=event):
+                data = {"t": ("task", {m: (1., 3. if m == "a" else 2.) for m in self.models})}
+                with patch.object(replay, "fault", side_effect=[(event, 5), ("OK", 0)] if not unknown else [(event, 0)]):
+                    result = replay.simulate("rotation", "clean", 2, 11, self.family, self.stats, self.joint, data)
+                self.assertEqual(result["cost_per_task_proxy"], expected_cost)
+                self.assertEqual(result["counts"].get("unknown", 0), unknown)
+                self.assertEqual(result["unknown_cost_proxy"], 3. if unknown else 0.)
+                self.assertEqual(result["counts"]["attempts"], 1 if unknown else 2)
+
+    def test_class_summary_and_exact_quality(self):
+        data = {"t": ("task", {"a": (1., 2.), "b": (1., 2.), "c": (.5, 3.), "d": (1., 4.)})}
+        result = replay.simulate("rotation", "clean", 2, 11, self.family, self.stats, self.joint, data)
+        self.assertEqual(result["classes"], {"task": {"completion": 1., "coverage_adjusted_min": .5}})
+        self.assertEqual(result["min_quality_complete"], .5)
+        self.assertEqual(result["mean_quality_complete"], .75)
+        self.assertEqual(result["both_exact_all"], 0.)
+        self.assertEqual(result["any_exact_all"], 1.)
+        self.assertEqual(result["cost_per_task_proxy"], 5.)
+
     def test_joint_objective_uses_pair_statistics(self):
         self.joint["task","a","c"] = .1
         self.joint["task","a","d"] = .7
