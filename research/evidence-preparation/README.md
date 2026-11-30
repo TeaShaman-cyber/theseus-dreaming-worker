@@ -53,3 +53,31 @@ not the validatedHash. Native CLI 0.2.0 status on an isolated copy of the
 corrective archive confirmed all five artifacts complete, no blockers.
 
 Current live receipt invocation: choose an empty scratch directory outside the clean checkout, then run `node /absolute/checkout/research/evidence-preparation/pilot.mjs --run all-verified receipt.jsonl` there. The output must be a new JSONL basename in the chosen directory. The descriptor stays open across the attempt and summary; elapsed milliseconds are rounded from a monotonic clock. Historical receipt bytes are unchanged.
+
+## Held-out synthetic semantic follow-up (#97)
+
+Protocol: #97 comment 7290519831, separate from the #155 small-model format
+experiments. New authored cases in heldout-fixtures.mjs: quotation versus
+independent observation, paraphrase, minimal semantic change, simultaneous
+conflicting replay, hypothetical and negation with revision/role/freshness
+decoys, and a structured-only control. Gold labels and reference sets are
+frozen before execution, checked against deterministic eligibility, and
+never supplied to the model. This is held-out relative to the old fixtures,
+not a real or independently human-labeled dataset.
+
+Raw and hybrid arms use the same new prompt, model and cases; only hybrid
+runs deterministic preparation before inference. No call when fully typed
+evidence suffices. Distinguish unresolved from U; a known F can settle the
+conjunctive decision even if another premise is unassessed. A model's
+valid state/ref artifact remains advisory. Measure exact state/ref,
+complete binding and decision separately. Stop at first transport,
+identity or accounting failure; rejected semantic artifacts remain visible.
+Eleven planned calls maximum (6 raw, 5 hybrid), sequential, one explicit
+free Solar Mini4 route, 20 s deadline, <=12 KiB request, <=512 output
+tokens, no retries, paid fallback, private data, or model authority.
+Catalog and usage reporting do not prove independent billing.
+
+Run only from a new scratch directory outside a clean frozen checkout:
+node /absolute/checkout/research/evidence-preparation/run-heldout.mjs --run ID ID.jsonl
+Run each ID once, in fixture order, stop on first blocked case. Offline
+replay: node research/evidence-preparation/run-heldout.mjs --verify ID < ID.jsonl
