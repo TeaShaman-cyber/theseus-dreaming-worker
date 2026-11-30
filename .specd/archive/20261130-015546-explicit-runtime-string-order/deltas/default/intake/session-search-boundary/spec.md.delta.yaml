@@ -1,0 +1,2 @@
+- op: no-op
+  description: Preserve exact canonical fingerprints and existing authority.
