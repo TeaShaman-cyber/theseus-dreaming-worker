@@ -376,3 +376,24 @@ test('pooled batch permits already-staged plans, zero rotation and already-ackno
   assert.equal(r.status,'ALREADY_ACKNOWLEDGED');assert.equal(r.nextRotation,0);assert.deepEqual(r.receipt,good);
   await assert.rejects(()=>runPooledSourceBatch(x,{...s.policy,routes:[{...s.policy.routes[0],infer:null},s.policy.routes[1]]},s.store),/POOL_EXECUTION_ADAPTER/);
 });
+
+test('pooled summary admission precedes completion custody; both failures stop traversal',async()=>{
+  const x=input(),plan=prepareSourceBatchExecution(x).plan;
+  for(const [step,retained] of [
+    [{decision:'COMMITTED',calls:1,nextRotation:-1,completion:null},false],
+    [{decision:'COMMITTED',calls:1,nextRotation:7,completion:null},true],
+    [{decision:'BUDGET_EXHAUSTED',calls:1,nextRotation:7,completion:{checkpoint:{workFingerprint:plan.work[0].workFingerprint}}},true],
+  ]){
+    const s=pooledStub(x,[step]);
+    const r=await runPooledSourceBatch(x,s.policy,s.store);
+    assert.equal(r.status,'STORAGE_UNKNOWN');
+    assert.equal(r.attemptedPasses,1);
+    assert.equal(r.nextRotation,retained?7:0);
+    assert.deepEqual(r.work,retained?[{
+      workFingerprint:plan.work[0].workFingerprint,decision:step.decision,attemptedPasses:1,wakeAtMs:null,
+    }]:[]);
+    assert.equal(s.visits.length,1);
+    assert.equal(s.acks(),0);
+    assert.equal(r.receipt,null);
+  }
+});
