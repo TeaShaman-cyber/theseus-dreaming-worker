@@ -95,6 +95,47 @@ export function verifySelectedSessionIndex(raw: IndexInput) {
   return { candidate, item, index, selected, sessionId, task, analysisVersion, bounds };
 }
 
+type VerifiedIndex = ReturnType<typeof verifySelectedSessionIndex>;
+type Page = z.infer<typeof pageSchema>;
+type Segment = Page['messages'][number];
+
+function verifyPageBinding(page: Page, index: VerifiedIndex['index'], selected: VerifiedIndex['selected'],
+  sessionId: string, final: boolean, first: boolean) {
+  if (page.provider !== index.provider || page.shard_id !== index.shard_id
+    || page.generation_id !== index.generation_id || page.session_id !== sessionId
+    || page.session_title !== selected.title || page.session_coverage !== selected.coverage_state
+    || page.queried_shards[0] !== index.shard_id || page.has_more === final
+    || page.coverage_complete !== (final && selected.coverage_state === 'COMPLETE_EXPOSED_CONVERSATION')) fail('PAGE_BINDING');
+  if (page.messages.length === 0 && !(final && selected.messages.length === 0 && first)) fail('EMPTY_PAGE');
+}
+
+function verifySegment(m: Segment, expected: VerifiedIndex['selected']['messages'][number] | undefined,
+  offset: number, textLength: number | null, totalChars: number, maxChars: number) {
+  if (!expected || m.ordinal !== expected.ordinal || m.message_id !== expected.message_id
+    || m.role !== expected.role || m.search_class !== expected.search_class
+    || m.create_time !== expected.create_time || m.text_offset !== offset
+    || (textLength !== null && m.text_total_chars !== textLength)) fail('MESSAGE_BINDING');
+  const chars = Array.from(m.text).length;
+  const length = m.text_total_chars;
+  if (totalChars + chars > maxChars || offset + chars > length
+    || (chars === 0 && length !== 0) || m.complete_message !== (offset + chars === length)) fail('TEXT_BUDGET_OR_SEGMENT');
+  return chars;
+}
+
+function verifyContinuation(page: Page, final: boolean, last: z.infer<typeof position> | null,
+  cursors: Set<string>, messageIndex: number, messageCount: number, textLength: number | null) {
+  if (final) {
+    if (page.next_cursor !== null || page.next_position !== null || textLength !== null
+      || messageIndex !== messageCount) fail('INCOMPLETE');
+    return;
+  }
+  if (page.next_cursor === null || cursors.has(page.next_cursor) || !last
+    || !page.next_position || last.ordinal !== page.next_position.ordinal
+    || last.message_id !== page.next_position.message_id || last.offset !== page.next_position.offset
+    || messageIndex === messageCount) return fail('CURSOR');
+  cursors.add(page.next_cursor);
+}
+
 /** Verify already acquired pages under trusted synthetic custody. No read,
  * inference, permission or checkpoint write. Transport must bound acquisition
  * independently; these limits bound admission, not the HTTP response body.
@@ -109,24 +150,13 @@ export function prepareVerifiedSessionWork(raw: IndexInput & { pages: unknown[] 
   for (const [p, rawPage] of raw.pages.entries()) {
     const page = parseVerifiedSessionPage(rawPage);
     const final = p === raw.pages.length - 1;
-    if (page.provider !== index.provider || page.shard_id !== index.shard_id
-      || page.generation_id !== index.generation_id || page.session_id !== sessionId
-      || page.session_title !== selected.title || page.session_coverage !== selected.coverage_state
-      || page.queried_shards[0] !== index.shard_id || page.has_more === final
-      || page.coverage_complete !== (final && selected.coverage_state === 'COMPLETE_EXPOSED_CONVERSATION')) fail('PAGE_BINDING');
-    if (page.messages.length === 0 && !(final && selected.messages.length === 0 && p === 0)) fail('EMPTY_PAGE');
+    verifyPageBinding(page, index, selected, sessionId, final, p === 0);
     let last: z.infer<typeof position> | null = null;
     for (const m of page.messages) {
       const expected = selected.messages[messageIndex];
-      if (!expected || m.ordinal !== expected.ordinal || m.message_id !== expected.message_id
-        || m.role !== expected.role || m.search_class !== expected.search_class
-        || m.create_time !== expected.create_time || m.text_offset !== offset
-        || (textLength !== null && m.text_total_chars !== textLength)) fail('MESSAGE_BINDING');
+      const chars = verifySegment(m, expected, offset, textLength, totalChars, bounds.maxChars);
       textLength = m.text_total_chars;
-      const chars = Array.from(m.text).length;
       totalChars += chars;
-      if (totalChars > bounds.maxChars || offset + chars > textLength
-        || (chars === 0 && textLength !== 0) || m.complete_message !== (offset + chars === textLength)) fail('TEXT_BUDGET_OR_SEGMENT');
       parts.push(m.text);
       offset += chars;
       last = { ordinal: m.ordinal, message_id: m.message_id, offset: m.complete_message ? 0 : offset };
@@ -142,16 +172,7 @@ export function prepareVerifiedSessionWork(raw: IndexInput & { pages: unknown[] 
         offset = 0; textLength = null; parts = [];
       } else if (m !== page.messages.at(-1)) fail('PARTIAL_NOT_LAST');
     }
-    if (final) {
-      if (page.next_cursor !== null || page.next_position !== null || textLength !== null
-        || messageIndex !== selected.messages.length) fail('INCOMPLETE');
-    } else {
-      if (page.next_cursor === null || cursors.has(page.next_cursor) || !last
-        || !page.next_position || last.ordinal !== page.next_position.ordinal
-        || last.message_id !== page.next_position.message_id || last.offset !== page.next_position.offset
-        || messageIndex === selected.messages.length) return fail('CURSOR');
-      cursors.add(page.next_cursor);
-    }
+    verifyContinuation(page, final, last, cursors, messageIndex, selected.messages.length, textLength);
   }
   const provenance = {
     candidate_sha256: candidate.candidate_sha256, scope: candidate.scope, provider: index.provider,

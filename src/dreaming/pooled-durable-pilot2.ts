@@ -58,6 +58,61 @@ function failureFromError(start: Start, error: unknown, response: Pilot1Inferenc
   return {...base,code,cooldown:null,observed};
 }
 
+function mergeCooldowns(routes: ModelPoolInput['routes'], all: ModelPoolInput['cooldowns']) {
+  const cooldowns=new Map<string,ModelPoolInput['cooldowns'][number]>();
+  // Both sources remain validated and intact; project only keys applicable
+  // to this invocation. At most 64 route and 64 provider keys can matter.
+  const routeIds=new Set(routes.map(r=>r.id));
+  const providers=new Set(routes.map(r=>r.provider));
+  for(const c of all){
+    if(!(c.scope==='route'?routeIds:providers).has(c.key))continue;
+    const key=JSON.stringify([c.scope,c.key]);
+    if(!cooldowns.has(key)||cooldowns.get(key)!.notBeforeMs<c.notBeforeMs)cooldowns.set(key,c);
+  }
+  return [...cooldowns.values()];
+}
+
+function classifyExistingWork(input: Parameters<typeof buildPoolCompletion>[0],
+  current: Awaited<ReturnType<Journal['read']>>, existing: WorkCompletion|null): Decision|null {
+  if(existing){
+    if(current.status==='COMPLETION_EXISTS')return 'ALREADY_PROCESSED';
+    if(current.status==='JOURNAL'&&current.completionExists
+      &&buildPoolCompletion(input,current.state.entries).projectionFingerprint===existing.projectionFingerprint)
+      return 'ALREADY_PROCESSED';
+    return 'STORAGE_UNKNOWN';
+  }
+  if(current.status==='COMPLETION_EXISTS'||(current.status==='JOURNAL'&&current.completionExists))return 'STORAGE_UNKNOWN';
+  if(current.status==='LEGACY_UNRESOLVED')return 'LEGACY_UNRESOLVED';
+  return null;
+}
+
+async function executePerspective(request: Parameters<typeof runPilot1>[0],
+  adapter: {infer:Pilot1Inference},start: Start,time:()=>number,onInvoke:()=>void): Promise<PoolJournalEvent> {
+  let response: Pilot1InferenceResult|null=null;
+  let event: PoolJournalEvent;
+  try{
+    const run=await runPilot1(request,async (...args)=>{
+      onInvoke();
+      response=await adapter.infer(...args);
+      if(response.model!==start.route.model)throw Error('POOL_MODEL_IDENTITY_MISMATCH');
+      if(response.finishReason==='length')throw Error('PILOT1_OUTPUT_TRUNCATED');
+      if(response.finishReason!=='stop')throw Error('POOL_FINISH_INVALID');
+      if(!response.text?.trim())throw Error('POOL_EMPTY_FINAL_CONTENT');
+      return response;
+    });
+    if(run.outcome!=='PROPOSED')throw Error('POOL_EXECUTION_UNEXPECTED_NO_DATA');
+    const {packetId,requestFingerprint,evidenceFingerprint,provider,model,finishReason,externalModelCalls,toolsUsed,memoryUsed,canonicalWrites}=run.receipt;
+    if(!provider||!model||finishReason!=='stop'||externalModelCalls!==1||toolsUsed!==0
+      ||new Set(run.proposalSet.proposals.map(fingerprintProposal)).size!==run.proposalSet.proposals.length)
+      throw Error('PILOT1_POLICY_VIOLATION');
+    event={kind:'VALIDATED',attemptId:start.attemptId,receipt:{packetId,requestFingerprint,evidenceFingerprint,provider,model,finishReason,
+      externalModelCalls,toolsUsed,memoryUsed,canonicalWrites},proposalSet:run.proposalSet};
+  }catch(error){
+    event=failureFromError(start,error,response,time());
+  }
+  return event;
+}
+
 /** Explicit free-research candidate composition; caller owns adapter bounds and admission evidence. */
 export async function runPooledDurablePilot2(raw: DurablePilot2Input, policy: Policy, journal: Journal, workStore: CompletionStore) {
   const prepared = prepareCheckpointedPilot2({...raw,checkpoint:{status:'AVAILABLE',committed:null}});
@@ -84,19 +139,10 @@ export async function runPooledDurablePilot2(raw: DurablePilot2Input, policy: Po
     const shared = state?.unresolved || Math.min(maxInvocations-attemptedPasses,state?.remainingAttempts??maxAttempts)<(state?.validated.length?1:2)
       ? [] : await journal.readCooldowns?.([...new Set(routes.map(r=>r.provider))]) ?? [];
     const all=[...externalCooldowns,...shared,...(state?.failures.flatMap(f=>f.result.cooldown?[f.result.cooldown]:[])??[])];
-    const cooldowns=new Map<string,ModelPoolInput['cooldowns'][number]>();
-    // Both sources remain validated and intact; project only keys applicable
-    // to this invocation. At most 64 route and 64 provider keys can matter.
-    const routeIds=new Set(routes.map(r=>r.id));
-    const providers=new Set(routes.map(r=>r.provider));
-    for(const c of all){
-      if(!(c.scope==='route'?routeIds:providers).has(c.key))continue;
-      const key=JSON.stringify([c.scope,c.key]);
-      if(!cooldowns.has(key)||cooldowns.get(key)!.notBeforeMs<c.notBeforeMs)cooldowns.set(key,c);
-    }
+    const cooldowns=mergeCooldowns(routes,all);
     return selectModelPool({routes,taskClass,nowMs:time(),rotation,
       remainingAttempts:Math.min(maxInvocations-attemptedPasses,state?.remainingAttempts??maxAttempts),
-      attemptedRouteIds:attempts.map(a=>a.route.id),cooldowns:[...cooldowns.values()],
+      attemptedRouteIds:attempts.map(a=>a.route.id),cooldowns,
       frozen:state?.validated[0]?.start.route??null,unresolvedAttempt:state?.unresolved??false});
   }
   // Validate all caller descriptors before admission, even when the current call budget is zero.
@@ -105,15 +151,8 @@ export async function runPooledDurablePilot2(raw: DurablePilot2Input, policy: Po
   try {
     let current=await journal.read(input);
     const existing=await readVerifiedCompletion(workStore,workFingerprint);
-    if(existing){
-      if(current.status==='COMPLETION_EXISTS')return result('ALREADY_PROCESSED',existing);
-      if(current.status==='JOURNAL'&&current.completionExists
-        &&buildPoolCompletion(input,current.state.entries).projectionFingerprint===existing.projectionFingerprint)
-        return result('ALREADY_PROCESSED',existing);
-      return result('STORAGE_UNKNOWN');
-    }
-    if(current.status==='COMPLETION_EXISTS'||(current.status==='JOURNAL'&&current.completionExists))return result('STORAGE_UNKNOWN');
-    if(current.status==='LEGACY_UNRESOLVED')return result('LEGACY_UNRESOLVED');
+    const priorDecision=classifyExistingWork(input,current,existing);
+    if(priorDecision)return result(priorDecision,priorDecision==='ALREADY_PROCESSED'?existing:null);
     if(current.status==='ABSENT'){
       const selection=await choose(null);
       if(selection.status!=='READY')return result(selection.status,null,selection.status==='DEFERRED'?selection.wakeAtMs:null);
@@ -143,28 +182,7 @@ export async function runPooledDurablePilot2(raw: DurablePilot2Input, policy: Po
       }
       if(state.pending?.attemptId!==start.attemptId)return result('STORAGE_UNKNOWN');
       rotation=selection.nextRotation;
-      let response: Pilot1InferenceResult|null=null;
-      let event: PoolJournalEvent;
-      try{
-        const run=await runPilot1(request,async (...args)=>{
-          attemptedPasses++;
-          response=await adapter.infer(...args);
-          if(response.model!==route.model)throw Error('POOL_MODEL_IDENTITY_MISMATCH');
-          if(response.finishReason==='length')throw Error('PILOT1_OUTPUT_TRUNCATED');
-          if(response.finishReason!=='stop')throw Error('POOL_FINISH_INVALID');
-          if(!response.text?.trim())throw Error('POOL_EMPTY_FINAL_CONTENT');
-          return response;
-        });
-        if(run.outcome!=='PROPOSED')throw Error('POOL_EXECUTION_UNEXPECTED_NO_DATA');
-        const {packetId,requestFingerprint,evidenceFingerprint,provider,model,finishReason,externalModelCalls,toolsUsed,memoryUsed,canonicalWrites}=run.receipt;
-        if(!provider||!model||finishReason!=='stop'||externalModelCalls!==1||toolsUsed!==0
-          ||new Set(run.proposalSet.proposals.map(fingerprintProposal)).size!==run.proposalSet.proposals.length)
-          throw Error('PILOT1_POLICY_VIOLATION');
-        event={kind:'VALIDATED',attemptId:start.attemptId,receipt:{packetId,requestFingerprint,evidenceFingerprint,provider,model,finishReason,
-          externalModelCalls,toolsUsed,memoryUsed,canonicalWrites},proposalSet:run.proposalSet};
-      }catch(error){
-        event=failureFromError(start,error,response,time());
-      }
+      const event=await executePerspective(request,adapter,start,time,()=>{attemptedPasses++;});
       state=await journal.append(input,state.tip,event);
     }
   }catch{
