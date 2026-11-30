@@ -63,3 +63,29 @@ or fallback. 1/12 dispatched, 0/6 pairs; no model quality or token
 comparison. This is separate from HY4 and is not pooled with it.
 Receipt SHA-256 `882ffe286d8608cd112f7021890bf7625b36982e89b05210059814fe03d17213`,
 offline replay PASS. No further model calls in this routing cycle.
+
+## Separate hosted CPU arm: Model Usage Lab transfer (#155)
+
+Reuses the already observed Qwen 2.5 0.5B Instruct CPU recipe from
+[Model Usage Lab #25](https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/25)
+and its pinned public receipt (main bff9a87e9164bf957d38e6ae7dc2fcc056f4f464).
+Model revision and seven file SHA-256 values are pinned independently of the
+new run. This is a new model-specific calibration, not a continuation of
+either failed Nous arm, a reviewer swarm, or a proposed production model.
+
+Same frozen six fixtures / 24 questions, shared system text, same paired
+message content and alternating arm order. No gold in model messages. Native
+Qwen chat template, greedy FP32 generation, seed 7, four CPU threads, no
+grammar or post-hoc repair, 4096 prompt tokens and 256 generated tokens max
+per request. EOS and output-budget exhaustion remain distinct. Any rejected
+output receives no credit; it is not evidence that the underlying semantic
+task is impossible. Report per-arm exact items/packets, completion, paired
+discordance and actual prompt/generated token counts. A zero-quality tie
+does not establish equivalence. CPU timing includes a different runtime
+and model, so cannot be pooled with provider attempts.
+
+Hosted public GitHub Actions only; 8 GiB available memory and disk preflight,
+20-minute job, no persistent weights, no inference API, no paid runner or
+automatic fallback. The workflow retains only small receipts, not model
+files. The source checkout, fixture and tokenizer/weight digests are recorded.
+The existing JS scorer is a separate offline cross-check.

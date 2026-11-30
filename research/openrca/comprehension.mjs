@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 import {parseStrictModelJson} from '../../src/dreaming/strict-model-json.ts';
 import {observedTokens} from '../evidence-preparation/usage.mjs';
 
@@ -8,7 +9,7 @@ export const ALTERNATE_MODEL='stepfun/step-3.7-flash:free';
 export const BASE='https://nous.int.exe.xyz/v1';
 export const sha=x=>createHash('sha256').update(x).digest('hex');
 export const orderFor=i=>i%2===0?['verbose','compact']:['compact','verbose'];
-const system='Answer the questions using only the supplied evidence packet. A packet is either an array of named card objects or an object whose card_columns, source_columns (when present) and metric_columns name the fields of corresponding row arrays in order. A metric row belongs to its enclosing component. Sources and ranks are distinct from metric names and scores. Preserve component names and numeric values; do not infer missing values. If an answer is absent or not established, use JSON null. Return exactly one JSON object with the requested question IDs as keys and scalar answers as values, no additional keys or prose.';
+const system=readFileSync(new URL('./comprehension-system.txt',import.meta.url),'utf8');
 
 export function makePayload(fixture,arm,model=MODEL){
   assert.ok([MODEL,ALTERNATE_MODEL].includes(model),'unapproved model');

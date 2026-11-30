@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {readFileSync} from 'node:fs';
 import {score, orderFor, usageOf, makePayload} from '../research/openrca/comprehension.mjs';
 
 const fixture={id:'one',questions:[{id:'q1',text:'Value?'},{id:'q2',text:'Absent?'}],gold:{q1:0,q2:null},verbose:'[]',compact:'{"cards":[]}'};
@@ -53,4 +55,19 @@ test('alternate model is explicit and original frozen requests are unchanged',as
   const attempt={arm:'verbose',status:200,model:ALTERNATE_MODEL,usage:{prompt:2,completion:3,total:5,cost:0},error:null,finish:'stop',raw:'{"q1":0,"q2":null}',latencyMs:1};
   assert.equal(summarize(fixture,[attempt],ALTERNATE_MODEL).arms.verbose.score.exact,true);
   assert.equal(summarize(fixture,[attempt],MODEL).arms.verbose.status,'TRANSPORT_BLOCKED');
+});
+
+test('CPU and API requests preserve the exact same messages for all twelve arms',()=>{
+  const root=new URL('../research/openrca/',import.meta.url);
+  const cases=JSON.parse(readFileSync(new URL('comprehension-fixtures.json',root),'utf8'));
+  const rows=JSON.parse(execFileSync('python3',['-B','-c','import json; from cpu_comprehension import fixtures, requests; print(json.dumps(requests(fixtures())))'],{cwd:root,encoding:'utf8'}));
+  assert.equal(rows.length,12);
+  for(const [i,c] of cases.entries()){
+    for(const [j,arm] of orderFor(i).entries()){
+      const row=rows[2*i+j];
+      assert.equal(row.id,c.id);
+      assert.equal(row.arm,arm);
+      assert.deepEqual(row.messages,makePayload(c,arm).messages);
+    }
+  }
 });

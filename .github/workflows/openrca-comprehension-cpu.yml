@@ -1,0 +1,63 @@
+name: OpenRCA comprehension CPU pilot
+on:
+  push:
+    branches: [research/openrca-comprehension-155]
+    paths:
+      - research/openrca/cpu_comprehension.py
+      - research/openrca/run_cpu_comprehension.py
+      - research/openrca/test_cpu_comprehension.py
+      - research/openrca/comprehension-fixtures.json
+      - research/openrca/comprehension-system.txt
+      - .github/workflows/openrca-comprehension-cpu.yml
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      OMP_NUM_THREADS: '4'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Resource and contract gate
+        run: |
+          echo "HF_HOME=$RUNNER_TEMP/comprehension-hf" >> "$GITHUB_ENV"
+          echo "RECEIPT_DIR=$RUNNER_TEMP/comprehension-receipt" >> "$GITHUB_ENV"
+          mkdir "$RUNNER_TEMP/comprehension-receipt"
+          free -b | tee "$RUNNER_TEMP/comprehension-receipt/memory.txt"
+          df -B1 "$RUNNER_TEMP" | tee "$RUNNER_TEMP/comprehension-receipt/disk.txt"
+          python3 -B -m unittest discover -s research/openrca -p 'test_cpu_comprehension.py'
+          python3 - <<'PY'
+          import os,shutil
+          assert shutil.disk_usage(os.environ['RUNNER_TEMP']).free >= 8*1024**3
+          mem=next(int(x.split()[1]) for x in open('/proc/meminfo') if x.startswith('MemAvailable:'))
+          assert mem>=8*1024**2
+          PY
+      - name: Pinned CPU environment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/comprehension-venv"
+          source "$RUNNER_TEMP/comprehension-venv/bin/activate"
+          python -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu 'torch==2.8.0'
+          python -m pip install --no-cache-dir 'transformers==5.9.0' 'huggingface-hub==1.33.0'
+          python -m pip check
+          python -m pip freeze > "$RECEIPT_DIR/runtime.txt"
+      - name: Bounded paired generations and offline replay
+        run: |
+          source "$RUNNER_TEMP/comprehension-venv/bin/activate"
+          /usr/bin/time -v -o "$RECEIPT_DIR/time.txt" python -B research/openrca/run_cpu_comprehension.py
+          python -B research/openrca/run_cpu_comprehension.py --verify "$RECEIPT_DIR/receipt.jsonl" | tee "$RECEIPT_DIR/summary.json"
+          (cd "$RECEIPT_DIR" && sha256sum receipt.jsonl summary.json memory.txt disk.txt runtime.txt time.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: comprehension-cpu-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/comprehension-receipt
+          retention-days: 7
+          if-no-files-found: error
