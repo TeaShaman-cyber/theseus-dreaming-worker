@@ -191,11 +191,12 @@ export async function runPooledSourceBatch(raw: BatchInput, policy: PooledPolicy
         staged.plan.planFingerprint!==plan.planFingerprint))return result('STORAGE_UNKNOWN');
     for(const entry of plan.work){
       const before=attemptedPasses;
+      const remaining=budget-before;
       const next=await store.runSelectedPooled(input,entry.witness.session.session_id,{
-        routes:boundedRoutes,taskClass,maxAttempts,maxInvocations:budget-before,rotation,cooldowns,clock,
+        routes:boundedRoutes,taskClass,maxAttempts,maxInvocations:remaining,rotation,cooldowns,clock,
       });
       const used=attemptedPasses-before;
-      if(!validPooledSummary(next,entry.workFingerprint,used,budget-before))return result('STORAGE_UNKNOWN');
+      if(!validPooledSummary(next,entry.workFingerprint,used,remaining))return result('STORAGE_UNKNOWN');
       rotation=next.nextRotation;
       work.push({workFingerprint:next.workFingerprint,decision:next.decision,attemptedPasses:used,wakeAtMs:next.wakeAtMs});
       const stop=pooledWorkStop(next,entry.workFingerprint,used);
