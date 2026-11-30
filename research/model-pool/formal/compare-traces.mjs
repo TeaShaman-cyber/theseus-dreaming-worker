@@ -14,7 +14,8 @@ const input = {
 };
 const ctx=preparePoolJournal(input);
 const uid=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
-const rows=readFileSync(process.argv[2],'utf8').split('\n').filter(l=>l.startsWith('TRACE|'));
+assert.equal(process.argv.length,2,'TRACE_STDIN_ONLY');
+const rows=readFileSync(0,'utf8').split('\n').filter(l=>l.startsWith('TRACE|'));
 assert.equal(rows.length,1998);
 const prefixes=new Map();
 for(const cap of [2,3,4]){

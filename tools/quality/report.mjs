@@ -24,8 +24,8 @@ export function summarizeMetrics(metrics){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const [coveragePath,outputPath,mode]=process.argv.slice(2);
  assert.ok(coveragePath&&outputPath&&['unit','combined'].includes(mode),'usage: report.mjs coverage.json report.json unit|combined');
- const projectRoot=execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim();
- const sha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8',cwd:projectRoot}).trim();
+ const projectRoot=execFileSync('/usr/bin/git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim();
+ const sha=execFileSync('/usr/bin/git',['rev-parse','HEAD'],{encoding:'utf8',cwd:projectRoot}).trim();
  const coverage=readFileSync(coveragePath);
  assert.ok(Object.keys(JSON.parse(coverage)).length,'CRAP_EMPTY_COVERAGE');
  const {analyzeProject}=await import('@barney-media/crap-typescript-core');

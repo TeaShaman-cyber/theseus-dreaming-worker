@@ -1,3 +1,4 @@
+import {compareCodeUnits} from '../../../scripts/compare-code-units.mjs';
 // Offline verifier for the second held-out live experiment; no network or database.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -11,7 +12,7 @@ import {parseCritiqueArtifact} from '../../../src/dreaming/pilot2-critique.ts';
 const base=new URL('./',import.meta.url);
 const read=name=>readFileSync(new URL(name,base));
 const json=name=>JSON.parse(read(name));
-const rows=name=>read(name).toString().trim().split('\n').filter(Boolean).map(JSON.parse);
+const rows=name=>read(name).toString().trim().split('\n').filter(Boolean).map(line=>JSON.parse(line));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const manifest=json('heldout-live-v3-manifest.json');
 
@@ -95,7 +96,7 @@ assert.equal(completion.projectionFingerprint,readback.completion.projectionFing
 assert.deepEqual(completion.observed,JSON.parse(readback.completion.observedJson));
 
 assert.equal(readback.proposals.length,9);
-assert.deepEqual([...new Set(readback.proposals.map(p=>p.routeId))].sort(),
+assert.deepEqual([...new Set(readback.proposals.map(p=>p.routeId))].sort(compareCodeUnits),
   ['ernie-openrouter','solar-nous']);
 assert.equal(readback.proposals.filter(p=>p.routeId==='ernie-openrouter').length,5);
 assert.equal(readback.proposals.filter(p=>p.routeId==='solar-nous').length,4);

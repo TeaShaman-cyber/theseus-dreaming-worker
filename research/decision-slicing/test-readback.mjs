@@ -18,7 +18,7 @@ try {
     function verify(input, pass) {
       const candidate = join(dir, 'candidate.jsonl');
       writeFileSync(candidate, input.map(r => JSON.stringify(r)).join('\n') + '\n');
-      const result = spawnSync(process.execPath, [script, '--verify', candidate], { encoding: 'utf8', timeout: 10000 });
+      const result = spawnSync(process.execPath, [script, '--verify'], { input: readFileSync(candidate), encoding: 'utf8', timeout: 10000 });
       assert.ifError(result.error);
       assert.equal(result.status, pass ? 0 : 1, result.stdout + result.stderr);
       if (!pass) negatives++;

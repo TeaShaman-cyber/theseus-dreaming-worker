@@ -408,3 +408,18 @@ test('selection requires changed membership and the exact selected session indep
     assert.deepEqual(prepareVerifiedSessionWork(x).provenance.session,original);
   }
 });
+
+test('mixed invalid fields retain admission error precedence',()=>{
+  const page=input();
+  page.pages[0].provider='wrong';
+  page.pages[0].messages=[];
+  assert.throws(()=>prepareVerifiedSessionWork(page),/VERIFIED_SESSION_PAGE_BINDING/);
+  const segment=input();
+  segment.pages[0].messages[0].role='wrong';
+  segment.pages[0].messages[0].text='';
+  assert.throws(()=>prepareVerifiedSessionWork(segment),/VERIFIED_SESSION_MESSAGE_BINDING/);
+  const budget=input();
+  budget.bounds.maxChars=1;
+  budget.pages[0].next_cursor=null;
+  assert.throws(()=>prepareVerifiedSessionWork(budget),/VERIFIED_SESSION_TEXT_BUDGET_OR_SEGMENT/);
+});

@@ -39,10 +39,10 @@ function draftPaths(event) {
   try {
     if (event.action === 'synchronize') {
       if (event.after !== head) return null;
-      execFileSync('git', ['merge-base', '--is-ancestor', base, head], { stdio: 'ignore' });
+      execFileSync('/usr/bin/git', ['merge-base', '--is-ancestor', base, head], { stdio: 'ignore' });
     }
     const range = event.action === 'synchronize' ? `${base}..${head}` : `${base}...${head}`;
-    return parseChangedPaths(execFileSync('git', ['diff', '--name-status', '-z', '--no-renames', range, '--'], { encoding: 'utf8' }));
+    return parseChangedPaths(execFileSync('/usr/bin/git', ['diff', '--name-status', '-z', '--no-renames', range, '--'], { encoding: 'utf8' }));
   } catch { return null; }
 }
 

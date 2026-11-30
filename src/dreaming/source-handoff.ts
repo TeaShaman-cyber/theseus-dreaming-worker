@@ -1,3 +1,4 @@
+import { compareCodeUnits } from '../compare-code-units.ts';
 import { z } from 'zod';
 import { sha256Fingerprint } from './proposal-schema.ts';
 
@@ -42,7 +43,7 @@ function canonical(value: unknown): string {
   if (Array.isArray(value)) return '[' + value.map(canonical).join(',') + ']';
   if (value !== null && typeof value === 'object') {
     const fields = value as Record<string, unknown>;
-    return '{' + Object.keys(fields).sort().map(k => JSON.stringify(k) + ':' + canonical(fields[k])).join(',') + '}';
+    return '{' + Object.keys(fields).sort(compareCodeUnits).map(k => JSON.stringify(k) + ':' + canonical(fields[k])).join(',') + '}';
   }
   if (typeof value === 'string' || typeof value === 'boolean') return JSON.stringify(value);
   throw Error('HANDOFF_CANONICAL_TYPE');

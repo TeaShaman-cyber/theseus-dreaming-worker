@@ -468,3 +468,44 @@ test('missing and non-string response content never freezes a perspective',async
     }
   }
 });
+
+test('each callback follows confirmed START; outcome precedes the next START and completion',async()=>{
+  const store=fake(), events=[];
+  const append=store.journal.append;
+  store.journal.append=async(raw,tip,event)=>{
+    events.push('append:'+event.kind);
+    const state=await append(raw,tip,event);
+    events.push('confirmed:'+event.kind);
+    return state;
+  };
+  const complete=store.workStore.complete;
+  store.workStore.complete=async(owner,candidate)=>{
+    events.push('complete');
+    return complete(owner,candidate);
+  };
+  const routes=['a','b'].map(id=>route(id,[],'success',{async infer(){
+    events.push('infer:'+id);
+    return {provider:'provider-'+id,model:'model-'+id,finishReason:'stop',text:body};
+  }}));
+  const out=await store.run(policy(routes));
+  assert.equal(out.decision,'COMMITTED');
+  assert.equal(out.attemptedPasses,2);
+  assert.deepEqual(events,[
+    'append:START','confirmed:START','infer:a','append:VALIDATED','confirmed:VALIDATED',
+    'append:START','confirmed:START','infer:b','append:VALIDATED','confirmed:VALIDATED','complete',
+  ]);
+});
+
+test('failure clock rejection leaves durable START unresolved and never dispatches replacement',async()=>{
+  const calls=[],store=fake();
+  const p=policy([route('a',calls,'generic'),route('b',calls),route('c',calls)],{
+    clock:()=>calls.length?NaN:100,
+  });
+  const out=await store.run(p);
+  assert.equal(out.decision,'STORAGE_UNKNOWN');
+  assert.equal(out.attemptedPasses,1);
+  assert.deepEqual(calls,['a']);
+  assert.equal(store.state.entries.at(-1).event.kind,'START');
+  assert.equal((await store.run({...p,clock:()=>100})).decision,'BLOCKED_UNKNOWN');
+  assert.deepEqual(calls,['a']);
+});

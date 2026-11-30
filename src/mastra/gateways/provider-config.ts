@@ -1,3 +1,4 @@
+import { compareCodeUnits } from '../../compare-code-units.ts';
 export const providerConfigs = Object.freeze({
   nvidia: { name: 'NVIDIA NIM', baseURL: 'https://nvidi-nim.int.exe.xyz/v1' },
   openrouter: { name: 'OpenRouter', baseURL: 'https://openrouter.int.exe.xyz/api/v1' },
@@ -18,7 +19,7 @@ export function parseModelIds(payload: unknown): string[] {
       return typeof id === 'string' && id.length > 0 ? id : undefined;
     })
     .filter((id): id is string => Boolean(id));
-  return [...new Set(ids)].sort();
+  return [...new Set(ids)].sort(compareCodeUnits);
 }
 
 export function providerIdFromGatewayModelId(modelId: unknown, gatewayId = 'exe'): ProviderId | undefined {
