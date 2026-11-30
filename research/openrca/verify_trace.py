@@ -22,6 +22,7 @@ def validate_curve(arm,total):
         if eligible<=k:assert p['hit']==arm['full']['hit']
         n=min(k,eligible)
         if n==last_n:assert p['bytes']==last_bytes and p['hit']==last_hit
+        if n>last_n:assert p['bytes']>last_bytes
         last_hit,last_bytes,last_n=p['hit'],p['bytes'],n
 
 # Frozen trace counts independently read back from archive commit

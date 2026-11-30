@@ -65,6 +65,7 @@ for day in days:
                 if int(k)>=eligible:assert point['hit']==full['hit']
                 n=min(int(k),eligible)
                 if n==last_n:assert point['bytes']==last_bytes and point['hit']==last_hit
+                if n>last_n:assert point['bytes']>last_bytes
                 last_hit,last_bytes,last_n=point['hit'],point['bytes'],n
     rows.extend((day,r) for r in d['rows'])
     expected_counts={pathlib.Path(x['path']).name for x in manifest[day]}

@@ -72,3 +72,26 @@ class MetricArchive(unittest.TestCase):
                 p.write_text(json.dumps(d));q.write_text(json.dumps(e))
                 with self.subTest(kind=kind):
                     self.assertNotEqual(subprocess.run([sys.executable,'-B',str(archive/'verify.py')],capture_output=True).returncode,0)
+
+    def test_growing_prefix_requires_strict_byte_growth(self):
+        with tempfile.TemporaryDirectory() as td:
+            base=pathlib.Path(td)
+            archive=base/'runs/metric'
+            shutil.copytree(ROOT.parent/'runs/20261129-openrca-telecom',archive)
+            meta=base/'openrca';meta.mkdir()
+            for name in ('manifest.json','non-lfs-digests.json'):
+                shutil.copyfile(ROOT/name,meta/name)
+            p=archive/'2020_05_22.json'
+            d=json.loads(p.read_text())
+            a=next(r for r in d['rows'] if r['row_id']==6)['arms']['retrospective']
+            self.assertGreaterEqual(a['eligible'],3)
+            delta=a['curve']['3']['bytes']-a['curve']['1']['bytes']
+            self.assertGreater(delta,0)
+            a['curve']['3']['bytes']=a['curve']['1']['bytes']
+            p.write_text(json.dumps(d))
+            ap=archive/'aggregate.json'
+            aggregate=json.loads(ap.read_text())
+            for group in ('all','excluding_discovery_day'):
+                aggregate['groups'][group]['retrospective']['curve']['3']['bytes']-=delta
+            ap.write_text(json.dumps(aggregate))
+            self.assertNotEqual(subprocess.run([sys.executable,'-B',str(archive/'verify.py')],capture_output=True).returncode,0)

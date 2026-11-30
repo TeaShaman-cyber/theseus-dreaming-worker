@@ -102,3 +102,20 @@ class VerifyInputIdentity(unittest.TestCase):
                 p.write_text(json.dumps(d))
                 with self.subTest(key=key),self.assertRaises(AssertionError):
                     aggregate(trace,root/'20261129-openrca-telecom')
+
+    def test_growing_trace_prefix_requires_strict_byte_growth(self):
+        import json, pathlib, shutil, tempfile
+        from verify_trace import aggregate
+        root=pathlib.Path(__file__).resolve().parent.parent/'runs'
+        with tempfile.TemporaryDirectory() as td:
+            trace=pathlib.Path(td)/'trace'
+            shutil.copytree(root/'20261129-openrca-trace',trace)
+            p=trace/'2020_05_22.json'
+            d=json.loads(p.read_text())
+            a=next(r for r in d['rows'] if r['row_id']==6)['arms']['retrospective']['T']
+            self.assertGreaterEqual(a['eligible'],3)
+            self.assertGreater(a['curve']['3']['bytes'],a['curve']['1']['bytes'])
+            a['curve']['3']['bytes']=a['curve']['1']['bytes']
+            p.write_text(json.dumps(d))
+            with self.assertRaises(AssertionError):
+                aggregate(trace,root/'20261129-openrca-telecom')
