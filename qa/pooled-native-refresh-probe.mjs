@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createPostgresSourceBatchStore } from '../src/dreaming/source-batch-postgres.ts';
 import { runPooledSourceCycle } from '../src/dreaming/source-cycle.ts';
-const root=resolve(process.argv[2]);
+assert.equal(process.argv[2],'.qa-session-search-native','NATIVE_CHECKOUT_ONLY');
+const root=fileURLToPath(new URL('../.qa-session-search-native',import.meta.url));
+assert.equal(realpathSync(root),root,'NATIVE_CHECKOUT_SYMLINK');
 assert.equal(execFileSync('/usr/bin/git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),'94279cd75cc00ca356d237e9451f647e92cb7b15');
 assert.equal(execFileSync('/usr/bin/git',['status','--porcelain','--untracked-files=no'],{cwd:root,encoding:'utf8'}),'');
 const {makeRouterHandler}=await import(pathToFileURL(root+'/functions/router/handler.mjs'));

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, realpathSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -10,6 +10,7 @@ import { runPooledSourceCycle } from '../src/dreaming/source-cycle.ts';
 const npmCli=resolve(dirname(process.execPath),'../lib/node_modules/npm/bin/npm-cli.js');
 const pinned='94279cd75cc00ca356d237e9451f647e92cb7b15';
 const childMode=process.argv[2]==='child';
+if(!childMode)assert.equal(process.argv[2],'.qa-session-search-native','NATIVE_CHECKOUT_ONLY');
 const fixturePath=resolve(process.argv[3]);
 const fixture=JSON.parse(readFileSync(fixturePath,'utf8'));
 assert.equal(fixture.producer_commit,'3b7b5360050cc2ecdcb60f485a657f2b763751e4');
@@ -49,7 +50,8 @@ if(childMode){
  console.log(JSON.stringify({result,calls,pid:process.pid}));
 }else{
  assert.equal(process.argv.length,4);
- const source=resolve(process.argv[2]);
+ const source=fileURLToPath(new URL('../.qa-session-search-native',import.meta.url));
+ assert.equal(realpathSync(source),source,'NATIVE_CHECKOUT_SYMLINK');
  assert.equal(execFileSync('/usr/bin/git',['rev-parse','HEAD'],{cwd:source,encoding:'utf8'}).trim(),pinned);
  // Archive tracked bytes only. Never import from an existing dependency symlink.
  const root=mkdtempSync(join(tmpdir(),'dw-native-handlers-'));

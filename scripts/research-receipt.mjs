@@ -4,7 +4,7 @@ import {appendFileSync,closeSync,openSync} from 'node:fs';
 
 export function requireReceiptFilename(name){
   if(typeof name!=='string'||!/^[A-Za-z0-9][A-Za-z0-9._-]{0,120}\.jsonl$/.test(name)){
-    throw Error('RECEIPT_FILENAME_ONLY');
+    throw new Error('RECEIPT_FILENAME_ONLY');
   }
   return name;
 }
