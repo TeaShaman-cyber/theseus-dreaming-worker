@@ -16,3 +16,5 @@ test('research ordering and frozen fixture identity are locale-independent',()=>
 import '../research/evidence-preparation/test-admission.mjs';
 
 import '../research/evidence-preparation/test-usage.mjs';
+
+import '../research/evidence-preparation/test-live-custody.mjs';

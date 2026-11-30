@@ -2,7 +2,9 @@ import {observedTokens} from './usage.mjs';
 import {validatePremises,assertFreePricing} from './admission.mjs';
 import {compareCodeUnits} from './ordering.mjs';
 import assert from 'node:assert/strict';
-import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
+import {performance} from 'node:perf_hooks';
+import {openResearchReceipt,requireReceiptFilename} from '../../scripts/research-receipt.mjs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {cleanExecutionSha} from './source-custody.mjs';
@@ -83,6 +85,7 @@ if(mode==='--verify'){
   console.log(JSON.stringify(result));process.exit(0);
 }
 assert.equal(mode,'--run');
+requireReceiptFilename(file);
 const checkout=fileURLToPath(new URL('../../',import.meta.url));
 const sourceSha=cleanExecutionSha(checkout);
 const catalog=await fetch(baseURL+'/models',{signal:AbortSignal.timeout(10000)});
@@ -90,11 +93,13 @@ assert.ok(catalog.ok);
 const entry=(await catalog.json()).data.find(x=>x.id===model);
 assertFreePricing(entry?.pricing);
 assert.equal(cleanExecutionSha(checkout),sourceSha,'execution source changed before receipt');
-writeFileSync(file,JSON.stringify({id,fixtureSha,sourceSha})+'\n',{flag:'wx',mode:0o600});
-const emit=r=>appendFileSync(file,JSON.stringify(r)+'\n');
+const receipt=openResearchReceipt(file);
+const emit=r=>receipt.append(JSON.stringify(r));
+try{
+  emit({id,fixtureSha,sourceSha});
 const original=globalThis.fetch;
 const result=await experiment(c,async(arm,payload)=>{
-  const start=Date.now();let wire={},error=null,raw=null,tokens=null;
+  const start=performance.now();let wire={},error=null,raw=null,tokens=null;
   globalThis.fetch=async(url,opts)=>{
     assert.equal(String(url),baseURL+'/chat/completions');
     assert.equal(JSON.parse(opts.body).model,model);
@@ -108,7 +113,8 @@ const result=await experiment(c,async(arm,payload)=>{
     raw=response.text;
   }catch(e){error=e.code??'ERROR';}
   finally{globalThis.fetch=original;}
-  const row={arm,wireSha:sha(JSON.stringify(payload)),...wire,raw,error,tokens,latencyMs:Date.now()-start};
+  const row={arm,wireSha:sha(JSON.stringify(payload)),...wire,raw,error,tokens,latencyMs:Math.round(performance.now()-start)};
   emit(row);return row;
 });
 emit(result);console.log(JSON.stringify(result));if(result.stopped)process.exitCode=2;
+}finally{receipt.close();}

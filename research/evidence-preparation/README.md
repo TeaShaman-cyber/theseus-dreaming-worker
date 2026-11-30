@@ -51,3 +51,5 @@ SpecD schema-std 0.1.1 deliberately normalizes checked task boxes before
 hashing (tasks.preHashCleanup normalize-checkboxes); raw tasks.md SHA256 is
 not the validatedHash. Native CLI 0.2.0 status on an isolated copy of the
 corrective archive confirmed all five artifacts complete, no blockers.
+
+Current live receipt invocation: choose an empty scratch directory outside the clean checkout, then run `node /absolute/checkout/research/evidence-preparation/pilot.mjs --run all-verified receipt.jsonl` there. The output must be a new JSONL basename in the chosen directory. The descriptor stays open across the attempt and summary; elapsed milliseconds are rounded from a monotonic clock. Historical receipt bytes are unchanged.
