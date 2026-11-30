@@ -1,0 +1,87 @@
+{
+  "guarded": {
+    "calls": 10,
+    "conflicts": 0,
+    "confusion": {
+      "C": {
+        "C": 3
+      },
+      "N": {
+        "N": 5,
+        "S": 1
+      },
+      "S": {
+        "S": 3
+      }
+    },
+    "contradiction_recall_count": 3,
+    "correct": 11,
+    "false_nonneutral": 1,
+    "latency_ms": 20189,
+    "output_tokens": 20,
+    "predictions": {
+      "approval-conditional": "N",
+      "approval-granted": "S",
+      "approval-refused": "C",
+      "backup-corrupt": "C",
+      "backup-listed": "S",
+      "backup-restored": "S",
+      "measurement-ambiguous": "N",
+      "reported-claim": "N",
+      "scope-other": "N",
+      "test-complete": "S",
+      "test-failed": "C",
+      "test-started": "N"
+    },
+    "prompt_tokens": 1724,
+    "total_tokens": 1744,
+    "unresolved": 0
+  },
+  "matched": {
+    "both_correct": 6,
+    "cases": 10,
+    "guarded_correct": 9,
+    "guarded_only": 3,
+    "original_correct": 6,
+    "original_only": 0
+  },
+  "original": {
+    "calls": 12,
+    "conflicts": 0,
+    "confusion": {
+      "C": {
+        "C": 3
+      },
+      "N": {
+        "C": 4,
+        "S": 1,
+        "unresolved": 1
+      },
+      "S": {
+        "S": 3
+      }
+    },
+    "contradiction_recall_count": 3,
+    "correct": 6,
+    "false_nonneutral": 5,
+    "latency_ms": 20605,
+    "output_tokens": 24,
+    "predictions": {
+      "approval-conditional": "C",
+      "approval-granted": "S",
+      "approval-refused": "C",
+      "backup-corrupt": "C",
+      "backup-listed": "S",
+      "backup-restored": "S",
+      "measurement-ambiguous": "C",
+      "reported-claim": null,
+      "scope-other": "C",
+      "test-complete": "S",
+      "test-failed": "C",
+      "test-started": "C"
+    },
+    "prompt_tokens": 1605,
+    "total_tokens": 1629,
+    "unresolved": 1
+  }
+}

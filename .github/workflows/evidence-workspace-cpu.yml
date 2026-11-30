@@ -1,7 +1,7 @@
 name: DuckDB evidence workspace
 on:
   push:
-    branches: [research/duckdb-evidence-workspace-158, research/relation-specialization-166]
+    branches: [research/duckdb-evidence-workspace-158, research/relation-specialization-166, research/insufficient-evidence-166]
     paths:
       - research/evidence-workspace/**
       - research/runs/20261130-duckdb-evidence-workspace/**
@@ -10,6 +10,7 @@ on:
       - research/runs/20261130-incremental-certificates/**
       - research/runs/20261201-dependent-hypotheses/**
       - research/runs/20261201-relation-specialization/**
+      - research/runs/20261201-insufficient-evidence/**
       - .github/workflows/evidence-workspace-cpu.yml
   pull_request:
     paths:
@@ -20,6 +21,7 @@ on:
       - research/runs/20261130-incremental-certificates/**
       - research/runs/20261201-dependent-hypotheses/**
       - research/runs/20261201-relation-specialization/**
+      - research/runs/20261201-insufficient-evidence/**
       - .github/workflows/evidence-workspace-cpu.yml
 permissions:
   contents: read
@@ -49,7 +51,7 @@ jobs:
             fi
           fi
   cpu:
-    if: github.event_name == 'push' && ((github.ref_name == 'research/duckdb-evidence-workspace-158' && contains(github.event.head_commit.message, '[run-workspace-cpu]')) || (github.ref_name == 'research/relation-specialization-166' && contains(github.event.head_commit.message, '[run-relation-cpu]')))
+    if: github.event_name == 'push' && ((github.ref_name == 'research/duckdb-evidence-workspace-158' && contains(github.event.head_commit.message, '[run-workspace-cpu]')) || (github.ref_name == 'research/relation-specialization-166' && contains(github.event.head_commit.message, '[run-relation-cpu]')) || (github.ref_name == 'research/insufficient-evidence-166' && contains(github.event.head_commit.message, '[run-insufficient-cpu]')))
     needs: verify
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -122,6 +124,7 @@ jobs:
           cd "$RECEIPT_DIR"
           pilot=pilot.py
           if [ "$GITHUB_REF_NAME" = research/relation-specialization-166 ]; then pilot=relation_specialization.py; fi
+          if [ "$GITHUB_REF_NAME" = research/insufficient-evidence-166 ]; then pilot=insufficient.py; fi
           /usr/bin/time -v -o time.txt python -B "$GITHUB_WORKSPACE/research/evidence-workspace/$pilot" run
       - name: Offline replay and manifest
         if: always()
@@ -131,6 +134,7 @@ jobs:
           rc=0
           pilot=pilot.py
           if [ "$GITHUB_REF_NAME" = research/relation-specialization-166 ]; then pilot=relation_specialization.py; fi
+          if [ "$GITHUB_REF_NAME" = research/insufficient-evidence-166 ]; then pilot=insufficient.py; fi
           if test -f receipt.jsonl; then
             python -B "$GITHUB_WORKSPACE/research/evidence-workspace/$pilot" verify < receipt.jsonl > summary.json || rc=$?
           else
