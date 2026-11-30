@@ -172,3 +172,16 @@ after its prior certificate ceases to be valid: a different support path
 becomes sufficient. Exact rule, per-atom binding and source identity must
 be checked before reuse. No production change or scalable complexity claim.
 See research/runs/20261130-minimal-certificates.
+
+## Transitive candidate refresh (#97)
+
+A graph of dependent candidate interpretations needs exact parent artifact
+identity, not merely equal conclusion values. A 96-node / 16-snapshot
+synthetic control had 400 vs 1339 full computations and exact independent
+recursive-oracle parity. Value-only reuse had 396 computations but four
+obsolete provenance records despite zero value mismatches. Missing inputs
+and cycles remain unassessed, and old cache cannot seed circular support.
+Global roster/coverage loss blocks all; independent branches can survive
+local dependency failure. Plain Python topological evaluation suffices
+for this bounded graph. No graph extraction, model accuracy, production
+cache or token claim. See research/runs/20261201-dependent-hypotheses.
