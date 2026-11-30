@@ -54,3 +54,14 @@ class InsufficientTest(unittest.TestCase):
         rows[0]["prompt_tokens"]=rows[0]["output_tokens"]=rows[0]["total_tokens"]=None
         self.assertIsNone(summarize(rows[:1])[rows[0]["arm"]]["total_tokens"])
         with self.assertRaises(ValueError):verify(receipt(rows))
+
+    def test_protocol_replay_independent_of_base_transport_changes(self):
+        from unittest.mock import patch
+        import pilot
+        rows=perfect()
+        with patch.dict(pilot.HEADER,{"model":"other-model"}), patch.object(pilot,"MAX_PROMPT",1), patch.object(pilot,"MAX_OUTPUT",1):
+            self.assertEqual(verify(receipt(rows))["status"],"COMPLETE")
+        bad=[dict(rows[0],prompt_tokens=4097,preflight_tokens=4097,total_tokens=4099)]
+        with patch.object(pilot,"MAX_PROMPT",8192):
+            with self.assertRaises(ValueError):
+                verify(receipt(bad))

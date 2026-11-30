@@ -12,6 +12,20 @@ GOLD = {
 EXCLUDED = {"scope-other", "reported-claim"}
 
 
+def score_arm(pred,rows,expected):
+    confusion={g:dict(Counter(pred[k] or "unresolved" for k,v in GOLD.items() if v==g))
+               for g in ("S","C","N")}
+    scores={f:sum(r[f] for r in rows)
+            for f in ("prompt_tokens","output_tokens","total_tokens","latency_ms")}
+    scores.update(calls=len(rows),correct=sum(confusion[g].get(g,0) for g in confusion),
+                  unresolved=sum(c.get("unresolved",0) for c in confusion.values()),
+                  contradiction_recall_count=confusion["C"].get("C",0),
+                  false_nonneutral=confusion["N"].get("S",0)+confusion["N"].get("C",0),
+                  conflicts=0,predictions=pred)
+    assert scores==expected
+    return dict(scores,confusion=confusion)
+
+
 def audit(data):
     if len(data) > 1024*1024:
         raise ValueError("receipt bound")
@@ -31,22 +45,8 @@ def audit(data):
         assert r["finish"]=="stop" and r["raw"] in ("S","C","N","X")
         predictions[r["arm"]][r["case"]]=None if r["raw"]=="X" else r["raw"]
     result=terminal["result"]
-    output={}
-    for arm,pred in predictions.items():
-        selected=[r for r in rows if r["arm"]==arm]
-        scores={
-            "calls":len(selected),
-            "correct":sum(pred[k]==g for k,g in GOLD.items()),
-            "unresolved":sum(p is None for p in pred.values()),
-            "contradiction_recall_count":sum(g=="C" and pred[k]=="C" for k,g in GOLD.items()),
-            "false_nonneutral":sum(g=="N" and pred[k] in ("S","C") for k,g in GOLD.items()),
-            "conflicts":0,"predictions":pred,
-        }
-        for f in ("prompt_tokens","output_tokens","total_tokens","latency_ms"):
-            scores[f]=sum(r[f] for r in selected)
-        assert scores==result[arm],arm
-        output[arm]={**scores,"confusion":{g:dict(Counter(pred[k] or "unresolved" for k,v in GOLD.items() if v==g))
-                                               for g in ("S","C","N")}}
+    output={arm:score_arm(pred,[r for r in rows if r["arm"]==arm],result[arm])
+            for arm,pred in predictions.items()}
     original,guarded=predictions["original"],predictions["guarded"]
     remaining=[k for k in GOLD if k not in EXCLUDED]
     matched={
