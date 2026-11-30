@@ -1,13 +1,14 @@
 name: DuckDB evidence workspace
 on:
   push:
-    branches: [research/duckdb-evidence-workspace-158]
+    branches: [research/duckdb-evidence-workspace-158, research/relation-specialization-166]
     paths:
       - research/evidence-workspace/**
       - research/runs/20261130-duckdb-evidence-workspace/**
       - research/runs/20261130-graph-frontier/**
       - research/runs/20261130-minimal-certificates/**
       - research/runs/20261130-incremental-certificates/**
+      - research/runs/20261201-relation-specialization/**
       - .github/workflows/evidence-workspace-cpu.yml
   pull_request:
     paths:
@@ -16,6 +17,7 @@ on:
       - research/runs/20261130-graph-frontier/**
       - research/runs/20261130-minimal-certificates/**
       - research/runs/20261130-incremental-certificates/**
+      - research/runs/20261201-relation-specialization/**
       - .github/workflows/evidence-workspace-cpu.yml
 permissions:
   contents: read
@@ -45,7 +47,7 @@ jobs:
             fi
           fi
   cpu:
-    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[run-workspace-cpu]')
+    if: github.event_name == 'push' && ((github.ref_name == 'research/duckdb-evidence-workspace-158' && contains(github.event.head_commit.message, '[run-workspace-cpu]')) || (github.ref_name == 'research/relation-specialization-166' && contains(github.event.head_commit.message, '[run-relation-cpu]')))
     needs: verify
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -116,15 +118,19 @@ jobs:
           done
           test "$ready" = 1
           cd "$RECEIPT_DIR"
-          /usr/bin/time -v -o time.txt python -B "$GITHUB_WORKSPACE/research/evidence-workspace/pilot.py" run
+          pilot=pilot.py
+          if [ "$GITHUB_REF_NAME" = research/relation-specialization-166 ]; then pilot=relation_specialization.py; fi
+          /usr/bin/time -v -o time.txt python -B "$GITHUB_WORKSPACE/research/evidence-workspace/$pilot" run
       - name: Offline replay and manifest
         if: always()
         run: |
           test -d "$RECEIPT_DIR"
           cd "$RECEIPT_DIR"
           rc=0
+          pilot=pilot.py
+          if [ "$GITHUB_REF_NAME" = research/relation-specialization-166 ]; then pilot=relation_specialization.py; fi
           if test -f receipt.jsonl; then
-            python -B "$GITHUB_WORKSPACE/research/evidence-workspace/pilot.py" verify < receipt.jsonl > summary.json || rc=$?
+            python -B "$GITHUB_WORKSPACE/research/evidence-workspace/$pilot" verify < receipt.jsonl > summary.json || rc=$?
           else
             rc=2
           fi
