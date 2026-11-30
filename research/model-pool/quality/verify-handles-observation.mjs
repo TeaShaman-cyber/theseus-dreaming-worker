@@ -7,7 +7,7 @@ const read=name=>readFileSync(new URL(name,import.meta.url));
 const {cases}=JSON.parse(read('./cases.json'));
 const ctx=makeContext(cases.find(c=>c.id==='authority').request);
 const sha=s=>createHash('sha256').update(s).digest('hex');
-const readRows=name=>read(name).toString().trim().split('\n').map(JSON.parse);
+const readRows=name=>read(name).toString().trim().split('\n').map(line=>JSON.parse(line));
 for(const [name,compatible,status] of [
  ['handles-schema-rejected.jsonl',false,400],
  ['handles-compatible-observation.jsonl',true,200],

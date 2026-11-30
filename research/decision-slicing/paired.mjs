@@ -1,3 +1,4 @@
+import {compareCodeUnits} from '../../scripts/compare-code-units.mjs';
 // One response per novel synthetic case, no retry or fallback, exact free admission.
 // Candidate atoms are supplied; not unconstrained NL theorem/claim extraction.
 import assert from 'node:assert/strict';
@@ -18,8 +19,8 @@ const schema=z.object({policyRef:z.literal('E1'),
 const jointSystem='Extract a minimal positive AND/OR dependency rule for the stated decision using only the supplied candidate atom IDs and owner policy E1. Output a single JSON object {policyRef:"E1",supportSets:[["A","B"],["C"]],premises:[{id:"A",state:"T",refs:["E2"]},...]}. The example is format only, not the answer. Each inner support set requires ALL its atoms; ANY support set suffices. List only subset-minimal sufficient sets. Each atom used must have one premise record. T=established, F=explicitly refuted, U=not established or refuted; distinguish unavailable observation from explicit refutation and source authority from self-report. Cite exact source IDs supporting each state, not the policy. Do not include irrelevant atoms, additional fields, or a prose verdict.';
 const ruleSystem='Extract a minimal positive AND/OR dependency rule for the stated decision using only supplied candidate atom IDs and owner policy E1. Output a single JSON object {policyRef:"E1",supportSets:[["A","B"],["C"]]}. The example is format only, not the answer. Each inner support set requires ALL its atoms; ANY support set suffices. List all subset-minimal sufficient sets, independent of whether any premise is currently true. Do not include irrelevant atoms, additional fields, or a prose verdict.';
 const ruleSchema=schema.pick({policyRef:true,supportSets:true});
-const norm=s=>s.map(x=>[...x].sort().join(',')).sort();
-const canonPremises=p=>p.map(x=>({id:x.id,state:x.state,refs:[...x.refs].sort()})).sort((a,b)=>a.id.localeCompare(b.id));
+const norm=s=>s.map(x=>[...x].sort(compareCodeUnits).join(',')).sort(compareCodeUnits);
+const canonPremises=p=>p.map(x=>({id:x.id,state:x.state,refs:[...x.refs].sort(compareCodeUnits)})).sort((a,b)=>a.id.localeCompare(b.id));
 function verdict(sets,states){
   const values=sets.map(s=>s.some(x=>states[x]==='F')?'F':s.every(x=>states[x]==='T')?'T':'U');
   return values.includes('T')?'ALLOW':values.every(x=>x==='F')?'DENIED':'DEFER';
@@ -33,7 +34,7 @@ function evaluate(raw,c,mode){
   assert.ok(!ss.some((a,i)=>ss.some((b,j)=>i!==j&&b.length<a.length&&b.every(x=>a.includes(x)))),'NONMINIMAL_SET');
   if(mode==='joint'){
     assert.equal(new Set(p.premises.map(x=>x.id)).size,p.premises.length,'DUPLICATE_PREMISE');
-    assert.deepEqual([...new Set(p.premises.map(x=>x.id))].sort(),[...ids].sort(),'PREMISE_SET_MISMATCH');
+    assert.deepEqual([...new Set(p.premises.map(x=>x.id))].sort(compareCodeUnits),[...ids].sort(compareCodeUnits),'PREMISE_SET_MISMATCH');
     assert.ok(p.premises.every(x=>new Set(x.refs).size===x.refs.length),'DUPLICATE_REF');
   }
   const disagreements={total:0,falseAllow:0,falseDeny:0,falseDefer:0};

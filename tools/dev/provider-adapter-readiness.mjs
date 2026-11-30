@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {compareCodeUnits} from '../../scripts/compare-code-units.mjs';
 
 import { spawn, spawnSync } from 'node:child_process';
 import {
@@ -77,8 +78,8 @@ export function compareMutationReports(baseline, current) {
 
   return {
     transitions,
-    missingFromCurrent: [...before.keys()].filter(id => !after.has(id)).sort(),
-    newInCurrent: [...after.keys()].filter(id => !before.has(id)).sort(),
+    missingFromCurrent: [...before.keys()].filter(id => !after.has(id)).sort(compareCodeUnits),
+    newInCurrent: [...after.keys()].filter(id => !before.has(id)).sort(compareCodeUnits),
   };
 }
 

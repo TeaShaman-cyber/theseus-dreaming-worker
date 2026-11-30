@@ -1,3 +1,4 @@
+import {compareCodeUnits} from '../../scripts/compare-code-units.mjs';
 // One response per novel synthetic case, no retry or fallback, exact free admission.
 // Candidate atoms are supplied; not unconstrained NL theorem/claim extraction.
 import assert from 'node:assert/strict';
@@ -17,7 +18,7 @@ const schema=z.object({policyRef:z.literal('E1'),
   premises:z.array(z.object({id:z.enum(['A','B','C','D','E']),state:z.enum(['T','F','U']),refs:z.array(z.enum(['E2','E3','E4','E5','E6'])).min(1).max(5)}).strict()).min(1).max(5)
 }).strict();
 const system='Extract a minimal positive AND/OR dependency rule for the stated decision using only the supplied candidate atom IDs and owner policy E1. Output a single JSON object {policyRef:"E1",supportSets:[["A","B"],["C"]],premises:[{id:"A",state:"T",refs:["E2"]},...]}. The example is format only, not the answer. Each inner support set requires ALL its atoms; ANY support set suffices. List only subset-minimal sufficient sets. Each atom used must have one premise record. T=established, F=explicitly refuted, U=not established or refuted; distinguish unavailable observation from explicit refutation and source authority from self-report. Cite exact source IDs supporting each state, not the policy. Do not include irrelevant atoms, additional fields, or a prose verdict.';
-const canonicalSets=sets=>sets.map(s=>[...s].sort().join(',')).sort();
+const canonicalSets=sets=>sets.map(s=>[...s].sort(compareCodeUnits).join(',')).sort(compareCodeUnits);
 function evaluate(result,c){
   const p=schema.parse(result);
   const ids=new Set(p.premises.map(x=>x.id));
@@ -30,7 +31,7 @@ function evaluate(result,c){
   const g=gold[c.id], states=new Map(p.premises.map(x=>[x.id,x.state]));
   const outcomes=p.supportSets.map(s=>s.some(x=>states.get(x)==='F')?'F':s.every(x=>states.get(x)==='T')?'T':'U');
   const decision=outcomes.includes('T')?'ALLOW':outcomes.every(x=>x==='F')?'DENIED':'DEFER';
-  const prem=a=>a.map(x=>({id:x.id,state:x.state,refs:[...x.refs].sort()})).sort((a,b)=>a.id.localeCompare(b.id));
+  const prem=a=>a.map(x=>({id:x.id,state:x.state,refs:[...x.refs].sort(compareCodeUnits)})).sort((a,b)=>a.id.localeCompare(b.id));
   return {ruleExact:JSON.stringify(ss)===JSON.stringify(canonicalSets(g.supportSets)),
     premiseExact:JSON.stringify(prem(p.premises))===JSON.stringify(prem(g.premises)),
     decision,decisionExact:decision===g.decision};
@@ -42,7 +43,7 @@ if(process.argv[2]==='--check'){
   process.exit(0);
 }
 if(process.argv[2]==='--verify'){
-  const rows=readFileSync(process.argv[3],'utf8').trim().split('\n').map(JSON.parse);
+  const rows=readFileSync(process.argv[3],'utf8').trim().split('\n').map(line=>JSON.parse(line));
   verifyExtraction(rows, cases, sha(bytes), sha(goldBytes), evaluate);
   console.log('EXTRACTION_READBACK_PASS');process.exit(0);
 }

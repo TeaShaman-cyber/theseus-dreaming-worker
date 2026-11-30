@@ -1,3 +1,4 @@
+import {compareCodeUnits} from '../../scripts/compare-code-units.mjs';
 // Bounded research replay only. Model interpretations never establish authority.
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
@@ -36,11 +37,11 @@ function messages(j,ids){
 const schema=z.object({premises:z.array(z.object({id:z.string(),state:z.enum(['T','F','U']),refs:z.array(z.string()).min(1).max(5)}).strict()).min(1).max(4)}).strict();
 function parse(raw,j,ids){
   const {premises}=schema.parse(parseStrictModelJson(raw));
-  assert.deepEqual(premises.map(x=>x.id).sort(),[...ids].sort());
+  assert.deepEqual(premises.map(x=>x.id).sort(compareCodeUnits),[...ids].sort(compareCodeUnits));
   assert.ok(premises.every(x=>new Set(x.refs).size===x.refs.length&&x.refs.every(r=>r!=='E1'&&Object.hasOwn(j.c.sources,r))));
   return premises;
 }
-const canon=x=>JSON.stringify({...x,refs:[...x.refs].sort()});
+const canon=x=>JSON.stringify({...x,refs:[...x.refs].sort(compareCodeUnits)});
 function score(j,premises){
   const gold=JSON.parse(bytes[j.snapshot==='original'?'paired-gold.json':'reuse-gold.json'])[j.c.id];
   const known=Object.fromEntries(premises.map(p=>[p.id,p.state]));

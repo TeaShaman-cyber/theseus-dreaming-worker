@@ -63,7 +63,7 @@ if(reasoningProbe||schemaProbe){
 }else if(latencyProbe){
  selected=cases.filter(c=>c.id==='authority');
 }else if(priorPath){
- const prior=readFileSync(priorPath,'utf8').trim().split('\n').map(JSON.parse);
+ const prior=readFileSync(priorPath,'utf8').trim().split('\n').map(line=>JSON.parse(line));
  assert.equal(prior[0].route,routeId);
  assert.equal(prior[0].fixtureSha256,digest);
  assert.equal(prior[0].cap,1024);

@@ -1,3 +1,4 @@
+import {compareCodeUnits} from '../../scripts/compare-code-units.mjs';
 // Research-only second stage. The exact observed policy graph is fixed; never
 // regenerate it from evidence. Gold is used only by offline scoring.
 import assert from 'node:assert/strict';
@@ -25,7 +26,7 @@ const jobs=cases.map(c=>{
   const original=originalCases.find(x=>x.id===c.id);
   const receipt={policySha:policyIdentity(original),ruleSha:sha(row.rawFinal)};
   const rule=bindRule(receipt,c,row.rawFinal);
-  const ids=[...new Set(rule.supportSets.flat())].sort();
+  const ids=[...new Set(rule.supportSets.flat())].sort(compareCodeUnits);
   return {c,rule,ids,...receipt,rawRule:row.rawFinal,ruleUsage:row.usage,ruleLatencyMs:row.latencyMs};
 });
 const schema=z.object({premises:z.array(z.object({id:z.enum(['A','B','C','D','E']),state:z.enum(['T','F','U']),refs:z.array(z.enum(['E2','E3','E4','E5','E6'])).min(1).max(5)}).strict()).min(1).max(5)}).strict();
@@ -34,10 +35,10 @@ function messages(j){
   const {c,ids}=j;
   return [{role:'system',content:system},{role:'user',content:JSON.stringify({id:c.id,atoms:Object.fromEntries(ids.map(id=>[id,c.atoms[id]])),sources:Object.fromEntries(Object.entries(c.sources).filter(([id])=>id!=='E1'))})}];
 }
-const canon=p=>p.map(x=>({...x,refs:[...x.refs].sort()})).sort((a,b)=>a.id.localeCompare(b.id));
+const canon=p=>p.map(x=>({...x,refs:[...x.refs].sort(compareCodeUnits)})).sort((a,b)=>a.id.localeCompare(b.id));
 function evaluate(raw,j){
   const {premises}=schema.parse(parseStrictModelJson(raw));
-  assert.deepEqual(premises.map(p=>p.id).sort(),j.ids,'PREMISE_SET_MISMATCH');
+  assert.deepEqual(premises.map(p=>p.id).sort(compareCodeUnits),j.ids,'PREMISE_SET_MISMATCH');
   assert.ok(premises.every(x=>new Set(x.refs).size===x.refs.length),'DUPLICATE_REF');
   const states=Object.fromEntries(premises.map(x=>[x.id,x.state]));
   const v=j.rule.supportSets.map(s=>s.some(x=>states[x]==='F')?'F':s.every(x=>states[x]==='T')?'T':'U');

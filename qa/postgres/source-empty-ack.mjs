@@ -1,3 +1,4 @@
+import {compareCodeUnits} from '../../scripts/compare-code-units.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Client } from 'pg';
@@ -102,7 +103,7 @@ try {
  race.previousCheckpoint=raceRoot.receipt.receiptFingerprint;
  const competitor={...race,candidate:other.candidate};
  const outcomes=await Promise.all([store.acknowledgeNoWork(race),restarted.acknowledgeNoWork(competitor)]);
- assert.deepEqual(outcomes.map(r=>r.status).sort(),['ACKNOWLEDGED','CONFLICT']);
+ assert.deepEqual(outcomes.map(r=>r.status).sort(compareCodeUnits),['ACKNOWLEDGED','CONFLICT']);
  assert.deepEqual(await store.readTip(race),outcomes.find(r=>r.status==='ACKNOWLEDGED').receipt);
  console.log('SOURCE_EMPTY_ACK_PG_PASS membership=7_to_11 calls=0 work_rows=unchanged replay=verified fork=blocked pending=blocked lost_ack=readback concurrent_fork=blocked stale_plan=conflict');
 }finally{await db.end();}
