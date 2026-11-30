@@ -50,3 +50,16 @@ Receipt: `comprehension-observations/flat-binding.jsonl`, SHA-256
 `51fcfabedc93ac365e0eca890cb3cdb416508cd2d29734dc02ccbb7433da8d5a`.
 Offline replay verified request hash, fixture identity, receipt order and
 terminal blocked summary. Do not mix this failed route with a later run.
+
+## Separate StepFun execution: TRANSPORT_BLOCKED (2026-11-30)
+
+Preregistered alternate model `stepfun/step-3.7-flash:free`, source
+`fac47d8cdbea6e1b61a6274e45fba1cbfb1d6a7b`, same fixture digest,
+same prompt and first packet. The catalog again admitted explicit zero
+price fields. The first verbose request received HTTP 400 in 633 ms.
+No bounded provider error code, content, observed model or usage was
+available; cause and billing remain unknown. Stopped without retries
+or fallback. 1/12 dispatched, 0/6 pairs; no model quality or token
+comparison. This is separate from HY4 and is not pooled with it.
+Receipt SHA-256 `882ffe286d8608cd112f7021890bf7625b36982e89b05210059814fe03d17213`,
+offline replay PASS. No further model calls in this routing cycle.
