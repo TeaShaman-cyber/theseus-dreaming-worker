@@ -1,0 +1,90 @@
+{
+  "2020_04_11": {
+    "budget_curves_sha256": "74f2490df32e5100e1a302b5c585e11a6b852bd85fc52e7105170b4c2b1a0ecf",
+    "span_counts": {
+      "invalid": 0,
+      "jdbc_target": 4462258,
+      "valid": 9979287
+    }
+  },
+  "2020_05_22": {
+    "budget_curves_sha256": "1a569d78d7c5d8c9244d1cf3c721f75c218d9d2740c7f56d98674f23ff61fae6",
+    "span_counts": {
+      "invalid": 0,
+      "jdbc_target": 3980113,
+      "valid": 8889204
+    }
+  },
+  "2020_05_23": {
+    "budget_curves_sha256": "98165b6431c964d8595813174fa859dc784b810b33fbdaac55d57cc072185000",
+    "span_counts": {
+      "invalid": 0,
+      "jdbc_target": 4380224,
+      "valid": 9784085
+    }
+  },
+  "2020_05_24": {
+    "budget_curves_sha256": "e8015fba611ba779208df04cf1862fbeb66ac76ce3bf3c22cba85699f39399bd",
+    "span_counts": {
+      "invalid": 0,
+      "jdbc_target": 4559473,
+      "valid": 10189197
+    }
+  },
+  "2020_05_25": {
+    "budget_curves_sha256": "65ab5bdbd4434d86beae7754c17943a77d845dd71c6d4e47e84221ece28b9d70",
+    "span_counts": {
+      "invalid": 0,
+      "jdbc_target": 4564453,
+      "valid": 10188986
+    }
+  },
+  "2020_05_26": {
+    "budget_curves_sha256": "8241065d5d19ffbe253a364785b5c19089a66fc6e5c4cc829a70e4d3516ca81a",
+    "span_counts": {
+      "invalid": 80,
+      "jdbc_target": 4311786,
+      "valid": 9616266
+    }
+  },
+  "2020_05_27": {
+    "budget_curves_sha256": "d31e4712f253f11d683cac50309e37f0a0c27c6e1c404f26d547951baed1e991",
+    "span_counts": {
+      "invalid": 229,
+      "jdbc_target": 4275345,
+      "valid": 9542266
+    }
+  },
+  "2020_05_28": {
+    "budget_curves_sha256": "35d9d068c54ca297ecd1fcd37491f9f090a9b14906cfbba1c7a9a36866d65ca2",
+    "span_counts": {
+      "invalid": 13,
+      "jdbc_target": 4704941,
+      "valid": 10492718
+    }
+  },
+  "2020_05_29": {
+    "budget_curves_sha256": "38c64136d0fc815b090da266cb5968b79e7dbbbede2b63e4ecfe3618d176ac87",
+    "span_counts": {
+      "invalid": 0,
+      "jdbc_target": 3287288,
+      "valid": 7333364
+    }
+  },
+  "2020_05_30": {
+    "budget_curves_sha256": "f5f62611a8f44855a730513c52c8db0707e2f8ff46e02f20be878ad5efc8d487",
+    "span_counts": {
+      "invalid": 0,
+      "jdbc_target": 4488651,
+      "valid": 10010567
+    }
+  },
+  "2020_05_31": {
+    "budget_curves_sha256": "e2efe36ba3bbf6b0f129fad40acf0c592948e31b002daf59b430b2ad4edfd18f",
+    "span_counts": {
+      "invalid": 0,
+      "jdbc_target": 4320479,
+      "valid": 9651433
+    }
+  }
+}

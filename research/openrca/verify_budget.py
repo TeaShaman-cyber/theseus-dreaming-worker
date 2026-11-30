@@ -1,11 +1,13 @@
 """Replay exact fixed-byte result from checked aggregate receipts, not raw telemetry."""
-import argparse, json, pathlib
+import argparse, hashlib, json, pathlib
 from batch import DAYS, KS
 from budget import BUDGETS,bounds
 from verify_trace import aggregate
 
 def verify(root, previous, baseline):
     trace=aggregate(root,baseline)
+    pins=json.loads(pathlib.Path(__file__).with_name('retention-pins.json').read_text())
+    assert set(pins)==set(DAYS)
     rows=[]
     for day in DAYS:
         current=json.loads((root/(day+'.json')).read_text())
@@ -33,6 +35,7 @@ def verify(root, previous, baseline):
                         assert last_cards<=v['cards']<=arm['eligible']
                         assert last_hit<=v['hit']<=arm['full']['hit']
                         assert max(2,last_bytes)<=v['bytes']<=budget
+                        if not v['cards']:assert v['bytes']==2 and v['hit']==0
                         for k in KS:
                             point=old_arm['curve'][str(k)]
                             if point['bytes']<=budget:assert v['cards']>=min(k,arm['eligible'])
@@ -41,6 +44,10 @@ def verify(root, previous, baseline):
                             assert v['bytes']==last_bytes and v['hit']==last_hit
                         last_cards,last_hit,last_bytes=v['cards'],v['hit'],v['bytes']
             rows.append((day,row))
+        curves=[{mode:{name:arm['budget_curve'] for name,arm in arms.items()}
+                 for mode,arms in row['arms'].items()} for row in current['rows']]
+        digest=hashlib.sha256(json.dumps(curves,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+        assert digest==pins[day]['budget_curves_sha256'], 'frozen byte-budget curve mismatch'
     assert sorted(r['row_id'] for _,r in rows)==list(range(51))
     groups={}
     for group,subset in [('all',rows),('excluding_discovery_day',[(d,r) for d,r in rows if d!='2020_04_11'])]:

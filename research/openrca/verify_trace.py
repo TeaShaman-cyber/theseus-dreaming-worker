@@ -53,6 +53,8 @@ def aggregate(root,baseline):
     manifests=json.loads((here/'manifest.json').read_text())
     traces=json.loads((here/'trace-manifest.json').read_text())
     pins=json.loads((here/'non-lfs-digests.json').read_text())
+    retention=json.loads((here/'retention-pins.json').read_text())
+    assert set(retention)==set(DAYS)
     rows=[];counts={'valid':0,'invalid':0,'jdbc_target':0};nbytes=0;seconds=0
     for day in DAYS:
         d=json.loads((root/(day+'.json')).read_text())
@@ -78,6 +80,7 @@ def aggregate(root,baseline):
                     assert name in ('M','T','D','MT','MTD')
                     validate_curve(a,m['full']['total'])
             rows.append((day,r))
+        assert d['span_counts']==retention[day]['span_counts']
         assert d['span_counts']['valid']>0
         assert 0<=d['span_counts']['jdbc_target']<=d['span_counts']['valid']
         for k in counts:

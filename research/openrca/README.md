@@ -19,3 +19,13 @@ byte prefixes must have identical sizes and hits. For token budgets the
 first overflowing prefix must exceed that budget, but later prefixes are
 not assumed monotone under BPE. The frozen receipt verifier is not a generic
 verifier for new execution revisions; new runs need separate receipt pins.
+
+Frozen retention evidence: `retention-pins.json` binds each day's span
+counts to the original trace archive commit
+`efb8a0068af7b1899d7ed2965e227eb997a230e0` and exact byte-budget curves
+to `e6083a5f8dd1e68e4aadb892484fe7a8e2c57b0e`. All 22 source daily
+blobs were byte-compared with the retained archives. The budget digest
+covers the ordered per-row mode/arm budget curves, encoded as UTF-8
+JSON with sorted object keys and compact separators; elapsed time and
+JSON whitespace are not pinned. Coarse rank curves provide bounds, not
+independent proof of exact hits between observed ranks.

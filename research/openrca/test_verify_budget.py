@@ -51,3 +51,30 @@ class ArchiveIntegrity(unittest.TestCase):
                 p.write_text(json.dumps(d))
                 with self.subTest(field=field),self.assertRaises(AssertionError):
                     verify(root,TRACE,METRIC)
+
+    def test_empty_prefix_is_exactly_two_bytes(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=pathlib.Path(td)/'budget'
+            shutil.copytree(BUDGET,root)
+            p=root/'2020_04_11.json'
+            d=json.loads(p.read_text())
+            a=next(r for r in d['rows'] if r['row_id']==0)['arms']['causal']['M']['budget_curve']
+            for point in a.values():
+                self.assertEqual(point['cards'],0)
+                point['bytes']=1000
+            p.write_text(json.dumps(d))
+            with self.assertRaises(AssertionError):
+                verify(root,TRACE,METRIC)
+
+    def test_exact_budget_hit_rejects_plausible_forgery(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=pathlib.Path(td)/'budget'
+            shutil.copytree(BUDGET,root)
+            p=root/'2020_04_11.json'
+            d=json.loads(p.read_text())
+            a=next(r for r in d['rows'] if r['row_id']==0)['arms']['retrospective']['M']['budget_curve']['16384']
+            self.assertEqual(a['hit'],0)
+            a.update(hit=1,all=True)
+            p.write_text(json.dumps(d))
+            with self.assertRaises(AssertionError):
+                verify(root,TRACE,METRIC)
