@@ -1,8 +1,9 @@
+import {openResearchReceipt,requireReceiptFilename} from '../../scripts/research-receipt.mjs';
 import {compareCodeUnits} from '../../scripts/compare-code-units.mjs';
 // One response per novel synthetic case, no retry or fallback, exact free admission.
 // Candidate atoms are supplied; not unconstrained NL theorem/claim extraction.
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { executeOpenAIChatTransport } from '../../src/dreaming/openai-provider-adapter.ts';
@@ -104,12 +105,14 @@ if(process.argv[2]==='--verify'){
 const output=process.argv[2];assert.ok(output);
 const baseURL='https://nvidi-nim.int.exe.xyz/v1',model='nvidia/nemotron-3-ultra-550b-a55b';
 const cap=3072,timeoutMs=60000;
+requireReceiptFilename(output);
 const catalog=await fetch(baseURL+'/models',{signal:AbortSignal.timeout(10000)});
 assert.ok(catalog.ok);
 const item=(await catalog.json()).data.find(x=>x.id===model);assert.equal(item?.id,model);
 if(item.pricing)assert.ok(Object.keys(item.pricing).length&&Object.values(item.pricing).every(v=>v===0||v==='0'));
-writeFileSync(output,'',{flag:'wx',mode:0o600});
-const record=(kind,x)=>{const line=JSON.stringify({kind,...x});appendFileSync(output,line+'\n');console.log(line);};
+const receipt=openResearchReceipt(output);
+try{
+const record=(kind,x)=>{const line=JSON.stringify({kind,...x});receipt.append(line);console.log(line);};
 record('catalog',{model,pricing:item.pricing??null,entitlement:'NVIDIA_DEVELOPER_RESEARCH',fixtureSha:sha(bytes),goldSha:sha(goldBytes)});
 let active,transport=null,attempts=0,stopped=false;
 const original=globalThis.fetch;
@@ -139,3 +142,4 @@ for(const job of jobs){
   }
 }
 record('end',{attempts,stopped});
+}finally{receipt.close();}

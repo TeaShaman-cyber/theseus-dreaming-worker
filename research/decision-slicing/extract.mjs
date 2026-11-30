@@ -1,7 +1,7 @@
+import {openResearchReceipt,requireReceiptFilename} from '../../scripts/research-receipt.mjs';
 // One response per novel synthetic case, no retry or fallback, exact free admission.
 // Candidate atoms are supplied; not unconstrained NL theorem/claim extraction.
 import assert from 'node:assert/strict';
-import { writeFileSync, appendFileSync } from 'node:fs';
 import { executeOpenAIChatTransport } from '../../src/dreaming/openai-provider-adapter.ts';
 import { parseStrictModelJson } from '../../src/dreaming/strict-model-json.ts';
 import {bytes,goldBytes,sha,cases,system,evaluate,runOfflineExtraction} from './extraction-contract.mjs';
@@ -9,12 +9,14 @@ if(runOfflineExtraction(process.argv.slice(2)))process.exit(0);
 const output=process.argv[2];
 assert.ok(output);
 const baseURL='https://nous.int.exe.xyz/v1', model='upstage/solar-mini4:free';
+requireReceiptFilename(output);
 const catalog=await fetch(baseURL+'/models',{signal:AbortSignal.timeout(10000)});
 assert.ok(catalog.ok);
 const item=(await catalog.json()).data.find(x=>x.id===model);
 assert.ok(item?.id.endsWith(':free')&&item.pricing&&Object.keys(item.pricing).length&&Object.values(item.pricing).every(v=>v===0||v==='0'));
-writeFileSync(output,'',{flag:'wx',mode:0o600});
-const record=(kind,x)=>{const line=JSON.stringify({kind,...x});appendFileSync(output,line+'\n');console.log(line);};
+const receipt=openResearchReceipt(output);
+try{
+const record=(kind,x)=>{const line=JSON.stringify({kind,...x});receipt.append(line);console.log(line);};
 record('catalog',{model,pricing:item.pricing,fixtureSha:sha(bytes),goldSha:sha(goldBytes)});
 let attempts=0,transport=null,active=null;
 const original=globalThis.fetch;
@@ -50,3 +52,4 @@ for(const c of cases){
   }
 }
 record('end',{attempts,stopped});
+}finally{receipt.close();}

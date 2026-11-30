@@ -1,8 +1,9 @@
+import {openResearchReceipt,requireReceiptFilename} from '../../scripts/research-receipt.mjs';
 import {compareCodeUnits} from '../../scripts/compare-code-units.mjs';
 // Research-only second stage. The exact observed policy graph is fixed; never
 // regenerate it from evidence. Gold is used only by offline scoring.
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { executeOpenAIChatTransport } from '../../src/dreaming/openai-provider-adapter.ts';
 import { parseStrictModelJson } from '../../src/dreaming/strict-model-json.ts';
@@ -53,11 +54,13 @@ if(process.argv[2]==='--verify'){
 }
 const output=process.argv[2];assert.ok(output);
 const baseURL='https://nvidi-nim.int.exe.xyz/v1',model='nvidia/nemotron-3-ultra-550b-a55b',cap=3072,timeoutMs=60000;
+requireReceiptFilename(output);
 const catalog=await fetch(baseURL+'/models',{signal:AbortSignal.timeout(10000)});assert.ok(catalog.ok);
 const item=(await catalog.json()).data.find(x=>x.id===model);assert.equal(item?.id,model);
 if(item.pricing)assert.ok(Object.keys(item.pricing).length&&Object.values(item.pricing).every(v=>v===0||v==='0'));
-writeFileSync(output,'',{flag:'wx',mode:0o600});
-const record=(kind,x)=>{const line=JSON.stringify({kind,...x});appendFileSync(output,line+'\n');console.log(line);};
+const receipt=openResearchReceipt(output);
+try{
+const record=(kind,x)=>{const line=JSON.stringify({kind,...x});receipt.append(line);console.log(line);};
 record('catalog',{model,pricing:item.pricing??null,entitlement:'NVIDIA_DEVELOPER_RESEARCH',priorSha:sha(prior),fixtureSha:sha(bytes),goldSha:sha(goldBytes)});
 let attempts=0,active,transport=null,stopped=false;
 const original=globalThis.fetch;
@@ -82,3 +85,4 @@ for(const j of jobs){
   }
 }
 record('end',{attempts,stopped});
+}finally{receipt.close();}

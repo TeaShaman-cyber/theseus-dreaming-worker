@@ -1,8 +1,8 @@
+import {openResearchReceipt,requireReceiptFilename} from '../../scripts/research-receipt.mjs';
 import {compareCodeUnits} from '../../scripts/compare-code-units.mjs';
 // One response per novel synthetic case, no retry or fallback, exact free admission.
 // Candidate atoms are supplied; not unconstrained NL theorem/claim extraction.
 import assert from 'node:assert/strict';
-import { writeFileSync, appendFileSync } from 'node:fs';
 import { executeOpenAIChatTransport } from '../../src/dreaming/openai-provider-adapter.ts';
 import { parseStrictModelJson } from '../../src/dreaming/strict-model-json.ts';
 import {bytes,goldBytes,sha,cases,system,evaluate,runOfflineExtraction} from './extraction-contract.mjs';
@@ -15,6 +15,7 @@ const effort=route==='nim-ultra-none'?'none':'medium';
 const baseURL=bothub?'https://bothub-api.int.exe.xyz/v1':'https://nvidi-nim.int.exe.xyz/v1';
 const model=bothub?'nemotron-3-ultra-550b-a55b:free':ultra?'nvidia/nemotron-3-ultra-550b-a55b':'nvidia/nemotron-3.5-lightning-30b-a3b';
 const cap=3072, timeoutMs=60000;
+requireReceiptFilename(output);
 const catalog=await fetch(baseURL+'/models',{signal:AbortSignal.timeout(10000)});
 assert.ok(catalog.ok);
 const item=(await catalog.json()).data.find(x=>x.id===model);
@@ -34,8 +35,9 @@ if(bothub){
 }else if(item.pricing){
   assert.ok(Object.keys(item.pricing).length&&Object.values(item.pricing).every(v=>v===0||v==='0'));
 }
-writeFileSync(output,'',{flag:'wx',mode:0o600});
-const record=(kind,x)=>{const line=JSON.stringify({kind,...x});appendFileSync(output,line+'\n');console.log(line);};
+const receipt=openResearchReceipt(output);
+try{
+const record=(kind,x)=>{const line=JSON.stringify({kind,...x});receipt.append(line);console.log(line);};
 record('catalog',{route,model,pricing:item.pricing??null,priceEvidence,entitlement:bothub?'EXPLICIT_FREE_VARIANT_HISTORICAL_AND_PUBLIC_PRICE_EVIDENCE':'NVIDIA_DEVELOPER_RESEARCH',fixtureSha:sha(bytes),goldSha:sha(goldBytes)});
 let attempts=0,transport=null,active=null;
 const original=globalThis.fetch;
@@ -73,3 +75,4 @@ for(const c of cases){
   }
 }
 record('end',{attempts,stopped});
+}finally{receipt.close();}

@@ -335,3 +335,13 @@ node research/decision-slicing/reuse-policy.mjs --verify < research/decision-sli
 
 No provider call is made in these verification modes. Positional file paths
 are rejected before reading receipt input.
+
+For new live runs of extract, extract-nemotron, paired, bind-evidence and
+reuse-policy, choose the output directory explicitly as the working directory
+and supply only a new ASCII basename ending in .jsonl. Absolute paths and
+nested path components are not accepted. Each writer creates its receipt
+exclusively with mode 0600 and keeps the same open file descriptor until
+completion or failure; it does not follow a replacement filename during
+subsequent appends. The working directory remains an operator trust boundary.
+This is not filesystem sandboxing or proof of durable fsync for these writers.
+Historical observations and manifests are unchanged.
