@@ -134,3 +134,23 @@ not be treated as tie resolution or absence of counterevidence. Separate
 GROUP BY / list(DISTINCT status) retains both failed and passed. Native
 LIST/STRUCT/to_json projection preserves all four synthetic check rows.
 Thus ASOF and nested types are now smoke-tested, not just documented.
+
+## Bounded closure rather than enumerating every path (#160)
+
+Native recursive CTE and USING KEY, no extension required. Return minimum
+vertex distances, all eligible internal edges with exact identities, and
+outgoing frontier edges. A depth-limited result with nonempty frontier is
+incomplete; empty frontier proves only closure within the supplied snapshot
+and fixed scoped relation vocabulary. A cycle, parallel contradictory edges,
+a diamond with a shortcut, and 96 seeded multigraph comparisons agree with
+an independent BFS. Preserve AND/OR support sets separately.
+
+On layered diamond DAGs, 12 layers gave 4096 ordered paths (all checked
+against independent enumeration) over 37 vertices and 48 edges. Serialized
+closure 2987 bytes versus 944645 for the identical edge dictionary plus
+all ordered paths. At 16 layers, SQL counted 65536 paths; closure 3967 bytes,
+path packet deliberately not materialized. These are structural and byte
+measurements, not token savings, runtime benchmark or general proof
+compression. Preserve path identity when specifically required; derive
+paths on demand rather than including every possible walk by default.
+See research/runs/20261130-graph-frontier.
