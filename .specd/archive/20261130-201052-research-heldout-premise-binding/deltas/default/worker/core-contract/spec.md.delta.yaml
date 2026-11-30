@@ -1,0 +1,2 @@
+- op: no-op
+  description: Preserve the existing core contract; add a bounded research-only held-out semantic witness.
