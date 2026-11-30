@@ -130,7 +130,7 @@ for f in id_probing_results_long.csv id_test_results_long.csv models.json; do
   curl --fail --location --max-time 90 "$base/$f" -o "$tmp/$f" || exit 1
 done
 python3 -m unittest discover -s research/model-pool -p 'test_*.py'
-python3 research/model-pool/replay.py "$tmp" --out "$tmp/result.json"
+python3 research/model-pool/replay.py "$tmp" > "$tmp/result.json"
 python3 - "$tmp/result.json" <<'PY'
 import json,sys
 assert json.load(open(sys.argv[1])) == json.load(open("research/model-pool/result.json"))
