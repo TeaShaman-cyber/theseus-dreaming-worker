@@ -7,7 +7,7 @@ class MetricArchive(unittest.TestCase):
             archive=base/'runs/metric'
             shutil.copytree(ROOT.parent/'runs/20261129-openrca-telecom',archive)
             meta=base/'openrca';meta.mkdir()
-            for name in ('manifest.json','non-lfs-digests.json'):
+            for name in ('manifest.json','non-lfs-digests.json','retention-pins.json'):
                 shutil.copyfile(ROOT/name,meta/name)
             target=archive/'2020_04_11.json'
             original=target.read_bytes()
@@ -29,7 +29,7 @@ class MetricArchive(unittest.TestCase):
             archive=base/'runs/metric'
             shutil.copytree(ROOT.parent/'runs/20261129-openrca-telecom',archive)
             meta=base/'openrca';meta.mkdir()
-            for name in ('manifest.json','non-lfs-digests.json'):
+            for name in ('manifest.json','non-lfs-digests.json','retention-pins.json'):
                 shutil.copyfile(ROOT/name,meta/name)
             target=archive/'2020_04_11.json'
             agg=archive/'aggregate.json'
@@ -58,7 +58,7 @@ class MetricArchive(unittest.TestCase):
             archive=base/'runs/metric'
             shutil.copytree(ROOT.parent/'runs/20261129-openrca-telecom',archive)
             meta=base/'openrca';meta.mkdir()
-            for name in ('manifest.json','non-lfs-digests.json'):
+            for name in ('manifest.json','non-lfs-digests.json','retention-pins.json'):
                 shutil.copyfile(ROOT/name,meta/name)
             p=archive/'2020_05_24.json';q=archive/'2020_05_25.json'
             original=p.read_bytes();other=q.read_bytes()
@@ -79,7 +79,7 @@ class MetricArchive(unittest.TestCase):
             archive=base/'runs/metric'
             shutil.copytree(ROOT.parent/'runs/20261129-openrca-telecom',archive)
             meta=base/'openrca';meta.mkdir()
-            for name in ('manifest.json','non-lfs-digests.json'):
+            for name in ('manifest.json','non-lfs-digests.json','retention-pins.json'):
                 shutil.copyfile(ROOT/name,meta/name)
             p=archive/'2020_05_22.json'
             d=json.loads(p.read_text())
@@ -94,4 +94,27 @@ class MetricArchive(unittest.TestCase):
             for group in ('all','excluding_discovery_day'):
                 aggregate['groups'][group]['retrospective']['curve']['3']['bytes']-=delta
             ap.write_text(json.dumps(aggregate))
+            self.assertNotEqual(subprocess.run([sys.executable,'-B',str(archive/'verify.py')],capture_output=True).returncode,0)
+
+    def test_exact_metric_outcomes_reject_coordinated_forgery(self):
+        with tempfile.TemporaryDirectory() as td:
+            base=pathlib.Path(td)
+            archive=base/'runs/metric'
+            shutil.copytree(ROOT.parent/'runs/20261129-openrca-telecom',archive)
+            meta=base/'openrca';meta.mkdir()
+            for name in ('manifest.json','non-lfs-digests.json','retention-pins.json'):
+                shutil.copyfile(ROOT/name,meta/name)
+            p=archive/'2020_05_28.json'
+            d=json.loads(p.read_text())
+            arm=next(r for r in d['rows'] if r['row_id']==37)['arms']['retrospective']
+            self.assertEqual(arm['curve']['50']['hit'],0)
+            arm['curve']['50'].update(hit=1,all=True)
+            p.write_text(json.dumps(d))
+            ap=archive/'aggregate.json'
+            a=json.loads(ap.read_text())
+            for group in ('all','excluding_discovery_day'):
+                point=a['groups'][group]['retrospective']['curve']['50']
+                point['hit']+=1
+                point['all_queries']+=1
+            ap.write_text(json.dumps(a))
             self.assertNotEqual(subprocess.run([sys.executable,'-B',str(archive/'verify.py')],capture_output=True).returncode,0)

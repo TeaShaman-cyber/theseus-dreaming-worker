@@ -119,3 +119,19 @@ class VerifyInputIdentity(unittest.TestCase):
             p.write_text(json.dumps(d))
             with self.assertRaises(AssertionError):
                 aggregate(trace,root/'20261129-openrca-telecom')
+
+    def test_exact_trace_outcomes_reject_plausible_forgery(self):
+        import json, pathlib, shutil, tempfile
+        from verify_trace import aggregate
+        root=pathlib.Path(__file__).resolve().parent.parent/'runs'
+        with tempfile.TemporaryDirectory() as td:
+            trace=pathlib.Path(td)/'trace'
+            shutil.copytree(root/'20261129-openrca-trace',trace)
+            p=trace/'2020_05_28.json'
+            d=json.loads(p.read_text())
+            arm=next(r for r in d['rows'] if r['row_id']==37)['arms']['retrospective']['T']
+            self.assertEqual(arm['curve']['1']['hit'],0)
+            arm['curve']['1'].update(hit=1,all=True)
+            p.write_text(json.dumps(d))
+            with self.assertRaises(AssertionError):
+                aggregate(trace,root/'20261129-openrca-telecom')

@@ -5,13 +5,15 @@ from budget import BUDGETS,bounds
 from verify_trace import aggregate
 
 def verify(root, previous, baseline):
-    trace=aggregate(root,baseline)
+    trace=aggregate(root,baseline,receipt_kind='budget')
     pins=json.loads(pathlib.Path(__file__).with_name('retention-pins.json').read_text())
     assert set(pins)==set(DAYS)
     rows=[]
     for day in DAYS:
         current=json.loads((root/(day+'.json')).read_text())
-        old=json.loads((previous/(day+'.json')).read_text())
+        old_raw=(previous/(day+'.json')).read_bytes()
+        assert hashlib.sha256(old_raw).hexdigest()==pins[day]['trace_receipt_sha256'], 'frozen previous trace receipt mismatch'
+        old=json.loads(old_raw)
         for key in ('day','revision','files','span_counts','bucket_counts','series_counts'):
             assert current[key]==old[key],(day,key)
         assert len(current['rows'])==len(old['rows'])
