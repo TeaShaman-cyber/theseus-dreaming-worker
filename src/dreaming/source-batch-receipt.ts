@@ -1,3 +1,4 @@
+import { compareCodeUnits } from '../compare-code-units.ts';
 import { z } from 'zod';
 import { decodeSourceHandoff } from './source-handoff.ts';
 import { prepareVerifiedSessionWork } from './verified-session-work.ts';
@@ -18,7 +19,7 @@ function canonical(value: unknown): string {
   if (Array.isArray(value)) return '[' + value.map(canonical).join(',') + ']';
   if (value !== null && typeof value === 'object') {
     const obj = value as Record<string, unknown>;
-    return '{' + Object.keys(obj).sort().map(k => JSON.stringify(k) + ':' + canonical(obj[k])).join(',') + '}';
+    return '{' + Object.keys(obj).sort(compareCodeUnits).map(k => JSON.stringify(k) + ':' + canonical(obj[k])).join(',') + '}';
   }
   return JSON.stringify(value);
 }
