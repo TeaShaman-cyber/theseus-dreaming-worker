@@ -134,6 +134,37 @@ def fault(seed, t, m, family, scenario):
     return "OK", 0
 
 
+def update_cooldown(event, wait, model, provider, task_index, model_until, provider_until):
+    """Known quota/outage failures update availability, without a recorded call-cost proxy."""
+    if event in ("PROVIDER_OUTAGE", "PROVIDER_429"):
+        provider_until[provider] = max(provider_until.get(provider, 0), task_index + wait)
+        return True
+    if event == "MODEL_429":
+        model_until[model] = max(model_until.get(model, 0), task_index + wait)
+        return True
+    return False
+
+
+def record_task_outcome(out, sums, class_counts, dim, attempted, scores, unknown):
+    out["tasks"] += 1
+    out["attempts"] += len(attempted)
+    class_counts[dim]["tasks"] += 1
+    if unknown:
+        out["unknown"] += 1
+    if len(scores) == 2:
+        out["complete"] += 1
+        class_counts[dim]["complete"] += 1
+        sums["min"] += min(scores)
+        class_counts[dim]["min"] += min(scores)
+        sums["mean"] += st.mean(scores)
+        out["both_exact"] += int(min(scores) == 1)
+        out["any_exact"] += int(max(scores) == 1)
+    elif scores:
+        out["partial"] += 1
+    else:
+        out["empty"] += 1
+
+
 def simulate(policy, scenario, cap, seed, family, stats, joint, test):
     models = sorted(family)
     fixed = best_pair(models, {m: stats["*", m][0] for m in models}, family)
@@ -168,45 +199,26 @@ def simulate(policy, scenario, cap, seed, family, stats, joint, test):
             event, wait = fault(seed, t, m, family, scenario)
             out[event] += 1
             q, c = records[m]
-            if event in ("PROVIDER_OUTAGE", "PROVIDER_429"):
-                provider_until[family[m]] = max(provider_until.get(family[m], 0), t + wait)
-            elif event == "MODEL_429":
-                model_until[m] = max(model_until.get(m, 0), t + wait)
-            elif event == "UNKNOWN_TIMEOUT":
-                # No safe evidence of completion or spend. Conservative replay:
-                # stop work and account estimated full recorded call cost.
+            if update_cooldown(event, wait, m, family[m], t, model_until, provider_until):
+                continue
+            sums["cost"] += c
+            if event == "UNKNOWN_TIMEOUT":
+                # No safe evidence of completion or spend. Stop and account
+                # estimated full recorded call cost, not observed billing.
                 unknown = True
                 sums["unknown_cost_proxy"] += c
-                sums["cost"] += c
                 break
-            else:
-                sums["cost"] += c
-                if event == "OK":
-                    frozen.append(m)
-                    # Deliberate counterfactual degradation, not recorded score.
-                    if scenario == "faults_and_quality_drift" and t >= len(order)//2 and family[m] == family[retired]:
-                        q *= .5
-                    scores.append(q)
+            if event != "OK":
+                continue
+            frozen.append(m)
+            # Deliberate counterfactual degradation, not recorded score.
+            if scenario == "faults_and_quality_drift" and t >= len(order)//2 and family[m] == family[retired]:
+                q *= .5
+            scores.append(q)
         assert len(attempted) <= cap and len(attempted) == len(set(attempted))
         assert len(frozen) <= 2 and len(frozen) == len(scores)
         assert len(frozen) < 2 or independent(*frozen, family)
-        out["tasks"] += 1
-        out["attempts"] += len(attempted)
-        class_counts[dim]["tasks"] += 1
-        if unknown:
-            out["unknown"] += 1
-        if len(scores) == 2:
-            out["complete"] += 1
-            class_counts[dim]["complete"] += 1
-            sums["min"] += min(scores)
-            class_counts[dim]["min"] += min(scores)
-            sums["mean"] += st.mean(scores)
-            out["both_exact"] += int(min(scores) == 1)
-            out["any_exact"] += int(max(scores) == 1)
-        elif scores:
-            out["partial"] += 1
-        else:
-            out["empty"] += 1
+        record_task_outcome(out, sums, class_counts, dim, attempted, scores, unknown)
     assert out["complete"] + out["partial"] + out["empty"] == out["tasks"]
     assert out["attempts"] == sum(out[x] for x in ("OK","PROVIDER_OUTAGE","PROVIDER_429","MODEL_429","INVALID_ARTIFACT","UNKNOWN_TIMEOUT"))
     n, complete = out["tasks"], out["complete"]
