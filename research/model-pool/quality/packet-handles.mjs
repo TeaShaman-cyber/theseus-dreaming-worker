@@ -13,7 +13,7 @@ const canonicalVersion='theseus.dreaming-worker.proposals.v1';
 export function strictParse(raw){
   assert.equal(typeof raw,'string');
   assert.ok(Buffer.byteLength(raw)<=65536,'response too large');
-  const guard=spawnSync('python3',[fileURLToPath(new URL('./strict-json.py',import.meta.url))],
+  const guard=spawnSync('/usr/bin/python3',[fileURLToPath(new URL('./strict-json.py',import.meta.url))],
     {input:raw,encoding:'utf8',timeout:2000,maxBuffer:4096});
   assert.equal(guard.status,0,'strict JSON guard rejected response');
   return JSON.parse(raw);

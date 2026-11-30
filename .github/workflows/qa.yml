@@ -46,7 +46,7 @@ jobs:
 
       - name: Run JSON conformance checks
         run: |
-          node tools/dev/json-conformance.mjs .qa-json-testsuite
+          node tools/dev/json-conformance.mjs
           rm -rf .qa-json-testsuite
 
       - name: Run canonical repository QA

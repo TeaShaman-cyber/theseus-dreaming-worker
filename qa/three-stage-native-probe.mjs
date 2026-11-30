@@ -2,10 +2,12 @@ import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createPostgresSourceBatchStore } from '../src/dreaming/source-batch-postgres.ts';
 import { runPooledSourceCycle } from '../src/dreaming/source-cycle.ts';
+// Use the npm CLI shipped with the explicitly selected Node distribution.
+const npmCli=resolve(dirname(process.execPath),'../lib/node_modules/npm/bin/npm-cli.js');
 const pinned='94279cd75cc00ca356d237e9451f647e92cb7b15';
 const childMode=process.argv[2]==='child';
 const fixturePath=resolve(process.argv[3]);
@@ -48,17 +50,17 @@ if(childMode){
 }else{
  assert.equal(process.argv.length,4);
  const source=resolve(process.argv[2]);
- assert.equal(execFileSync('git',['-C',source,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),pinned);
+ assert.equal(execFileSync('/usr/bin/git',['-C',source,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),pinned);
  // Archive tracked bytes only. Never import from an existing dependency symlink.
  const root=mkdtempSync(join(tmpdir(),'dw-native-handlers-'));
  try{
-  const archive=execFileSync('git',['-C',source,'archive',pinned],{maxBuffer:128*1024*1024});
-  execFileSync('tar',['-x','-C',root],{input:archive});
+  const archive=execFileSync('/usr/bin/git',['-C',source,'archive',pinned],{maxBuffer:128*1024*1024});
+  execFileSync('/usr/bin/tar',['-x','-C',root],{input:archive});
   const functions=join(root,'functions');
   const lock=readFileSync(join(functions,'package-lock.json'));
-  execFileSync('npm',['ci','--ignore-scripts','--offline','--no-audit','--no-fund'],{cwd:functions,stdio:['ignore','ignore','pipe'],timeout:120000});
+  execFileSync(process.execPath,[npmCli,'ci','--ignore-scripts','--offline','--no-audit','--no-fund'],{cwd:functions,stdio:['ignore','ignore','pipe'],timeout:120000});
   assert.deepEqual(readFileSync(join(functions,'package-lock.json')),lock);
-  execFileSync('npm',['ls','--all','--json'],{cwd:functions,maxBuffer:8*1024*1024});
+  execFileSync(process.execPath,[npmCli,'ls','--all','--json'],{cwd:functions,maxBuffer:8*1024*1024});
   const pids=new Set([process.pid]);
   function isolated(input,stage,budget,expectedCalls){
    const child=spawnSync(process.execPath,[fileURLToPath(import.meta.url),'child',fixturePath,root],{input:JSON.stringify({input,stage,budget}),encoding:'utf8',timeout:45000,maxBuffer:4*1024*1024});

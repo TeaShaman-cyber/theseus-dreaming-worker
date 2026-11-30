@@ -114,7 +114,7 @@ const catalog=await fetch(baseURL+'/models',{signal:AbortSignal.timeout(10000)})
 assert.ok(catalog.ok);
 const entry=(await catalog.json()).data.find(x=>x.id===model);
 assert.ok(entry?.pricing&&Object.values(entry.pricing).every(v=>Number(v)===0));
-const sourceSha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const sourceSha=execFileSync('/usr/bin/git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 writeFileSync(file,JSON.stringify({...header,sourceSha})+'\n',{flag:'wx',mode:0o600});
 const emit=row=>appendFileSync(file,JSON.stringify(row)+'\n');
 const nativeFetch=globalThis.fetch;

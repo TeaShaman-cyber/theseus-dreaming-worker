@@ -294,3 +294,17 @@ Run `node tools/agent/inspect-source-cycle.mjs <batch.json>` with an explicitly 
 ### Three-generation native-handler integration (#122)
 
 Run `node qa/three-stage-native-probe.mjs /path/to/pinned-session-search-checkout /path/to/sequence.json` against a disposable, migrated loopback PostgreSQL database named `dreaming_worker_contract` with the existing runtime fixture role. Generate the sequence with `qa/postgres/generate-source-sequence-fixture.py` and its pinned producer checkout. The probe materializes tracked handler bytes from the exact pinned Git commit into a fresh temporary directory and installs the pinned npm lockfile using `npm ci --ignore-scripts --offline` (requires populated cache). No existing node_modules or untracked working-tree code is imported. Five separate Node child processes exercise first completion, stale predecessor rejection, bounded next batch, recovery and exact replay; per-child synthetic inference counts and distinct process IDs are checked. The temporary dependency tree is removed. This is an integration test, not real inference or live source serving.
+
+### System executable custody
+
+The Linux QA and research entrypoints use /usr/bin/git, /usr/bin/tar and
+/usr/bin/python3 for the reviewed system-command sites. They do not search
+caller-controlled PATH for these commands. The isolated three-stage native
+probe uses the npm CLI shipped with the selected Node distribution, executed
+by that same Node binary; this probe requires that distribution layout.
+This is executable selection, not a sandbox or a guarantee about all child
+processes, Git configuration, or operator-supplied input repositories.
+
+The JSON conformance entrypoint takes no corpus path argument. Prepare the
+pinned JSONTestSuite checkout in .qa-json-testsuite at the repository root,
+as hosted QA does; the revision and clean checkout checks remain mandatory.
