@@ -13,4 +13,3 @@ class Contract(unittest.TestCase):
         rows=[{'component':'b','score':3,'metric':'x','file':'f'},{'component':'a','score':3,'metric':'x','file':'f'},{'component':'a','score':4,'metric':'y','file':'f'}]
         self.assertEqual([x['component'] for x in rank(rows)],['a','b'])
         self.assertEqual(len(rank(rows)[0]['metrics']),2)
-

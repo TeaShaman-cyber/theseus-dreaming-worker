@@ -15,4 +15,3 @@ def rank(rows):
     for row in rows:groups[row['component']].append(row)
     for v in groups.values():v.sort(key=lambda r:(-r['score'],r['file'],r['metric']))
     return [dict(component=k,metrics=v[:2]) for k,v in sorted(groups.items(),key=lambda kv:(-kv[1][0]['score'],kv[0]))[:10]]
-
