@@ -1,0 +1,133 @@
+name: DuckDB evidence workspace
+on:
+  push:
+    branches: [research/duckdb-evidence-workspace-158]
+    paths:
+      - research/evidence-workspace/**
+      - research/runs/20261130-duckdb-evidence-workspace/**
+      - .github/workflows/evidence-workspace-cpu.yml
+  pull_request:
+    paths:
+      - research/evidence-workspace/**
+      - research/runs/20261130-duckdb-evidence-workspace/**
+      - .github/workflows/evidence-workspace-cpu.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --no-cache-dir --only-binary=:all: --require-hashes -r research/evidence-workspace/requirements.txt
+          python -B -m unittest discover -s research/evidence-workspace
+          archive=research/runs/20261130-duckdb-evidence-workspace
+          if test -d "$archive"; then
+            (cd "$archive" && sha256sum -c SHA256SUMS)
+            python -B research/evidence-workspace/pilot.py deterministic | cmp - "$archive/deterministic.json"
+            python -B research/evidence-workspace/pilot.py simulate | cmp - "$archive/simulated.json"
+            if test -f "$archive/receipt.jsonl"; then
+              python -B research/evidence-workspace/pilot.py verify < "$archive/receipt.jsonl" | cmp - "$archive/summary.json"
+            fi
+          fi
+  cpu:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[run-workspace-cpu]')
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '4'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Isolated CPU and resource gate
+        run: |
+          echo "RECEIPT_DIR=$RUNNER_TEMP/workspace-receipt" >> "$GITHUB_ENV"
+          mkdir "$RUNNER_TEMP/workspace-receipt" "$RUNNER_TEMP/workspace-runtime"
+          free -b > "$RUNNER_TEMP/workspace-receipt/memory.txt"
+          df -B1 "$RUNNER_TEMP" > "$RUNNER_TEMP/workspace-receipt/disk.txt"
+          python - <<'PY'
+          import os,shutil
+          assert shutil.disk_usage(os.environ['RUNNER_TEMP']).free >= 8*1024**3
+          assert next(int(x.split()[1]) for x in open('/proc/meminfo') if x.startswith('MemAvailable:'))>=8*1024**2
+          PY
+          python -m pip install --no-cache-dir --only-binary=:all: --require-hashes -r research/evidence-workspace/requirements.txt
+          python -m pip check
+          python -m pip freeze > "$RUNNER_TEMP/workspace-receipt/runtime.txt"
+          python -B research/evidence-workspace/pilot.py deterministic > "$RUNNER_TEMP/workspace-receipt/deterministic.json"
+          python -B research/evidence-workspace/pilot.py simulate > "$RUNNER_TEMP/workspace-receipt/simulated.json"
+      - name: Pinned public CPU model and runtime
+        run: |
+          root="$RUNNER_TEMP/workspace-runtime"
+          curl --fail --location --proto '=https' --proto-redir '=https' --max-time 180 \
+            -o "$root/runtime.tar.gz" \
+            https://github.com/ggml-org/llama.cpp/releases/download/b12849/llama-b12849-bin-ubuntu-x64.tar.gz
+          curl --fail --location --proto '=https' --proto-redir '=https' --max-time 600 \
+            -o "$root/weights.gguf" \
+            https://huggingface.co/bartowski/microsoft_Phi-4-mini-instruct-GGUF/resolve/7ff82c2aaa4dde30121698a973765f39be5288c0/microsoft_Phi-4-mini-instruct-Q4_K_M.gguf
+          test "$(stat -c %s "$root/weights.gguf")" = 2491874688
+          cd "$root"
+          printf '%s  %s\n' \
+            be7fb87c97c3319aa0736ce66cce2b42d517ae436f9fe5cd241cc6925bc3e4c7 runtime.tar.gz \
+            01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2 weights.gguf \
+            > "$RECEIPT_DIR/model-runtime.sha256"
+          sha256sum -c "$RECEIPT_DIR/model-runtime.sha256"
+          tar -xzf runtime.tar.gz --no-same-owner --no-same-permissions
+      - name: Bounded local-only retrieval experiment
+        run: |
+          root="$RUNNER_TEMP/workspace-runtime"
+          server=$(find "$root" -type f -name llama-server -print)
+          test -x "$server"
+          cd "$(dirname "$server")"
+          "$server" -m "$root/weights.gguf" --host 127.0.0.1 --port 18080 \
+            --alias phi4-mini-q4 -ngl 0 -t 4 -c 8192 -np 1 \
+            --no-context-shift --cache-ram 0 > "$root/server.log" 2>&1 &
+          pid=$!
+          cleanup() {
+            kill "$pid" 2>/dev/null || true
+            wait "$pid" 2>/dev/null || true
+            tail -c 32768 "$root/server.log" > "$RECEIPT_DIR/server-tail.txt"
+          }
+          trap cleanup EXIT
+          ready=0
+          for _ in $(seq 1 120); do
+            kill -0 "$pid"
+            if curl --noproxy '*' --fail --silent --max-time 1 http://127.0.0.1:18080/health >/dev/null; then ready=1; break; fi
+            sleep 1
+          done
+          test "$ready" = 1
+          cd "$RECEIPT_DIR"
+          /usr/bin/time -v -o time.txt python -B "$GITHUB_WORKSPACE/research/evidence-workspace/pilot.py" run
+      - name: Offline replay and manifest
+        if: always()
+        run: |
+          test -d "$RECEIPT_DIR"
+          cd "$RECEIPT_DIR"
+          rc=0
+          if test -f receipt.jsonl; then
+            python -B "$GITHUB_WORKSPACE/research/evidence-workspace/pilot.py" verify < receipt.jsonl > summary.json || rc=$?
+          else
+            rc=2
+          fi
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\0' | sort -z | xargs -0 sha256sum > SHA256SUMS
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: evidence-workspace-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/workspace-receipt
+          retention-days: 7
+          if-no-files-found: error

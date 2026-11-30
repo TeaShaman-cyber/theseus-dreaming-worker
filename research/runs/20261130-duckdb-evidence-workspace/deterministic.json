@@ -1,0 +1,94 @@
+{
+  "adaptive_bytes": 3462,
+  "adaptive_correct": 6,
+  "adaptive_lookups": 5,
+  "cases": 6,
+  "complete_bytes": 3462,
+  "complete_correct": 6,
+  "details": [
+    {
+      "adaptive": "ALLOW",
+      "complete": "ALLOW",
+      "eligible": 3,
+      "full": 15,
+      "gold": "ALLOW",
+      "guarded": "ALLOW",
+      "id": "clean",
+      "initial": 3,
+      "naive": "ALLOW",
+      "omitted": []
+    },
+    {
+      "adaptive": "DEFER",
+      "complete": "DEFER",
+      "eligible": 4,
+      "full": 16,
+      "gold": "DEFER",
+      "guarded": null,
+      "id": "hidden-conflict",
+      "initial": 3,
+      "naive": "ALLOW",
+      "omitted": [
+        "A"
+      ]
+    },
+    {
+      "adaptive": "ALLOW",
+      "complete": "ALLOW",
+      "eligible": 3,
+      "full": 15,
+      "gold": "ALLOW",
+      "guarded": "ALLOW",
+      "id": "scope-decoys",
+      "initial": 3,
+      "naive": "ALLOW",
+      "omitted": []
+    },
+    {
+      "adaptive": "DEFER",
+      "complete": "DEFER",
+      "eligible": 2,
+      "full": 14,
+      "gold": "DEFER",
+      "guarded": "DEFER",
+      "id": "missing",
+      "initial": 2,
+      "naive": "DEFER",
+      "omitted": []
+    },
+    {
+      "adaptive": "ALLOW",
+      "complete": "ALLOW",
+      "eligible": 5,
+      "full": 17,
+      "gold": "ALLOW",
+      "guarded": null,
+      "id": "corroborated",
+      "initial": 3,
+      "naive": "ALLOW",
+      "omitted": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "adaptive": "DENIED",
+      "complete": "DENIED",
+      "eligible": 5,
+      "full": 17,
+      "gold": "DENIED",
+      "guarded": "DENIED",
+      "id": "denied-with-conflicts",
+      "initial": 3,
+      "naive": "DENIED",
+      "omitted": [
+        "A",
+        "C"
+      ]
+    }
+  ],
+  "full_bytes": 14658,
+  "guarded_unsupported_allow": 0,
+  "initial_bytes": 2676,
+  "naive_unsupported_allow": 1
+}
