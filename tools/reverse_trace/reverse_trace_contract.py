@@ -341,62 +341,49 @@ def evaluate_proof_witnesses(
 
     invariants = document["invariants"]
     assert isinstance(invariants, list)
-    results: list[dict[str, object]] = []
+    return [_evaluate_witness(raw, files) for raw in invariants]
 
-    for raw in invariants:
-        assert isinstance(raw, Mapping)
-        checks = raw.get("proof_checks")
-        if checks is None:
-            results.append(
-                {
-                    "id": raw["id"],
-                    "witness_status": "NO_DECLARED_MACHINE_WITNESS",
-                    "missing_refs": [],
-                    "missing_terms": {},
-                }
-            )
+
+def _evaluate_witness(raw, files):
+    assert isinstance(raw, Mapping)
+    checks = raw.get("proof_checks")
+    if checks is None:
+        return {
+            "id": raw["id"],
+            "witness_status": "NO_DECLARED_MACHINE_WITNESS",
+            "missing_refs": [],
+            "missing_terms": {},
+        }
+
+    assert isinstance(checks, list)
+    missing_refs: list[str] = []
+    missing_terms: dict[str, list[str]] = {}
+    for check in checks:
+        assert isinstance(check, Mapping)
+        ref = check["ref"]
+        contains_all = check["contains_all"]
+        assert isinstance(ref, str)
+        assert isinstance(contains_all, list)
+
+        content = files.get(ref)
+        if content is None:
+            missing_refs.append(ref)
             continue
+        absent = [term for term in contains_all
+                  if isinstance(term, str) and term not in content]
+        if absent:
+            missing_terms[ref] = absent
 
-        assert isinstance(checks, list)
-        missing_refs: list[str] = []
-        missing_terms: dict[str, list[str]] = {}
-        for check in checks:
-            assert isinstance(check, Mapping)
-            ref = check["ref"]
-            contains_all = check["contains_all"]
-            assert isinstance(ref, str)
-            assert isinstance(contains_all, list)
+    status = ("DECLARED_WITNESSES_PRESENT"
+              if not missing_refs and not missing_terms
+              else "DECLARED_WITNESS_MISSING")
+    return {
+        "id": raw["id"],
+        "witness_status": status,
+        "missing_refs": sorted(missing_refs),
+        "missing_terms": {ref: missing_terms[ref] for ref in sorted(missing_terms)},
+    }
 
-            content = files.get(ref)
-            if content is None:
-                missing_refs.append(ref)
-                continue
-
-            absent = [
-                term
-                for term in contains_all
-                if isinstance(term, str) and term not in content
-            ]
-            if absent:
-                missing_terms[ref] = absent
-
-        status = (
-            "DECLARED_WITNESSES_PRESENT"
-            if not missing_refs and not missing_terms
-            else "DECLARED_WITNESS_MISSING"
-        )
-        results.append(
-            {
-                "id": raw["id"],
-                "witness_status": status,
-                "missing_refs": sorted(missing_refs),
-                "missing_terms": {
-                    ref: missing_terms[ref] for ref in sorted(missing_terms)
-                },
-            }
-        )
-
-    return results
 
 def build_proof_matrix(
     document: Mapping[str, object],
@@ -430,50 +417,18 @@ def build_proof_matrix(
         evidence = raw["evidence"]
         assert isinstance(evidence, list)
 
-        evidence_refs: list[str] = []
-        changed_evidence_refs: list[str] = []
-        missing_evidence_refs: list[str] = []
-        changed_test_refs: list[str] = []
-        unchanged_test_refs: list[str] = []
-        changed_implementation_refs: list[str] = []
-
-        for item in evidence:
-            assert isinstance(item, Mapping)
-            ref = item.get("ref")
-            kind = item.get("kind")
-            if not isinstance(ref, str):
-                continue
-            evidence_refs.append(ref)
-
-            is_local_file_evidence = kind in {"code", "test", "doc", "workflow"}
-            if is_local_file_evidence and ref not in files:
-                missing_evidence_refs.append(ref)
-                continue
-
-            if ref in changed_paths:
-                changed_evidence_refs.append(ref)
-                if kind == "test":
-                    changed_test_refs.append(ref)
-                elif kind in {"code", "workflow"}:
-                    changed_implementation_refs.append(ref)
-            elif kind == "test":
-                unchanged_test_refs.append(ref)
+        (evidence_refs, changed_evidence_refs, missing_evidence_refs,
+         changed_test_refs, unchanged_test_refs, changed_implementation_refs) = (
+            _classify_matrix_evidence(evidence, changed_paths, files)
+        )
 
         witness = witnesses[invariant_id]
         witness_status = witness["witness_status"]
 
-        if witness_status == "DECLARED_WITNESS_MISSING":
-            review_state = "DECLARED_WITNESS_MISSING"
-        elif missing_evidence_refs:
-            review_state = "DECLARED_EVIDENCE_MISSING"
-        elif witness_status == "NO_DECLARED_MACHINE_WITNESS":
-            review_state = "SEMANTIC_REVIEW_REQUIRED"
-        elif changed_implementation_refs and unchanged_test_refs and not changed_test_refs:
-            review_state = "IMPLEMENTATION_CHANGED_TEST_EVIDENCE_UNCHANGED"
-        elif changed_evidence_refs:
-            review_state = "EVIDENCE_CHANGED_RECHECK_SEMANTICS"
-        else:
-            review_state = "IMPACT_WITHOUT_DECLARED_EVIDENCE_CHANGE"
+        review_state = _matrix_review_state(
+            witness_status, missing_evidence_refs, changed_implementation_refs,
+            unchanged_test_refs, changed_test_refs, changed_evidence_refs,
+        )
 
         matrix.append(
             {
@@ -495,3 +450,51 @@ def build_proof_matrix(
         )
 
     return matrix
+
+
+def _classify_matrix_evidence(evidence, changed_paths, files):
+    evidence_refs: list[str] = []
+    changed_evidence_refs: list[str] = []
+    missing_evidence_refs: list[str] = []
+    changed_test_refs: list[str] = []
+    unchanged_test_refs: list[str] = []
+    changed_implementation_refs: list[str] = []
+
+    for item in evidence:
+        assert isinstance(item, Mapping)
+        ref = item.get("ref")
+        kind = item.get("kind")
+        if not isinstance(ref, str):
+            continue
+        evidence_refs.append(ref)
+
+        is_local_file_evidence = kind in {"code", "test", "doc", "workflow"}
+        if is_local_file_evidence and ref not in files:
+            missing_evidence_refs.append(ref)
+            continue
+
+        if ref in changed_paths:
+            changed_evidence_refs.append(ref)
+            if kind == "test":
+                changed_test_refs.append(ref)
+            elif kind in {"code", "workflow"}:
+                changed_implementation_refs.append(ref)
+        elif kind == "test":
+            unchanged_test_refs.append(ref)
+    return (evidence_refs, changed_evidence_refs, missing_evidence_refs,
+            changed_test_refs, unchanged_test_refs, changed_implementation_refs)
+
+
+def _matrix_review_state(witness_status, missing_evidence_refs, changed_implementation_refs,
+                         unchanged_test_refs, changed_test_refs, changed_evidence_refs):
+    if witness_status == "DECLARED_WITNESS_MISSING":
+        return "DECLARED_WITNESS_MISSING"
+    if missing_evidence_refs:
+        return "DECLARED_EVIDENCE_MISSING"
+    if witness_status == "NO_DECLARED_MACHINE_WITNESS":
+        return "SEMANTIC_REVIEW_REQUIRED"
+    if changed_implementation_refs and unchanged_test_refs and not changed_test_refs:
+        return "IMPLEMENTATION_CHANGED_TEST_EVIDENCE_UNCHANGED"
+    if changed_evidence_refs:
+        return "EVIDENCE_CHANGED_RECHECK_SEMANTICS"
+    return "IMPACT_WITHOUT_DECLARED_EVIDENCE_CHANGE"
