@@ -1,0 +1,42 @@
+import copy
+import unittest
+
+from nli_encoder import CASES, LABELS, classify, overlay, score, validate_rows, pair_digest
+
+
+class EncoderTest(unittest.TestCase):
+    def test_exact_label_mapping_and_ties(self):
+        self.assertEqual(LABELS, ("C", "S", "N"))
+        self.assertEqual([classify(v) for v in ([3,1,2],[1,3,2],[1,2,3])],list(LABELS))
+        self.assertIsNone(classify([1,1,0]))
+        for v in ([1,2], [1,2,float("nan")], [True,2,3], [1,2,float("inf")]):
+            with self.assertRaises(ValueError):
+                classify(v)
+
+    def test_gate_is_separate_from_textual_judgment(self):
+        blocked=[c for c in CASES if not c["eligible"]]
+        self.assertEqual(len(CASES),54)
+        self.assertEqual(len(blocked),4)
+        for c in blocked:
+            self.assertEqual(overlay(c,"C"),"N")
+        for c in CASES:
+            if c["eligible"]:
+                self.assertEqual(overlay(c,"C"),"C")
+
+    def test_receipt_identity_and_prefix(self):
+        rows=[dict(case=c["id"],pair_sha=pair_digest(c),
+                   logits=[3.0 if c["gold"]==l else 0.0 for l in LABELS],
+                   ids=[1,10,2,20,2],mask=[1]*5,types=[0,0,0,1,1],
+                   latency_ns=100) for c in CASES]
+        self.assertTrue(validate_rows(rows))
+        self.assertFalse(validate_rows(rows[:2]))
+        result=score(rows)
+        self.assertEqual(result["all"]["raw"]["correct"],54)
+        self.assertEqual(result["snli"]["raw"]["correct"],30)
+        for field,value in (("pair_sha","0"*64),("case","wrong"),("ids",[1,2]),("mask",[0]*5),("types",[0]*5),("latency_ns",-1)):
+            bad=copy.deepcopy(rows)
+            bad[0][field]=value
+            with self.assertRaises(ValueError):
+                validate_rows(bad)
+        with self.assertRaises(ValueError):
+            validate_rows(rows+[rows[-1]])
