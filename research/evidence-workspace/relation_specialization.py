@@ -3,7 +3,7 @@ import json
 import os
 from pathlib import Path
 import sys
-from pilot import (HEADER as CPU_HEADER, MAX_RECEIPT, call_model, local_request,
+from pilot import (MAX_RECEIPT, call_model, local_request,
                    sha, source_sha, strict_load, transport_ok, validate_attempt, wire)
 
 def case(ident,claim,evidence,gold,claim_scope="r7",evidence_scope="r7",role="independent"):
@@ -25,7 +25,26 @@ CASES=[
     case("coverage-hypothetical","The index contains every event in the snapshot.","If ingestion succeeds, the index should contain all events; reconciliation is pending.","N"),
 ]
 ARMS=("unified","support","contradiction")
-HEADER={**CPU_HEADER,"protocol":"relation-specialization-v1","fixture_sha":sha(wire(CASES))}
+HEADER={
+    "context": 8192,
+    "duckdb": "1.4.3",
+    "fixture_sha": "2f28f4673518e54095812293791553c6d278914d4327dea355f10d6490a2b2da",
+    "max_calls": 36,
+    "max_output": 8,
+    "max_prompt": 4096,
+    "model": "phi4-mini-q4",
+    "protocol": "relation-specialization-v1",
+    "repo": "bartowski/microsoft_Phi-4-mini-instruct-GGUF",
+    "revision": "7ff82c2aaa4dde30121698a973765f39be5288c0",
+    "runtime": "b12849",
+    "runtime_sha": "be7fb87c97c3319aa0736ce66cce2b42d517ae436f9fe5cd241cc6925bc3e4c7",
+    "seed": 7,
+    "threads": 4,
+    "weight_bytes": 2491874688,
+    "weight_sha": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2"
+}
+if sha(wire(CASES)) != HEADER['fixture_sha']:
+    raise ValueError('frozen fixture identity')
 SYSTEM=("Classify the evidence relative to the claim, not whether the claim is true in general. "
         "Support means the evidence establishes the claim; contradiction means it establishes "
         "the negation; neutral means neither. A different scope, reported assertion without "
@@ -58,6 +77,10 @@ def baseline():
         elif c["role"]=="independent" and c["claim"]==c["evidence"]:
             predicted[c["id"]]="S"
     return dict(covered=len(predicted),correct=sum(predicted.get(c["id"])==c["gold"] for c in CASES),predictions=predicted)
+
+def output_ok(row):
+    alphabet = ('S','C','N','X') if row['arm']=='unified' else ('Y','N','X')
+    return transport_ok(row) and row['finish']=='stop' and row['raw'] in alphabet
 
 def response(row,alphabet):
     if row and transport_ok(row) and row["finish"]=="stop" and row["raw"] in alphabet:
@@ -115,7 +138,7 @@ def verify(data):
         if not transport_ok(row) and i!=len(lines)-1:raise ValueError("attempt after failure")
     result=summarize(lines)
     if final is not None and wire(final["result"])!=wire(result):raise ValueError("summary mismatch")
-    complete=final is not None and len(lines)==len(requests) and all(transport_ok(r) for r in lines)
+    complete=final is not None and len(lines)==len(requests) and all(output_ok(r) for r in lines)
     return dict(status="COMPLETE" if complete else "PARTIAL",source_sha=source,result=result)
 
 def run():
@@ -144,7 +167,7 @@ def run():
             if not transport_ok(row):break
         source_sha()
         emit(dict(kind="summary",result=summarize(rows)))
-    return 0 if len(rows)==len(roster()) and all(transport_ok(r) for r in rows) else 2
+    return 0 if len(rows)==len(roster()) and all(output_ok(r) for r in rows) else 2
 
 if __name__=="__main__":
     if sys.argv[1:]==["run"]:raise SystemExit(run())

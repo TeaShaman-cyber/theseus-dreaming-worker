@@ -50,3 +50,26 @@ class RelationTest(unittest.TestCase):
         self.assertEqual(partial["status"],"PARTIAL")
         self.assertIsNone(partial["result"]["unified"]["total_tokens"])
         with self.assertRaises(ValueError):verify(encode([h,bad,rows[1]]))
+
+    def test_completion_requires_valid_output_but_allows_abstention(self):
+        h=dict(kind="header",**HEADER,source_sha="a"*40,run_id="12",run_attempt="1")
+        for raw,finish,status in (("X","stop","COMPLETE"),("Y","stop","PARTIAL"),("S","length","PARTIAL")):
+            rows=perfect()
+            rows[-3 if rows[-3]["arm"]=="unified" else -2 if rows[-2]["arm"]=="unified" else -1]["raw"]=raw
+            row=next(r for r in rows[-3:] if r["arm"]=="unified")
+            row["finish"]=finish
+            data=b"\n".join(wire(r) for r in [h,*rows,dict(kind="summary",result=summarize(rows))])+b"\n"
+            self.assertEqual(verify(data)["status"],status)
+
+    def test_header_does_not_inherit_changed_workspace_settings(self):
+        import importlib
+        from unittest.mock import patch
+        import pilot
+        import relation_specialization as rel
+        frozen=dict(rel.HEADER)
+        with patch.dict(pilot.HEADER,{"runtime":"changed-runtime"}):
+            try:
+                self.assertEqual(importlib.reload(rel).HEADER,frozen)
+            finally:
+                pass
+        importlib.reload(rel)
