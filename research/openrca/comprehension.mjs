@@ -28,7 +28,8 @@ export function score(fixture,raw){
     if(typeof raw!=='string')throw new Error('missing');
     answers=parseStrictModelJson(raw);
     assert.ok(answers&&typeof answers==='object'&&!Array.isArray(answers));
-    assert.deepEqual(Object.keys(answers).sort(),[...keys].sort());
+    assert.equal(Object.keys(answers).length,keys.length);
+    assert.ok(keys.every(k=>Object.hasOwn(answers,k)));
     assert.ok(Object.values(answers).every(v=>v===null||['number','string','boolean'].includes(typeof v)));
   }catch{
     return {status:'REJECTED',correct:0,total:keys.length,exact:false,items:Object.fromEntries(keys.map(k=>[k,false]))};

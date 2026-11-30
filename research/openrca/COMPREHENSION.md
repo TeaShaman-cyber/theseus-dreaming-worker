@@ -89,3 +89,20 @@ Hosted public GitHub Actions only; 8 GiB available memory and disk preflight,
 automatic fallback. The workflow retains only small receipts, not model
 files. The source checkout, fixture and tokenizer/weight digests are recorded.
 The existing JS scorer is a separate offline cross-check.
+
+## CPU outcome: COMPLETE, no admitted model answers
+
+Run 46498252311 / source 218dc2d completed all twelve generations with
+EOS, no length stops. Verbose: 2819 input / 344 generated tokens;
+compact: 2428 input / 253 generated tokens. Both arms 0/6 valid packets
+and 0/24 strict item credit. Input savings 13.87%; not quality equivalence
+or production efficiency. Raw outputs exhibit both format and semantic
+errors. Full original receipt, runtime/resource evidence, independent
+SHA-256 and analysis: research/runs/20261130-openrca-comprehension-cpu.
+Both Python replay and independent JS request/scoring parity passed.
+
+Post-run QA: CPU generation is now explicit opt-in via the commit message marker
+[run-comprehension-cpu] on the research branch path trigger; verification-only
+changes do not regenerate evidence. Dependency installation allows binary
+wheels only. Offline verification reads bounded stdin bytes, not a CLI path.
+These changes do not revise the historical execution source or its receipt.

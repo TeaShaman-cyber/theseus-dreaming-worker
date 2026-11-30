@@ -61,16 +61,22 @@ class CPUComprehension(unittest.TestCase):
             def write(records):
                 p.write_text(''.join(json.dumps(r)+'\n' for r in records))
             write([header,*rows,terminal])
-            self.assertEqual(verify_receipt(p)['status'],'COMPLETE')
+            self.assertEqual(verify_receipt(p.read_bytes())['status'],'COMPLETE')
             write([header,*rows])
-            self.assertEqual(verify_receipt(p)['status'],'PARTIAL')
+            self.assertEqual(verify_receipt(p.read_bytes())['status'],'PARTIAL')
             for key,value in [('source_sha',list('a'*40)),('device','cuda'),('threads',True)]:
                 with self.subTest(key=key):
                     write([{**header,key:value},*rows,terminal])
                     with self.assertRaises(ValueError):
-                        verify_receipt(p)
+                        verify_receipt(p.read_bytes())
             t=json.loads(json.dumps(terminal))
             t['result']['complete']=1
             write([header,*rows,t])
             with self.assertRaises(ValueError):
-                verify_receipt(p)
+                verify_receipt(p.read_bytes())
+
+    def test_receipt_requires_bounded_bytes_not_a_path(self):
+        from cpu_comprehension import MAX_RECEIPT_BYTES, verify_receipt
+        for bad in (ROOT / 'comprehension-fixtures.json', b'x' * (MAX_RECEIPT_BYTES + 1)):
+            with self.assertRaises(ValueError):
+                verify_receipt(bad)

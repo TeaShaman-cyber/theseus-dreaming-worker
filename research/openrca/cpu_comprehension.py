@@ -20,6 +20,7 @@ VERSIONS = {"torch": "2.8.0+cpu", "transformers": "5.9.0", "huggingface-hub": "1
 MAX_NEW = 256
 MAX_PROMPT = 4096
 MAX_BYTES = 12 * 1024
+MAX_RECEIPT_BYTES = 1024 * 1024
 ARMS = ("verbose", "compact")
 
 
@@ -161,8 +162,10 @@ def summarize(cases, rows):
                 discordance=discordance)
 
 
-def verify_receipt(path):
-    records = [strict_json(line) for line in Path(path).read_text().splitlines()]
+def verify_receipt(raw):
+    if not isinstance(raw, bytes) or len(raw) > MAX_RECEIPT_BYTES:
+        raise ValueError("receipt input bound")
+    records = [strict_json(line) for line in raw.decode("utf-8").splitlines()]
     if not records or records[0].get("kind") != "header":
         raise ValueError("missing header")
     header = records[0]

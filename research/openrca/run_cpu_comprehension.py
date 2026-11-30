@@ -5,11 +5,12 @@ import os
 from pathlib import Path
 import resource
 import subprocess
+import sys
 import time
 from importlib.metadata import version
 
 from cpu_comprehension import (
-    MODEL, REVISION, MODEL_FILES, VERSIONS, MAX_NEW, MAX_PROMPT, ROOT,
+    MODEL, REVISION, MODEL_FILES, VERSIONS, MAX_NEW, MAX_PROMPT, MAX_RECEIPT_BYTES, ROOT,
     file_sha, fixtures, requests, summarize, validate_row, verify_receipt,
 )
 
@@ -102,10 +103,10 @@ def run():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--verify", type=Path)
+    parser.add_argument("--verify", action="store_true", help="read bounded receipt bytes from stdin")
     args = parser.parse_args()
     if args.verify:
-        result = verify_receipt(args.verify)
+        result = verify_receipt(sys.stdin.buffer.read(MAX_RECEIPT_BYTES + 1))
         print(json.dumps(result, indent=2, allow_nan=False))
         raise SystemExit(0 if result["status"] == "COMPLETE" else 2)
     run()
