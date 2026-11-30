@@ -1,0 +1,224 @@
+{
+  "name": "research-evidence-preparation",
+  "createdAt": "2026-11-29T18:27:01.998Z",
+  "description": "Corrective requirement-linked review and source custody regression for synthetic evidence preparation (#97, PR #137)",
+  "schema": {
+    "name": "schema-std",
+    "version": 1
+  },
+  "specIds": [
+    "default:worker/core-contract"
+  ],
+  "artifacts": [
+    {
+      "type": "proposal",
+      "optional": false,
+      "requires": [],
+      "state": "complete",
+      "files": [
+        {
+          "key": "proposal",
+          "filename": "proposal.md",
+          "state": "complete",
+          "validatedHash": "sha256:3a111def37147d4fbb61ec16afaedfcfe1ec7492b93620fdcaf167025b4c0000"
+        }
+      ]
+    },
+    {
+      "type": "specs",
+      "optional": false,
+      "requires": [
+        "proposal"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "default:worker/core-contract",
+          "filename": "deltas/default/worker/core-contract/spec.md.delta.yaml",
+          "state": "complete",
+          "validatedHash": "sha256:32ab9bbf9c5e7f48ca03641270e6acd0899909f2828a4558d5f8213b05b16894"
+        }
+      ]
+    },
+    {
+      "type": "verify",
+      "optional": false,
+      "requires": [
+        "specs"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "default:worker/core-contract",
+          "filename": "deltas/default/worker/core-contract/verify.md.delta.yaml",
+          "state": "complete",
+          "validatedHash": "sha256:32ab9bbf9c5e7f48ca03641270e6acd0899909f2828a4558d5f8213b05b16894"
+        }
+      ]
+    },
+    {
+      "type": "design",
+      "optional": false,
+      "requires": [
+        "proposal",
+        "specs",
+        "verify"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "design",
+          "filename": "design.md",
+          "state": "complete",
+          "validatedHash": "sha256:cf65b85b75fe90de7a2bea6c96bd6f2f41afe635f4d300d396300ded1483e8df"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "optional": false,
+      "requires": [
+        "specs",
+        "design"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "tasks",
+          "filename": "tasks.md",
+          "state": "complete",
+          "validatedHash": "sha256:d78e81688ef0b38275dbc520b804faa44bbcd3d58d49de2b4f0fe8ceb65e1fd8"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "type": "created",
+      "at": "2026-11-29T18:27:01.998Z",
+      "by": {
+        "name": "Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "specIds": [
+        "default:worker/core-contract"
+      ],
+      "schemaName": "schema-std",
+      "schemaVersion": 1
+    },
+    {
+      "type": "artifacts-synced",
+      "at": "2026-11-29T18:27:02.018Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "typesAdded": [
+        "proposal",
+        "specs",
+        "verify",
+        "design",
+        "tasks"
+      ],
+      "typesRemoved": [],
+      "filesAdded": [
+        {
+          "type": "proposal",
+          "key": "proposal"
+        },
+        {
+          "type": "specs",
+          "key": "default:worker/core-contract"
+        },
+        {
+          "type": "verify",
+          "key": "default:worker/core-contract"
+        },
+        {
+          "type": "design",
+          "key": "design"
+        },
+        {
+          "type": "tasks",
+          "key": "tasks"
+        }
+      ],
+      "filesRemoved": []
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T18:27:49.101Z",
+      "by": {
+        "name": "Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "drafting",
+      "to": "designing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T18:28:46.478Z",
+      "by": {
+        "name": "Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "designing",
+      "to": "ready"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T18:28:46.954Z",
+      "by": {
+        "name": "Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "ready",
+      "to": "implementing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T18:30:28.575Z",
+      "by": {
+        "name": "Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "implementing",
+      "to": "verifying"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T18:30:29.088Z",
+      "by": {
+        "name": "Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "verifying",
+      "to": "done"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T18:30:29.420Z",
+      "by": {
+        "name": "Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "done",
+      "to": "archivable"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-29T18:30:29.764Z",
+      "by": {
+        "name": "Jester",
+        "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+      },
+      "from": "archivable",
+      "to": "archiving"
+    }
+  ],
+  "archivedAt": "2026-11-29T18:30:30.370Z",
+  "archivedBy": {
+    "name": "Jester",
+    "email": "279958428+TeaShaman-cyber@users.noreply.github.com"
+  }
+}
