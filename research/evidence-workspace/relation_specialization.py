@@ -1,10 +1,12 @@
 """Research-only comparison of one relation question versus two binary questions."""
+from functools import partial
 import json
 import os
 from pathlib import Path
 import sys
-from pilot import (MAX_RECEIPT, call_model, local_request,
-                   sha, source_sha, strict_load, transport_ok, validate_attempt, wire)
+from pilot import (MAX_RECEIPT, call_model as cpu_call_model, local_request,
+                   sha, source_sha, strict_load, transport_ok as cpu_transport_ok,
+                   validate_attempt as cpu_validate_attempt, wire)
 
 def case(ident,claim,evidence,gold,claim_scope="r7",evidence_scope="r7",role="independent"):
     return dict(id=ident,claim=claim,evidence=evidence,gold=gold,
@@ -45,6 +47,11 @@ HEADER={
 }
 if sha(wire(CASES)) != HEADER['fixture_sha']:
     raise ValueError('frozen fixture identity')
+transport_ok = partial(cpu_transport_ok, model=HEADER["model"])
+validate_attempt = partial(cpu_validate_attempt, max_prompt=HEADER["max_prompt"],
+                           max_output=HEADER["max_output"])
+call_model = partial(cpu_call_model, model=HEADER["model"],
+                     max_prompt=HEADER["max_prompt"], max_output=HEADER["max_output"])
 SYSTEM=("Classify the evidence relative to the claim, not whether the claim is true in general. "
         "Support means the evidence establishes the claim; contradiction means it establishes "
         "the negation; neutral means neither. A different scope, reported assertion without "
