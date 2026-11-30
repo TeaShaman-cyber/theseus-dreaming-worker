@@ -248,9 +248,12 @@ def run(root):
             "rows":rows,"summary":summary}
 
 
-if __name__ == "__main__":
+def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("data", type=Path)
-    p.add_argument("--out", type=Path, required=True)
-    a = p.parse_args()
-    a.out.write_text(json.dumps(run(a.data),indent=2,sort_keys=True)+"\n")
+    a = p.parse_args(argv)
+    print(json.dumps(run(a.data), indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

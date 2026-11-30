@@ -1,4 +1,11 @@
 import unittest
+import contextlib
+import io
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
 from unittest.mock import patch
 import replay
 
@@ -16,6 +23,27 @@ class ReplayTest(unittest.TestCase):
     def choose(self, eligible, frozen=(), policy="rotation"):
         return replay.choose(policy, self.models, self.family, self.stats,
                              self.joint, "task", ("a", "c"), 0, frozen, eligible)
+
+    def test_cli_rejects_output_path_before_loading_data(self):
+        with tempfile.TemporaryDirectory() as directory:
+            victim = Path(directory) / "existing.json"
+            victim.write_text("untouched")
+            result = subprocess.run(
+                [sys.executable, replay.__file__, directory, "--out", str(victim)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("unrecognized arguments: --out", result.stderr)
+            self.assertEqual(victim.read_text(), "untouched")
+
+    def test_cli_emits_exact_json_to_stdout(self):
+        expected = {"z": [1, 2], "a": "synthetic"}
+        out = io.StringIO()
+        with patch.object(replay, "run", return_value=expected) as run:
+            with contextlib.redirect_stdout(out):
+                replay.main(["synthetic-directory"])
+        run.assert_called_once_with(Path("synthetic-directory"))
+        self.assertEqual(out.getvalue(), json.dumps(expected, indent=2, sort_keys=True) + "\n")
 
     def test_distinct_families_required_before_first_call(self):
         self.assertIsNone(self.choose({"a", "b"}))
