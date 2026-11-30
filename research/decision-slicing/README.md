@@ -306,3 +306,21 @@ Decision: KEEP exact rule reuse and deterministic computation; reject a mandator
 
 Receipts: short-circuit-observations/ (all four JSONL logs and summary). Verify from this directory using Node 24:
 `node short-circuit-pilot.mjs --verify ash-original short-circuit-observations/ash-original.jsonl` (repeat other three IDs); `node --test test-short-circuit.mjs`. Verification replays prompts, outcomes and exact policy binding; recorded provider usage is not independent billing verification.
+
+### Offline verifier input and shared deterministic rules
+
+The two extraction runners now accept receipt bytes on stdin in verify mode,
+not an arbitrary file path supplied as a CLI argument. Existing archived
+observations are unchanged. For example:
+
+```sh
+node research/decision-slicing/extract.mjs --verify < research/decision-slicing/extraction-observation.jsonl
+node research/decision-slicing/extract-nemotron.mjs --verify < research/decision-slicing/nim-ultra-observation.jsonl
+```
+
+The old positional path form is rejected before opening any caller-selected
+file. The caller still controls which bytes to supply; stdin is not a grant
+of file-read authority or proof of provenance. Live experiment arguments are
+unchanged. Shared extraction and binding contracts retain the existing prompt,
+schema, comparison, and replay semantics. No historical source revision or
+receipt is rewritten.
