@@ -127,3 +127,15 @@ not isolate their effects or establish free-answer competence. Exact lookup
 remains deterministic in production. Model/cache/runtime pins reused from
 the previous CPU arm. The [run-comprehension-choice] commit marker explicitly
 selects this separate run; no API, paid runner, or persistent weights.
+
+## Restricted choice outcome: COMPLETE, no reliable discrimination
+
+Exact source 082ef93 / run 46500817442: all 144 forward passes complete.
+Verbose 26/72, compact 22/72, fixed-position 24/72 and random expected
+24/72. No question has a consistent selected answer across all three
+rotations in either format, even counting consistently wrong choices.
+Prompt 28583 versus 23903 tokens (-16.37%). This is not an equivalence
+claim, but no demonstrated model usefulness for this deterministic lookup
+task. The original generation failures cannot be explained solely by JSON
+syntax compliance. Full original artifact and limitations:
+research/runs/20261130-openrca-comprehension-choice.
