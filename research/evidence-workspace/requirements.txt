@@ -1,0 +1,2 @@
+# CPython 3.12 linux x86_64 binary, measured before use.
+duckdb==1.4.3 --hash=sha256:4f868a7e6d9b37274a1aa34849ea92aa964e9bd59a5237d6c17e8540533a1e4f
