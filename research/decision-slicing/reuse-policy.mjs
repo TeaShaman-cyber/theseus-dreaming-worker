@@ -56,7 +56,8 @@ if(process.argv[2]==='--check'){
   console.log('REUSE_IDENTITY_PASS 10 negative, 4 positive controls');process.exit(0);
 }
 if(process.argv[2]==='--verify'){
-  const recorded=readFileSync(process.argv[3]);
+  assert.equal(process.argv.length,3,'VERIFY_STDIN_ONLY');
+  const recorded=readFileSync(0);
   // Verify this exact historical experiment, not arbitrary new observations.
   // Git custody of the retained bytes is not upstream billing authentication.
   assert.equal(sha(recorded),'0ecc01271c21bad67af4a9d247223e48e6954822d83de32696bffcbeda9a8185','OBSERVATION_BYTES_CHANGED');

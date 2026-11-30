@@ -324,3 +324,14 @@ of file-read authority or proof of provenance. Live experiment arguments are
 unchanged. Shared extraction and binding contracts retain the existing prompt,
 schema, comparison, and replay semantics. No historical source revision or
 receipt is rewritten.
+
+The paired, binding and policy-reuse verifiers use the same stdin convention:
+
+```sh
+node research/decision-slicing/paired.mjs --verify < research/decision-slicing/paired-observation.jsonl
+node research/decision-slicing/bind-evidence.mjs --verify < research/decision-slicing/binding-observation.jsonl
+node research/decision-slicing/reuse-policy.mjs --verify < research/decision-slicing/reuse-observation.jsonl
+```
+
+No provider call is made in these verification modes. Positional file paths
+are rejected before reading receipt input.

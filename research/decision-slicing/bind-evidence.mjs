@@ -32,7 +32,8 @@ if(process.argv[2]==='--check'){
   console.log('BIND_FIXTURE_PASS');process.exit(0);
 }
 if(process.argv[2]==='--verify'){
-  const rows=readFileSync(process.argv[3],'utf8').trim().split('\n').map(parseStrictModelJson);
+  assert.equal(process.argv.length,3,'VERIFY_STDIN_ONLY');
+  const rows=readFileSync(0,'utf8').trim().split('\n').map(parseStrictModelJson);
   assert.equal(rows[0].kind,'catalog');assert.equal(rows[0].priorSha,sha(prior));assert.equal(rows[0].fixtureSha,sha(bytes));assert.equal(rows[0].goldSha,sha(goldBytes));
   let cursor=1,attempts=0,stopped=false;
   for(const j of jobs){
