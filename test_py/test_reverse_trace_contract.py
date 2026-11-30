@@ -49,3 +49,60 @@ class ReverseTraceContractTests(unittest.TestCase):
             "SCOPE-01 status must be one of ['DOCUMENTED', 'PARTIAL', 'STRONG']",
             "SCOPE-01 evidence[0] has invalid kind: {}",
         ])
+
+
+class ProofMatrixTests(unittest.TestCase):
+    def setUp(self):
+        self.document = json.loads((ROOT / "contracts/dreaming-worker-invariants.json").read_text())
+        self.document["invariants"] = self.document["invariants"][:1]
+        self.raw = self.document["invariants"][0]
+        self.raw.update(
+            watch_paths=["src/*", "test/*"],
+            watch_terms=["anchor"],
+            evidence=[
+                {"kind": "test", "ref": "test/a", "supports": "test"},
+                {"kind": "code", "ref": "src/a", "supports": "implementation"},
+                {"kind": "historical", "ref": "history", "supports": "context"},
+            ],
+            proof_checks=[{"ref": "src/a", "contains_all": ["anchor"]}],
+        )
+        self.files = {"src/a": "anchor", "test/a": "anchor"}
+
+    def matrix(self, patches):
+        from reverse_trace_contract import build_proof_matrix
+        rows = build_proof_matrix(self.document, patches, self.files)
+        self.assertEqual(len(rows), 1)
+        return rows[0]
+
+    def test_all_review_states_and_precedence(self):
+        self.assertEqual(self.matrix({"src/other": "anchor"})["review_state"],
+                         "IMPACT_WITHOUT_DECLARED_EVIDENCE_CHANGE")
+        row = self.matrix({"src/a": "ANCHOR"})
+        self.assertEqual(row["review_state"], "IMPLEMENTATION_CHANGED_TEST_EVIDENCE_UNCHANGED")
+        self.assertEqual(row["declared_evidence_refs"], ["history", "src/a", "test/a"])
+        self.assertEqual(row["unchanged_test_evidence_refs"], ["test/a"])
+        self.assertEqual(row["matched_terms"], ["anchor"])
+        self.assertEqual(self.matrix({"src/a": "anchor", "test/a": "anchor"})["review_state"],
+                         "EVIDENCE_CHANGED_RECHECK_SEMANTICS")
+        self.files.pop("test/a")
+        self.assertEqual(self.matrix({"src/a": "anchor"})["review_state"],
+                         "DECLARED_EVIDENCE_MISSING")
+        self.files["src/a"] = ""
+        row = self.matrix({"src/a": "anchor"})
+        self.assertEqual(row["review_state"], "DECLARED_WITNESS_MISSING")
+        self.assertEqual(row["missing_witness_terms"], {"src/a": ["anchor"]})
+        self.assertEqual(row["missing_evidence_refs"], ["test/a"])
+        self.raw.pop("proof_checks")
+        self.assertEqual(self.matrix({"src/a": "anchor"})["review_state"],
+                         "DECLARED_EVIDENCE_MISSING")
+        self.files["test/a"] = "anchor"
+        self.assertEqual(self.matrix({"src/a": "anchor"})["review_state"],
+                         "SEMANTIC_REVIEW_REQUIRED")
+
+    def test_missing_ref_is_not_missing_term(self):
+        from reverse_trace_contract import evaluate_proof_witnesses
+        self.files.pop("src/a")
+        row = evaluate_proof_witnesses(self.document, self.files)[0]
+        self.assertEqual(row["missing_refs"], ["src/a"])
+        self.assertEqual(row["missing_terms"], {})
+        self.assertEqual(row["witness_status"], "DECLARED_WITNESS_MISSING")
