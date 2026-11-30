@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from '
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createNativeRuntime } from './three-stage-native-runtime.mjs';
+import { createNativeRuntime } from './native-probe-runtime.mjs';
 // Use the npm CLI shipped with the explicitly selected Node distribution.
 const npmCli=resolve(dirname(process.execPath),'../lib/node_modules/npm/bin/npm-cli.js');
 const pinned='94279cd75cc00ca356d237e9451f647e92cb7b15';
@@ -13,7 +13,7 @@ assert.equal(process.argv.length,4);
 const fixturePath=resolve(process.argv[3]);
 const fixture=JSON.parse(readFileSync(fixturePath,'utf8'));
 assert.equal(fixture.producer_commit,'3b7b5360050cc2ecdcb60f485a657f2b763751e4');
-const {store,run,makeInput,getCalls}=createNativeRuntime();
+const {store,run,makeInput,getCalls}=createNativeRuntime('three-stage-native-v1');
 const source=fileURLToPath(new URL('../.qa-session-search-native',import.meta.url));
 assert.equal(realpathSync(source),source,'NATIVE_CHECKOUT_SYMLINK');
 assert.equal(execFileSync('/usr/bin/git',['rev-parse','HEAD'],{cwd:source,encoding:'utf8'}).trim(),pinned);
@@ -30,7 +30,7 @@ try{
  // Only the parent constructs this entrypoint, inside its private pinned archive.
  // The child imports fixed sibling modules and receives JSON data, never a module path.
  const childFile=join(root,'dw-native-child.mjs');
- const runtimeUrl=new URL('./three-stage-native-runtime.mjs',import.meta.url).href;
+ const runtimeUrl=new URL('./native-probe-runtime.mjs',import.meta.url).href;
  writeFileSync(childFile,[
   "import {readFileSync} from 'node:fs';",
   "import {makeRouterHandler} from './functions/router/handler.mjs';",
