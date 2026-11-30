@@ -1,5 +1,5 @@
 """Aggregate verified daily trace receipts, checking exact parity with frozen metric arm."""
-import argparse, json, pathlib, math
+import argparse, hashlib, json, pathlib, math
 from batch import DAYS, KS, REV, expected_digest
 
 def validate_curve(arm,total):
@@ -49,7 +49,8 @@ def validate_volume(d,old,day):
         assert values==VOLUME_PINS[day][group]
     assert d['series_counts']['M']==old['series']
 
-def aggregate(root,baseline):
+def aggregate(root,baseline,*,receipt_kind='trace'):
+    assert receipt_kind in ('trace','budget')
     here=pathlib.Path(__file__).parent
     manifests=json.loads((here/'manifest.json').read_text())
     traces=json.loads((here/'trace-manifest.json').read_text())
@@ -58,8 +59,10 @@ def aggregate(root,baseline):
     assert set(retention)==set(DAYS)
     rows=[];counts={'valid':0,'invalid':0,'jdbc_target':0};nbytes=0;seconds=0
     for day in DAYS:
-        d=json.loads((root/(day+'.json')).read_text())
-        old=json.loads((baseline/(day+'.json')).read_text())
+        raw=(root/(day+'.json')).read_bytes()
+        old_raw=(baseline/(day+'.json')).read_bytes()
+        d=json.loads(raw)
+        old=json.loads(old_raw)
         assert d['day']==day and d['revision']==REV
         validate_volume(d,old,day)
         expected={x['path']:x for x in manifests[day]+manifests['labels']+[traces[day]]}
@@ -89,6 +92,8 @@ def aggregate(root,baseline):
             counts[k]+=d['span_counts'][k]
         assert type(d['seconds']) in (int,float) and math.isfinite(d['seconds']) and d['seconds']>=0
         seconds+=d['seconds'];nbytes+=sum(x['size'] for x in d['files'])
+        assert hashlib.sha256(old_raw).hexdigest()==retention[day]['telecom_receipt_sha256'], 'frozen baseline receipt mismatch'
+        assert hashlib.sha256(raw).hexdigest()==retention[day][receipt_kind+'_receipt_sha256'], 'frozen trace/budget receipt mismatch'
     assert sorted(r['row_id'] for _,r in rows)==list(range(51))
     groups={}
     for group,subset in [('all',rows),('excluding_discovery_day',[(d,r) for d,r in rows if d!='2020_04_11'])]:

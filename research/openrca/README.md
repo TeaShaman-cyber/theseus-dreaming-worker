@@ -29,3 +29,16 @@ covers the ordered per-row mode/arm budget curves, encoded as UTF-8
 JSON with sorted object keys and compact separators; elapsed time and
 JSON whitespace are not pinned. Coarse rank curves provide bounds, not
 independent proof of exact hits between observed ranks.
+
+Full frozen-archive custody: the retention map also pins exact raw daily
+receipt SHA-256 for all metric, trace and byte-budget runs (33/33 original
+Git blobs matched). Metric source commit is
+`0ad29d7f4f96f3c38c9d909d1ce20dad7d1884f8`; trace and budget source commits
+are listed above. Token daily bytes are independently pinned already.
+The trace verifier distinguishes its trace and budget inputs explicitly
+and checks its metric baseline; the budget verifier checks its trace
+baseline too. These exact historical replays intentionally reject even
+reformatted daily receipts or changed elapsed time. Fresh CI executions
+are separate evidence and use comparison excluding nondeterministic time,
+not frozen receipt acceptance. Structural checks still explain invariants;
+independent digests establish identity, not scientific truth.

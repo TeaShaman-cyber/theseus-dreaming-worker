@@ -10,6 +10,8 @@ days=sorted(k for k in manifest if k!='labels')
 # Series counts independently read back from frozen archive commit 0ad29d7f4f96f3c38c9d909d1ce20dad7d1884f8
 series_pins={'2020_04_11': 2060, '2020_05_22': 1652, '2020_05_23': 2060, '2020_05_24': 2063, '2020_05_25': 2060, '2020_05_26': 2060, '2020_05_27': 2060, '2020_05_28': 2073, '2020_05_29': 2047, '2020_05_30': 2060, '2020_05_31': 2060}
 assert set(series_pins)==set(days)
+retention=json.loads((root.parent.parent/'openrca/retention-pins.json').read_text())
+assert set(retention)==set(days)
 # Exact row membership independently read from the same frozen metric commit.
 row_pins={
     '2020_04_11': [0, 1, 2, 3, 4, 5],
@@ -29,7 +31,8 @@ rows=[]
 values=download_bytes=0
 seconds=0
 for day in days:
-    d=json.loads((root/(day+'.json')).read_text())
+    raw=(root/(day+'.json')).read_bytes()
+    d=json.loads(raw)
     assert d['day']==day
     assert d['revision']=='07714872ea2cec77c13f9dec17a688e9df9621d1'
     expected={x['path']:x for x in manifest[day]+manifest['labels']}
@@ -83,6 +86,7 @@ for day in days:
     download_bytes+=sum(x['size'] for x in d['files'])
     assert type(d['seconds']) in (int,float) and math.isfinite(d['seconds']) and d['seconds']>=0
     seconds+=d['seconds']
+    assert hashlib.sha256(raw).hexdigest()==retention[day]['telecom_receipt_sha256'], 'frozen metric receipt mismatch'
 assert sorted(r['row_id'] for _,r in rows)==list(range(51))
 assert (aggregate['days'],aggregate['queries'],aggregate['metric_values'],aggregate['download_bytes_including_repeated_labels'],aggregate['sum_seconds'])==(len(days),len(rows),values,download_bytes,seconds)
 for group,rs in [('all',rows),('excluding_discovery_day',[(d,r) for d,r in rows if d!='2020_04_11'])]:
