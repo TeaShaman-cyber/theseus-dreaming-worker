@@ -1,3 +1,4 @@
+import {compareCodeUnits} from '../../../scripts/compare-code-units.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
@@ -9,7 +10,7 @@ import {buildPoolCompletion} from '../../../src/dreaming/pool-completion.ts';
 const base=new URL('./',import.meta.url);
 const read=name=>readFileSync(new URL(name,base));
 const json=name=>JSON.parse(read(name));
-const rows=name=>read(name).toString().trim().split('\n').filter(Boolean).map(JSON.parse);
+const rows=name=>read(name).toString().trim().split('\n').filter(Boolean).map(line=>JSON.parse(line));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const manifest=json('heldout-live-v5-manifest.json');
 assert.equal(manifest.schema,'theseus.dreaming-worker.heldout-live-evidence.v5');
@@ -153,8 +154,8 @@ assert.equal(summary.work_fingerprint,completion.checkpoint.workFingerprint);
 assert.equal(summary.projection_fingerprint,completion.projectionFingerprint);
 assert.equal(summary.source_receipt_fingerprint,sourceReceipt.receiptFingerprint);
 assert.equal(summary.proposal_count,completion.records.length);
-assert.deepEqual(summary.proposal_types,[...new Set(completion.records.map(x=>x.proposal.type))].sort());
-assert.deepEqual(summary.authority,[...new Set(completion.records.map(x=>x.authority))].sort());
+assert.deepEqual(summary.proposal_types,[...new Set(completion.records.map(x=>x.proposal.type))].sort(compareCodeUnits));
+assert.deepEqual(summary.authority,[...new Set(completion.records.map(x=>x.authority))].sort(compareCodeUnits));
 assert.equal(summary.replay.status,'ALREADY_ACKNOWLEDGED'); assert.equal(summary.replay.physical_model_calls,0);
 
 console.log('HELDOUT_LIVE_V5_DURABLE_REPLAY_PASS calls=2 validated=2 proposals=9 source_receipt=reconstructed replay_calls=0 raw_provider_text=NOT_RETAINED');

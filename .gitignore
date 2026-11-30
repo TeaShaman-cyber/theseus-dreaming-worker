@@ -24,3 +24,6 @@ specd.local.yaml
 
 # SpecD derived local code graph; Git owns the specs and implementation.
 .specd/config/graph/
+
+# Explicitly provisioned pinned Session Search QA checkout.
+.qa-session-search-native/

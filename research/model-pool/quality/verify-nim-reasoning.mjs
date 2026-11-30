@@ -7,7 +7,7 @@ const read=name=>readFileSync(new URL(name,import.meta.url));
 const fixture=read('./cases.json');
 assert.equal(createHash('sha256').update(fixture).digest('hex'),'f328422d67be4f318ee1398fc8f9da183d5ac97994a78721fa9d3f6616dcc84f');
 const c=JSON.parse(fixture).cases.find(x=>x.id==='authority');
-const rows=name=>read(name).toString().trim().split('\n').map(JSON.parse);
+const rows=name=>read(name).toString().trim().split('\n').map(line=>JSON.parse(line));
 const a=rows('./nim-reasoning-observation.jsonl'),b=rows('./nim-native-schema-observation.jsonl');
 for(const rs of [a,b]){
  assert.deepEqual(rs.map(r=>r.kind),['catalog','attempt','case','end']);
