@@ -1,0 +1,42 @@
+{
+  "duckdb": "1.4.3",
+  "kind": "DETERMINISTIC_GRAPH_CONTROL",
+  "results": [
+    {
+      "closure_bytes": 1029,
+      "edges": 16,
+      "exact_path_parity": true,
+      "layers": 4,
+      "nodes": 13,
+      "path_packet_bytes": 2117,
+      "paths": 16
+    },
+    {
+      "closure_bytes": 2007,
+      "edges": 32,
+      "exact_path_parity": true,
+      "layers": 8,
+      "nodes": 25,
+      "path_packet_bytes": 41141,
+      "paths": 256
+    },
+    {
+      "closure_bytes": 2987,
+      "edges": 48,
+      "exact_path_parity": true,
+      "layers": 12,
+      "nodes": 37,
+      "path_packet_bytes": 944645,
+      "paths": 4096
+    },
+    {
+      "closure_bytes": 3967,
+      "edges": 64,
+      "exact_path_parity": null,
+      "layers": 16,
+      "nodes": 49,
+      "path_packet_bytes": null,
+      "paths": 65536
+    }
+  ]
+}
