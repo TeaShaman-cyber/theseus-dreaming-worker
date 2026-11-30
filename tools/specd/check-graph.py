@@ -14,7 +14,8 @@ def main():
         workspace = Path(directory)
         tracked = subprocess.check_output(
             ["git", "ls-files", "-z", "--", "src", "specs", "infra", ".specd/metadata", "specd.yaml"], cwd=ROOT)
-        for name in filter(None, tracked.decode("utf-8").split("\0")):
+        snapshot_files = set(filter(None, tracked.decode("utf-8").split("\0")))
+        for name in sorted(snapshot_files):
             source = ROOT / name
             if source.is_symlink() or not source.is_file():
                 raise RuntimeError(f"expected regular tracked source: {name}")
@@ -80,7 +81,7 @@ def main():
         for lock in (workspace / "specs").rglob("spec-lock.json"):
             for link in json.loads(lock.read_text())["implementation"]:
                 namespace, relative = link["file"].split(":", 1)
-                if namespace != "default" or not (workspace / relative).is_file():
+                if namespace != "default" or relative not in snapshot_files:
                     raise RuntimeError(f"legacy implementation file missing: {link['file']}")
                 linked_symbols.update((link["file"], symbol) for symbol in link["symbols"])
         for file, symbol in sorted(linked_symbols):
