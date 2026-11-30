@@ -1,0 +1,678 @@
+{
+  "arms": {
+    "exact": {
+      "artifact_mismatches": 0,
+      "blocked": 2,
+      "computed": 400,
+      "hits": 939,
+      "value_mismatches": 0
+    },
+    "full": {
+      "artifact_mismatches": 0,
+      "blocked": 2,
+      "computed": 1339,
+      "hits": 0,
+      "value_mismatches": 0
+    },
+    "value": {
+      "artifact_mismatches": 4,
+      "blocked": 2,
+      "computed": 396,
+      "hits": 943,
+      "value_mismatches": 0
+    }
+  },
+  "events": [
+    {
+      "arms": {
+        "exact": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 96,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "full": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 96,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "value": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 96,
+          "hits": 0,
+          "value_mismatches": 0
+        }
+      },
+      "event": "initial",
+      "nodes": 96,
+      "unassessed": []
+    },
+    {
+      "arms": {
+        "exact": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 0,
+          "hits": 96,
+          "value_mismatches": 0
+        },
+        "full": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 96,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "value": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 0,
+          "hits": 96,
+          "value_mismatches": 0
+        }
+      },
+      "event": "unchanged",
+      "nodes": 96,
+      "unassessed": []
+    },
+    {
+      "arms": {
+        "exact": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 3,
+          "hits": 93,
+          "value_mismatches": 0
+        },
+        "full": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 96,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "value": {
+          "artifact_mismatches": 2,
+          "blocked": 0,
+          "computed": 1,
+          "hits": 95,
+          "value_mismatches": 0
+        }
+      },
+      "event": "same value new source",
+      "nodes": 96,
+      "unassessed": []
+    },
+    {
+      "arms": {
+        "exact": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 3,
+          "hits": 93,
+          "value_mismatches": 0
+        },
+        "full": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 96,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "value": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 3,
+          "hits": 93,
+          "value_mismatches": 0
+        }
+      },
+      "event": "changed value",
+      "nodes": 96,
+      "unassessed": []
+    },
+    {
+      "arms": {
+        "exact": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 3,
+          "hits": 93,
+          "value_mismatches": 0
+        },
+        "full": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 96,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "value": {
+          "artifact_mismatches": 2,
+          "blocked": 0,
+          "computed": 1,
+          "hits": 95,
+          "value_mismatches": 0
+        }
+      },
+      "event": "changed interpretation version",
+      "nodes": 96,
+      "unassessed": []
+    },
+    {
+      "arms": {
+        "exact": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 0,
+          "hits": 94,
+          "value_mismatches": 0
+        },
+        "full": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 94,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "value": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 0,
+          "hits": 94,
+          "value_mismatches": 0
+        }
+      },
+      "event": "cycle",
+      "nodes": 96,
+      "unassessed": [
+        "00/x",
+        "00/y"
+      ]
+    },
+    {
+      "arms": {
+        "exact": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 2,
+          "hits": 94,
+          "value_mismatches": 0
+        },
+        "full": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 96,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "value": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 2,
+          "hits": 94,
+          "value_mismatches": 0
+        }
+      },
+      "event": "cycle repaired",
+      "nodes": 96,
+      "unassessed": []
+    },
+    {
+      "arms": {
+        "exact": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 0,
+          "hits": 93,
+          "value_mismatches": 0
+        },
+        "full": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 93,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "value": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 0,
+          "hits": 93,
+          "value_mismatches": 0
+        }
+      },
+      "event": "source missing",
+      "nodes": 96,
+      "unassessed": [
+        "00/b",
+        "00/x",
+        "00/y"
+      ]
+    },
+    {
+      "arms": {
+        "exact": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 3,
+          "hits": 93,
+          "value_mismatches": 0
+        },
+        "full": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 96,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "value": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 3,
+          "hits": 93,
+          "value_mismatches": 0
+        }
+      },
+      "event": "source restored",
+      "nodes": 96,
+      "unassessed": []
+    },
+    {
+      "arms": {
+        "exact": {
+          "artifact_mismatches": 0,
+          "blocked": 1,
+          "computed": 0,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "full": {
+          "artifact_mismatches": 0,
+          "blocked": 1,
+          "computed": 0,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "value": {
+          "artifact_mismatches": 0,
+          "blocked": 1,
+          "computed": 0,
+          "hits": 0,
+          "value_mismatches": 0
+        }
+      },
+      "event": "missing edge",
+      "nodes": 96,
+      "unassessed": [
+        "00/a",
+        "00/b",
+        "00/c",
+        "00/x",
+        "00/y",
+        "00/z",
+        "01/a",
+        "01/b",
+        "01/c",
+        "01/x",
+        "01/y",
+        "01/z",
+        "02/a",
+        "02/b",
+        "02/c",
+        "02/x",
+        "02/y",
+        "02/z",
+        "03/a",
+        "03/b",
+        "03/c",
+        "03/x",
+        "03/y",
+        "03/z",
+        "04/a",
+        "04/b",
+        "04/c",
+        "04/x",
+        "04/y",
+        "04/z",
+        "05/a",
+        "05/b",
+        "05/c",
+        "05/x",
+        "05/y",
+        "05/z",
+        "06/a",
+        "06/b",
+        "06/c",
+        "06/x",
+        "06/y",
+        "06/z",
+        "07/a",
+        "07/b",
+        "07/c",
+        "07/x",
+        "07/y",
+        "07/z",
+        "08/a",
+        "08/b",
+        "08/c",
+        "08/x",
+        "08/y",
+        "08/z",
+        "09/a",
+        "09/b",
+        "09/c",
+        "09/x",
+        "09/y",
+        "09/z",
+        "10/a",
+        "10/b",
+        "10/c",
+        "10/x",
+        "10/y",
+        "10/z",
+        "11/a",
+        "11/b",
+        "11/c",
+        "11/x",
+        "11/y",
+        "11/z",
+        "12/a",
+        "12/b",
+        "12/c",
+        "12/x",
+        "12/y",
+        "12/z",
+        "13/a",
+        "13/b",
+        "13/c",
+        "13/x",
+        "13/y",
+        "13/z",
+        "14/a",
+        "14/b",
+        "14/c",
+        "14/x",
+        "14/y",
+        "14/z",
+        "15/a",
+        "15/b",
+        "15/c",
+        "15/x",
+        "15/y",
+        "15/z"
+      ]
+    },
+    {
+      "arms": {
+        "exact": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 96,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "full": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 96,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "value": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 96,
+          "hits": 0,
+          "value_mismatches": 0
+        }
+      },
+      "event": "edge restored",
+      "nodes": 96,
+      "unassessed": []
+    },
+    {
+      "arms": {
+        "exact": {
+          "artifact_mismatches": 0,
+          "blocked": 1,
+          "computed": 0,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "full": {
+          "artifact_mismatches": 0,
+          "blocked": 1,
+          "computed": 0,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "value": {
+          "artifact_mismatches": 0,
+          "blocked": 1,
+          "computed": 0,
+          "hits": 0,
+          "value_mismatches": 0
+        }
+      },
+      "event": "stale coverage",
+      "nodes": 96,
+      "unassessed": [
+        "00/a",
+        "00/b",
+        "00/c",
+        "00/x",
+        "00/y",
+        "00/z",
+        "01/a",
+        "01/b",
+        "01/c",
+        "01/x",
+        "01/y",
+        "01/z",
+        "02/a",
+        "02/b",
+        "02/c",
+        "02/x",
+        "02/y",
+        "02/z",
+        "03/a",
+        "03/b",
+        "03/c",
+        "03/x",
+        "03/y",
+        "03/z",
+        "04/a",
+        "04/b",
+        "04/c",
+        "04/x",
+        "04/y",
+        "04/z",
+        "05/a",
+        "05/b",
+        "05/c",
+        "05/x",
+        "05/y",
+        "05/z",
+        "06/a",
+        "06/b",
+        "06/c",
+        "06/x",
+        "06/y",
+        "06/z",
+        "07/a",
+        "07/b",
+        "07/c",
+        "07/x",
+        "07/y",
+        "07/z",
+        "08/a",
+        "08/b",
+        "08/c",
+        "08/x",
+        "08/y",
+        "08/z",
+        "09/a",
+        "09/b",
+        "09/c",
+        "09/x",
+        "09/y",
+        "09/z",
+        "10/a",
+        "10/b",
+        "10/c",
+        "10/x",
+        "10/y",
+        "10/z",
+        "11/a",
+        "11/b",
+        "11/c",
+        "11/x",
+        "11/y",
+        "11/z",
+        "12/a",
+        "12/b",
+        "12/c",
+        "12/x",
+        "12/y",
+        "12/z",
+        "13/a",
+        "13/b",
+        "13/c",
+        "13/x",
+        "13/y",
+        "13/z",
+        "14/a",
+        "14/b",
+        "14/c",
+        "14/x",
+        "14/y",
+        "14/z",
+        "15/a",
+        "15/b",
+        "15/c",
+        "15/x",
+        "15/y",
+        "15/z"
+      ]
+    },
+    {
+      "arms": {
+        "exact": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 96,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "full": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 96,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "value": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 96,
+          "hits": 0,
+          "value_mismatches": 0
+        }
+      },
+      "event": "coverage restored",
+      "nodes": 96,
+      "unassessed": []
+    },
+    {
+      "arms": {
+        "exact": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 2,
+          "hits": 94,
+          "value_mismatches": 0
+        },
+        "full": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 96,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "value": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 2,
+          "hits": 94,
+          "value_mismatches": 0
+        }
+      },
+      "event": "rewired dependency",
+      "nodes": 96,
+      "unassessed": []
+    },
+    {
+      "arms": {
+        "exact": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 96,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "full": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 96,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "value": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 96,
+          "hits": 0,
+          "value_mismatches": 0
+        }
+      },
+      "event": "scope changed",
+      "nodes": 96,
+      "unassessed": []
+    },
+    {
+      "arms": {
+        "exact": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 0,
+          "hits": 96,
+          "value_mismatches": 0
+        },
+        "full": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 96,
+          "hits": 0,
+          "value_mismatches": 0
+        },
+        "value": {
+          "artifact_mismatches": 0,
+          "blocked": 0,
+          "computed": 0,
+          "hits": 96,
+          "value_mismatches": 0
+        }
+      },
+      "event": "unchanged new scope",
+      "nodes": 96,
+      "unassessed": []
+    }
+  ],
+  "kind": "DETERMINISTIC_TRANSITIVE_REFRESH_CONTROL",
+  "snapshots": 16
+}
