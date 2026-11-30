@@ -10,7 +10,7 @@ Known typed receipts are resolved deterministically; eligible prose is unresolve
 
 ## Proposed solution
 
-Freeze six new synthetic snapshots and independent state/reference gold. Compare deterministic preparation, raw model binding and residual model binding, preserving unknown and unassessed separately. Use one bounded catalog-zero route only.
+Freeze six new synthetic snapshots and independent state/reference gold. Compare deterministic preparation, raw model binding and residual model binding, preserving unknown and unassessed separately. Try one bounded catalog-zero route; after its observed HTTP400, separately evaluate a previously pinned hosted CPU model.
 
 ## Specs affected
 

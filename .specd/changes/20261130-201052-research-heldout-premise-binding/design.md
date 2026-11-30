@@ -10,12 +10,14 @@ No new production inference stage, source authentication, authority promotion, g
 - research/evidence-preparation/heldout.mjs: deterministic planning, bounded requests, strict admission and replay.
 - research/evidence-preparation/run-heldout.mjs: explicit one-route research invocation and receipt.
 - research/evidence-preparation/test-heldout.mjs: focused controls for semantic cases, abstention and receipts.
+- .github/workflows/heldout-premise-cpu.yml: explicitly selected hosted CPU experiment using verified pinned weights and binary.
+- research/evidence-preparation/heldout-observations/: separate original receipts for each route.
 - research/evidence-preparation/README.md: experimental provenance and limitations.
 - test/evidence-preparation-research.test.mjs: canonical offline entrypoint.
 
 ## Approach
 
-Reuse prepare, verdict, validatePremises, strict JSON parser and source custody. Raw receives all sources and atoms, hybrid receives only unresolved atoms and their eligible sources. Structured control needs zero hybrid calls. Preserve complete state/ref accuracy, partial coverage, unknown vs unassessed, and unsupported ALLOW. Freeze manual gold before invocation. Stop at first transport/accounting failure. Catalog-zero is not independent billing confirmation.
+Reuse prepare, verdict, validatePremises, strict JSON parser and source custody. Raw receives all sources and atoms, hybrid receives only unresolved atoms and their eligible sources. Structured control needs zero hybrid calls. Preserve complete state/ref accuracy, partial coverage, unknown vs unassessed, and unsupported ALLOW. Freeze manual gold before invocation. Stop at first transport/accounting failure in each separate trial. Catalog-zero is not independent billing confirmation. Solar first HTTP400, no quality result; separate CPU trial uses Model Usage Lab pinned Phi4 Q4_K_M and llama.cpp b12849, hosted runner only, fixed loopback, 11 sequential calls, 180s deadline, 20min job, no persistent weights or external inference API. Preserve API wire identity and use distinct local accounting.
 
 ## Key decisions
 

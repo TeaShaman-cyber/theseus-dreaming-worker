@@ -20,7 +20,7 @@
           "key": "proposal",
           "filename": "proposal.md",
           "state": "complete",
-          "validatedHash": "sha256:5a99590ffd1684662b901e484aace6bff74d01355a11cbbeef0a2b84e93a8a2b"
+          "validatedHash": "sha256:d7c73c7b98abafea6151439b7476a93c7b1469f67bda9c18cf30fa7f307215bb"
         }
       ]
     },
@@ -70,7 +70,7 @@
           "key": "design",
           "filename": "design.md",
           "state": "complete",
-          "validatedHash": "sha256:0074804f4b1132ab3a67c5c975f3181abe41e314d384af0a024adf92851da31e"
+          "validatedHash": "sha256:1696c1660b9bab1ae079966d9bacb1c9183b8fe739a012c56197fcb8ef5bf58d"
         }
       ]
     },
@@ -87,7 +87,7 @@
           "key": "tasks",
           "filename": "tasks.md",
           "state": "complete",
-          "validatedHash": "sha256:d0bfa79a651e02d510b8029bd2b130e9ff6cd7c68fe7b8bcf1024755efdf9f66"
+          "validatedHash": "sha256:187f4d65fb54296904018d32c0abedc8a2654ebc5d5a4f103f3d9f19e7a22e1d"
         }
       ]
     }
@@ -168,6 +168,78 @@
     {
       "type": "transitioned",
       "at": "2026-11-30T20:11:55.140Z",
+      "by": {
+        "name": "exe.dev user",
+        "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+      },
+      "from": "ready",
+      "to": "implementing"
+    },
+    {
+      "type": "invalidated",
+      "at": "2026-11-30T20:17:39.273Z",
+      "by": {
+        "name": "exe.dev user",
+        "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+      },
+      "cause": "artifact-review-required",
+      "message": "Invalidated because the change returned to designing and all artifacts require review.",
+      "affectedArtifacts": [
+        {
+          "type": "proposal",
+          "files": [
+            "proposal"
+          ]
+        },
+        {
+          "type": "specs",
+          "files": [
+            "default:worker/core-contract"
+          ]
+        },
+        {
+          "type": "verify",
+          "files": [
+            "default:worker/core-contract"
+          ]
+        },
+        {
+          "type": "design",
+          "files": [
+            "design"
+          ]
+        },
+        {
+          "type": "tasks",
+          "files": [
+            "tasks"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-30T20:17:39.273Z",
+      "by": {
+        "name": "exe.dev user",
+        "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+      },
+      "from": "implementing",
+      "to": "designing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-30T20:17:42.011Z",
+      "by": {
+        "name": "exe.dev user",
+        "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+      },
+      "from": "designing",
+      "to": "ready"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-11-30T20:17:42.324Z",
       "by": {
         "name": "exe.dev user",
         "email": "exedev@theseus-exe-shell-probe.exe.xyz"

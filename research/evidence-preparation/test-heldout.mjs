@@ -25,7 +25,7 @@ test('new frozen cases separate quotation, paraphrase, changed meaning and confl
     assert.ok(jobs.every(j=>!JSON.stringify(j.payload).includes('"gold"')));
     assert.equal(jobs.filter(j=>j.payload).length,x.id==='typed-control'?1:2);
   }
-  assert.equal(cases.flatMap(plan).filter(x=>x.payload).length,11);
+  assert.equal(cases.flatMap(x=>plan(x)).filter(x=>x.payload).length,11);
 });
 
 test('unassessed is not unknown; only actual bound F can settle a partial denial',()=>{
@@ -82,4 +82,46 @@ test('offline replay checks exact roster, strict accounting and recomputed summa
     assert.throws(()=>verifyReceipt(x,encode([h,corrupt,rows[1],final])));
   }
   assert.throws(()=>verifyReceipt(x,encode([h,...rows,{...final,result:{...r,complete:false}}])));
+});
+
+test('CPU route has the same messages and separate local accounting',async()=>{
+  const {CPU_MODEL,CPU_PINS,usageOf}=await import('./heldout.mjs');
+  for(const x of cases){
+    const api=plan(x),cpu=plan(x,CPU_MODEL);
+    for(const [i,j] of cpu.entries()){
+      assert.equal(j.arm,api[i].arm);
+      if(!j.payload){assert.equal(api[i].payload,null);continue;}
+      assert.deepEqual(j.payload.messages,api[i].payload.messages);
+      assert.equal(j.payload.model,CPU_MODEL);
+      assert.equal(j.payload.seed,7);
+      assert.equal(j.payload.cache_prompt,false);
+      assert.equal(j.payload.max_tokens,512);
+      assert.equal(j.payload.reasoning,undefined);
+    }
+  }
+  assert.throws(()=>plan(cases[0],'unregistered-model'));
+  const u={prompt:100,completion:20,total:120,cost:null};
+  assert.deepEqual(usageOf(u,CPU_MODEL),u);
+  assert.equal(usageOf(u),null);
+  assert.equal(usageOf({...u,cost:0},CPU_MODEL),null);
+  assert.equal(usageOf({...u,prompt:4097,total:4117},CPU_MODEL),null);
+  const x=cases[0],rows=[];
+  const h={kind:'header',id:x.id,fixtureSha,sourceSha:'a'.repeat(40),model:CPU_MODEL,pins:CPU_PINS,runId:'123',runAttempt:'1'};
+  const r=await experiment(x,async job=>{
+    const ps=x.gold.premises.filter(p=>job.ids.includes(p.id));
+    const a={...response(job,JSON.stringify({premises:ps})),model:CPU_MODEL,usage:u,preflightTokens:100};
+    rows.push(a);return a;
+  },CPU_MODEL);
+  const wire=records=>Buffer.from(records.map(x=>JSON.stringify(x)).join('\n')+'\n');
+  const terminal={kind:'summary',result:r};
+  assert.deepEqual(verifyReceipt(x,wire([h,...rows,terminal]),CPU_MODEL).result,r);
+  assert.throws(()=>verifyReceipt(x,wire([{...h,pins:{...CPU_PINS,weightSha:'0'.repeat(64)}},...rows,terminal]),CPU_MODEL));
+  assert.throws(()=>verifyReceipt(x,wire([h,...rows,terminal])));
+});
+
+test('historical Solar blocked receipt remains byte-identical and replayable',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const raw=readFileSync(new URL('./heldout-observations/solar-quoted-report.jsonl',import.meta.url));
+  assert.equal(sha(raw),'ec7ba737561f41d3d1ba182d3f4baa2dff59c312efc4b0359410a32b655b1177');
+  assert.equal(verifyReceipt(c('quoted-report'),raw).status,'TRANSPORT_BLOCKED');
 });

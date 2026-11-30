@@ -81,3 +81,29 @@ Run only from a new scratch directory outside a clean frozen checkout:
 node /absolute/checkout/research/evidence-preparation/run-heldout.mjs --run ID ID.jsonl
 Run each ID once, in fixture order, stop on first blocked case. Offline
 replay: node research/evidence-preparation/run-heldout.mjs --verify ID < ID.jsonl
+
+### Solar route: blocked; separate hosted CPU trial
+
+Solar Mini4 catalog reported all prices zero; first raw request returned
+HTTP 400 after 1169 ms, no observed model identity, content or usage.
+Only one dispatch; zero complete pairs. Stop as preregistered. Receipt
+heldout-observations/solar-quoted-report.jsonl, SHA-256
+ec7ba737561f41d3d1ba182d3f4baa2dff59c312efc4b0359410a32b655b1177,
+execution source fa221ae90c86e84dc642c4789c73387286fafda3. No quality
+or actual billing conclusion.
+
+Separate trial (#97 comment 7290690917) reuses the Model Usage Lab #28
+exact Phi-4 Mini Q4_K_M weights and llama.cpp b12849 binary archive
+pins. Original model MIT, nongated; public derivative card attributes
+the original model but has no separate license tag. No redistribution.
+Same six cases, messages and counterbalanced arm order, native local
+chat template, JSON-object decoding, temperature 0, seed 7, no prompt
+cache reuse, no context shifting. Preflight every template/tokenization
+before inference, 4096 prompt/512 output tokens, 8192 context, max eleven
+sequential attempts, 180s per call / 20min job, stop on transport,
+identity or accounting error. Local measured tokens, no provider cost
+field. Public hosted runner only, fixed loopback, eight GiB disk/RAM
+gate, no persistent weights or paid API. The commit marker
+[run-heldout-cpu] selects execution; subsequent QA does not rerun inference.
+The two routes' observations remain separate. Verify CPU receipts via
+node --experimental-strip-types research/evidence-preparation/run-heldout-cpu.mjs --verify ID < ID.jsonl.

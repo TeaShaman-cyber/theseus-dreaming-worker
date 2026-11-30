@@ -6,7 +6,7 @@
       research/evidence-preparation/heldout-fixtures.mjs — test identity, attribution, conflict and missing evidence.
       (Req: Deterministic sufficiency precedes additional model work)
 - [x] 1.2 Implement bounded comparison and independent offline receipt replay.
-      research/evidence-preparation/heldout.mjs, research/evidence-preparation/run-heldout.mjs, research/evidence-preparation/test-heldout.mjs — reject unsupported refs, malformed output, missing accounting and partial claims.
+      research/evidence-preparation/heldout.mjs, research/evidence-preparation/run-heldout.mjs, research/evidence-preparation/test-heldout.mjs, .github/workflows/heldout-premise-cpu.yml — reject unsupported refs, malformed output, missing accounting and partial claims.
       (Req: Model output is untrusted data)
 - [ ] 1.3 Record execution or blocker and validate native lifecycle.
       research/evidence-preparation/README.md, test/evidence-preparation-research.test.mjs — run existing and new offline witnesses, preserve exact receipt.

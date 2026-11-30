@@ -1,0 +1,105 @@
+name: Held-out premise CPU pilot
+on:
+  push:
+    branches: [research/heldout-premise-binding-97]
+    paths:
+      - research/evidence-preparation/heldout*.mjs
+      - research/evidence-preparation/run-heldout-cpu.mjs
+      - .github/workflows/heldout-premise-cpu.yml
+permissions:
+  contents: read
+jobs:
+  cpu:
+    if: contains(github.event.head_commit.message, '[run-heldout-cpu]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '4'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+        with:
+          run_install: false
+      - name: Resource gate and offline contracts
+        run: |
+          echo "RECEIPT_DIR=$RUNNER_TEMP/heldout-receipt" >> "$GITHUB_ENV"
+          mkdir "$RUNNER_TEMP/heldout-receipt" "$RUNNER_TEMP/heldout-runtime"
+          free -b > "$RUNNER_TEMP/heldout-receipt/memory.txt"
+          df -B1 "$RUNNER_TEMP" > "$RUNNER_TEMP/heldout-receipt/disk.txt"
+          python3 - <<'PY'
+          import os,shutil
+          assert shutil.disk_usage(os.environ['RUNNER_TEMP']).free >= 8*1024**3
+          assert next(int(x.split()[1]) for x in open('/proc/meminfo') if x.startswith('MemAvailable:'))>=8*1024**2
+          PY
+          pnpm install --frozen-lockfile
+          node --experimental-strip-types --test test/evidence-preparation-research.test.mjs
+      - name: Verify pinned public weights and runtime
+        run: |
+          root="$RUNNER_TEMP/heldout-runtime"
+          curl --fail --location --proto '=https' --proto-redir '=https' --max-time 180 \
+            -o "$root/runtime.tar.gz" \
+            https://github.com/ggml-org/llama.cpp/releases/download/b12849/llama-b12849-bin-ubuntu-x64.tar.gz
+          curl --fail --location --proto '=https' --proto-redir '=https' --max-time 600 \
+            -o "$root/weights.gguf" \
+            https://huggingface.co/bartowski/microsoft_Phi-4-mini-instruct-GGUF/resolve/7ff82c2aaa4dde30121698a973765f39be5288c0/microsoft_Phi-4-mini-instruct-Q4_K_M.gguf
+          test "$(stat -c %s "$root/weights.gguf")" = 2491874688
+          cd "$root"
+          printf '%s  %s\n' \
+            be7fb87c97c3319aa0736ce66cce2b42d517ae436f9fe5cd241cc6925bc3e4c7 runtime.tar.gz \
+            01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2 weights.gguf \
+            > "$RECEIPT_DIR/model-runtime.sha256"
+          sha256sum -c "$RECEIPT_DIR/model-runtime.sha256"
+          tar -xzf runtime.tar.gz --no-same-owner --no-same-permissions
+      - name: Bounded local-only inference
+        run: |
+          root="$RUNNER_TEMP/heldout-runtime"
+          server=$(find "$root" -type f -name llama-server -print)
+          test -x "$server"
+          cd "$(dirname "$server")"
+          "$server" -m "$root/weights.gguf" --host 127.0.0.1 --port 18080 \
+            --alias phi4-mini-q4 -ngl 0 -t 4 -c 8192 -np 1 \
+            --no-context-shift --cache-ram 0 > "$root/server.log" 2>&1 &
+          pid=$!
+          cleanup() {
+            kill "$pid" 2>/dev/null || true
+            wait "$pid" 2>/dev/null || true
+            tail -c 32768 "$root/server.log" > "$RECEIPT_DIR/server-tail.txt"
+          }
+          trap cleanup EXIT
+          ready=0
+          for _ in $(seq 1 120); do
+            kill -0 "$pid"
+            if curl --noproxy '*' --fail --silent --max-time 1 http://127.0.0.1:18080/health >/dev/null; then ready=1; break; fi
+            sleep 1
+          done
+          test "$ready" = 1
+          cd "$RECEIPT_DIR"
+          /usr/bin/time -v -o time.txt node --experimental-strip-types "$GITHUB_WORKSPACE/research/evidence-preparation/run-heldout-cpu.mjs" --run
+      - name: Offline replay and manifest
+        if: always()
+        run: |
+          test -d "$RECEIPT_DIR"
+          cd "$RECEIPT_DIR"
+          complete=0
+          for id in quoted-report quoted-paraphrase confirmed-source conflicting-replay scope-negation typed-control; do
+            if [ ! -f "$id.jsonl" ]; then break; fi
+            rc=0
+            node --experimental-strip-types "$GITHUB_WORKSPACE/research/evidence-preparation/run-heldout-cpu.mjs" --verify "$id" < "$id.jsonl" > "$id.summary.json" || rc=$?
+            if [ "$rc" != 0 ]; then break; fi
+            complete=$((complete+1))
+          done
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -printf '%f\0' | sort -z | xargs -0 sha256sum > SHA256SUMS
+          test "$complete" = 6
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: heldout-premise-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/heldout-receipt
+          retention-days: 7
+          if-no-files-found: error
