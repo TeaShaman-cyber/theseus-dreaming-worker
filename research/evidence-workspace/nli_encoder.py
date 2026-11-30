@@ -8,6 +8,7 @@ import subprocess
 import sys
 import time
 
+from pilot import strict_load
 from relation_specialization import CASES as RELATION
 from insufficient import CASES as INSUFFICIENT
 from snli_transfer import CASES as SNLI
@@ -127,17 +128,23 @@ def score(rows):
     return out
 
 
+FIXTURE_SHA="d2a5fe8055d38aeb1108fe8f27a7fd888bd63344fb736662b5ed9ca84c3c3141"
+REQUIREMENTS_SHA="73e8ef7935af7ae522d5ecb77df0c422d161b8a3d9d8c6ff6c3613b5af897da8"
+
+
 def header():
+    if digest(wire(CASES))!=FIXTURE_SHA or digest((ROOT/"nli-encoder-requirements.txt").read_bytes())!=REQUIREMENTS_SHA:
+        raise ValueError("frozen fixture or requirements identity")
     return dict(kind="header",protocol="nli-encoder-v1",model=MODEL,revision=REVISION,
-                files=FILES,fixture_sha=digest(wire(CASES)),labels=list(LABELS),
-                requirements_sha=digest((ROOT/"nli-encoder-requirements.txt").read_bytes()),
+                files=FILES,fixture_sha=FIXTURE_SHA,labels=list(LABELS),
+                requirements_sha=REQUIREMENTS_SHA,
                 threads=2,max_length=MAX_LENGTH,max_calls=54)
 
 
 def verify(data):
     if len(data)>1024*1024:
         raise ValueError("receipt bound")
-    h,*lines=[json.loads(line) for line in data.splitlines()]
+    h,*lines=[strict_load(line) for line in data.splitlines()]
     source=h.pop("source_sha",None)
     init=h.pop("init_ns",None)
     rss=h.pop("peak_rss_kib",None)

@@ -40,3 +40,17 @@ class EncoderTest(unittest.TestCase):
                 validate_rows(bad)
         with self.assertRaises(ValueError):
             validate_rows(rows+[rows[-1]])
+
+    def test_receipt_rejects_duplicate_keys_and_fixture_drift(self):
+        from unittest.mock import patch
+        import nli_encoder as enc
+        h=dict(**enc.header(),source_sha="a"*40,init_ns=1,peak_rss_kib=1)
+        data=enc.wire(h)+b"\n"
+        self.assertEqual(enc.verify(data)["status"],"PARTIAL")
+        with self.assertRaises(ValueError):
+            enc.verify(b'{"kind":"header",'+data[1:])
+        changed=copy.deepcopy(CASES)
+        changed[0]["premise"]+=" changed"
+        with patch.object(enc,"CASES",changed):
+            with self.assertRaises(ValueError):
+                enc.verify(data)
