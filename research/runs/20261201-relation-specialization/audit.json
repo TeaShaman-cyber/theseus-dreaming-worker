@@ -1,0 +1,87 @@
+{
+  "binary": {
+    "contradiction": 7,
+    "support": 8
+  },
+  "both_correct": 2,
+  "split": {
+    "calls": 24,
+    "conflicts": 7,
+    "confusion": {
+      "C": {
+        "C": 2,
+        "unresolved": 2
+      },
+      "N": {
+        "N": 2,
+        "S": 1,
+        "unresolved": 1
+      },
+      "S": {
+        "unresolved": 4
+      }
+    },
+    "contradiction_recall_count": 2,
+    "correct": 4,
+    "false_nonneutral": 1,
+    "latency_ms": 43569,
+    "output_tokens": 48,
+    "predictions": {
+      "coverage-complete": null,
+      "coverage-hypothetical": "S",
+      "coverage-missing": null,
+      "digest-match": null,
+      "digest-mismatch": null,
+      "digest-unchecked": "N",
+      "order-optional": "C",
+      "order-other": null,
+      "order-required": null,
+      "replay-match": null,
+      "replay-mismatch": "C",
+      "replay-reported": "N"
+    },
+    "prompt_tokens": 3348,
+    "total_tokens": 3396,
+    "unresolved": 7
+  },
+  "split_only": 2,
+  "unified": {
+    "calls": 12,
+    "conflicts": 0,
+    "confusion": {
+      "C": {
+        "C": 4
+      },
+      "N": {
+        "C": 2,
+        "S": 2
+      },
+      "S": {
+        "S": 4
+      }
+    },
+    "contradiction_recall_count": 4,
+    "correct": 8,
+    "false_nonneutral": 4,
+    "latency_ms": 21882,
+    "output_tokens": 24,
+    "predictions": {
+      "coverage-complete": "S",
+      "coverage-hypothetical": "S",
+      "coverage-missing": "C",
+      "digest-match": "S",
+      "digest-mismatch": "C",
+      "digest-unchecked": "C",
+      "order-optional": "C",
+      "order-other": "S",
+      "order-required": "S",
+      "replay-match": "S",
+      "replay-mismatch": "C",
+      "replay-reported": "C"
+    },
+    "prompt_tokens": 1626,
+    "total_tokens": 1650,
+    "unresolved": 0
+  },
+  "unified_only": 6
+}

@@ -73,7 +73,9 @@ def int_between(x,lo,hi):
     return type(x) is int and lo<=x<=hi
 
 
-def validate_attempt(req,row):
+def validate_attempt(req,row,*,max_prompt=None,max_output=None):
+    max_prompt = MAX_PROMPT if max_prompt is None else max_prompt
+    max_output = MAX_OUTPUT if max_output is None else max_output
     expected={"kind":"attempt","case":req["case"],"arm":req["arm"],
               "step":req["step"],"wire_sha":sha(wire(req["payload"]))}
     if wire({k:row.get(k) for k in expected})!=wire(expected):
@@ -87,15 +89,16 @@ def validate_attempt(req,row):
     if not int_between(row.get("latency_ms"),0,1200000):
         raise ValueError("latency bound")
     pre=row.get("preflight_tokens")
-    if pre is not None and not int_between(pre,1,MAX_PROMPT):raise ValueError("preflight")
+    if pre is not None and not int_between(pre,1,max_prompt):raise ValueError("preflight")
     p,o,t=(row.get(k) for k in ("prompt_tokens","output_tokens","total_tokens"))
     if (p,o,t)!=(None,None,None):
-        if not int_between(p,1,MAX_PROMPT) or not int_between(o,0,MAX_OUTPUT) or not int_between(t,1,MAX_PROMPT+MAX_OUTPUT) or t!=p+o or p!=pre:
+        if not int_between(p,1,max_prompt) or not int_between(o,0,max_output) or not int_between(t,1,max_prompt+max_output) or t!=p+o or p!=pre:
             raise ValueError("token identity")
 
 
-def transport_ok(row):
-    return row["status"]==200 and row["model"]==HEADER["model"] and row["error"] is None and row["total_tokens"] is not None
+def transport_ok(row,*,model=None):
+    model = HEADER['model'] if model is None else model
+    return row["status"]==200 and row["model"]==model and row["error"] is None and row["total_tokens"] is not None
 
 
 def trial(case,arm,call):
@@ -268,7 +271,10 @@ def local_request(path,payload=None,timeout=10):
         return error.code,None
 
 
-def call_model(req):
+def call_model(req,*,model=None,max_prompt=None,max_output=None):
+    model = HEADER['model'] if model is None else model
+    max_prompt = MAX_PROMPT if max_prompt is None else max_prompt
+    max_output = MAX_OUTPUT if max_output is None else max_output
     row={"kind":"attempt","case":req["case"],"arm":req["arm"],"step":req["step"],
          "wire_sha":sha(wire(req["payload"])),"status":None,"model":None,"finish":None,
          "raw":None,"prompt_tokens":None,"output_tokens":None,"total_tokens":None,
@@ -278,7 +284,7 @@ def call_model(req):
         status,body=local_request("/apply-template",{"messages":req["payload"]["messages"]})
         if status!=200 or not isinstance(body.get("prompt"),str):raise ValueError("template")
         status,body=local_request("/tokenize",{"content":body["prompt"],"add_special":True,"parse_special":True})
-        if status!=200 or not isinstance(body.get("tokens"),list) or not 1<=len(body["tokens"])<=MAX_PROMPT:
+        if status!=200 or not isinstance(body.get("tokens"),list) or not 1<=len(body["tokens"])<=max_prompt:
             raise ValueError("preflight")
         row["preflight_tokens"]=len(body["tokens"])
         status,d=local_request("/v1/chat/completions",req["payload"],120)
@@ -295,10 +301,10 @@ def call_model(req):
             row["error"]="RESPONSE_SHAPE"
         usage=d.get("usage",{})
         p,o,t=(usage.get(k) for k in ("prompt_tokens","completion_tokens","total_tokens"))
-        if int_between(p,1,MAX_PROMPT) and int_between(o,0,MAX_OUTPUT) and int_between(t,1,MAX_PROMPT+MAX_OUTPUT) and p+o==t and p==row["preflight_tokens"]:
+        if int_between(p,1,max_prompt) and int_between(o,0,max_output) and int_between(t,1,max_prompt+max_output) and p+o==t and p==row["preflight_tokens"]:
             row.update(prompt_tokens=p,output_tokens=o,total_tokens=t)
         else:row["error"]="ACCOUNTING"
-        if row["model"]!=HEADER["model"]:row["error"]="MODEL_IDENTITY"
+        if row["model"]!=model:row["error"]="MODEL_IDENTITY"
     except (OSError,ValueError,TypeError,KeyError,IndexError,AttributeError):
         row["error"]="TRANSPORT_OR_PROTOCOL"
     finally:
