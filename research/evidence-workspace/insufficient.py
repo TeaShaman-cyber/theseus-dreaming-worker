@@ -52,15 +52,16 @@ GUARDED=SYSTEM+(" Before choosing support or contradiction, check whether the "
     "N neutral, or X abstain.")
 
 transport_ok=partial(cpu_transport_ok,model=HEADER["model"])
-score=partial(score_cases,CASES)
 
 def eligible(c):
     return c["claim_scope"]==c["evidence_scope"] and c["role"]=="independent"
 
-def roster():
-    return [relation_request(c,arm,ORIGINAL if arm=="original" else GUARDED,"SCNX",HEADER)
-            for i,c in enumerate(CASES) for arm in ARMS[i%2:]+ARMS[:i%2]
+def paired_roster(cases,header,original,guarded,eligible):
+    return [relation_request(c,arm,original if arm=="original" else guarded,"SCNX",header)
+            for i,c in enumerate(cases) for arm in ARMS[i%2:]+ARMS[:i%2]
             if arm=="original" or eligible(c)]
+
+roster=partial(paired_roster,CASES,HEADER,ORIGINAL,GUARDED,eligible)
 
 def output_ok(row):
     return transport_ok(row) and row["finish"]=="stop" and row["raw"] in ("S","C","N","X")
@@ -68,11 +69,11 @@ def output_ok(row):
 def response(row,alphabet):
     return row["raw"] if row and output_ok(row) and row["raw"] in alphabet else None
 
-def summarize(rows):
+def paired_summary(rows,*,cases,eligible,response,roster):
     by={(r["case"],r["arm"]):r for r in rows}
     original,guarded={},{}
-    residual=[c for c in CASES if eligible(c)]
-    for c in CASES:
+    residual=[c for c in cases if eligible(c)]
+    for c in cases:
         k=c["id"]
         original[k]=response(by.get((k,"original")),("S","C","N"))
         guarded[k]=response(by.get((k,"guarded")),("S","C","N")) if eligible(c) else "N"
@@ -82,10 +83,12 @@ def summarize(rows):
              "both_correct":sum(original[c["id"]]==guarded[c["id"]]==c["gold"] for c in residual),
              "original_only":sum(original[c["id"]]==c["gold"]!=guarded[c["id"]] for c in residual),
              "guarded_only":sum(guarded[c["id"]]==c["gold"]!=original[c["id"]] for c in residual)}
-    return dict(original=score(original,[r for r in rows if r["arm"]=="original"]),
-                guarded=score(guarded,[r for r in rows if r["arm"]=="guarded"]),
-                matched=matched,deterministic_exclusions=[c["id"] for c in CASES if not eligible(c)],
+    return dict(original=score_cases(cases,original,[r for r in rows if r["arm"]=="original"]),
+                guarded=score_cases(cases,guarded,[r for r in rows if r["arm"]=="guarded"]),
+                matched=matched,deterministic_exclusions=[c["id"] for c in cases if not eligible(c)],
                 planned_calls=len(roster()),observed_calls=len(rows))
+
+summarize=partial(paired_summary,cases=CASES,eligible=eligible,response=response,roster=roster)
 
 verify=partial(verify_protocol,header=HEADER,roster=roster,summarize=summarize,output_ok=output_ok)
 run=partial(run_protocol,header=HEADER,roster=roster,summarize=summarize,output_ok=output_ok)

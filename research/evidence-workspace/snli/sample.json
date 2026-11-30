@@ -1,0 +1,182 @@
+[
+  {
+    "hypothesis": "A lady in a dress has a container of yarn toys.",
+    "label": 0,
+    "premise": "A woman in a green flowered dress is holding a container of yarn animals.",
+    "row": 4599
+  },
+  {
+    "hypothesis": "A worker searches a ruined building.",
+    "label": 0,
+    "premise": "A rescue worker searches with a flashlight under a slab in a ruined building.",
+    "row": 5248
+  },
+  {
+    "hypothesis": "Times Square is a place.",
+    "label": 0,
+    "premise": "Times Square in New York.",
+    "row": 1472
+  },
+  {
+    "hypothesis": "there are 3 people with blindfolds",
+    "label": 0,
+    "premise": "Three people wearing black blindfolds near a \"Salvar O Planeta\" sign.",
+    "row": 2013
+  },
+  {
+    "hypothesis": "A person is riding a bike",
+    "label": 0,
+    "premise": "A biker races.",
+    "row": 327
+  },
+  {
+    "hypothesis": "A group of people go down the road in a convertible.",
+    "label": 0,
+    "premise": "Group of people wearing black shirts riding in an open top vehicle.",
+    "row": 306
+  },
+  {
+    "hypothesis": "The person is outdoors.",
+    "label": 0,
+    "premise": "A person wearing a blue backpack stands on a field above a scenic view.",
+    "row": 9601
+  },
+  {
+    "hypothesis": "A young man is perfoming a good skill on a skateboard on the sidewalk in a metropolitan area.",
+    "label": 0,
+    "premise": "Young man performing a skateboard trick on a sidewalk in a city.",
+    "row": 1408
+  },
+  {
+    "hypothesis": "A little boy wants a dirty rugby ball",
+    "label": 0,
+    "premise": "It looks like quite a sweaty, smelly dog pile over one little rugby ball, but the boys in blue seem to want it more.",
+    "row": 5801
+  },
+  {
+    "hypothesis": "A teenager working on homework.",
+    "label": 0,
+    "premise": "a male teen is working on a school project.",
+    "row": 4668
+  },
+  {
+    "hypothesis": "A girl is enjoying food at a Mexican festival",
+    "label": 1,
+    "premise": "A lady stands outside of a Mexican market.",
+    "row": 7392
+  },
+  {
+    "hypothesis": "A man rests on his friends after a championship fight.",
+    "label": 1,
+    "premise": "A man partly draped in a green and orange flag rests his arms on two others while standing in a crowd.",
+    "row": 3180
+  },
+  {
+    "hypothesis": "A teacher is trying to have her class enjoy a field trip",
+    "label": 1,
+    "premise": "A lady teacher warning her students about their behavior in a museum setting, and inviting them to be quite.",
+    "row": 2342
+  },
+  {
+    "hypothesis": "A lineman is trying to tackle the quarterback before he makes the game winning touchdown.",
+    "label": 1,
+    "premise": "Two people are playing American Football and one of them is trying to stop the other from throwing the ball.",
+    "row": 342
+  },
+  {
+    "hypothesis": "The man is going somewhere.",
+    "label": 1,
+    "premise": "Here is a picture of a man waiting for the bus to pick him up and he is hiding his face.",
+    "row": 5055
+  },
+  {
+    "hypothesis": "An elderly woman is walking to her doctors appointment.",
+    "label": 1,
+    "premise": "an elderly woman walking down the street.",
+    "row": 6366
+  },
+  {
+    "hypothesis": "A man in a shirt and helmet is cleaning up as spill.",
+    "label": 1,
+    "premise": "A man with a striped black and white shirt and a helmet cleans wooden floor while another one helps him on the background.",
+    "row": 6726
+  },
+  {
+    "hypothesis": "A girl is jumping for a charity.",
+    "label": 1,
+    "premise": "Girl in black pants and an orange top jumping with one leg outstreached and foot pointed other in background dressed the same.",
+    "row": 5984
+  },
+  {
+    "hypothesis": "The man is eating chocolate ice cream.",
+    "label": 1,
+    "premise": "A man dressed in black and white is standing on the side of the street eating an ice cream cone.",
+    "row": 2664
+  },
+  {
+    "hypothesis": "One of the men is a goalie.",
+    "label": 1,
+    "premise": "Two guys playing soccer, one in red and the other in blue.",
+    "row": 8725
+  },
+  {
+    "hypothesis": "People are screaming at a boxing match.",
+    "label": 2,
+    "premise": "People are conversing at a dining table under a canopy.",
+    "row": 95
+  },
+  {
+    "hypothesis": "A red kyak is being ridden.",
+    "label": 2,
+    "premise": "The blue kayak is being ridden over a small waterfall.",
+    "row": 7018
+  },
+  {
+    "hypothesis": "A group of friends sit at a table talking to each other.",
+    "label": 2,
+    "premise": "A group of people on the bark, brightly lighten street, while one man with a gray hat holds a large colorful sign with arrows.",
+    "row": 3201
+  },
+  {
+    "hypothesis": "The men are playing wind instruments.",
+    "label": 2,
+    "premise": "Two construction workers are working in front of a wall which has a bunch of names carved into it.",
+    "row": 2193
+  },
+  {
+    "hypothesis": "A group of people are playing baseball.",
+    "label": 2,
+    "premise": "A group of people are looking at photographs on a wall and speaking to each other.",
+    "row": 3195
+  },
+  {
+    "hypothesis": "Neither one of them enjoy smoking.",
+    "label": 2,
+    "premise": "A couple of females are talking to each other while one is flicking her cigarette.",
+    "row": 5586
+  },
+  {
+    "hypothesis": "The woman is playing soccer in the cobble stone streets of Brazil.",
+    "label": 2,
+    "premise": "A woman in a bright pink and green skirt carries a large wicker basket on her back up a stone-cobbled street.",
+    "row": 6164
+  },
+  {
+    "hypothesis": "There is a a lot of people on a train.",
+    "label": 2,
+    "premise": "A young girl with water wings leaps into a crowded pool",
+    "row": 5319
+  },
+  {
+    "hypothesis": "A person is jumping out of a plane.",
+    "label": 2,
+    "premise": "The man white purple and white polka-dotted shirts is eating and looking to his right while the woman behind him has a confused look on her face.",
+    "row": 6173
+  },
+  {
+    "hypothesis": "a woman takes a bath",
+    "label": 2,
+    "premise": "Two women walking near some trees in warm, dark-colored garments, one with a hat, one with an upraised collar.",
+    "row": 5039
+  }
+]
