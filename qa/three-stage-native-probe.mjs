@@ -50,11 +50,11 @@ if(childMode){
 }else{
  assert.equal(process.argv.length,4);
  const source=resolve(process.argv[2]);
- assert.equal(execFileSync('/usr/bin/git',['-C',source,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),pinned);
+ assert.equal(execFileSync('/usr/bin/git',['rev-parse','HEAD'],{cwd:source,encoding:'utf8'}).trim(),pinned);
  // Archive tracked bytes only. Never import from an existing dependency symlink.
  const root=mkdtempSync(join(tmpdir(),'dw-native-handlers-'));
  try{
-  const archive=execFileSync('/usr/bin/git',['-C',source,'archive',pinned],{maxBuffer:128*1024*1024});
+  const archive=execFileSync('/usr/bin/git',['archive',pinned],{cwd:source,maxBuffer:128*1024*1024});
   execFileSync('/usr/bin/tar',['-x','-C',root],{input:archive});
   const functions=join(root,'functions');
   const lock=readFileSync(join(functions,'package-lock.json'));

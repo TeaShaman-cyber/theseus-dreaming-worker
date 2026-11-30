@@ -10,8 +10,8 @@ import { prepareSourceBatchPlan } from '../src/dreaming/source-batch-receipt.ts'
 import { sha256Fingerprint } from '../src/dreaming/proposal-schema.ts';
 
 const root=resolve(process.argv[2]);
-assert.equal(execFileSync('/usr/bin/git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),'94279cd75cc00ca356d237e9451f647e92cb7b15');
-assert.equal(execFileSync('/usr/bin/git',['-C',root,'status','--porcelain','--untracked-files=no'],{encoding:'utf8'}),'');
+assert.equal(execFileSync('/usr/bin/git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),'94279cd75cc00ca356d237e9451f647e92cb7b15');
+assert.equal(execFileSync('/usr/bin/git',['status','--porcelain','--untracked-files=no'],{cwd:root,encoding:'utf8'}),'');
 const {makeRouterHandler}=await import(pathToFileURL(root+'/functions/router/handler.mjs'));
 const {makeShardHandler}=await import(pathToFileURL(root+'/functions/shard/handler.mjs'));
 const fixture=JSON.parse(readFileSync(new URL('../test/fixtures/source-reader.json',import.meta.url),'utf8'));
