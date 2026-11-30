@@ -34,3 +34,19 @@ operator-selected external scratch directory. For each of the six fixture
 IDs invoke `node --experimental-strip-types /absolute/checkout/research/openrca/run-comprehension.mjs --run ID ID.jsonl`
 once; stop on first blocked attempt. `--verify ID file` reconstructs the
 request hashes and scores from the receipt, without network.
+
+## First execution: TRANSPORT_BLOCKED (2026-11-30)
+
+Frozen source `c2ccc8f20d7349462f4feb46c670cd56e8727504`,
+fixture SHA-256 `20a145756d22ba5e80bac909260295bfe6e44ff6bcdf2d26bb7b0fe2c4334313`.
+The free catalog admitted the configured model and price fields. The first
+verbose request received HTTP 404 in 184 ms. No content, observed model
+identity or usage returned to the runner; the response body was not retained
+on HTTP failure, so the exact provider error cause and billing are unknown.
+No second attempt, retry or fallback was made. 1/12 attempts dispatched,
+0/6 completed pairs, accuracy and token comparison **not measured**.
+The rejected placeholder score is not a model-quality observation.
+Receipt: `comprehension-observations/flat-binding.jsonl`, SHA-256
+`51fcfabedc93ac365e0eca890cb3cdb416508cd2d29734dc02ccbb7433da8d5a`.
+Offline replay verified request hash, fixture identity, receipt order and
+terminal blocked summary. Do not mix this failed route with a later run.
