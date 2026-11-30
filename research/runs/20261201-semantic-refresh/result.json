@@ -1,0 +1,3023 @@
+{
+  "kind": "SCRIPTED_SEMANTIC_REFRESH_CONTROL",
+  "snapshots": 26,
+  "fixtureSha": "39c2c0076218e15a0fd035d339d5b1277a006f811c9da0c508e34f783a7e4de9",
+  "arms": {
+    "full": {
+      "requests": 42,
+      "hits": 0,
+      "staleHits": 0,
+      "rejected": 0,
+      "blocked": 4,
+      "goldMismatches": 0,
+      "freshMismatches": 0
+    },
+    "cited": {
+      "requests": 18,
+      "hits": 24,
+      "staleHits": 13,
+      "rejected": 1,
+      "blocked": 4,
+      "goldMismatches": 1,
+      "freshMismatches": 1
+    },
+    "whole": {
+      "requests": 38,
+      "hits": 4,
+      "staleHits": 0,
+      "rejected": 0,
+      "blocked": 4,
+      "goldMismatches": 0,
+      "freshMismatches": 0
+    },
+    "local": {
+      "requests": 30,
+      "hits": 12,
+      "staleHits": 0,
+      "rejected": 0,
+      "blocked": 4,
+      "goldMismatches": 0,
+      "freshMismatches": 0
+    }
+  },
+  "events": [
+    {
+      "id": "initial",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "T",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DEFER"
+        },
+        "cited": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "T",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DEFER"
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "T",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DEFER"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "T",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DEFER"
+        }
+      }
+    },
+    {
+      "id": "unchanged",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "T",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DEFER"
+        },
+        "cited": {
+          "status": "COMPLETE",
+          "requests": 0,
+          "hits": 2,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "T",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DEFER"
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 0,
+          "hits": 2,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "T",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DEFER"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 0,
+          "hits": 2,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "T",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DEFER"
+        }
+      }
+    },
+    {
+      "id": "unrelated-revision",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "T",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DEFER"
+        },
+        "cited": {
+          "status": "COMPLETE",
+          "requests": 0,
+          "hits": 2,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "T",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DEFER"
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "T",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DEFER"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 0,
+          "hits": 2,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "T",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DEFER"
+        }
+      }
+    },
+    {
+      "id": "typed-only-change",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "cited": {
+          "status": "COMPLETE",
+          "requests": 0,
+          "hits": 2,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 0,
+          "hits": 2,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        }
+      }
+    },
+    {
+      "id": "new-counterevidence",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "U",
+              "refs": [
+                "a1",
+                "a2"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "cited": {
+          "status": "UNASSESSED",
+          "requests": 0,
+          "hits": 2,
+          "staleHits": 1,
+          "rejected": 1,
+          "premises": [
+            {
+              "id": "B",
+              "state": "U",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": null
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "U",
+              "refs": [
+                "a1",
+                "a2"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 1,
+          "hits": 1,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "U",
+              "refs": [
+                "a1",
+                "a2"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        }
+      }
+    },
+    {
+      "id": "same-id-new-text",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "U",
+              "refs": [
+                "a1",
+                "a2"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "cited": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "U",
+              "refs": [
+                "a1",
+                "a2"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "U",
+              "refs": [
+                "a1",
+                "a2"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 1,
+          "hits": 1,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "U",
+              "refs": [
+                "a1",
+                "a2"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        }
+      }
+    },
+    {
+      "id": "counterevidence-removed",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "cited": {
+          "status": "COMPLETE",
+          "requests": 1,
+          "hits": 1,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 1,
+          "hits": 1,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        }
+      }
+    },
+    {
+      "id": "missing-graph-edge",
+      "outcomes": {
+        "full": {
+          "status": "BLOCKED",
+          "requests": 0,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [],
+          "decision": null
+        },
+        "cited": {
+          "status": "BLOCKED",
+          "requests": 0,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [],
+          "decision": null
+        },
+        "whole": {
+          "status": "BLOCKED",
+          "requests": 0,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [],
+          "decision": null
+        },
+        "local": {
+          "status": "BLOCKED",
+          "requests": 0,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [],
+          "decision": null
+        }
+      }
+    },
+    {
+      "id": "graph-restored",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "cited": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        }
+      }
+    },
+    {
+      "id": "extractor-version",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "cited": {
+          "status": "COMPLETE",
+          "requests": 0,
+          "hits": 2,
+          "staleHits": 2,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        }
+      }
+    },
+    {
+      "id": "prompt-version",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "cited": {
+          "status": "COMPLETE",
+          "requests": 0,
+          "hits": 2,
+          "staleHits": 2,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        }
+      }
+    },
+    {
+      "id": "model-version",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "cited": {
+          "status": "COMPLETE",
+          "requests": 0,
+          "hits": 2,
+          "staleHits": 2,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        }
+      }
+    },
+    {
+      "id": "query-version",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "cited": {
+          "status": "COMPLETE",
+          "requests": 0,
+          "hits": 2,
+          "staleHits": 2,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        }
+      }
+    },
+    {
+      "id": "runtime-version",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "cited": {
+          "status": "COMPLETE",
+          "requests": 0,
+          "hits": 2,
+          "staleHits": 2,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        }
+      }
+    },
+    {
+      "id": "freshness-inclusive-boundary",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "cited": {
+          "status": "COMPLETE",
+          "requests": 0,
+          "hits": 2,
+          "staleHits": 2,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        }
+      }
+    },
+    {
+      "id": "expired",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 0,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "U",
+              "refs": []
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": []
+            },
+            {
+              "id": "C",
+              "state": "U",
+              "refs": []
+            }
+          ],
+          "decision": "DEFER"
+        },
+        "cited": {
+          "status": "COMPLETE",
+          "requests": 0,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "U",
+              "refs": []
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": []
+            },
+            {
+              "id": "C",
+              "state": "U",
+              "refs": []
+            }
+          ],
+          "decision": "DEFER"
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 0,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "U",
+              "refs": []
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": []
+            },
+            {
+              "id": "C",
+              "state": "U",
+              "refs": []
+            }
+          ],
+          "decision": "DEFER"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 0,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "U",
+              "refs": []
+            },
+            {
+              "id": "B",
+              "state": "U",
+              "refs": []
+            },
+            {
+              "id": "C",
+              "state": "U",
+              "refs": []
+            }
+          ],
+          "decision": "DEFER"
+        }
+      }
+    },
+    {
+      "id": "fresh-observations",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "cited": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        }
+      }
+    },
+    {
+      "id": "partial-coverage",
+      "outcomes": {
+        "full": {
+          "status": "BLOCKED",
+          "requests": 0,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [],
+          "decision": null
+        },
+        "cited": {
+          "status": "BLOCKED",
+          "requests": 0,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [],
+          "decision": null
+        },
+        "whole": {
+          "status": "BLOCKED",
+          "requests": 0,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [],
+          "decision": null
+        },
+        "local": {
+          "status": "BLOCKED",
+          "requests": 0,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [],
+          "decision": null
+        }
+      }
+    },
+    {
+      "id": "coverage-restored",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "cited": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        }
+      }
+    },
+    {
+      "id": "stale-coverage",
+      "outcomes": {
+        "full": {
+          "status": "BLOCKED",
+          "requests": 0,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [],
+          "decision": null
+        },
+        "cited": {
+          "status": "BLOCKED",
+          "requests": 0,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [],
+          "decision": null
+        },
+        "whole": {
+          "status": "BLOCKED",
+          "requests": 0,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [],
+          "decision": null
+        },
+        "local": {
+          "status": "BLOCKED",
+          "requests": 0,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [],
+          "decision": null
+        }
+      }
+    },
+    {
+      "id": "current-again",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "cited": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "T",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        }
+      }
+    },
+    {
+      "id": "refutation-same-id",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "F",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "cited": {
+          "status": "COMPLETE",
+          "requests": 1,
+          "hits": 1,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "F",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "F",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 1,
+          "hits": 1,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "F",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        }
+      }
+    },
+    {
+      "id": "wrong-graph-revision",
+      "outcomes": {
+        "full": {
+          "status": "BLOCKED",
+          "requests": 0,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [],
+          "decision": null
+        },
+        "cited": {
+          "status": "BLOCKED",
+          "requests": 0,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [],
+          "decision": null
+        },
+        "whole": {
+          "status": "BLOCKED",
+          "requests": 0,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [],
+          "decision": null
+        },
+        "local": {
+          "status": "BLOCKED",
+          "requests": 0,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [],
+          "decision": null
+        }
+      }
+    },
+    {
+      "id": "graph-scope-restored",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "F",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "cited": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "F",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "F",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "F",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        }
+      }
+    },
+    {
+      "id": "new-revision",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "F",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "cited": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "F",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "F",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "F",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        }
+      }
+    },
+    {
+      "id": "new-revision-unchanged",
+      "outcomes": {
+        "full": {
+          "status": "COMPLETE",
+          "requests": 2,
+          "hits": 0,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "F",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "cited": {
+          "status": "COMPLETE",
+          "requests": 0,
+          "hits": 2,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "F",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "whole": {
+          "status": "COMPLETE",
+          "requests": 0,
+          "hits": 2,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "F",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        },
+        "local": {
+          "status": "COMPLETE",
+          "requests": 0,
+          "hits": 2,
+          "staleHits": 0,
+          "rejected": 0,
+          "premises": [
+            {
+              "id": "A",
+              "state": "F",
+              "refs": [
+                "a1"
+              ]
+            },
+            {
+              "id": "B",
+              "state": "T",
+              "refs": [
+                "b1"
+              ]
+            },
+            {
+              "id": "C",
+              "state": "F",
+              "refs": [
+                "c1"
+              ]
+            }
+          ],
+          "decision": "DENIED"
+        }
+      }
+    }
+  ]
+}
