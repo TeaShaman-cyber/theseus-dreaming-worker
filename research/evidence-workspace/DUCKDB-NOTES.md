@@ -173,6 +173,18 @@ becomes sufficient. Exact rule, per-atom binding and source identity must
 be checked before reuse. No production change or scalable complexity claim.
 See research/runs/20261130-minimal-certificates.
 
+## Incremental refresh (#97)
+
+Exact snapshot diff and reverse dependency selection preserve complete
+conditional certificate results, including same-state source changes.
+In a 128-policy synthetic control, 662 versus 2047 evaluations over
+16 snapshots, with zero disagreements against independent full rebuild.
+Scope-wide coverage loss invalidates all results; missing is not U.
+The thin in-memory scan is compared against a DuckDB join; fewer
+evaluations do not imply lower wall time. Full snapshot comparison and
+dependency processing overhead remain. No production cache, change
+feed or authority claim. See research/runs/20261130-incremental-certificates.
+
 ## Transitive candidate refresh (#97)
 
 A graph of dependent candidate interpretations needs exact parent artifact
