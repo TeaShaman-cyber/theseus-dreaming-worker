@@ -43,3 +43,17 @@ python -B research/evidence-workspace/incremental_probe.py
 and compare with result.json. The workspace suite includes frozen
 result and independent oracle tests. No external API or production
 persistence used.
+
+## Exploratory wall time
+
+Six repetitions per arm, rotating the order, same evaluator and snapshots,
+exact full result parity outside the timed interval. Source commit
+2ff26f2c330b8d3655b3e39c6e5ab0d0856531b3; Python 3.12.3, DuckDB 1.4.3,
+shared exe.dev x86_64 VM. Median: full 116.393 ms, memory incremental
+87.583 ms, SQL incremental 1383.839 ms. Full and memory timing ranges
+overlap; this is a small exploratory measurement with host noise, not
+a statistically established speedup or a representative production
+benchmark. SQL arm recreates the in-memory connection and dependency
+tables per nonempty premise delta; it does not benchmark persistent
+DuckDB indexes or batched SQL. The simpler memory scan is sufficient
+for this scale. Raw samples and execution order are in timing.json.
