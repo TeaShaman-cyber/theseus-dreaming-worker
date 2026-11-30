@@ -1,0 +1,428 @@
+{
+  "full_reference_count": 23,
+  "full_valuations": 270,
+  "kind": "DETERMINISTIC_CERTIFICATE_CONTROL",
+  "minimal_certificates": 361,
+  "minimum_size_histogram": {
+    "1": 108,
+    "2": 101,
+    "3": 48,
+    "4": 13
+  },
+  "multiple_minimal_valuations": 80,
+  "partial_valuations": 832,
+  "reuse": {
+    "ash": {
+      "changed_refs": [
+        "E2",
+        "E3",
+        "E5"
+      ],
+      "changed_states": [
+        "A",
+        "B",
+        "D"
+      ],
+      "same_decision": false,
+      "unchanged_certificates": []
+    },
+    "birch": {
+      "changed_refs": [
+        "E4",
+        "E5"
+      ],
+      "changed_states": [
+        "C",
+        "D"
+      ],
+      "same_decision": true,
+      "unchanged_certificates": []
+    }
+  },
+  "smallest_reference_count": 11,
+  "snapshot_details": {
+    "ash": {
+      "all_refs": [
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "certificate_refs": [
+        [
+          "E2",
+          "E3",
+          "E5"
+        ]
+      ],
+      "certificates": [
+        [
+          "A",
+          "B",
+          "D"
+        ]
+      ],
+      "decision": "DEFER",
+      "minimum_cardinality_certificates": [
+        [
+          "A",
+          "B",
+          "D"
+        ]
+      ],
+      "minimum_premises": 3,
+      "policy_identity": "792ee25ebc9e1f631f6a174380158edd04271172e521c2418c99a95b43f1532b",
+      "premise_refs": {
+        "A": [
+          "E2"
+        ],
+        "B": [
+          "E3"
+        ],
+        "C": [
+          "E4"
+        ],
+        "D": [
+          "E5"
+        ]
+      },
+      "reference_hashes": {
+        "E2": "bcafc20e6cad8c74eb3eaf6c12ce1131be6f087b738d64f4221249bdd85c1833",
+        "E3": "9ef2fab3aa4b2d1b3a7022fc50ce2afbd36728c2e4f030532b32c25178fb8809",
+        "E4": "20737db6c86295ce832ab6e7b74d071437baa6d9352b34140f2b3bf02ec23c04",
+        "E5": "a85c6ad675bb85e67a05c9357a6cad82353c3cda9de6f3cf007522a473e4b7a5"
+      },
+      "single_atom_changes": {
+        "A": [
+          "F"
+        ],
+        "B": [
+          "F",
+          "T"
+        ],
+        "D": [
+          "T"
+        ]
+      },
+      "smallest_reference_count": 3,
+      "states": {
+        "A": "T",
+        "B": "U",
+        "C": "T",
+        "D": "F"
+      }
+    },
+    "ash-changed": {
+      "all_refs": [
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "certificate_refs": [
+        [
+          "E2"
+        ]
+      ],
+      "certificates": [
+        [
+          "A"
+        ]
+      ],
+      "decision": "DENIED",
+      "minimum_cardinality_certificates": [
+        [
+          "A"
+        ]
+      ],
+      "minimum_premises": 1,
+      "policy_identity": "792ee25ebc9e1f631f6a174380158edd04271172e521c2418c99a95b43f1532b",
+      "premise_refs": {
+        "A": [
+          "E2"
+        ],
+        "B": [
+          "E3"
+        ],
+        "C": [
+          "E4"
+        ],
+        "D": [
+          "E5"
+        ]
+      },
+      "reference_hashes": {
+        "E2": "eea5c2ac14c1531b14a3fb357746dc060dfda47b8adae246d3ad411ec54bfbeb",
+        "E3": "90db5ad024e45cba4de8baf2dcd4c4d61b8df6b63dd0634b13dcb98a3b7fc2a2",
+        "E4": "20737db6c86295ce832ab6e7b74d071437baa6d9352b34140f2b3bf02ec23c04",
+        "E5": "eabb116f839ff466fb7cd929b7d1ef34cd3ca380c210be91d6b6e89170c15eed"
+      },
+      "single_atom_changes": {
+        "A": [
+          "T",
+          "U"
+        ]
+      },
+      "smallest_reference_count": 1,
+      "states": {
+        "A": "F",
+        "B": "T",
+        "C": "T",
+        "D": "T"
+      }
+    },
+    "birch": {
+      "all_refs": [
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "certificate_refs": [
+        [
+          "E5"
+        ]
+      ],
+      "certificates": [
+        [
+          "D"
+        ]
+      ],
+      "decision": "ALLOW",
+      "minimum_cardinality_certificates": [
+        [
+          "D"
+        ]
+      ],
+      "minimum_premises": 1,
+      "policy_identity": "e4f504f7210f8e609cf137c8797c32a812917a0b1829fe1fe2fc8b22af480703",
+      "premise_refs": {
+        "A": [
+          "E2"
+        ],
+        "B": [
+          "E3"
+        ],
+        "C": [
+          "E4"
+        ],
+        "D": [
+          "E5"
+        ]
+      },
+      "reference_hashes": {
+        "E2": "38c37f680da5180b995777467c3abfd7fa746f6aeb3cec91c6443bbbcfd0a92a",
+        "E3": "0f1932e6b74b0f562488947b23dc39893d28eef744ec1873e9bef2d0f63f9078",
+        "E4": "8b25167c3514fec5c5a00d62ed5a780c47b799283dc7c18bf6d03f4dd2f5847c",
+        "E5": "dced9da597869c6ef1b353b8612cc2c8aa99d6e9923fba8a4b5f0de16e768773"
+      },
+      "single_atom_changes": {
+        "D": [
+          "F",
+          "U"
+        ]
+      },
+      "smallest_reference_count": 1,
+      "states": {
+        "A": "T",
+        "B": "T",
+        "C": "U",
+        "D": "T"
+      }
+    },
+    "birch-changed": {
+      "all_refs": [
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "certificate_refs": [
+        [
+          "E2",
+          "E3",
+          "E4"
+        ]
+      ],
+      "certificates": [
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      "decision": "ALLOW",
+      "minimum_cardinality_certificates": [
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      "minimum_premises": 3,
+      "policy_identity": "e4f504f7210f8e609cf137c8797c32a812917a0b1829fe1fe2fc8b22af480703",
+      "premise_refs": {
+        "A": [
+          "E2"
+        ],
+        "B": [
+          "E3"
+        ],
+        "C": [
+          "E4"
+        ],
+        "D": [
+          "E5"
+        ]
+      },
+      "reference_hashes": {
+        "E2": "38c37f680da5180b995777467c3abfd7fa746f6aeb3cec91c6443bbbcfd0a92a",
+        "E3": "0f1932e6b74b0f562488947b23dc39893d28eef744ec1873e9bef2d0f63f9078",
+        "E4": "e915bb3e7f236bb2e8914052a1f44fe2d3bec599f44ee784c370f1c027a8d302",
+        "E5": "4d39d59ea258ac2e555f7e4c7af81ace1fe3682f22722bcaca5ffd7718d4b69e"
+      },
+      "single_atom_changes": {
+        "A": [
+          "F",
+          "U"
+        ],
+        "B": [
+          "F",
+          "U"
+        ],
+        "C": [
+          "F",
+          "U"
+        ]
+      },
+      "smallest_reference_count": 3,
+      "states": {
+        "A": "T",
+        "B": "T",
+        "C": "T",
+        "D": "F"
+      }
+    },
+    "linden": {
+      "all_refs": [
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "certificate_refs": [
+        [
+          "E2"
+        ]
+      ],
+      "certificates": [
+        [
+          "A"
+        ]
+      ],
+      "decision": "DENIED",
+      "minimum_cardinality_certificates": [
+        [
+          "A"
+        ]
+      ],
+      "minimum_premises": 1,
+      "policy_identity": "798f69ddf3b9ea4554b2638ab4969693149363cb88166d90e7eadea6e7f54ea8",
+      "premise_refs": {
+        "A": [
+          "E2"
+        ],
+        "B": [
+          "E3"
+        ],
+        "C": [
+          "E4"
+        ],
+        "D": [
+          "E5"
+        ]
+      },
+      "reference_hashes": {
+        "E2": "b487ce6362b07931fb1fd34b7174cf6317499b9492790549bcdecd585f73752d",
+        "E3": "631a45717c9db4e634a2e0c9788c566b5c8567b4c872f6c1b4c3dfae668f0d14",
+        "E4": "ccde4ad1cea334f0af3a135268d65655ade7a0ee45fc9ade1403b438230825aa",
+        "E5": "b53e73488b694ebfbb42f7c476e37c4971cb80cb629dd6a2445c1e9b57dd3ad4"
+      },
+      "single_atom_changes": {
+        "A": [
+          "T",
+          "U"
+        ]
+      },
+      "smallest_reference_count": 1,
+      "states": {
+        "A": "F",
+        "B": "T",
+        "C": "U",
+        "D": "T"
+      }
+    },
+    "maple": {
+      "all_refs": [
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "certificate_refs": [
+        [
+          "E2",
+          "E4"
+        ]
+      ],
+      "certificates": [
+        [
+          "A",
+          "C"
+        ]
+      ],
+      "decision": "ALLOW",
+      "minimum_cardinality_certificates": [
+        [
+          "A",
+          "C"
+        ]
+      ],
+      "minimum_premises": 2,
+      "policy_identity": "b96157ac0ccd0acb6a14c5245d7f9fdc674e361d1e00355d1d3ca4db2fad19b6",
+      "premise_refs": {
+        "A": [
+          "E2"
+        ],
+        "B": [
+          "E3"
+        ],
+        "C": [
+          "E4"
+        ]
+      },
+      "reference_hashes": {
+        "E2": "363649acccb8c739df6174c39706c00e970518ecedb33d9382fd523a38711fd7",
+        "E3": "8999cdcdd58b166e85e80f6a4c9b72a789f5651e25590cacbe3b7e1339af7cce",
+        "E4": "7b86b56497828d8c2ef4de1e7d3392535fcd97dd42a170b245c0311f4cac5433"
+      },
+      "single_atom_changes": {
+        "A": [
+          "F",
+          "U"
+        ],
+        "C": [
+          "F",
+          "U"
+        ]
+      },
+      "smallest_reference_count": 2,
+      "states": {
+        "A": "T",
+        "B": "U",
+        "C": "T"
+      }
+    }
+  },
+  "snapshots": 6,
+  "unequal_minimal_size_valuations": 21
+}
