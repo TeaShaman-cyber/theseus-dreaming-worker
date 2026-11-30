@@ -20,3 +20,5 @@ import '../research/evidence-preparation/test-usage.mjs';
 import '../research/evidence-preparation/test-live-custody.mjs';
 
 import '../research/evidence-preparation/test-heldout.mjs';
+
+import '../research/evidence-preparation/test-heldout-archive.mjs';

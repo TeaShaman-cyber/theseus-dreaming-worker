@@ -107,3 +107,17 @@ gate, no persistent weights or paid API. The commit marker
 [run-heldout-cpu] selects execution; subsequent QA does not rerun inference.
 The two routes' observations remain separate. Verify CPU receipts via
 node --experimental-strip-types research/evidence-preparation/run-heldout-cpu.mjs --verify ID < ID.jsonl.
+
+### Phi-4 Mini CPU outcome
+
+Run 46505067164 / source 8c33567 completed six cases and 11 model calls.
+Raw 3/18 exact state/ref, 1/6 correct decisions; hybrid 13/18 and 2/6;
+deterministic alone 12/18 and 1/6. Only one admitted model artifact in
+each arm; hybrid resolves one of six residual premises. Raw 2617 input /
+239 completion tokens versus hybrid 1538 / 1111, total 2856 versus 2649.
+Two hybrid responses exhausted the 512-token cap with repeated state keys.
+Summed latency 57.056 versus 164.944 s. Input savings alone do not prove
+efficiency. No deployment recommendation. All 17 original payload files
+and manifest independently hash-verified, exact summaries replayed;
+separate Python calculation confirmed admission, state/ref and decisions.
+Archive: research/runs/20261130-heldout-premise-phi4.

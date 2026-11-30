@@ -9,6 +9,9 @@ No new production inference stage, source authentication, authority promotion, g
 - research/evidence-preparation/heldout-fixtures.mjs: independently specified synthetic source text and gold.
 - research/evidence-preparation/heldout.mjs: deterministic planning, bounded requests, strict admission and replay.
 - research/evidence-preparation/run-heldout.mjs: explicit one-route research invocation and receipt.
+- research/evidence-preparation/run-heldout-cpu.mjs: hosted-only loopback transport with fixed pins and token preflight.
+- research/evidence-preparation/test-heldout-archive.mjs: independently pinned offline aggregate regression.
+- research/runs/20261130-heldout-premise-phi4/: original hosted run payloads and limitations.
 - research/evidence-preparation/test-heldout.mjs: focused controls for semantic cases, abstention and receipts.
 - .github/workflows/heldout-premise-cpu.yml: explicitly selected hosted CPU experiment using verified pinned weights and binary.
 - research/evidence-preparation/heldout-observations/: separate original receipts for each route.
