@@ -154,3 +154,21 @@ measurements, not token savings, runtime benchmark or general proof
 compression. Preserve path identity when specifically required; derive
 paths on demand rather than including every possible walk by default.
 See research/runs/20261130-graph-frontier.
+
+## Conditional decision certificates (#97)
+
+A complete scoped graph retains all evidence; a certificate answers the
+narrower question of which known premise states suffice for one fixed
+decision over all admissible T/F/U completions. Never remove the other
+evidence or confuse a certificate with an authority decision.
+DuckDB completion groups and independent analytical DNF certificates
+agree over 270 full valuations (361 minimal sets); independent Python
+checks 832 partial valuations. Among these, 80 have multiple minimal
+sets, and 21 have differently sized minimal sets. Keep inclusion-minimal
+alternatives, not just one minimum cardinality set. Six frozen snapshots
+need 11 versus 23 bound premise references for current decisions; rule
+text, provenance overhead and tokens are not counted. Birch keeps ALLOW
+after its prior certificate ceases to be valid: a different support path
+becomes sufficient. Exact rule, per-atom binding and source identity must
+be checked before reuse. No production change or scalable complexity claim.
+See research/runs/20261130-minimal-certificates.
