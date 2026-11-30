@@ -1,3 +1,4 @@
+import {compareCodeUnits} from '../../../scripts/compare-code-units.mjs';
 // Independent network-free replay of the actual v6 partial result.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -12,13 +13,13 @@ const json=n=>JSON.parse(read(n));
 const manifest=json('heldout-live-v6-raw-manifest.json');
 assert.equal(manifest.schema,'theseus.dw-heldout-raw-custody.v1');
 assert.equal(manifest.status,'PARTIAL_RAW_TO_JOURNAL');
-assert.deepEqual(Object.keys(manifest.files).sort(),['heldout-source.json','raw-custody.mjs','run-heldout-raw.mjs','heldout-live-v6-raw-observations.jsonl','heldout-live-v6-raw-readback.json'].sort());
+assert.deepEqual(Object.keys(manifest.files).sort(compareCodeUnits),['heldout-source.json','raw-custody.mjs','run-heldout-raw.mjs','heldout-live-v6-raw-observations.jsonl','heldout-live-v6-raw-readback.json'].sort(compareCodeUnits));
 for(const [name,m] of Object.entries(manifest.files)){
  const b=read(name);assert.equal(createHash('sha256').update(b).digest('hex'),m.sha256,name);assert.equal(b.length,m.bytes,name);
 }
 const f=json('heldout-source.json');
 const db=json('heldout-live-v6-raw-readback.json');
-const log=read('heldout-live-v6-raw-observations.jsonl').toString().trim().split('\n').map(JSON.parse);
+const log=read('heldout-live-v6-raw-observations.jsonl').toString().trim().split('\n').map(line=>JSON.parse(line));
 assert.equal(db.checkpoints.length,1);
 const root=db.checkpoints[0];
 const task='Held-out synthetic Birch hypothesis.',analysisVersion='live-birch-124-v6-raw';

@@ -13,7 +13,7 @@ const cases=read('../quality/cases.json');
 assert.equal(createHash('sha256').update(cases).digest('hex'),'f328422d67be4f318ee1398fc8f9da183d5ac97994a78721fa9d3f6616dcc84f');
 const {request}=JSON.parse(cases).cases.find(c=>c.id==='signal');
 const input={request,acceptedSourceFingerprint:sha256Fingerprint(JSON.stringify(request.packet.evidence)),analysisVersion:'live-pool-124-v1'};
-const rows=name=>read(name).toString().trim().split('\n').map(JSON.parse);
+const rows=name=>read(name).toString().trim().split('\n').map(line=>JSON.parse(line));
 const first=rows('observations.jsonl'),second=rows('continuation.jsonl'),critique=rows('critique.jsonl');
 const get=(r,k)=>r.find(x=>x.kind===k);
 const initial=get(first,'journal').entries,final=get(second,'journal').entries;

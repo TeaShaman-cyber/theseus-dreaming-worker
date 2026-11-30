@@ -375,7 +375,7 @@ freshness, configure a network client or retain transcript bodies.
 Six acquisition tests cover exact recorded pages, invalid index, stale
 response/cursor, byte/request limits, truncation and stalled response.
 The reproducible in-process probe
-`node qa/source-native-browse-probe.mjs /path/to/ss-native-browse-http`
+`node qa/source-native-browse-probe.mjs .qa-session-search-native`
 uses exact SS candidate 94279cd75cc00ca356d237e9451f647e92cb7b15 with its
 locked dependencies: actual router/shard handlers, recorded synthetic SQL
 pages. Twelve requests reconstruct the same plan, wrong token and stale

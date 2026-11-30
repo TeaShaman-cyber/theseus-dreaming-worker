@@ -1,3 +1,4 @@
+import {compareCodeUnits} from '../../scripts/compare-code-units.mjs';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -130,7 +131,7 @@ try {
   assert.deepEqual(await readback(work), {
     owner_token: token,
     result_fingerprint: fingerprint(records.map(item => item.recordId)),
-    record_ids: records.map(item => item.recordId).sort(),
+    record_ids: records.map(item => item.recordId).sort(compareCodeUnits),
   });
   assert.equal(await recordCount(records), 2);
   assert.deepEqual(await reservation(reader, work, randomUUID()), []);
@@ -297,7 +298,7 @@ const rootReceipt = { scope: batchScope, previous: null, acceptedSet: fingerprin
 // JS-local fixture encoding, not the Python source wire digest.
 const canonicalReceipt = value => Array.isArray(value) ? '[' + value.map(canonicalReceipt).join(',') + ']'
   : value !== null && typeof value === 'object'
-    ? '{' + Object.keys(value).sort().map(k => JSON.stringify(k) + ':' + canonicalReceipt(value[k])).join(',') + '}'
+    ? '{' + Object.keys(value).sort(compareCodeUnits).map(k => JSON.stringify(k) + ':' + canonicalReceipt(value[k])).join(',') + '}'
     : JSON.stringify(value);
 const checkpointKey = receipt => sha256Fingerprint(canonicalReceipt(receipt));
 const rootKey = checkpointKey(rootReceipt);
@@ -314,7 +315,7 @@ function batchWork(name) {
 const firstWork = batchWork('first'), secondWork = batchWork('second');
 const batch = {
   scope: batchScope, previous: rootKey, acceptedSet: fingerprint('refreshed-set'),
-  work: [firstWork.key, secondWork.key].sort(),
+  work: [firstWork.key, secondWork.key].sort(compareCodeUnits),
 };
 const batchKey = checkpointKey(batch);
 async function readSuccessor(previous, scope = batchScope) {
@@ -335,7 +336,7 @@ async function appendCheckpoint(client, candidate, { loseAck = false, expectedSc
   // batches require an independent non-work proof and are not admitted here.
   assert.equal(candidate.scope, expectedScope);
   assert.ok(candidate.work.length > 0);
-  assert.deepEqual(candidate.work, [...new Set(candidate.work)].sort());
+  assert.deepEqual(candidate.work, [...new Set(candidate.work)].sort(compareCodeUnits));
   const key = checkpointKey(candidate);
   const existing = await readSuccessor(candidate.previous, expectedScope);
   if (existing) {
@@ -456,8 +457,8 @@ try {
   async function receiptFor(entries) {
     assert.deepEqual(handoff.removed, []);
     assert.ok(handoff.selected.length > 0);
-    assert.deepEqual(entries.map(e => e.provenance.session.session_id).sort(),
-      handoff.selected.map(e => e.session_id).sort());
+    assert.deepEqual(entries.map(e => e.provenance.session.session_id).sort(compareCodeUnits),
+      handoff.selected.map(e => e.session_id).sort(compareCodeUnits));
     const lineage = [];
     for (const entry of entries) {
       assert.equal(entry.provenance.candidate_sha256, handoff.candidate_sha256);
@@ -473,7 +474,7 @@ try {
         completionFingerprint: completion.projectionFingerprint, provenance: entry.provenance });
     }
     return { scope, previous: sourceRootKey, acceptedSet: handoff.current_membership.accepted_set_sha256,
-      work: lineage.map(e => e.workFingerprint).sort(), task, analysisVersion, handoff,
+      work: lineage.map(e => e.workFingerprint).sort(compareCodeUnits), task, analysisVersion, handoff,
       lineage: lineage.sort((a,b) => a.workFingerprint.localeCompare(b.workFingerprint)) };
   }
   let sourceCalls = 0;
@@ -530,7 +531,7 @@ try {
   }, restarted);
   assert.equal(runtimeCandidate.status, 'RECEIPT_CANDIDATE');
   assert.deepEqual(runtimeCandidate.receipt.handoff, handoff);
-  assert.deepEqual(runtimeCandidate.receipt.work.map(e => e.workFingerprint).sort(), integratedReceipt.work);
+  assert.deepEqual(runtimeCandidate.receipt.work.map(e => e.workFingerprint).sort(compareCodeUnits), integratedReceipt.work);
   assert.equal(runtimeCandidate.receipt.checkpointAdvanced, false);
   assert.equal(sourceCalls, 4);
   const { createPostgresSourceBatchStore } = await import('../../src/dreaming/source-batch-postgres.ts');

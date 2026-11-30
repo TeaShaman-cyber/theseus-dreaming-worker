@@ -305,4 +305,43 @@ All 15 requests HTTP200, reported cost zero, strict schema-valid responses. Ash 
 Decision: KEEP exact rule reuse and deterministic computation; reject a mandatory single-atom API stage based on these results. Fewer assessed premises do not imply fewer tokens or calls. A short-circuit result is not a complete evidence assessment. The synthetic sample has four correlated snapshots of two policies; no general model qualification. No private evidence, runtime code, ledger or authority change. Future experiment: use mechanically verified structured premises first, batch unresolved semantic work, and explicitly preserve provenance/uncertainty. Avoid another model stage without measured incremental value.
 
 Receipts: short-circuit-observations/ (all four JSONL logs and summary). Verify from this directory using Node 24:
-`node short-circuit-pilot.mjs --verify ash-original short-circuit-observations/ash-original.jsonl` (repeat other three IDs); `node --test test-short-circuit.mjs`. Verification replays prompts, outcomes and exact policy binding; recorded provider usage is not independent billing verification.
+`node short-circuit-pilot.mjs --verify ash-original < short-circuit-observations/ash-original.jsonl` (repeat other three IDs); `node --test test-short-circuit.mjs`. Verification replays prompts, outcomes and exact policy binding; recorded provider usage is not independent billing verification.
+
+### Offline verifier input and shared deterministic rules
+
+The two extraction runners now accept receipt bytes on stdin in verify mode,
+not an arbitrary file path supplied as a CLI argument. Existing archived
+observations are unchanged. For example:
+
+```sh
+node research/decision-slicing/extract.mjs --verify < research/decision-slicing/extraction-observation.jsonl
+node research/decision-slicing/extract-nemotron.mjs --verify < research/decision-slicing/nim-ultra-observation.jsonl
+```
+
+The old positional path form is rejected before opening any caller-selected
+file. The caller still controls which bytes to supply; stdin is not a grant
+of file-read authority or proof of provenance. Live experiment arguments are
+unchanged. Shared extraction and binding contracts retain the existing prompt,
+schema, comparison, and replay semantics. No historical source revision or
+receipt is rewritten.
+
+The paired, binding and policy-reuse verifiers use the same stdin convention:
+
+```sh
+node research/decision-slicing/paired.mjs --verify < research/decision-slicing/paired-observation.jsonl
+node research/decision-slicing/bind-evidence.mjs --verify < research/decision-slicing/binding-observation.jsonl
+node research/decision-slicing/reuse-policy.mjs --verify < research/decision-slicing/reuse-observation.jsonl
+```
+
+No provider call is made in these verification modes. Positional file paths
+are rejected before reading receipt input.
+
+For new live runs of extract, extract-nemotron, paired, bind-evidence,
+reuse-policy and short-circuit-pilot, choose the output directory explicitly as the working directory
+and supply only a new ASCII basename ending in .jsonl. Absolute paths and
+nested path components are not accepted. Each writer creates its receipt
+exclusively with mode 0600 and keeps the same open file descriptor until
+completion or failure; it does not follow a replacement filename during
+subsequent appends. The working directory remains an operator trust boundary.
+This is not filesystem sandboxing or proof of durable fsync for these writers.
+Historical observations and manifests are unchanged.
