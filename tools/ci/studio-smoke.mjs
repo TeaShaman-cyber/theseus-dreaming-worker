@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const outputDir = resolve(process.argv[2] ?? '.mastra/output');
-const configuredModel = process.argv[3];
+const configuredModel = process.argv.at(3);
 const expectedBuilder = Boolean(configuredModel?.trim());
 const listener = createServer();
 listener.listen(0, '127.0.0.1');
@@ -16,7 +16,7 @@ await new Promise((resolveClose, rejectClose) => listener.close(error => error ?
 
 const child = spawn(process.execPath, ['index.mjs'], {
   cwd: outputDir,
-  env: { PATH: process.env.PATH ?? '', HOME: outputDir, MASTRA_PORT: String(port), ...(configuredModel === undefined ? {} : { BUILDER_MODEL: configuredModel }) },
+  env: { PATH: process.env.PATH ?? '', HOME: outputDir, MASTRA_PORT: String(port), ...(typeof configuredModel === 'string' ? { BUILDER_MODEL: configuredModel } : {}) },
   stdio: ['ignore', 'pipe', 'pipe'],
 });
 let tail = '';

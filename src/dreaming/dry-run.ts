@@ -1,3 +1,4 @@
+import { compareCodeUnits } from '../compare-code-units.ts';
 import { createHash } from 'node:crypto';
 
 export type CoverageState = 'COMPLETE' | 'PARTIAL' | 'UNKNOWN';
@@ -58,7 +59,7 @@ function canonicalize(value: unknown): string {
     return (
       '{' +
       Object.keys(record)
-        .sort()
+        .sort(compareCodeUnits)
         .map(key => JSON.stringify(key) + ':' + canonicalize(record[key]))
         .join(',') +
       '}'
