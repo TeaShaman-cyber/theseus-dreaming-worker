@@ -12,7 +12,7 @@ def validate_curve(arm,total):
         assert type(p['all']) is bool and p['all']==(p['hit']==total)
     point(arm['full'])
     assert set(arm['curve'])=={str(k) for k in KS}
-    last_hit,last_bytes=0,2
+    last_hit,last_bytes,last_n=0,2,0
     for k in KS:
         p=arm['curve'][str(k)]
         point(p)
@@ -20,7 +20,33 @@ def validate_curve(arm,total):
         assert type(p['bytes']) is int and p['bytes']>=last_bytes
         if not eligible:assert p['bytes']==2
         if eligible<=k:assert p['hit']==arm['full']['hit']
-        last_hit,last_bytes=p['hit'],p['bytes']
+        n=min(k,eligible)
+        if n==last_n:assert p['bytes']==last_bytes and p['hit']==last_hit
+        last_hit,last_bytes,last_n=p['hit'],p['bytes'],n
+
+# Frozen trace counts independently read back from archive commit
+# efb8a0068af7b1899d7ed2965e227eb997a230e0; also reproduced by run 46482612163.
+VOLUME_PINS={
+    '2020_04_11': {'bucket_counts': {'source': 12912, 'target': 1065}, 'series_counts': {'M': 2060, 'T': 108, 'D': 9}},
+    '2020_05_22': {'bucket_counts': {'source': 12870, 'target': 1065}, 'series_counts': {'M': 1652, 'T': 108, 'D': 9}},
+    '2020_05_23': {'bucket_counts': {'source': 12912, 'target': 1068}, 'series_counts': {'M': 2060, 'T': 108, 'D': 9}},
+    '2020_05_24': {'bucket_counts': {'source': 12669, 'target': 1076}, 'series_counts': {'M': 2063, 'T': 108, 'D': 9}},
+    '2020_05_25': {'bucket_counts': {'source': 12936, 'target': 1080}, 'series_counts': {'M': 2060, 'T': 108, 'D': 9}},
+    '2020_05_26': {'bucket_counts': {'source': 11959, 'target': 1080}, 'series_counts': {'M': 2060, 'T': 105, 'D': 9}},
+    '2020_05_27': {'bucket_counts': {'source': 13109, 'target': 1076}, 'series_counts': {'M': 2060, 'T': 114, 'D': 9}},
+    '2020_05_28': {'bucket_counts': {'source': 12972, 'target': 1080}, 'series_counts': {'M': 2073, 'T': 114, 'D': 9}},
+    '2020_05_29': {'bucket_counts': {'source': 11880, 'target': 1080}, 'series_counts': {'M': 2047, 'T': 99, 'D': 9}},
+    '2020_05_30': {'bucket_counts': {'source': 12924, 'target': 1080}, 'series_counts': {'M': 2060, 'T': 108, 'D': 9}},
+    '2020_05_31': {'bucket_counts': {'source': 12899, 'target': 1066}, 'series_counts': {'M': 2060, 'T': 108, 'D': 9}},
+}
+
+def validate_volume(d,old,day):
+    for group in ('bucket_counts','series_counts'):
+        values=d[group]
+        assert set(values)==set(VOLUME_PINS[day][group])
+        assert all(type(v) is int and v>=0 for v in values.values())
+        assert values==VOLUME_PINS[day][group]
+    assert d['series_counts']['M']==old['series']
 
 def aggregate(root,baseline):
     here=pathlib.Path(__file__).parent
@@ -32,6 +58,7 @@ def aggregate(root,baseline):
         d=json.loads((root/(day+'.json')).read_text())
         old=json.loads((baseline/(day+'.json')).read_text())
         assert d['day']==day and d['revision']==REV
+        validate_volume(d,old,day)
         expected={x['path']:x for x in manifests[day]+manifests['labels']+[traces[day]]}
         assert len(d['files'])==len(expected)
         assert {x['path']:x['size'] for x in d['files']}=={p:x['size'] for p,x in expected.items()}

@@ -51,3 +51,24 @@ class MetricArchive(unittest.TestCase):
                 target.write_text(json.dumps(d));agg.write_text(json.dumps(a))
                 with self.subTest(kind=kind):
                     self.assertNotEqual(subprocess.run([sys.executable,'-B',str(archive/'verify.py')],capture_output=True).returncode,0)
+
+    def test_reject_boolean_full_and_missing_full_curve_and_swapped_day(self):
+        with tempfile.TemporaryDirectory() as td:
+            base=pathlib.Path(td)
+            archive=base/'runs/metric'
+            shutil.copytree(ROOT.parent/'runs/20261129-openrca-telecom',archive)
+            meta=base/'openrca';meta.mkdir()
+            for name in ('manifest.json','non-lfs-digests.json'):
+                shutil.copyfile(ROOT/name,meta/name)
+            p=archive/'2020_05_24.json';q=archive/'2020_05_25.json'
+            original=p.read_bytes();other=q.read_bytes()
+            for kind in ('boolean_hit','integer_all','missing_curve','wrong_day'):
+                d=json.loads(original);e=json.loads(other)
+                arm=next(r['arms']['retrospective'] for r in d['rows'] if r['arms']['retrospective']['eligible']>50 and r['arms']['retrospective']['full']['hit']==1)
+                if kind=='boolean_hit':arm['full']['hit']=True
+                elif kind=='integer_all':arm['full']['all']=int(arm['full']['all'])
+                elif kind=='missing_curve':del arm['curve'][str(arm['eligible'])]
+                else:d['rows'][0],e['rows'][0]=e['rows'][0],d['rows'][0]
+                p.write_text(json.dumps(d));q.write_text(json.dumps(e))
+                with self.subTest(kind=kind):
+                    self.assertNotEqual(subprocess.run([sys.executable,'-B',str(archive/'verify.py')],capture_output=True).returncode,0)

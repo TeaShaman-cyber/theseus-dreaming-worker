@@ -10,6 +10,21 @@ days=sorted(k for k in manifest if k!='labels')
 # Series counts independently read back from frozen archive commit 0ad29d7f4f96f3c38c9d909d1ce20dad7d1884f8
 series_pins={'2020_04_11': 2060, '2020_05_22': 1652, '2020_05_23': 2060, '2020_05_24': 2063, '2020_05_25': 2060, '2020_05_26': 2060, '2020_05_27': 2060, '2020_05_28': 2073, '2020_05_29': 2047, '2020_05_30': 2060, '2020_05_31': 2060}
 assert set(series_pins)==set(days)
+# Exact row membership independently read from the same frozen metric commit.
+row_pins={
+    '2020_04_11': [0, 1, 2, 3, 4, 5],
+    '2020_05_22': [6, 7, 8, 9],
+    '2020_05_23': [10, 11, 12, 13, 14, 15],
+    '2020_05_24': [16, 17, 18],
+    '2020_05_25': [19, 20, 21],
+    '2020_05_26': [22, 23, 24, 25, 26, 27, 28],
+    '2020_05_27': [29, 30, 31, 32, 33, 34, 35, 36],
+    '2020_05_28': [37, 38],
+    '2020_05_29': [39, 40, 41],
+    '2020_05_30': [42, 43, 44, 45, 46],
+    '2020_05_31': [47, 48, 49, 50],
+}
+assert set(row_pins)==set(days)
 rows=[]
 values=download_bytes=0
 seconds=0
@@ -28,16 +43,23 @@ for day in days:
             assert pin['oid']==e['oid'] and pin['size']==e['size']
             assert x['sha256']==pin['sha256']
         assert len(bytes.fromhex(x['sha256']))==32
+    row_ids=[r['row_id'] for r in d['rows']]
+    assert all(type(i) is int for i in row_ids)
+    assert sorted(row_ids)==row_pins[day]
     for row in d['rows']:
         for arm in row['arms'].values():
             total=row['gold_components']; eligible=arm['eligible']; full=arm['full']
             assert type(total) is int and total>0
             assert type(eligible) is int and eligible>=0 and arm['covered']==bool(eligible)
-            assert full['total']==total and 0<=full['hit']<=min(total,eligible)
-            assert full['all']==(full['hit']==total)
+            assert type(full['total']) is int and full['total']==total
+            assert type(full['hit']) is int and 0<=full['hit']<=min(total,eligible)
+            assert type(full['all']) is bool and full['all']==(full['hit']==total)
+            expected_budgets={1,3,10,20,50}|({eligible} if eligible else set())
+            assert set(arm['curve'])==set(map(str,expected_budgets))
             last_hit,last_bytes,last_n=0,2,0
             for k,point in sorted(arm['curve'].items(),key=lambda kv:int(kv[0])):
-                assert point['total']==total and point['all']==(point['hit']==total)
+                assert type(point['total']) is int and point['total']==total
+                assert type(point['all']) is bool and point['all']==(point['hit']==total)
                 assert type(point['hit']) is int and last_hit<=point['hit']<=min(int(k),full['hit'])
                 assert type(point['bytes']) is int and point['bytes']>=last_bytes
                 if int(k)>=eligible:assert point['hit']==full['hit']
