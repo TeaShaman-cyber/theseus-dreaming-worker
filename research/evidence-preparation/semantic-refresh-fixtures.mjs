@@ -1,3 +1,4 @@
+import {compareCodeUnits} from './ordering.mjs';
 // Authored synthetic independent obligations; no historical conversation data.
 // Labels are fixed by the fixture author, never sent as part of a request.
 const ctx={subject:'artifact',revision:'r7',now:1000,maxAge:100};
@@ -18,7 +19,7 @@ function add(id,{omit=[],extra=[]}={}){
   const eligible=sources.filter(s=>s.subject===context.subject&&s.revision===context.revision&&
     s.role==='independent-'+s.atom&&s.observedAt>=context.now-context.maxAge&&s.observedAt<=context.now)
     .filter(s=>!omit.includes(s.id));
-  const roster=eligible.map(s=>s.id).concat(extra).sort();
+  const roster=eligible.map(s=>s.id).concat(extra).sort(compareCodeUnits);
   const links=eligible.map(s=>[s.atom,s.id]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]<b[1]?-1:a[1]>b[1]?1:0);
   fixtures.push(structuredClone({id,context,sources,coverage,identity,graph:{subject:context.subject,revision:graphScope,refs:roster,links},
     gold:coverage==='COMPLETE'&&omit.length===0&&extra.length===0&&graphScope===context.revision?gold:null}));
