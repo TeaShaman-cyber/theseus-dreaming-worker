@@ -25,7 +25,7 @@ def source_sha():
     return actual
 
 
-def run():
+def load_cpu():
     if (os.environ.get("GITHUB_ACTIONS"), os.environ.get("RUNNER_ENVIRONMENT")) != ("true", "github-hosted"):
         raise ValueError("hosted GitHub runner only; no persistent model cache")
     temp = Path(os.environ["RUNNER_TEMP"]).resolve()
@@ -34,9 +34,6 @@ def run():
     if not out.is_relative_to(temp) or not hf.is_relative_to(temp) or out == hf or out.is_relative_to(hf) or hf.is_relative_to(out):
         raise ValueError("runner-temp isolation")
     revision = source_sha()
-    cases = fixtures()
-    roster = requests(cases)
-    started = time.monotonic()
     import torch
     from huggingface_hub import snapshot_download
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -55,6 +52,14 @@ def run():
     tokenizer = AutoTokenizer.from_pretrained(snapshot, local_files_only=True, trust_remote_code=False)
     model = AutoModelForCausalLM.from_pretrained(snapshot, local_files_only=True, trust_remote_code=False,
                                                 use_safetensors=True, dtype=torch.float32).eval()
+    return torch, tokenizer, model, out, revision, versions, actual
+
+
+def run():
+    started = time.monotonic()
+    torch, tokenizer, model, out, revision, versions, actual = load_cpu()
+    cases = fixtures()
+    roster = requests(cases)
     eos = model.generation_config.eos_token_id
     eos = set(eos if isinstance(eos, list) else [eos])
     # Preflight the complete roster before the first forward pass.

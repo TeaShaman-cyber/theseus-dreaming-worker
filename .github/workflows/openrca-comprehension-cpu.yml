@@ -6,6 +6,9 @@ on:
       - research/openrca/cpu_comprehension.py
       - research/openrca/run_cpu_comprehension.py
       - research/openrca/test_cpu_comprehension.py
+      - research/openrca/choice_comprehension.py
+      - research/openrca/run_choice_comprehension.py
+      - research/openrca/test_choice_comprehension.py
       - research/openrca/comprehension-fixtures.json
       - research/openrca/comprehension-system.txt
       - .github/workflows/openrca-comprehension-cpu.yml
@@ -13,7 +16,7 @@ permissions:
   contents: read
 jobs:
   cpu:
-    if: contains(github.event.head_commit.message, '[run-comprehension-cpu]')
+    if: contains(github.event.head_commit.message, '[run-comprehension-cpu]') || contains(github.event.head_commit.message, '[run-comprehension-choice]')
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -34,7 +37,7 @@ jobs:
           mkdir "$RUNNER_TEMP/comprehension-receipt"
           free -b | tee "$RUNNER_TEMP/comprehension-receipt/memory.txt"
           df -B1 "$RUNNER_TEMP" | tee "$RUNNER_TEMP/comprehension-receipt/disk.txt"
-          python3 -B -m unittest discover -s research/openrca -p 'test_cpu_comprehension.py'
+          python3 -B -m unittest discover -s research/openrca -p 'test*comprehension.py'
           python3 - <<'PY'
           import os,shutil
           assert shutil.disk_usage(os.environ['RUNNER_TEMP']).free >= 8*1024**3
@@ -50,10 +53,19 @@ jobs:
           python -m pip check
           python -m pip freeze > "$RECEIPT_DIR/runtime.txt"
       - name: Bounded paired generations and offline replay
+        if: contains(github.event.head_commit.message, '[run-comprehension-cpu]') && !contains(github.event.head_commit.message, '[run-comprehension-choice]')
         run: |
           source "$RUNNER_TEMP/comprehension-venv/bin/activate"
           /usr/bin/time -v -o "$RECEIPT_DIR/time.txt" python -B research/openrca/run_cpu_comprehension.py
           python -B research/openrca/run_cpu_comprehension.py --verify < "$RECEIPT_DIR/receipt.jsonl" | tee "$RECEIPT_DIR/summary.json"
+      - name: Bounded single-token diagnostic and offline replay
+        if: contains(github.event.head_commit.message, '[run-comprehension-choice]') && !contains(github.event.head_commit.message, '[run-comprehension-cpu]')
+        run: |
+          source "$RUNNER_TEMP/comprehension-venv/bin/activate"
+          /usr/bin/time -v -o "$RECEIPT_DIR/time.txt" python -B research/openrca/run_choice_comprehension.py
+          python -B research/openrca/run_choice_comprehension.py --verify < "$RECEIPT_DIR/receipt.jsonl" | tee "$RECEIPT_DIR/summary.json"
+      - name: Hash small receipts
+        run: |
           (cd "$RECEIPT_DIR" && sha256sum receipt.jsonl summary.json memory.txt disk.txt runtime.txt time.txt > SHA256SUMS)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

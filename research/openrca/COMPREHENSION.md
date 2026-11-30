@@ -106,3 +106,24 @@ Post-run QA: CPU generation is now explicit opt-in via the commit message marker
 changes do not regenerate evidence. Dependency installation allows binary
 wheels only. Offline verification reads bounded stdin bytes, not a CLI path.
 These changes do not revise the historical execution source or its receipt.
+
+## Single-question restricted readout (separate CPU diagnostic)
+
+Protocol recorded in #155 comment 7290130806 before execution. The original
+generation run is unchanged. For all 24 frozen questions, offer three distinct
+manually chosen answer values, rotate them through X/Y/Z, and evaluate both
+representations with identical options and alternating format order. The
+existing deterministic oracle validates the correct choice independently.
+144 CPU forward passes; no generated text and no model call for verification.
+Preflight native chat framing and single-token continuation identity before
+the first forward pass; retain all three raw logits. Select only the largest
+candidate logit; a tied maximum abstains. Measure accuracy, paired discordance,
+all-three-rotations correct and consistent answer identity, and prompt tokens.
+Fixed-position and uniform random baselines are 24/72 per format (random is
+an expectation). The 144 presentations are correlated, not IID samples.
+Restricted choice provides answer candidates and changes both scope and
+response mechanism relative to the original generation experiment; it does
+not isolate their effects or establish free-answer competence. Exact lookup
+remains deterministic in production. Model/cache/runtime pins reused from
+the previous CPU arm. The [run-comprehension-choice] commit marker explicitly
+selects this separate run; no API, paid runner, or persistent weights.
