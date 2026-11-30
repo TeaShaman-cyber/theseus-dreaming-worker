@@ -2,7 +2,6 @@
 import collections
 import hashlib
 import json
-import pathlib
 import sys
 from fixtures import CASES
 from pilot import SYSTEM, HEADER
@@ -30,8 +29,10 @@ def justify(visible,all_eligible):
     if None in states.values():return None,states
     return ("ALLOW" if set(states.values())=={"T"} else "DEFER"),states
 
-def audit(path):
-    records=[json.loads(line) for line in path.read_bytes().splitlines()]
+def audit(data):
+    if not isinstance(data,bytes) or len(data)>1024*1024:
+        raise ValueError("receipt byte bound")
+    records=[json.loads(line) for line in data.splitlines()]
     h=records[0]
     assert h["source_sha"]=="5c2f31d57375e5732175769d8294ad404de45b34"
     assert h["run_id"]=="46508504115" and h["run_attempt"]=="1"
@@ -114,4 +115,4 @@ def audit(path):
             if k in ("prompt_tokens","output_tokens","total_tokens") and values["unknown_usage"]:assert expected[k] is None
             else:assert expected[k]==v,(arm,k,expected[k],v)
     print("INDEPENDENT REPLAY PASS",json.dumps(totals,sort_keys=True))
-if __name__=="__main__":audit(pathlib.Path(sys.argv[1]))
+if __name__=="__main__":audit(sys.stdin.buffer.read(1024*1024+1))

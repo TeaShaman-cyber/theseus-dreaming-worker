@@ -1,0 +1,106 @@
+# DuckDB capability notes — 2026-11-30 (#158)
+
+## Observed on the pinned Python 3.12 / DuckDB 1.4.3 Linux amd64 runtime
+
+DuckPGQ is a community extension implementing SQL/PGQ (SQL:2023).
+Official references:
+- https://duckdb.org/community_extensions/extensions/duckpgq
+- https://duckdb.org/docs/1.4/sql/query_syntax/with
+- https://duckdb.org/2025/05/23/using-key
+
+The extension endpoint for v1.4.3/linux_amd64 returned HTTP 200.
+Standard HTTPS INSTALL with automatic extension loading disabled required httpfs.
+Instead, fetched the exact versioned gzip from the community endpoint into
+a temporary directory, decompressed, and loaded explicitly with
+allow_unsigned_extensions=false. Observed extension version ffeee44;
+uncompressed binary SHA-256:
+b970f39ee256a0aa5001e86645efecd1874a3047a2fe2730d639dbc1f4f8fe75.
+No shared installation, no unsigned extensions, no version upgrade.
+After loading, SET enable_external_access=false succeeded and was read back.
+The extension is not a trusted source of evidence merely because it loads.
+
+Reproducible small synthetic SQL probe (load the pinned binary before disabling
+external access; never let a model specify an extension path or SQL):
+
+```sql
+CREATE TABLE nodes(id VARCHAR PRIMARY KEY);
+INSERT INTO nodes VALUES ('decision'),('claim'),('support'),('counter'),('other');
+CREATE TABLE links(src VARCHAR,dst VARCHAR,kind VARCHAR);
+INSERT INTO links VALUES ('decision','claim','requires'),
+ ('claim','support','supports'),('claim','counter','contradicts'),
+ ('claim','decision','requires'),('claim','other','unrelated');
+CREATE TABLE relevant AS SELECT * FROM links
+ WHERE kind IN ('requires','supports','contradicts');
+
+CREATE PROPERTY GRAPH evidence VERTEX TABLES (nodes)
+ EDGE TABLES (relevant SOURCE KEY (src) REFERENCES nodes(id)
+ DESTINATION KEY (dst) REFERENCES nodes(id) LABEL link);
+
+FROM GRAPH_TABLE (evidence
+ MATCH p = ANY SHORTEST (a:nodes)-[e:link]->{1,3}(b:nodes)
+ WHERE a.id='decision'
+ COLUMNS (b.id AS target,path_length(p) AS depth))
+ ORDER BY target;
+
+WITH RECURSIVE reach(id) AS (
+ SELECT 'decision' UNION
+ SELECT l.dst FROM reach r JOIN relevant l ON r.id=l.src
+) SELECT id FROM reach ORDER BY id;
+
+WITH RECURSIVE r(id,depth) USING KEY(id) AS (
+ SELECT 'decision',0 UNION
+ SELECT l.dst,min(r.depth+1) FROM r JOIN relevant l ON r.id=l.src
+ WHERE NOT EXISTS (SELECT 1 FROM recurring.r AS old
+                   WHERE old.id=l.dst AND old.depth<=r.depth+1)
+ GROUP BY l.dst
+) SELECT * FROM r ORDER BY id;
+```
+
+Observed results: PGQ claim=1, counter=2, support=2;
+ordinary CTE claim/counter/decision/support; USING KEY claim=1,
+counter=2, decision=0, support=2. Same reachable set when including
+the seed. The unrelated edge was excluded before graph construction.
+The cycle terminated. This is a smoke test, not a performance benchmark
+or a proof of extension correctness on arbitrary graphs.
+
+## Practical design for Dreaming Worker
+
+Use relational edge tables as the inspectable substrate, with exact
+source references, relation type, scope and snapshot coverage. A graph
+projection is derived; it never creates authority or converts inferred
+relations to facts. Traverse backward from an explicit question/decision;
+include supports AND counterevidence, not only the shortest path or the
+highest PageRank node. Graph reachability is not logical entailment:
+AND/OR obligations, contradictions and unknown still need an evaluator.
+Check scope and freshness BEFORE traversal; depth limits and partial
+coverage must stay visible. A model may propose candidate relations,
+but must not execute arbitrary SQL or certify their truth.
+
+Default to native recursive CTE/USING KEY when sufficient, since no
+additional binary dependency is needed. Compare PGQ on the same
+reachable sets, cycle, diamond, duplicate edge and cutoff fixtures
+before adoption. No graph database or extension in production.
+
+## Other documented capabilities, not yet exercised in this probe
+
+- ASOF JOIN: temporal correspondence, e.g. preceding observation for a
+  run. One matched row is not complete history; do not hide conflicts.
+  https://duckdb.org/docs/stable/sql/query_syntax/from
+- LIST/STRUCT/MAP, JSON transformations: retain structured source IDs,
+  compact nested evidence, avoid flattening semantic distinctions.
+  https://duckdb.org/docs/1.4/sql/data_types/overview
+  https://duckdb.org/docs/1.4/data/json/json_functions
+- Parquet projection and filter pushdown: portable bounded snapshots
+  and selective reads without a new persistent service.
+  https://duckdb.org/docs/extensions/parquet
+- FTS BM25: lexical retrieval candidates; verify actual index freshness,
+  scope and coverage separately.
+  https://duckdb.org/docs/current/core_extensions/full_text_search
+- VSS/HNSW: optional approximate semantic candidate retrieval, not
+  exhaustive counterevidence or truth. Experimental index persistence
+  and memory-accounting limitations; no dependency added.
+  https://duckdb.org/docs/lts/core_extensions/vss
+
+Prioritize graph/temporal queries and structured projections, then
+benchmark FTS/VSS only for unresolved retrieval tasks. No production
+change; only the graph smoke and existing evidence workspace were run.

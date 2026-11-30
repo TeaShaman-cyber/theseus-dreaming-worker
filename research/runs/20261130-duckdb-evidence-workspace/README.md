@@ -55,7 +55,7 @@ needed for replay.
 
 From repository root using the pinned research environment:
 python -B research/evidence-workspace/pilot.py verify < research/runs/20261130-duckdb-evidence-workspace/receipt.jsonl
-PYTHONPATH=research/evidence-workspace python -B research/runs/20261130-duckdb-evidence-workspace/independent.py research/runs/20261130-duckdb-evidence-workspace/receipt.jsonl
+PYTHONPATH=research/evidence-workspace python -B research/runs/20261130-duckdb-evidence-workspace/independent.py < research/runs/20261130-duckdb-evidence-workspace/receipt.jsonl
 
 Disposition: retain bounded complete selection and independent coverage
 verification as research evidence; no new runtime model stage. For future

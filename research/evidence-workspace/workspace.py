@@ -28,7 +28,7 @@ INITIAL_SQL = "SELECT "+COLUMNS+" FROM evidence WHERE "+ELIGIBLE+" QUALIFY row_n
 class Workspace:
     def __init__(self,case):
         rows=case["rows"]
-        if not 0<=len(rows)<=MAX_ROWS or len({r["id"] for r in rows})!=len(rows):
+        if len(rows)>MAX_ROWS or len({r["id"] for r in rows})!=len(rows):
             raise ValueError("row roster")
         if any(set(r)!=set(FIELDS) or any(type(r[k]) is not (int if k=="observedAt" else str) for k in FIELDS) for r in rows):
             raise ValueError("row shape")
