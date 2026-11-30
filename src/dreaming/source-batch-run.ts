@@ -134,6 +134,28 @@ export function preparePooledSourceRunPolicy(policy: PooledPolicy): PooledPolicy
   return {routes,taskClass,maxAttempts,maxInvocations:budget,rotation,cooldowns,clock};
 }
 
+type PooledOutcome = Awaited<ReturnType<PooledStore['runSelectedPooled']>>;
+
+function validPooledSummary(next: PooledOutcome, fingerprint: string, used: number, remaining: number) {
+  return !(next.workFingerprint!==fingerprint||next.attemptedPasses!==used
+        ||!Number.isSafeInteger(next.nextRotation)||next.nextRotation<0
+        ||(next.decision==='DEFERRED'?(next.wakeAtMs===null||!Number.isSafeInteger(next.wakeAtMs)||next.wakeAtMs<0)
+          :next.wakeAtMs!==null)||
+        // Stryker disable next-line ConditionalExpression, ArithmeticOperator: the synchronous bounded counter ensures used <= budget - before; retain the explicit bound (#104).
+        used>remaining);
+}
+
+function pooledWorkStop(next: PooledOutcome, fingerprint: string, used: number): RunStatus|null {
+  if(next.decision==='COMMITTED'||next.decision==='ALREADY_PROCESSED'){
+    if(!next.completion||next.completion.checkpoint.workFingerprint!==fingerprint
+      ||(next.decision==='ALREADY_PROCESSED'&&used!==0))return 'STORAGE_UNKNOWN';
+    return null;
+  }
+  if(next.completion)return 'STORAGE_UNKNOWN';
+  if(next.decision==='BUDGET_EXHAUSTED'||next.decision==='DEFERRED'||next.decision==='INSUFFICIENT_ELIGIBILITY')return null;
+  return next.decision==='STORAGE_UNKNOWN'?'STORAGE_UNKNOWN':'WORK_UNRESOLVED';
+}
+
 /** Explicit bounded batch over the existing selected-work custody. No sleep,
  * retry, provider authorization or default source acquisition. */
 export async function runPooledSourceBatch(raw: BatchInput, policy: PooledPolicy, store: PooledStore): Promise<PooledRun> {
@@ -169,26 +191,16 @@ export async function runPooledSourceBatch(raw: BatchInput, policy: PooledPolicy
         staged.plan.planFingerprint!==plan.planFingerprint))return result('STORAGE_UNKNOWN');
     for(const entry of plan.work){
       const before=attemptedPasses;
+      const remaining=budget-before;
       const next=await store.runSelectedPooled(input,entry.witness.session.session_id,{
-        routes:boundedRoutes,taskClass,maxAttempts,maxInvocations:budget-before,rotation,cooldowns,clock,
+        routes:boundedRoutes,taskClass,maxAttempts,maxInvocations:remaining,rotation,cooldowns,clock,
       });
       const used=attemptedPasses-before;
-      if(next.workFingerprint!==entry.workFingerprint||next.attemptedPasses!==used
-        ||!Number.isSafeInteger(next.nextRotation)||next.nextRotation<0
-        ||(next.decision==='DEFERRED'?(next.wakeAtMs===null||!Number.isSafeInteger(next.wakeAtMs)||next.wakeAtMs<0)
-          :next.wakeAtMs!==null)||
-        // Stryker disable next-line ConditionalExpression, ArithmeticOperator: the synchronous bounded counter ensures used <= budget - before; retain the explicit bound (#104).
-        used>budget-before)return result('STORAGE_UNKNOWN');
+      if(!validPooledSummary(next,entry.workFingerprint,used,remaining))return result('STORAGE_UNKNOWN');
       rotation=next.nextRotation;
       work.push({workFingerprint:next.workFingerprint,decision:next.decision,attemptedPasses:used,wakeAtMs:next.wakeAtMs});
-      if(next.decision==='COMMITTED'||next.decision==='ALREADY_PROCESSED'){
-        if(!next.completion||next.completion.checkpoint.workFingerprint!==entry.workFingerprint
-          ||(next.decision==='ALREADY_PROCESSED'&&used!==0))return result('STORAGE_UNKNOWN');
-        continue;
-      }
-      if(next.completion)return result('STORAGE_UNKNOWN');
-      if(next.decision==='BUDGET_EXHAUSTED'||next.decision==='DEFERRED'||next.decision==='INSUFFICIENT_ELIGIBILITY')continue;
-      return result(next.decision==='STORAGE_UNKNOWN'?'STORAGE_UNKNOWN':'WORK_UNRESOLVED');
+      const stop=pooledWorkStop(next,entry.workFingerprint,used);
+      if(stop!==null)return result(stop);
     }
     if(work.some(w=>w.decision==='DEFERRED'))return result('DEFERRED');
     if(work.some(w=>w.decision==='BUDGET_EXHAUSTED'))return result('BUDGET_EXHAUSTED');
