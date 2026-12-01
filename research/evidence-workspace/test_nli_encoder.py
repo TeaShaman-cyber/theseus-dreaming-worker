@@ -54,3 +54,29 @@ class EncoderTest(unittest.TestCase):
         with patch.object(enc,"CASES",changed):
             with self.assertRaises(ValueError):
                 enc.verify(data)
+
+    def test_numeric_pins_are_type_strict(self):
+        import nli_encoder as enc
+        h=dict(**enc.header(),source_sha="a"*40,init_ns=1,peak_rss_kib=1)
+        for key in ("threads","max_length","max_calls"):
+            with self.assertRaises(ValueError):
+                enc.verify(enc.wire(dict(h,**{key:float(h[key])}))+b"\n")
+
+    def test_scratch_boundary(self):
+        import os
+        import tempfile
+        from pathlib import Path
+        from nli_encoder import scratch
+        old=Path.cwd()
+        with tempfile.TemporaryDirectory(prefix="dw166-",dir="/tmp") as name:
+            try:
+                os.chdir(name)
+                Path("model").mkdir()
+                self.assertEqual(scratch(),Path(name))
+                Path("model/config.json").symlink_to("/etc/hosts")
+                with self.assertRaises(ValueError):
+                    scratch()
+            finally:
+                os.chdir(old)
+        with self.assertRaises(ValueError):
+            scratch()

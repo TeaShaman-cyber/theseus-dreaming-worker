@@ -3,6 +3,8 @@ from collections import Counter
 import hashlib
 import json
 import math
+import os
+import stat
 from pathlib import Path
 import subprocess
 import sys
@@ -148,7 +150,7 @@ def verify(data):
     source=h.pop("source_sha",None)
     init=h.pop("init_ns",None)
     rss=h.pop("peak_rss_kib",None)
-    if (h!=header() or type(source) is not str or len(source)!=40 or
+    if (wire(h)!=wire(header()) or type(source) is not str or len(source)!=40 or
             any(c not in "0123456789abcdef" for c in source) or
             type(init) is not int or init<0 or type(rss) is not int or rss<=0):
         raise ValueError("header identity")
@@ -161,14 +163,31 @@ def verify(data):
                 init_ns=init,peak_rss_kib=rss,result=result)
 
 
-def run(model_dir,output):
+def scratch():
+    root=Path.cwd().resolve()
+    mode=root.stat()
+    if (root.parent!=Path("/tmp") or not root.name.startswith("dw166-")
+            or mode.st_uid!=os.getuid() or stat.S_IMODE(mode.st_mode)!=0o700):
+        raise ValueError("private research scratch required")
+    model=root/"model"
+    if model.is_symlink() or not model.is_dir():
+        raise ValueError("model directory")
+    for path in [*(model/name for name in FILES),root/"receipt.jsonl",root/"receipt.jsonl.partial"]:
+        if path.is_symlink():
+            raise ValueError("symlink not allowed")
+    return root
+
+
+def run():
     import resource
     import numpy as np
     import onnxruntime as ort
     from tokenizers import Tokenizer
 
     start=time.perf_counter_ns()
-    model_dir=Path(model_dir)
+    scratch()
+    model_dir=Path('model')
+    output=Path('receipt.jsonl')
     for name,expected in FILES.items():
         p=model_dir/name
         if not p.is_file() or p.stat().st_size>100_000_000 or digest(p.read_bytes())!=expected:
@@ -235,9 +254,9 @@ def run(model_dir,output):
 
 
 if __name__=="__main__":
-    if len(sys.argv)==4 and sys.argv[1]=="run":
-        run(sys.argv[2],sys.argv[3])
+    if sys.argv[1:]==["run"]:
+        run()
     elif sys.argv[1:]==["verify"]:
         print(json.dumps(verify(sys.stdin.buffer.read(1024*1024+1)),indent=2,sort_keys=True))
     else:
-        raise SystemExit("run MODEL_DIR OUTPUT or verify")
+        raise SystemExit("run (private scratch cwd) or verify")
