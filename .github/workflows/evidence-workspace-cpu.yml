@@ -18,6 +18,7 @@ on:
       - research/runs/20261201-hindsight-decision/**
       - research/runs/20261201-hindsight-sufficiency/**
       - research/runs/20261201-clef-sufficiency/**
+      - research/runs/20261201-azure-translation/**
       - .github/workflows/evidence-workspace-cpu.yml
   pull_request:
     paths:
@@ -36,6 +37,7 @@ on:
       - research/runs/20261201-hindsight-decision/**
       - research/runs/20261201-hindsight-sufficiency/**
       - research/runs/20261201-clef-sufficiency/**
+      - research/runs/20261201-azure-translation/**
       - .github/workflows/evidence-workspace-cpu.yml
 permissions:
   contents: read

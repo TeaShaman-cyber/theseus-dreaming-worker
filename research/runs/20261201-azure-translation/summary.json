@@ -1,0 +1,173 @@
+{
+  "before": {
+    "calls": 72,
+    "day": "2026-12-01",
+    "neurons": 304.2837896
+  },
+  "result": {
+    "costs": {
+      "clef": {
+        "azure": {
+          "calls": 18,
+          "input_tokens": 5971,
+          "latency_ns": 5246276833
+        },
+        "en": {
+          "calls": 18,
+          "input_tokens": 5963,
+          "latency_ns": 6664543164
+        },
+        "ru": {
+          "calls": 18,
+          "input_tokens": 6088,
+          "latency_ns": 7101272703
+        }
+      },
+      "clef-flash": {
+        "azure": {
+          "calls": 18,
+          "input_tokens": 5971,
+          "latency_ns": 4616606689
+        },
+        "en": {
+          "calls": 18,
+          "input_tokens": 5963,
+          "latency_ns": 3686903163
+        },
+        "ru": {
+          "calls": 18,
+          "input_tokens": 6088,
+          "latency_ns": 3843286192
+        }
+      }
+    },
+    "matched": {
+      "clef": {
+        "azure_to_en": {
+          "both_correct": 16,
+          "improved": 0,
+          "neither": 2,
+          "observed": 18,
+          "regressed": 0
+        },
+        "ru_to_azure": {
+          "both_correct": 16,
+          "improved": 0,
+          "neither": 2,
+          "observed": 18,
+          "regressed": 0
+        },
+        "ru_to_en": {
+          "both_correct": 16,
+          "improved": 0,
+          "neither": 2,
+          "observed": 18,
+          "regressed": 0
+        }
+      },
+      "clef-flash": {
+        "azure_to_en": {
+          "both_correct": 17,
+          "improved": 1,
+          "neither": 0,
+          "observed": 18,
+          "regressed": 0
+        },
+        "ru_to_azure": {
+          "both_correct": 14,
+          "improved": 3,
+          "neither": 0,
+          "observed": 18,
+          "regressed": 1
+        },
+        "ru_to_en": {
+          "both_correct": 15,
+          "improved": 3,
+          "neither": 0,
+          "observed": 18,
+          "regressed": 0
+        }
+      }
+    },
+    "models": {
+      "clef": {
+        "azure": {
+          "contradiction_correct": 6,
+          "correct_decisive": 12,
+          "decisive_deferred": 0,
+          "false_decisive": 2,
+          "neutral_correct": 3,
+          "neutral_deferred": 4,
+          "neutral_full": 2,
+          "observed": 18,
+          "relation_correct": 15,
+          "sufficiency_correct": 16
+        },
+        "en": {
+          "contradiction_correct": 6,
+          "correct_decisive": 12,
+          "decisive_deferred": 0,
+          "false_decisive": 2,
+          "neutral_correct": 4,
+          "neutral_deferred": 4,
+          "neutral_full": 2,
+          "observed": 18,
+          "relation_correct": 16,
+          "sufficiency_correct": 16
+        },
+        "ru": {
+          "contradiction_correct": 6,
+          "correct_decisive": 12,
+          "decisive_deferred": 0,
+          "false_decisive": 2,
+          "neutral_correct": 3,
+          "neutral_deferred": 4,
+          "neutral_full": 2,
+          "observed": 18,
+          "relation_correct": 15,
+          "sufficiency_correct": 16
+        }
+      },
+      "clef-flash": {
+        "azure": {
+          "contradiction_correct": 6,
+          "correct_decisive": 12,
+          "decisive_deferred": 0,
+          "false_decisive": 1,
+          "neutral_correct": 3,
+          "neutral_deferred": 5,
+          "neutral_full": 1,
+          "observed": 18,
+          "relation_correct": 15,
+          "sufficiency_correct": 17
+        },
+        "en": {
+          "contradiction_correct": 6,
+          "correct_decisive": 12,
+          "decisive_deferred": 0,
+          "false_decisive": 0,
+          "neutral_correct": 2,
+          "neutral_deferred": 6,
+          "neutral_full": 0,
+          "observed": 18,
+          "relation_correct": 14,
+          "sufficiency_correct": 18
+        },
+        "ru": {
+          "contradiction_correct": 6,
+          "correct_decisive": 12,
+          "decisive_deferred": 0,
+          "false_decisive": 3,
+          "neutral_correct": 2,
+          "neutral_deferred": 3,
+          "neutral_full": 3,
+          "observed": 18,
+          "relation_correct": 14,
+          "sufficiency_correct": 15
+        }
+      }
+    }
+  },
+  "source_sha": "f5eae0ae4d5c246609370824ec06633166749b8d",
+  "status": "COMPLETE"
+}
