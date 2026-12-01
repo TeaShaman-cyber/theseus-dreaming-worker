@@ -48,8 +48,12 @@ def top(probs,labels):
     return winners[0] if len(winners)==1 else None
 
 def evaluate(c,model,row):
+    return evaluate_bound(c["id"],model,request_sha(c,model),row)
+
+
+def evaluate_bound(case_id,model,expected_request_sha,row):
     if (set(row)!={"case","model","request_sha","latency_ns","response"} or
-        row["case"]!=c["id"] or row["model"]!=model or row["request_sha"]!=request_sha(c,model) or
+        row["case"]!=case_id or row["model"]!=model or row["request_sha"]!=expected_request_sha or
         type(row["latency_ns"]) is not int or row["latency_ns"]<0):
         raise ValueError("row identity")
     envelope=row["response"]
@@ -95,11 +99,13 @@ class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):
         return None
 
-def api(path,body=None):
+def api(path,body=None,*,response_path=None):
     req=Request(BASE+path,data=body,headers={"Content-Type":"application/json"})
     try:
         with build_opener(NoRedirect()).open(req,timeout=25) as response:
             data=response.read(MAX_BYTES+1)
+            if response_path is not None:
+                with response_path.open("xb") as f:f.write(data)
             if response.status!=200 or len(data)>MAX_BYTES:
                 raise ValueError("transport response bound")
             return strict_load(data)

@@ -45,3 +45,29 @@ class XnliArchive(unittest.TestCase):
             summary(sel,translation,[dict(clef[0],source_sha="a"*40),*clef[1:]],encoder)
         with self.assertRaises(ValueError):
             summary(sel,translation,clef,[dict(encoder[0],source_sha="a"*40),*encoder[1:]])
+
+    def test_replay_rejects_unfrozen_labels_and_invalid_fields(self):
+        import copy
+        sel=json.loads((ARCHIVE/"selection.json").read_bytes())
+        translation=json.loads((ARCHIVE/"translation.json").read_bytes())
+        clef=read_rows(ARCHIVE/"clef.jsonl")
+        encoder=read_rows(ARCHIVE/"encoder.jsonl")
+        bad=copy.deepcopy(sel)
+        bad["cases"][0]["gold"]="N" if bad["cases"][0]["gold"]!="N" else "S"
+        with self.assertRaises(ValueError):
+            summary(bad,translation,clef,encoder)
+        for field,value in (("tokens",0),("tokens",513),("tokens",True),("latency_ns",-1),("extra","echo")):
+            with self.subTest(field=field,value=value),self.assertRaises(ValueError):
+                summary(sel,translation,clef,[dict(encoder[0],**{field:value}),*encoder[1:]])
+        for mutation in ("envelope","model","choice","usage","day","latency","extra"):
+            bad=copy.deepcopy(clef[0])
+            r=bad["response"]
+            if mutation=="envelope":r["success"]=False
+            if mutation=="model":r["result"]["model"]="wrong"
+            if mutation=="choice":r["result"]["answers"]["relation"]["choice"]="wrong"
+            if mutation=="usage":r["result"]["usage"]["input_tokens"]=-1
+            if mutation=="day":bad["day"]="2026-12-02"
+            if mutation=="latency":bad["latency_ns"]=-1
+            if mutation=="extra":r["result"]["echo"]="unexpected text"
+            with self.subTest(mutation=mutation),self.assertRaises(ValueError):
+                summary(sel,translation,[bad,*clef[1:]],encoder)

@@ -46,3 +46,14 @@ class XnliTransferTest(unittest.TestCase):
                 journal_response(pending,admitted,row,reject)
             self.assertEqual(json.loads(pending.read_bytes()),row)
             self.assertFalse(admitted.exists())
+
+    def test_malformed_azure_response_survives_before_parse(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from xnli_transfer import translation_mapping
+        with TemporaryDirectory() as d:
+            raw=b'{malformed'
+            p=Path(d)/"raw"
+            with self.assertRaises(ValueError):
+                translation_mapping(p,raw,["test"])
+            self.assertEqual(p.read_bytes(),raw)
