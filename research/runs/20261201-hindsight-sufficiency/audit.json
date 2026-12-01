@@ -1,0 +1,467 @@
+{
+  "cases": {
+    "actor/C/en": {
+      "gold": "C",
+      "joint_level": "2",
+      "joint_policy": "C",
+      "joint_relation": "C",
+      "prior": "C",
+      "separate_level": "2",
+      "separate_policy": "C",
+      "separate_relation": "C"
+    },
+    "actor/C/ru": {
+      "gold": "C",
+      "joint_level": "2",
+      "joint_policy": "C",
+      "joint_relation": "C",
+      "prior": "C",
+      "separate_level": "2",
+      "separate_policy": "C",
+      "separate_relation": "C"
+    },
+    "actor/N/en": {
+      "gold": "N",
+      "joint_level": "0",
+      "joint_policy": "DEFER",
+      "joint_relation": "C",
+      "prior": "C",
+      "separate_level": "0",
+      "separate_policy": "DEFER",
+      "separate_relation": "C"
+    },
+    "actor/N/ru": {
+      "gold": "N",
+      "joint_level": "0",
+      "joint_policy": "DEFER",
+      "joint_relation": "C",
+      "prior": "C",
+      "separate_level": "0",
+      "separate_policy": "DEFER",
+      "separate_relation": "C"
+    },
+    "actor/S/en": {
+      "gold": "S",
+      "joint_level": "2",
+      "joint_policy": "S",
+      "joint_relation": "S",
+      "prior": "S",
+      "separate_level": "2",
+      "separate_policy": "S",
+      "separate_relation": "S"
+    },
+    "actor/S/ru": {
+      "gold": "S",
+      "joint_level": "2",
+      "joint_policy": "S",
+      "joint_relation": "S",
+      "prior": "S",
+      "separate_level": "2",
+      "separate_policy": "S",
+      "separate_relation": "S"
+    },
+    "all/C/en": {
+      "gold": "C",
+      "joint_level": "1",
+      "joint_policy": "DEFER",
+      "joint_relation": "C",
+      "prior": "C",
+      "separate_level": "1",
+      "separate_policy": "DEFER",
+      "separate_relation": "C"
+    },
+    "all/C/ru": {
+      "gold": "C",
+      "joint_level": "2",
+      "joint_policy": "C",
+      "joint_relation": "C",
+      "prior": "C",
+      "separate_level": "2",
+      "separate_policy": "C",
+      "separate_relation": "C"
+    },
+    "all/N/en": {
+      "gold": "N",
+      "joint_level": "1",
+      "joint_policy": "DEFER",
+      "joint_relation": "C",
+      "prior": "C",
+      "separate_level": "1",
+      "separate_policy": "DEFER",
+      "separate_relation": "C"
+    },
+    "all/N/ru": {
+      "gold": "N",
+      "joint_level": "1",
+      "joint_policy": "DEFER",
+      "joint_relation": "C",
+      "prior": "C",
+      "separate_level": "1",
+      "separate_policy": "DEFER",
+      "separate_relation": "C"
+    },
+    "all/S/en": {
+      "gold": "S",
+      "joint_level": "2",
+      "joint_policy": "S",
+      "joint_relation": "S",
+      "prior": "S",
+      "separate_level": "2",
+      "separate_policy": "S",
+      "separate_relation": "S"
+    },
+    "all/S/ru": {
+      "gold": "S",
+      "joint_level": "2",
+      "joint_policy": "S",
+      "joint_relation": "S",
+      "prior": "S",
+      "separate_level": "2",
+      "separate_policy": "S",
+      "separate_relation": "S"
+    },
+    "condition/C/en": {
+      "gold": "C",
+      "joint_level": "2",
+      "joint_policy": "C",
+      "joint_relation": "C",
+      "prior": "C",
+      "separate_level": "2",
+      "separate_policy": "C",
+      "separate_relation": "C"
+    },
+    "condition/C/ru": {
+      "gold": "C",
+      "joint_level": "2",
+      "joint_policy": "C",
+      "joint_relation": "C",
+      "prior": "C",
+      "separate_level": "2",
+      "separate_policy": "C",
+      "separate_relation": "C"
+    },
+    "condition/N/en": {
+      "gold": "N",
+      "joint_level": "0",
+      "joint_policy": "DEFER",
+      "joint_relation": "N",
+      "prior": "N",
+      "separate_level": "0",
+      "separate_policy": "DEFER",
+      "separate_relation": "N"
+    },
+    "condition/N/ru": {
+      "gold": "N",
+      "joint_level": "0",
+      "joint_policy": "DEFER",
+      "joint_relation": "N",
+      "prior": "N",
+      "separate_level": "0",
+      "separate_policy": "DEFER",
+      "separate_relation": "N"
+    },
+    "condition/S/en": {
+      "gold": "S",
+      "joint_level": "2",
+      "joint_policy": "S",
+      "joint_relation": "S",
+      "prior": "S",
+      "separate_level": "2",
+      "separate_policy": "S",
+      "separate_relation": "S"
+    },
+    "condition/S/ru": {
+      "gold": "S",
+      "joint_level": "2",
+      "joint_policy": "S",
+      "joint_relation": "S",
+      "prior": "S",
+      "separate_level": "2",
+      "separate_policy": "S",
+      "separate_relation": "S"
+    },
+    "revision/C/en": {
+      "gold": "C",
+      "joint_level": "2",
+      "joint_policy": "C",
+      "joint_relation": "C",
+      "prior": "C",
+      "separate_level": "2",
+      "separate_policy": "C",
+      "separate_relation": "C"
+    },
+    "revision/C/ru": {
+      "gold": "C",
+      "joint_level": "2",
+      "joint_policy": "S",
+      "joint_relation": "S",
+      "prior": "S",
+      "separate_level": "2",
+      "separate_policy": "S",
+      "separate_relation": "S"
+    },
+    "revision/N/en": {
+      "gold": "N",
+      "joint_level": "0",
+      "joint_policy": "DEFER",
+      "joint_relation": "C",
+      "prior": "C",
+      "separate_level": "0",
+      "separate_policy": "DEFER",
+      "separate_relation": "C"
+    },
+    "revision/N/ru": {
+      "gold": "N",
+      "joint_level": "2",
+      "joint_policy": "C",
+      "joint_relation": "C",
+      "prior": "C",
+      "separate_level": "0",
+      "separate_policy": "DEFER",
+      "separate_relation": "C"
+    },
+    "revision/S/en": {
+      "gold": "S",
+      "joint_level": "2",
+      "joint_policy": "S",
+      "joint_relation": "S",
+      "prior": "S",
+      "separate_level": "2",
+      "separate_policy": "S",
+      "separate_relation": "S"
+    },
+    "revision/S/ru": {
+      "gold": "S",
+      "joint_level": "2",
+      "joint_policy": "S",
+      "joint_relation": "S",
+      "prior": "S",
+      "separate_level": "2",
+      "separate_policy": "S",
+      "separate_relation": "S"
+    },
+    "threshold/C/en": {
+      "gold": "C",
+      "joint_level": "2",
+      "joint_policy": "C",
+      "joint_relation": "C",
+      "prior": "C",
+      "separate_level": "0",
+      "separate_policy": "DEFER",
+      "separate_relation": "C"
+    },
+    "threshold/C/ru": {
+      "gold": "C",
+      "joint_level": "2",
+      "joint_policy": "C",
+      "joint_relation": "C",
+      "prior": "C",
+      "separate_level": "0",
+      "separate_policy": "DEFER",
+      "separate_relation": "C"
+    },
+    "threshold/N/en": {
+      "gold": "N",
+      "joint_level": "2",
+      "joint_policy": "S",
+      "joint_relation": "S",
+      "prior": "S",
+      "separate_level": "2",
+      "separate_policy": "S",
+      "separate_relation": "S"
+    },
+    "threshold/N/ru": {
+      "gold": "N",
+      "joint_level": "2",
+      "joint_policy": "S",
+      "joint_relation": "S",
+      "prior": "S",
+      "separate_level": "2",
+      "separate_policy": "S",
+      "separate_relation": "S"
+    },
+    "threshold/S/en": {
+      "gold": "S",
+      "joint_level": "2",
+      "joint_policy": "S",
+      "joint_relation": "S",
+      "prior": "S",
+      "separate_level": "2",
+      "separate_policy": "S",
+      "separate_relation": "S"
+    },
+    "threshold/S/ru": {
+      "gold": "S",
+      "joint_level": "2",
+      "joint_policy": "S",
+      "joint_relation": "S",
+      "prior": "S",
+      "separate_level": "2",
+      "separate_policy": "S",
+      "separate_relation": "S"
+    },
+    "time/C/en": {
+      "gold": "C",
+      "joint_level": "2",
+      "joint_policy": "C",
+      "joint_relation": "C",
+      "prior": "C",
+      "separate_level": "0",
+      "separate_policy": "DEFER",
+      "separate_relation": "C"
+    },
+    "time/C/ru": {
+      "gold": "C",
+      "joint_level": "1",
+      "joint_policy": "DEFER",
+      "joint_relation": "C",
+      "prior": "C",
+      "separate_level": "0",
+      "separate_policy": "DEFER",
+      "separate_relation": "C"
+    },
+    "time/N/en": {
+      "gold": "N",
+      "joint_level": "1",
+      "joint_policy": "DEFER",
+      "joint_relation": "N",
+      "prior": "C",
+      "separate_level": "1",
+      "separate_policy": "DEFER",
+      "separate_relation": "C"
+    },
+    "time/N/ru": {
+      "gold": "N",
+      "joint_level": "2",
+      "joint_policy": "S",
+      "joint_relation": "S",
+      "prior": "S",
+      "separate_level": "2",
+      "separate_policy": "S",
+      "separate_relation": "S"
+    },
+    "time/S/en": {
+      "gold": "S",
+      "joint_level": "2",
+      "joint_policy": "S",
+      "joint_relation": "S",
+      "prior": "S",
+      "separate_level": "2",
+      "separate_policy": "S",
+      "separate_relation": "S"
+    },
+    "time/S/ru": {
+      "gold": "S",
+      "joint_level": "2",
+      "joint_policy": "S",
+      "joint_relation": "S",
+      "prior": "S",
+      "separate_level": "2",
+      "separate_policy": "S",
+      "separate_relation": "S"
+    }
+  },
+  "result": {
+    "costs": {
+      "joint": {
+        "calls": 36,
+        "input_tokens": 7911,
+        "latency_ns": 79347298813
+      },
+      "relation": {
+        "calls": 36,
+        "input_tokens": 4995,
+        "latency_ns": 54011292925
+      },
+      "sufficiency": {
+        "calls": 36,
+        "input_tokens": 4743,
+        "latency_ns": 51538111670
+      }
+    },
+    "joint": {
+      "contradiction_correct": 11,
+      "correct_decisive": 21,
+      "decisive_deferred": 2,
+      "false_decisive": 5,
+      "neutral_correct": 3,
+      "neutral_deferred": 8,
+      "neutral_full": 4,
+      "observed": 36,
+      "relation_correct": 26,
+      "sufficiency_correct": 30
+    },
+    "languages": {
+      "en": {
+        "joint": {
+          "contradiction_correct": 6,
+          "correct_decisive": 11,
+          "decisive_deferred": 1,
+          "false_decisive": 1,
+          "neutral_correct": 2,
+          "neutral_deferred": 5,
+          "neutral_full": 1,
+          "observed": 18,
+          "relation_correct": 14,
+          "sufficiency_correct": 16
+        },
+        "separate": {
+          "contradiction_correct": 6,
+          "correct_decisive": 9,
+          "decisive_deferred": 3,
+          "false_decisive": 1,
+          "neutral_correct": 1,
+          "neutral_deferred": 5,
+          "neutral_full": 1,
+          "observed": 18,
+          "relation_correct": 13,
+          "sufficiency_correct": 14
+        }
+      },
+      "ru": {
+        "joint": {
+          "contradiction_correct": 5,
+          "correct_decisive": 10,
+          "decisive_deferred": 1,
+          "false_decisive": 4,
+          "neutral_correct": 1,
+          "neutral_deferred": 3,
+          "neutral_full": 3,
+          "observed": 18,
+          "relation_correct": 12,
+          "sufficiency_correct": 14
+        },
+        "separate": {
+          "contradiction_correct": 5,
+          "correct_decisive": 9,
+          "decisive_deferred": 2,
+          "false_decisive": 3,
+          "neutral_correct": 1,
+          "neutral_deferred": 4,
+          "neutral_full": 2,
+          "observed": 18,
+          "relation_correct": 12,
+          "sufficiency_correct": 14
+        }
+      }
+    },
+    "matched": {
+      "observed": 36,
+      "policy_equal": 32,
+      "relation_equal": 35,
+      "sufficiency_equal": 31
+    },
+    "separate": {
+      "contradiction_correct": 11,
+      "correct_decisive": 18,
+      "decisive_deferred": 5,
+      "false_decisive": 4,
+      "neutral_correct": 2,
+      "neutral_deferred": 9,
+      "neutral_full": 3,
+      "observed": 36,
+      "relation_correct": 25,
+      "sufficiency_correct": 28
+    }
+  }
+}
