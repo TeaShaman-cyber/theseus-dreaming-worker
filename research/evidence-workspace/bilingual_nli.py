@@ -80,9 +80,9 @@ def summarize(rows):
             continue
         pa,pb=preds[a["id"]],preds[b["id"]]
         pairs["observed"]+=1
-        pairs["agree"]+=pa==pb
+        pairs["agree"]+=pa is not None and pa==pb
         pairs["both_correct"]+=pa==pb==a["gold"]
-        pairs["both_wrong_agree"]+=pa==pb!=a["gold"]
+        pairs["both_wrong_agree"]+=pa is not None and pa==pb!=a["gold"]
     result["paired"]=pairs
     return result
 

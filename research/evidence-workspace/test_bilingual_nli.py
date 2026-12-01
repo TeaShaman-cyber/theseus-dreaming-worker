@@ -50,3 +50,12 @@ class BilingualTest(unittest.TestCase):
                          input=receipt(rows()[:1]),capture_output=True)
         self.assertEqual(json.loads(p.stdout)["status"],"PARTIAL")
         self.assertEqual(p.returncode,2)
+
+    def test_tied_logits_do_not_count_as_agreement(self):
+        rs=rows()
+        for row in rs[:2]:
+            row["logits"]=[1,1,1]
+        s=summarize(rs)
+        self.assertEqual(s["paired"],dict(observed=18,agree=17,both_correct=17,both_wrong_agree=0))
+        self.assertEqual(s["en"]["raw"]["unresolved"],1)
+        self.assertEqual(s["ru"]["raw"]["unresolved"],1)
