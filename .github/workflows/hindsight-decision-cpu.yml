@@ -1,15 +1,16 @@
 name: Hindsight decision CPU research
 on:
   push:
-    branches: [research/hindsight-decision-166]
+    branches: [research/hindsight-decision-166, research/hindsight-sufficiency-166]
     paths:
       - research/evidence-workspace/hindsight_decision_probe.py
+      - research/evidence-workspace/hindsight_sufficiency.py
       - .github/workflows/hindsight-decision-cpu.yml
 permissions:
   contents: read
 jobs:
   cpu:
-    if: contains(github.event.head_commit.message, '[run-hindsight-cpu]')
+    if: (github.ref_name == 'research/hindsight-decision-166' && contains(github.event.head_commit.message, '[run-hindsight-cpu]')) || (github.ref_name == 'research/hindsight-sufficiency-166' && contains(github.event.head_commit.message, '[run-sufficiency-cpu]'))
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -70,14 +71,18 @@ jobs:
           TRANSFORMERS_OFFLINE: '1'
         run: |
           export PYTHONPATH="$PWD/model/serving"
-          timeout 600s /usr/bin/time -v -o "$RUNNER_TEMP/hindsight-receipt/time.txt" python -B "$GITHUB_WORKSPACE/research/evidence-workspace/hindsight_decision_probe.py" run
+          pilot=hindsight_decision_probe.py
+          if [ "$GITHUB_REF_NAME" = research/hindsight-sufficiency-166 ]; then pilot=hindsight_sufficiency.py; fi
+          timeout 600s /usr/bin/time -v -o "$RUNNER_TEMP/hindsight-receipt/time.txt" python -B "$GITHUB_WORKSPACE/research/evidence-workspace/$pilot" run
       - name: Verify and preserve receipt
         if: always()
         working-directory: ${{ runner.temp }}/hindsight-decision
         run: |
+          pilot=hindsight_decision_probe.py
+          if [ "$GITHUB_REF_NAME" = research/hindsight-sufficiency-166 ]; then pilot=hindsight_sufficiency.py; fi
           if test -f receipt.jsonl; then
             cp receipt.jsonl "$RUNNER_TEMP/hindsight-receipt/"
-            python -B "$GITHUB_WORKSPACE/research/evidence-workspace/hindsight_decision_probe.py" verify < receipt.jsonl > "$RUNNER_TEMP/hindsight-receipt/summary.json"
+            python -B "$GITHUB_WORKSPACE/research/evidence-workspace/$pilot" verify < receipt.jsonl > "$RUNNER_TEMP/hindsight-receipt/summary.json"
           else
             echo 'No inference receipt' > "$RUNNER_TEMP/hindsight-receipt/status.txt"
             exit 1
