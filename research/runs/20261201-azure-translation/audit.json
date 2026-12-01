@@ -1,0 +1,820 @@
+{
+  "cases": {
+    "clef": {
+      "actor/C/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "gold": "C",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        }
+      },
+      "actor/N/ru": {
+        "azure": {
+          "correct": true,
+          "level": "1",
+          "relation": "C"
+        },
+        "en": {
+          "correct": true,
+          "level": "1",
+          "relation": "N"
+        },
+        "gold": "N",
+        "ru": {
+          "correct": true,
+          "level": "1",
+          "relation": "C"
+        }
+      },
+      "actor/S/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "gold": "S",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        }
+      },
+      "all/C/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "gold": "C",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        }
+      },
+      "all/N/ru": {
+        "azure": {
+          "correct": false,
+          "level": "2",
+          "relation": "C"
+        },
+        "en": {
+          "correct": false,
+          "level": "2",
+          "relation": "C"
+        },
+        "gold": "N",
+        "ru": {
+          "correct": false,
+          "level": "2",
+          "relation": "C"
+        }
+      },
+      "all/S/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "gold": "S",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        }
+      },
+      "condition/C/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "gold": "C",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        }
+      },
+      "condition/N/ru": {
+        "azure": {
+          "correct": true,
+          "level": "1",
+          "relation": "N"
+        },
+        "en": {
+          "correct": true,
+          "level": "0",
+          "relation": "N"
+        },
+        "gold": "N",
+        "ru": {
+          "correct": true,
+          "level": "0",
+          "relation": "N"
+        }
+      },
+      "condition/S/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "gold": "S",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        }
+      },
+      "revision/C/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "gold": "C",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        }
+      },
+      "revision/N/ru": {
+        "azure": {
+          "correct": false,
+          "level": "2",
+          "relation": "C"
+        },
+        "en": {
+          "correct": false,
+          "level": "2",
+          "relation": "C"
+        },
+        "gold": "N",
+        "ru": {
+          "correct": false,
+          "level": "2",
+          "relation": "C"
+        }
+      },
+      "revision/S/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "gold": "S",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        }
+      },
+      "threshold/C/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "gold": "C",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        }
+      },
+      "threshold/N/ru": {
+        "azure": {
+          "correct": true,
+          "level": "0",
+          "relation": "N"
+        },
+        "en": {
+          "correct": true,
+          "level": "0",
+          "relation": "N"
+        },
+        "gold": "N",
+        "ru": {
+          "correct": true,
+          "level": "0",
+          "relation": "N"
+        }
+      },
+      "threshold/S/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "gold": "S",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        }
+      },
+      "time/C/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "gold": "C",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        }
+      },
+      "time/N/ru": {
+        "azure": {
+          "correct": true,
+          "level": "1",
+          "relation": "N"
+        },
+        "en": {
+          "correct": true,
+          "level": "1",
+          "relation": "N"
+        },
+        "gold": "N",
+        "ru": {
+          "correct": true,
+          "level": "1",
+          "relation": "N"
+        }
+      },
+      "time/S/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "gold": "S",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        }
+      }
+    },
+    "clef-flash": {
+      "actor/C/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "gold": "C",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        }
+      },
+      "actor/N/ru": {
+        "azure": {
+          "correct": false,
+          "level": "2",
+          "relation": "C"
+        },
+        "en": {
+          "correct": true,
+          "level": "0",
+          "relation": "C"
+        },
+        "gold": "N",
+        "ru": {
+          "correct": true,
+          "level": "0",
+          "relation": "C"
+        }
+      },
+      "actor/S/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "gold": "S",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        }
+      },
+      "all/C/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "gold": "C",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        }
+      },
+      "all/N/ru": {
+        "azure": {
+          "correct": true,
+          "level": "1",
+          "relation": "C"
+        },
+        "en": {
+          "correct": true,
+          "level": "1",
+          "relation": "C"
+        },
+        "gold": "N",
+        "ru": {
+          "correct": false,
+          "level": "2",
+          "relation": "C"
+        }
+      },
+      "all/S/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "gold": "S",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        }
+      },
+      "condition/C/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "gold": "C",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        }
+      },
+      "condition/N/ru": {
+        "azure": {
+          "correct": true,
+          "level": "0",
+          "relation": "N"
+        },
+        "en": {
+          "correct": true,
+          "level": "0",
+          "relation": "C"
+        },
+        "gold": "N",
+        "ru": {
+          "correct": true,
+          "level": "0",
+          "relation": "N"
+        }
+      },
+      "condition/S/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "gold": "S",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        }
+      },
+      "revision/C/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "gold": "C",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        }
+      },
+      "revision/N/ru": {
+        "azure": {
+          "correct": true,
+          "level": "0",
+          "relation": "C"
+        },
+        "en": {
+          "correct": true,
+          "level": "0",
+          "relation": "C"
+        },
+        "gold": "N",
+        "ru": {
+          "correct": false,
+          "level": "2",
+          "relation": "C"
+        }
+      },
+      "revision/S/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "gold": "S",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        }
+      },
+      "threshold/C/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "gold": "C",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        }
+      },
+      "threshold/N/ru": {
+        "azure": {
+          "correct": true,
+          "level": "0",
+          "relation": "N"
+        },
+        "en": {
+          "correct": true,
+          "level": "0",
+          "relation": "N"
+        },
+        "gold": "N",
+        "ru": {
+          "correct": true,
+          "level": "0",
+          "relation": "N"
+        }
+      },
+      "threshold/S/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "gold": "S",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        }
+      },
+      "time/C/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        },
+        "gold": "C",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "C"
+        }
+      },
+      "time/N/ru": {
+        "azure": {
+          "correct": true,
+          "level": "0",
+          "relation": "N"
+        },
+        "en": {
+          "correct": true,
+          "level": "0",
+          "relation": "N"
+        },
+        "gold": "N",
+        "ru": {
+          "correct": false,
+          "level": "2",
+          "relation": "C"
+        }
+      },
+      "time/S/ru": {
+        "azure": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "en": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        },
+        "gold": "S",
+        "ru": {
+          "correct": true,
+          "level": "2",
+          "relation": "S"
+        }
+      }
+    }
+  },
+  "result": {
+    "costs": {
+      "clef": {
+        "azure": {
+          "calls": 18,
+          "input_tokens": 5971,
+          "latency_ns": 5246276833
+        },
+        "en": {
+          "calls": 18,
+          "input_tokens": 5963,
+          "latency_ns": 6664543164
+        },
+        "ru": {
+          "calls": 18,
+          "input_tokens": 6088,
+          "latency_ns": 7101272703
+        }
+      },
+      "clef-flash": {
+        "azure": {
+          "calls": 18,
+          "input_tokens": 5971,
+          "latency_ns": 4616606689
+        },
+        "en": {
+          "calls": 18,
+          "input_tokens": 5963,
+          "latency_ns": 3686903163
+        },
+        "ru": {
+          "calls": 18,
+          "input_tokens": 6088,
+          "latency_ns": 3843286192
+        }
+      }
+    },
+    "matched": {
+      "clef": {
+        "azure_to_en": {
+          "both_correct": 16,
+          "improved": 0,
+          "neither": 2,
+          "observed": 18,
+          "regressed": 0
+        },
+        "ru_to_azure": {
+          "both_correct": 16,
+          "improved": 0,
+          "neither": 2,
+          "observed": 18,
+          "regressed": 0
+        },
+        "ru_to_en": {
+          "both_correct": 16,
+          "improved": 0,
+          "neither": 2,
+          "observed": 18,
+          "regressed": 0
+        }
+      },
+      "clef-flash": {
+        "azure_to_en": {
+          "both_correct": 17,
+          "improved": 1,
+          "neither": 0,
+          "observed": 18,
+          "regressed": 0
+        },
+        "ru_to_azure": {
+          "both_correct": 14,
+          "improved": 3,
+          "neither": 0,
+          "observed": 18,
+          "regressed": 1
+        },
+        "ru_to_en": {
+          "both_correct": 15,
+          "improved": 3,
+          "neither": 0,
+          "observed": 18,
+          "regressed": 0
+        }
+      }
+    },
+    "models": {
+      "clef": {
+        "azure": {
+          "contradiction_correct": 6,
+          "correct_decisive": 12,
+          "decisive_deferred": 0,
+          "false_decisive": 2,
+          "neutral_correct": 3,
+          "neutral_deferred": 4,
+          "neutral_full": 2,
+          "observed": 18,
+          "relation_correct": 15,
+          "sufficiency_correct": 16
+        },
+        "en": {
+          "contradiction_correct": 6,
+          "correct_decisive": 12,
+          "decisive_deferred": 0,
+          "false_decisive": 2,
+          "neutral_correct": 4,
+          "neutral_deferred": 4,
+          "neutral_full": 2,
+          "observed": 18,
+          "relation_correct": 16,
+          "sufficiency_correct": 16
+        },
+        "ru": {
+          "contradiction_correct": 6,
+          "correct_decisive": 12,
+          "decisive_deferred": 0,
+          "false_decisive": 2,
+          "neutral_correct": 3,
+          "neutral_deferred": 4,
+          "neutral_full": 2,
+          "observed": 18,
+          "relation_correct": 15,
+          "sufficiency_correct": 16
+        }
+      },
+      "clef-flash": {
+        "azure": {
+          "contradiction_correct": 6,
+          "correct_decisive": 12,
+          "decisive_deferred": 0,
+          "false_decisive": 1,
+          "neutral_correct": 3,
+          "neutral_deferred": 5,
+          "neutral_full": 1,
+          "observed": 18,
+          "relation_correct": 15,
+          "sufficiency_correct": 17
+        },
+        "en": {
+          "contradiction_correct": 6,
+          "correct_decisive": 12,
+          "decisive_deferred": 0,
+          "false_decisive": 0,
+          "neutral_correct": 2,
+          "neutral_deferred": 6,
+          "neutral_full": 0,
+          "observed": 18,
+          "relation_correct": 14,
+          "sufficiency_correct": 18
+        },
+        "ru": {
+          "contradiction_correct": 6,
+          "correct_decisive": 12,
+          "decisive_deferred": 0,
+          "false_decisive": 3,
+          "neutral_correct": 2,
+          "neutral_deferred": 3,
+          "neutral_full": 3,
+          "observed": 18,
+          "relation_correct": 14,
+          "sufficiency_correct": 15
+        }
+      }
+    }
+  }
+}
