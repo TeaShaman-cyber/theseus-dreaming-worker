@@ -68,7 +68,7 @@ class EncoderTest(unittest.TestCase):
         from pathlib import Path
         from nli_encoder import scratch
         old=Path.cwd()
-        with tempfile.TemporaryDirectory(prefix="dw166-",dir="/tmp") as name:
+        with tempfile.TemporaryDirectory(prefix=".dw166-",dir=Path.home()) as name:
             try:
                 os.chdir(name)
                 Path("model").mkdir()
@@ -80,3 +80,18 @@ class EncoderTest(unittest.TestCase):
                 os.chdir(old)
         with self.assertRaises(ValueError):
             scratch()
+
+    def test_public_temp_directory_not_accepted(self):
+        import os
+        import tempfile
+        from pathlib import Path
+        from nli_encoder import scratch
+        old=Path.cwd()
+        with tempfile.TemporaryDirectory(prefix="dw166-",dir="/tmp") as name:
+            try:
+                os.chdir(name)
+                Path("model").mkdir()
+                with self.assertRaises(ValueError):
+                    scratch()
+            finally:
+                os.chdir(old)
