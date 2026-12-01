@@ -1,0 +1,106 @@
+{
+  "init_ns": 2531482400,
+  "result": {
+    "all": {
+      "cases": 36,
+      "confusion": {
+        "C": {
+          "C": 11,
+          "N": 0,
+          "S": 1,
+          "X": 0
+        },
+        "N": {
+          "C": 7,
+          "N": 2,
+          "S": 3,
+          "X": 0
+        },
+        "S": {
+          "C": 0,
+          "N": 0,
+          "S": 12,
+          "X": 0
+        }
+      },
+      "contradiction_recall_count": 11,
+      "correct": 25,
+      "false_nonneutral": 10,
+      "input_tokens": 4887,
+      "latency_ns": 24611494550,
+      "neutral_correct": 2,
+      "observed": 36,
+      "unresolved": 0
+    },
+    "en": {
+      "cases": 18,
+      "confusion": {
+        "C": {
+          "C": 6,
+          "N": 0,
+          "S": 0,
+          "X": 0
+        },
+        "N": {
+          "C": 4,
+          "N": 1,
+          "S": 1,
+          "X": 0
+        },
+        "S": {
+          "C": 0,
+          "N": 0,
+          "S": 6,
+          "X": 0
+        }
+      },
+      "contradiction_recall_count": 6,
+      "correct": 13,
+      "false_nonneutral": 5,
+      "input_tokens": 2381,
+      "latency_ns": 12058626609,
+      "neutral_correct": 1,
+      "observed": 18,
+      "unresolved": 0
+    },
+    "paired": {
+      "agree": 16,
+      "both_correct": 12,
+      "both_wrong_agree": 4,
+      "observed": 18
+    },
+    "ru": {
+      "cases": 18,
+      "confusion": {
+        "C": {
+          "C": 5,
+          "N": 0,
+          "S": 1,
+          "X": 0
+        },
+        "N": {
+          "C": 3,
+          "N": 1,
+          "S": 2,
+          "X": 0
+        },
+        "S": {
+          "C": 0,
+          "N": 0,
+          "S": 6,
+          "X": 0
+        }
+      },
+      "contradiction_recall_count": 5,
+      "correct": 12,
+      "false_nonneutral": 5,
+      "input_tokens": 2506,
+      "latency_ns": 12552867941,
+      "neutral_correct": 1,
+      "observed": 18,
+      "unresolved": 0
+    }
+  },
+  "source_sha": "8022b71d64a346a4ca5f7e4957796d9434e444bf",
+  "status": "COMPLETE"
+}
