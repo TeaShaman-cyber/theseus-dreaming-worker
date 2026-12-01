@@ -43,8 +43,7 @@ jobs:
           python -B -m unittest discover -s research/evidence-workspace
       - name: CPU-only dependencies
         run: |
-          python -m pip install --no-cache-dir --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.9.1
-          python -m pip install --no-cache-dir --only-binary=:all: 'transformers==5.16.1' 'pydantic>=2.12,<3' 'pillow>=13,<14' 'huggingface-hub>=1,<2' 'numpy==2.2.6'
+          python -m pip install --no-cache-dir --only-binary=:all: --require-hashes --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cpu -r research/evidence-workspace/hindsight-cpu-requirements.txt
           python -m pip check
           python -m pip freeze > "$RUNNER_TEMP/hindsight-receipt/runtime.txt"
           python - <<'PY'

@@ -80,9 +80,9 @@ def summarize(rows):
             continue
         pa,pb=preds[a["id"]],preds[b["id"]]
         pairs["observed"]+=1
-        pairs["agree"]+=pa==pb
+        pairs["agree"]+=pa is not None and pa==pb
         pairs["both_correct"]+=pa==pb==a["gold"]
-        pairs["both_wrong_agree"]+=pa==pb!=a["gold"]
+        pairs["both_wrong_agree"]+=pa is not None and pa==pb!=a["gold"]
     result["paired"]=pairs
     return result
 
@@ -93,6 +93,8 @@ if __name__=="__main__":
     if sys.argv[1:]==["run"]:
         run_protocol(cases=CASES,protocol_header=header,summarize=summarize,verifier=verify)
     elif sys.argv[1:]==["verify"]:
-        print(json.dumps(verify(sys.stdin.buffer.read(1024*1024+1)),indent=2,sort_keys=True))
+        result=verify(sys.stdin.buffer.read(1024*1024+1))
+        print(json.dumps(result,indent=2,sort_keys=True))
+        raise SystemExit(0 if result["status"]=="COMPLETE" else 2)
     else:
         raise SystemExit("run (private scratch cwd) or verify")
