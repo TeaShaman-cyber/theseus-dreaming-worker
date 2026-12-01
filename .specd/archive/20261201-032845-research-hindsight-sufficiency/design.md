@@ -7,10 +7,24 @@ or external issue publication.
 
 ## Affected areas
 
-- research/evidence-workspace/hindsight_sufficiency.py: shared-state diagnostic.
-- research/evidence-workspace/test_hindsight_sufficiency.py: validation and policy controls.
-- .github/workflows/hindsight-decision-cpu.yml: reuse existing opt-in runner.
-- research/runs/20261201-hindsight-sufficiency/: receipt and audit.
+- `.github/workflows/evidence-workspace-cpu.yml` — exact research or workflow coverage.
+- `.github/workflows/hindsight-decision-cpu.yml` — exact research or workflow coverage.
+- `research/evidence-workspace/hindsight_decision_probe.py` — exact research or workflow coverage.
+- `research/evidence-workspace/hindsight_sufficiency.py` — exact research or workflow coverage.
+- `research/evidence-workspace/test_hindsight_sufficiency.py` — exact research or workflow coverage.
+- `research/evidence-workspace/test_hindsight_sufficiency_archive.py` — exact research or workflow coverage.
+- `research/runs/20261201-hindsight-sufficiency/README.md` — exact research or workflow coverage.
+- `research/runs/20261201-hindsight-sufficiency/SHA256SUMS` — exact research or workflow coverage.
+- `research/runs/20261201-hindsight-sufficiency/audit.json` — exact research or workflow coverage.
+- `research/runs/20261201-hindsight-sufficiency/cpu.txt` — exact research or workflow coverage.
+- `research/runs/20261201-hindsight-sufficiency/disk.txt` — exact research or workflow coverage.
+- `research/runs/20261201-hindsight-sufficiency/independent.py` — exact research or workflow coverage.
+- `research/runs/20261201-hindsight-sufficiency/memory.txt` — exact research or workflow coverage.
+- `research/runs/20261201-hindsight-sufficiency/model-files.sha256` — exact research or workflow coverage.
+- `research/runs/20261201-hindsight-sufficiency/receipt.jsonl` — exact research or workflow coverage.
+- `research/runs/20261201-hindsight-sufficiency/runtime.txt` — exact research or workflow coverage.
+- `research/runs/20261201-hindsight-sufficiency/summary.json` — exact research or workflow coverage.
+- `research/runs/20261201-hindsight-sufficiency/time.txt` — exact research or workflow coverage.
 
 ## Approach
 
