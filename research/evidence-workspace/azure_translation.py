@@ -222,7 +222,9 @@ if __name__=="__main__":
     else:
         r=verify_translation(strict_load((ARCHIVE/"translation.json").read_bytes()))
         if sys.argv[1:]==["verify"]:
-            print(json.dumps(verify(sys.stdin.buffer.read(MAX_RECEIPT+1),r),indent=2,sort_keys=True))
+            result=verify(sys.stdin.buffer.read(MAX_RECEIPT+1),r)
+            print(json.dumps(result,indent=2,sort_keys=True))
+            raise SystemExit(0 if result["status"]=="COMPLETE" else 2)
         elif len(sys.argv)==3 and sys.argv[1]=="run" and sys.argv[2] in ("1","17","18"):
             run(r,int(sys.argv[2]))
         else:
