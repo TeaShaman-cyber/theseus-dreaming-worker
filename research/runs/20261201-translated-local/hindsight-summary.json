@@ -1,0 +1,19 @@
+{
+  "init_ns": 2381608517,
+  "result": {
+    "contradiction_correct": 6,
+    "correct_decisive": 11,
+    "decisive_deferred": 1,
+    "false_decisive": 1,
+    "input_tokens": 3901,
+    "latency_ns": 28045250670,
+    "neutral_correct": 1,
+    "neutral_deferred": 5,
+    "neutral_full": 1,
+    "observed": 18,
+    "relation_correct": 13,
+    "sufficiency_correct": 16
+  },
+  "source_sha": "421e33df9287acec86a74e80c31da154ace45163",
+  "status": "COMPLETE"
+}

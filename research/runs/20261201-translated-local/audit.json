@@ -1,0 +1,110 @@
+{
+  "dictionary": {
+    "marked": {
+      "cases": 6,
+      "exact": 6,
+      "matches": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "plain": {
+      "cases": 6,
+      "exact": 3,
+      "matches": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        false
+      ]
+    }
+  },
+  "models": {
+    "encoder": {
+      "matched": {
+        "en": {
+          "both_correct": 11,
+          "improved": 1,
+          "neither": 6,
+          "prior_correct": 11,
+          "regressed": 0,
+          "translated_correct": 12
+        },
+        "ru": {
+          "both_correct": 9,
+          "improved": 3,
+          "neither": 6,
+          "prior_correct": 9,
+          "regressed": 0,
+          "translated_correct": 12
+        }
+      },
+      "translated": {
+        "actor/C/ru": "C",
+        "actor/N/ru": "C",
+        "actor/S/ru": "S",
+        "all/C/ru": "C",
+        "all/N/ru": "C",
+        "all/S/ru": "S",
+        "condition/C/ru": "C",
+        "condition/N/ru": "N",
+        "condition/S/ru": "S",
+        "revision/C/ru": "C",
+        "revision/N/ru": "C",
+        "revision/S/ru": "S",
+        "threshold/C/ru": "C",
+        "threshold/N/ru": "S",
+        "threshold/S/ru": "S",
+        "time/C/ru": "C",
+        "time/N/ru": "S",
+        "time/S/ru": "N"
+      }
+    },
+    "hindsight": {
+      "matched": {
+        "en": {
+          "both_correct": 16,
+          "improved": 0,
+          "neither": 2,
+          "prior_correct": 16,
+          "regressed": 0,
+          "translated_correct": 16
+        },
+        "ru": {
+          "both_correct": 12,
+          "improved": 4,
+          "neither": 1,
+          "prior_correct": 13,
+          "regressed": 1,
+          "translated_correct": 16
+        }
+      },
+      "translated": {
+        "actor/C/ru": "C",
+        "actor/N/ru": "DEFER",
+        "actor/S/ru": "S",
+        "all/C/ru": "DEFER",
+        "all/N/ru": "DEFER",
+        "all/S/ru": "S",
+        "condition/C/ru": "C",
+        "condition/N/ru": "DEFER",
+        "condition/S/ru": "S",
+        "revision/C/ru": "C",
+        "revision/N/ru": "DEFER",
+        "revision/S/ru": "S",
+        "threshold/C/ru": "C",
+        "threshold/N/ru": "S",
+        "threshold/S/ru": "S",
+        "time/C/ru": "C",
+        "time/N/ru": "DEFER",
+        "time/S/ru": "S"
+      }
+    }
+  }
+}
