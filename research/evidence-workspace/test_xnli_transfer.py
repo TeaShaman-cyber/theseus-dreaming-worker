@@ -1,0 +1,31 @@
+import unittest
+from xnli_transfer import select, selection, comparison, cases_for, ARMS
+from nli_encoder import pair_digest
+
+def row(i,lang,label="neutral",premise=None):
+    return dict(pairID=str(i),language=lang,gold_label=label,
+                sentence1=premise or f"premise-{i}-{lang}",sentence2=f"hypothesis-{i}-{lang}")
+
+class XnliTransferTest(unittest.TestCase):
+    def test_alignment_and_selection(self):
+        rows=[row(i,lang,label) for i,label in enumerate(("entailment","neutral","contradiction"))
+              for lang in ("ru","en")]
+        rows += [row(3,"ru"),row(3,"en","contradiction"),row(4,"ru")]
+        picked=select(rows,1)
+        self.assertEqual(picked,select(list(reversed(rows)),1))
+        self.assertEqual(set(c["gold"] for c in picked),{"S","C","N"})
+        self.assertEqual({c["id"] for c in picked},{"0","1","2"})
+        self.assertEqual(len(selection(picked)["cases"]),3)
+        with self.assertRaises(ValueError):
+            select(rows+[rows[0]],1)
+        with self.assertRaises(ValueError):
+            select(rows,2)
+
+    def test_paired_results_and_no_gold_in_hash(self):
+        cases=[dict(id="1",gold="S"),dict(id="2",gold="N"),dict(id="3",gold="C")]
+        self.assertEqual(comparison(cases,{"1":"S","2":"C","3":"C"},{"1":"C","2":"N","3":"C"}),
+                         dict(observed=3,both_correct=1,improved=1,regressed=1,neither=0))
+        c=dict(id="1",gold="S",ru=["r1","r2"],en=["e1","e2"],azure=["a1","a2"])
+        out=cases_for([c])
+        self.assertEqual([x["suite"] for x in out],list(ARMS))
+        self.assertEqual(pair_digest(out[0]),pair_digest(dict(out[0],gold="N")))
