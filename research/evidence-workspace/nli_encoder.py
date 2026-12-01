@@ -171,7 +171,11 @@ def verify(data):
 def scratch():
     root=Path.cwd().resolve()
     mode=root.stat()
-    if (root.parent!=Path("/tmp") or not root.name.startswith("dw166-")
+    home=Path.home().resolve()
+    owner=home.stat()
+    if owner.st_uid!=os.getuid() or stat.S_IMODE(owner.st_mode)&0o022:
+        raise ValueError("private parent required")
+    if (root.parent!=home or not root.name.startswith(".dw166-")
             or mode.st_uid!=os.getuid() or stat.S_IMODE(mode.st_mode)!=0o700):
         raise ValueError("private research scratch required")
     model=root/"model"

@@ -66,5 +66,5 @@ python -B research/runs/20261201-nli-encoder/independent.py < research/runs/2026
 To repeat inference, install exact isolated requirements, fetch pinned
 model/tokenizer/config files into a scratch directory with model file
 named model.onnx, verify model-files.sha256, and execute the absolute clean-checkout script path with argument run
-from a private /tmp/dw166-* directory (mode 0700), containing model/.
+from a private ~/.dw166-* directory (mode 0700), containing model/.
 The fixed output is receipt.jsonl. New timings/outputs are a new receipt.
