@@ -86,10 +86,11 @@ def validate_tokens(row):
         raise ValueError("pair direction")
 
 
-def validate_rows(rows):
-    if type(rows) is not list or len(rows)>len(CASES):
+def validate_rows(rows, cases=None):
+    cases=CASES if cases is None else cases
+    if type(rows) is not list or len(rows)>len(cases):
         raise ValueError("row bound")
-    for row,c in zip(rows,CASES):
+    for row,c in zip(rows,cases):
         if set(row)!={"case","pair_sha","logits","ids","mask","types","latency_ns"}:
             raise ValueError("row shape")
         if row["case"]!=c["id"] or row["pair_sha"]!=pair_digest(c):
@@ -98,15 +99,16 @@ def validate_rows(rows):
         validate_tokens(row)
         if type(row["latency_ns"]) is not int or row["latency_ns"]<0:
             raise ValueError("latency")
-    return len(rows)==len(CASES)
+    return len(rows)==len(cases)
 
 
-def score(rows):
-    validate_rows(rows)
+def score(rows, cases=None, suites=("all","snli","relation","insufficient")):
+    cases=CASES if cases is None else cases
+    validate_rows(rows,cases)
     indexed={r["case"]:r for r in rows}
     out={}
-    for suite in ("all","snli","relation","insufficient"):
-        selected=[c for c in CASES if suite=="all" or c["suite"]==suite]
+    for suite in suites:
+        selected=[c for c in cases if suite=="all" or c["suite"]==suite]
         result={}
         for arm in ("raw","eligible"):
             counts=Counter()
@@ -143,25 +145,28 @@ def header():
                 threads=2,max_length=MAX_LENGTH,max_calls=54)
 
 
-def verify(data):
+def verify_protocol(data, *, cases, protocol_header, summarize):
     if len(data)>1024*1024:
         raise ValueError("receipt bound")
     h,*lines=[strict_load(line) for line in data.splitlines()]
     source=h.pop("source_sha",None)
     init=h.pop("init_ns",None)
     rss=h.pop("peak_rss_kib",None)
-    if (wire(h)!=wire(header()) or type(source) is not str or len(source)!=40 or
+    if (wire(h)!=wire(protocol_header()) or type(source) is not str or len(source)!=40 or
             any(c not in "0123456789abcdef" for c in source) or
             type(init) is not int or init<0 or type(rss) is not int or rss<=0):
         raise ValueError("header identity")
     final=lines.pop() if lines and lines[-1].get("kind")=="summary" else None
-    complete=validate_rows(lines)
-    result=score(lines)
+    complete=validate_rows(lines,cases)
+    result=summarize(lines)
     if final is not None and wire(final)!=wire({"kind":"summary","result":result}):
         raise ValueError("summary mismatch")
     return dict(status="COMPLETE" if complete and final else "PARTIAL",source_sha=source,
                 init_ns=init,peak_rss_kib=rss,result=result)
 
+
+def verify(data):
+    return verify_protocol(data,cases=CASES,protocol_header=header,summarize=score)
 
 def scratch():
     root=Path.cwd().resolve()
@@ -182,7 +187,7 @@ def scratch():
     return root
 
 
-def run():
+def run_protocol(*, cases, protocol_header, summarize, verifier):
     import resource
     import numpy as np
     import onnxruntime as ort
@@ -225,9 +230,9 @@ def run():
     # Write each completed forward pass as a recoverable partial journal.
     journal=Path(str(output)+".partial")
     with journal.open("xb") as f:
-        f.write(wire(dict(**header(),source_sha=source,init_ns=init,
+        f.write(wire(dict(**protocol_header(),source_sha=source,init_ns=init,
                           peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))+b"\n")
-        for c in CASES:
+        for c in cases:
             t=time.perf_counter_ns()
             encoded=tok.encode(c["premise"],c["hypothesis"])
             left=tok.encode(c["premise"],add_special_tokens=False).ids
@@ -247,14 +252,18 @@ def run():
             rows.append(row)
             f.write(wire(row)+b"\n")
             f.flush()
-    h=dict(**header(),source_sha=source,init_ns=init,
+    h=dict(**protocol_header(),source_sha=source,init_ns=init,
            peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
     with Path(output).open("xb") as f:
-        for record in [h,*rows,dict(kind="summary",result=score(rows))]:
+        for record in [h,*rows,dict(kind="summary",result=summarize(rows))]:
             f.write(wire(record)+b"\n")
-    verified=verify(Path(output).read_bytes())
+    verified=verifier(Path(output).read_bytes())
     if verified["status"]!="COMPLETE":
         raise ValueError("incomplete result")
+
+
+def run():
+    run_protocol(cases=CASES,protocol_header=header,summarize=score,verifier=verify)
 
 
 if __name__=="__main__":
