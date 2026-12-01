@@ -29,3 +29,20 @@ class XnliTransferTest(unittest.TestCase):
         out=cases_for([c])
         self.assertEqual([x["suite"] for x in out],list(ARMS))
         self.assertEqual(pair_digest(out[0]),pair_digest(dict(out[0],gold="N")))
+
+    def test_rejected_response_survives_private_journal(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from xnli_transfer import journal_response
+        row=dict(response={"unexpected":"synthetic response"})
+        def reject(_):
+            raise ValueError("admission")
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            pending=root/"response.pending.json"
+            admitted=root/"clef.jsonl"
+            with self.assertRaisesRegex(ValueError,"admission"):
+                journal_response(pending,admitted,row,reject)
+            self.assertEqual(json.loads(pending.read_bytes()),row)
+            self.assertFalse(admitted.exists())

@@ -151,10 +151,36 @@ def frozen_cases():
 def read_rows(path):
     return [strict_load(l) for l in path.read_bytes().splitlines()] if path.exists() else []
 
+def journal_response(pending, admitted, row, validate):
+    """Retain unadmitted provider output privately, never in the export."""
+    save(pending,row)
+    validate(row)
+    with admitted.open("ab") as f:f.write(enc.wire(row)+b"\n")
+    pending.unlink()
+
+
+def admit_clef(c,m,record):
+    row={k:v for k,v in record.items() if k not in ("source_sha","day")}
+    evaluate(c,m,row)
+    response=row['response']
+    # Exact response envelope, without any unrecognized echoed text.
+    if set(response)!={"success","errors","messages","result"} or response["messages"]!=[]:
+        raise ValueError("response envelope")
+    result=response["result"]
+    if set(result)!={"model","answers","usage"} or set(result["usage"])!={"input_tokens","output_tokens"}:
+        raise ValueError("response fields")
+    a=result["answers"]
+    if set(a["relation"])!={"type","choice","confidence","probabilities"} or set(a["sufficient"])!={"type","score","confidence","legend","probabilities"} or a["sufficient"]["legend"]!=dict(zip(("0","1","2"),LEVELS)):
+        raise ValueError("answer fields")
+    for key in ("relation","sufficient"):
+        if type(a[key]["confidence"]) not in (int,float):raise ValueError("confidence type")
+    if type(a["sufficient"]["score"]) not in (int,float):raise ValueError("score type")
+
+
 def run_clef(count):
     root=scratch();source=clean_source();cases=frozen_cases()
     file=root/"clef.jsonl";pending=root/"clef.pending"
-    if pending.exists() or pending.is_symlink() or file.is_symlink():raise ValueError("unreconciled attempt")
+    if pending.exists() or pending.is_symlink() or file.is_symlink() or os.path.lexists(root/"clef-response.pending.json"):raise ValueError("unreconciled attempt")
     identifier=account()
     sub=api("/accounts/"+identifier+"/subscriptions")
     if sub.get("success") is not True or sub.get("result")!=[]:raise ValueError("subscription state")
@@ -174,20 +200,8 @@ def run_clef(count):
         start=time.perf_counter_ns()
         response=api("/accounts/"+identifier+"/ai/run/@cf/cloudflare/"+m,data)
         row=dict(case=c["id"],model=m,request_sha=request_sha(c,m),latency_ns=time.perf_counter_ns()-start,response=response)
-        evaluate(c,m,row)
-        # Exact response envelope, without any unrecognized echoed text.
-        if set(response)!={"success","errors","messages","result"} or response["messages"]!=[]:
-            raise ValueError("response envelope")
-        result=response["result"]
-        if set(result)!={"model","answers","usage"} or set(result["usage"])!={"input_tokens","output_tokens"}:
-            raise ValueError("response fields")
-        a=result["answers"]
-        if set(a["relation"])!={"type","choice","confidence","probabilities"} or set(a["sufficient"])!={"type","score","confidence","legend","probabilities"} or a["sufficient"]["legend"]!=dict(zip(("0","1","2"),LEVELS)):
-            raise ValueError("answer fields")
-        for key in ("relation","sufficient"):
-            if type(a[key]["confidence"]) not in (int,float):raise ValueError("confidence type")
-        if type(a["sufficient"]["score"]) not in (int,float):raise ValueError("score type")
-        with file.open("ab") as f:f.write(enc.wire(dict(row,source_sha=source,day=before["day"]))+b"\n")
+        record=dict(row,source_sha=source,day=before["day"])
+        journal_response(root/"clef-response.pending.json",file,record,partial(admit_clef,c,m))
         pending.unlink();rows.append(row)
     print("observed",len(rows),"usage",usage(identifier))
 
@@ -210,7 +224,16 @@ def run_encoder():
          peak_rss_kib=report["peak_rss_kib"],private_receipt_sha=enc.digest(raw)))
     print("encoder",len(rows),"complete")
 
+# The translation producer precedes the frozen inference source in Git.
+# This archive verifier accepts only the recorded execution, not a later rerun.
+EXECUTION_SOURCE="dc3dd62081ffea3fb3ce009fc2d80d41b6aee41b"
+TRANSLATION_MANIFEST_SHA="4759e4e0983398207ce6d789e939eae4c4af15fd958782270864bc1951dd4107"
+
 def summary(sel,manifest,clef,encoder):
+    if enc.digest(enc.wire(manifest)+b"\n")!=TRANSLATION_MANIFEST_SHA:
+        raise ValueError("translation manifest identity")
+    if any(r.get("source_sha")!=EXECUTION_SOURCE for r in (*clef,*encoder)):
+        raise ValueError("execution source identity")
     cases=sel["cases"]
     variants=manifest["variants"]
     # Preserve arm/case roster and bind every observation to frozen hashes.

@@ -35,3 +35,13 @@ class XnliArchive(unittest.TestCase):
             summary(sel,translation,clef,[dict(encoder[0],pair_sha="0"*64),*encoder[1:]])
         self.assertEqual(subprocess.check_output([sys.executable,"-B",str(ARCHIVE/"independent.py")]),
                          (ARCHIVE/"audit.json").read_bytes())
+
+    def test_receipt_source_cannot_be_substituted(self):
+        sel=json.loads((ARCHIVE/"selection.json").read_bytes())
+        translation=json.loads((ARCHIVE/"translation.json").read_bytes())
+        clef=read_rows(ARCHIVE/"clef.jsonl")
+        encoder=read_rows(ARCHIVE/"encoder.jsonl")
+        with self.assertRaises(ValueError):
+            summary(sel,translation,[dict(clef[0],source_sha="a"*40),*clef[1:]],encoder)
+        with self.assertRaises(ValueError):
+            summary(sel,translation,clef,[dict(encoder[0],source_sha="a"*40),*encoder[1:]])
