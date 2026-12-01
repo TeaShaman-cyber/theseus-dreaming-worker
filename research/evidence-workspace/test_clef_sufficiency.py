@@ -39,3 +39,15 @@ class ClefTest(unittest.TestCase):
         r=row(CASES[0],MODELS[0])
         r["response"]["result"]["answers"]["relation"].update(choice="S",probabilities={"S":.5,"C":.5,"N":0.0})
         self.assertEqual(evaluate(CASES[0],MODELS[0],r)[0],None)
+
+    def test_partial_cli_has_nonzero_status(self):
+        import json
+        import subprocess
+        import sys
+        import clef_sufficiency as cf
+        from nli_encoder import wire
+        h=dict(**cf.header(),source_sha="a"*40,before=dict(day="2026-12-01",neurons=0,calls=0))
+        data=wire(h)+b"\n"+wire(row(CASES[0],MODELS[0]))+b"\n"
+        p=subprocess.run([sys.executable,"-B",cf.__file__,"verify"],input=data,capture_output=True)
+        self.assertEqual(json.loads(p.stdout)["status"],"PARTIAL")
+        self.assertEqual(p.returncode,2)

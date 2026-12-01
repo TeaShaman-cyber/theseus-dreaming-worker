@@ -66,3 +66,18 @@ class SufficiencyTest(unittest.TestCase):
         self.assertEqual(result["joint"]["decisive_deferred"],1)
         self.assertEqual(result["joint"]["relation_correct"],36)
         self.assertEqual(result["matched"]["sufficiency_equal"],35)
+
+    def test_strict_shared_receipt_contract(self):
+        import json
+        import subprocess
+        import sys
+        import hindsight_sufficiency as hs
+        data=receipt(perfect_rows())
+        records=[json.loads(line) for line in data.splitlines()]
+        records[-1]["result"]["joint"]["false_decisive"]=False
+        with self.assertRaises(ValueError):
+            hs.verify(b"\n".join(wire(r) for r in records))
+        p=subprocess.run([sys.executable,"-B",hs.__file__,"verify"],
+                         input=receipt(perfect_rows()[:1]),capture_output=True)
+        self.assertEqual(json.loads(p.stdout)["status"],"PARTIAL")
+        self.assertEqual(p.returncode,2)

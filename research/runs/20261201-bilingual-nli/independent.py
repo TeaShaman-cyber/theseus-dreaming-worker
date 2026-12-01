@@ -37,9 +37,9 @@ def audit(data):
                            latency_ns=sum(r["latency_ns"] for r in selected))
     pairs=[(predictions[f"{t}/{g}/en"],predictions[f"{t}/{g}/ru"],g)
            for t in TOPICS for g in ("S","C","N")]
-    result["paired"]=dict(observed=len(pairs),agree=sum(a==b for a,b,g in pairs),
+    result["paired"]=dict(observed=len(pairs),agree=sum(a!="X" and a==b for a,b,g in pairs),
                           both_correct=sum(a==b==g for a,b,g in pairs),
-                          both_wrong_agree=sum(a==b!=g for a,b,g in pairs))
+                          both_wrong_agree=sum(a!="X" and a==b!=g for a,b,g in pairs))
     assert result==final["result"]
     return dict(result=result,predictions=predictions,
                 resources=dict(median_ns=statistics.median(r["latency_ns"] for r in rows),
