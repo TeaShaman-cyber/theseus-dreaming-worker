@@ -95,3 +95,25 @@ class EncoderTest(unittest.TestCase):
                     scratch()
             finally:
                 os.chdir(old)
+
+    def test_terminal_summary_types_are_strict(self):
+        import json
+        from pathlib import Path
+        import nli_encoder as enc
+        archive=Path(__file__).resolve().parents[1]/"runs/20261201-nli-encoder/receipt.jsonl"
+        rows=[json.loads(line) for line in archive.read_bytes().splitlines()]
+        self.assertEqual(enc.verify(archive.read_bytes())["status"],"COMPLETE")
+        rows[-1]["result"]["all"]["raw"]["unresolved"]=False
+        with self.assertRaises(ValueError):
+            enc.verify(b"\n".join(enc.wire(r) for r in rows))
+
+    def test_partial_cli_has_nonzero_status(self):
+        import json
+        import subprocess
+        import sys
+        import nli_encoder as enc
+        h=dict(**enc.header(),source_sha="a"*40,init_ns=1,peak_rss_kib=1)
+        p=subprocess.run([sys.executable,"-B",enc.__file__,"verify"],
+                         input=enc.wire(h)+b"\n",capture_output=True)
+        self.assertEqual(json.loads(p.stdout)["status"],"PARTIAL")
+        self.assertEqual(p.returncode,2)
