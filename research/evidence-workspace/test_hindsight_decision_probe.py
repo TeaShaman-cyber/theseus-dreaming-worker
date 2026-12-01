@@ -57,3 +57,12 @@ class HindsightProbeTest(unittest.TestCase):
         a=rows[0]["response"]["answers"]["relation"]
         a.update(choice="S",confidence=0.25,probabilities={"S":0.5,"C":0.5,"N":0.0})
         self.assertEqual(summarize(rows)["all"]["unresolved"],1)
+
+    def test_tied_pair_does_not_count_as_agreement(self):
+        rows=perfect_rows()
+        for row in rows[:2]:
+            row["response"]["answers"]["relation"].update(
+                choice="S",confidence=0.25,probabilities={"S":0.5,"C":0.5,"N":0.0})
+        result=summarize(rows)
+        self.assertEqual(result["paired"],dict(observed=18,agree=17,both_correct=17,both_wrong_agree=0))
+        self.assertEqual(result["all"]["unresolved"],2)

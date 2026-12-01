@@ -98,9 +98,9 @@ def summarize(rows):
             latency_ns=sum(r["latency_ns"] for r in observed))
     pairs=[(preds[a["id"]],preds[b["id"]],a["gold"]) for a,b in zip(CASES[::2],CASES[1::2])
            if a["id"] in preds and b["id"] in preds]
-    result["paired"]=dict(observed=len(pairs),agree=sum(a==b for a,b,g in pairs),
+    result["paired"]=dict(observed=len(pairs),agree=sum(a is not None and a==b for a,b,g in pairs),
                           both_correct=sum(a==b==g for a,b,g in pairs),
-                          both_wrong_agree=sum(a==b!=g for a,b,g in pairs))
+                          both_wrong_agree=sum(a is not None and a==b!=g for a,b,g in pairs))
     return result
 
 
