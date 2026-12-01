@@ -198,6 +198,8 @@ if __name__=="__main__":
     if len(sys.argv)==3 and sys.argv[1]=="run" and sys.argv[2] in ("1","2","4","6"):
         run(int(sys.argv[2]))
     elif sys.argv[1:]==["verify"]:
-        print(json.dumps(verify(sys.stdin.buffer.read(MAX_RECEIPT+1)),sort_keys=True,indent=2))
+        result=verify(sys.stdin.buffer.read(MAX_RECEIPT+1))
+        print(json.dumps(result,sort_keys=True,indent=2))
+        raise SystemExit(0 if result["status"]=="COMPLETE" else 2)
     else:
         raise SystemExit("run 1|2|4|6 (private scratch cwd) or verify")
