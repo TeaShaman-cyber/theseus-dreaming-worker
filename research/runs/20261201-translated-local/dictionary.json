@@ -1,0 +1,143 @@
+{
+  "input_sha": "930542c01b64005455bfba98a1b6f70efc2beb5fc745436186d1d6cfcdeb0dc6",
+  "latency_ns": 234937439,
+  "protocol": "azure-dynamic-dictionary-v1",
+  "request": [
+    {
+      "Text": "Сервис «Сессионный поиск» успешно завершил проверку."
+    },
+    {
+      "Text": "Сервис «Сессионный поиск» не завершил проверку."
+    },
+    {
+      "Text": "Нет данных о том, завершил ли сервис «Дриминг-воркер» проверку."
+    },
+    {
+      "Text": "Сервис «Дриминг-воркер» не запускался."
+    },
+    {
+      "Text": "Проект «Лаборатория Нидл» прошёл тест."
+    },
+    {
+      "Text": "Проект «Лаборатория Нидл» ещё не тестировали."
+    },
+    {
+      "Text": "Сервис «<mstrans:dictionary translation=\"Session Search\">Сессионный поиск</mstrans:dictionary>» успешно завершил проверку."
+    },
+    {
+      "Text": "Сервис «<mstrans:dictionary translation=\"Session Search\">Сессионный поиск</mstrans:dictionary>» не завершил проверку."
+    },
+    {
+      "Text": "Нет данных о том, завершил ли сервис «<mstrans:dictionary translation=\"Dreaming Worker\">Дриминг-воркер</mstrans:dictionary>» проверку."
+    },
+    {
+      "Text": "Сервис «<mstrans:dictionary translation=\"Dreaming Worker\">Дриминг-воркер</mstrans:dictionary>» не запускался."
+    },
+    {
+      "Text": "Проект «<mstrans:dictionary translation=\"Needle Lab\">Лаборатория Нидл</mstrans:dictionary>» прошёл тест."
+    },
+    {
+      "Text": "Проект «<mstrans:dictionary translation=\"Needle Lab\">Лаборатория Нидл</mstrans:dictionary>» ещё не тестировали."
+    }
+  ],
+  "request_sha": "c322b196af7285e1f48082cc6535f11ce866bfddbe8f74209a62d11ce5556dc0",
+  "response": [
+    {
+      "translations": [
+        {
+          "text": "The \"Session Search\" service successfully completed the check.",
+          "to": "en"
+        }
+      ]
+    },
+    {
+      "translations": [
+        {
+          "text": "The \"Session Search\" service did not complete the check.",
+          "to": "en"
+        }
+      ]
+    },
+    {
+      "translations": [
+        {
+          "text": "There is no data on whether the \"Dreaming-Worker\" service completed the check.",
+          "to": "en"
+        }
+      ]
+    },
+    {
+      "translations": [
+        {
+          "text": "The \"Dreaming Worker\" service was not launched.",
+          "to": "en"
+        }
+      ]
+    },
+    {
+      "translations": [
+        {
+          "text": "The \"Needle Laboratory\" project passed the test.",
+          "to": "en"
+        }
+      ]
+    },
+    {
+      "translations": [
+        {
+          "text": "The \"Needle Laboratory\" project has not yet been tested.",
+          "to": "en"
+        }
+      ]
+    },
+    {
+      "translations": [
+        {
+          "text": "The \"Session Search\" service successfully completed the verification.",
+          "to": "en"
+        }
+      ]
+    },
+    {
+      "translations": [
+        {
+          "text": "The \"Session Search\" service did not complete the scan.",
+          "to": "en"
+        }
+      ]
+    },
+    {
+      "translations": [
+        {
+          "text": "There is no data on whether the \"Dreaming Worker\" service has completed the scan.",
+          "to": "en"
+        }
+      ]
+    },
+    {
+      "translations": [
+        {
+          "text": "The \"Dreaming Worker\" service was not launched.",
+          "to": "en"
+        }
+      ]
+    },
+    {
+      "translations": [
+        {
+          "text": "The \"Needle Lab\" project passed the test.",
+          "to": "en"
+        }
+      ]
+    },
+    {
+      "translations": [
+        {
+          "text": "The Needle Lab project has not yet been tested.",
+          "to": "en"
+        }
+      ]
+    }
+  ],
+  "source_sha": "4bed6bf0c3ea71829a2ef763da7c022849ee2dd2"
+}
