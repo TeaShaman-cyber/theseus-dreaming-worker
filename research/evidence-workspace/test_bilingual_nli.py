@@ -40,3 +40,13 @@ class BilingualTest(unittest.TestCase):
         bad[0]["pair_sha"]="0"*64
         with self.assertRaises(ValueError):
             summarize(bad)
+
+    def test_partial_cli_has_nonzero_status(self):
+        import json
+        import subprocess
+        import sys
+        import bilingual_nli
+        p=subprocess.run([sys.executable,"-B",bilingual_nli.__file__,"verify"],
+                         input=receipt(rows()[:1]),capture_output=True)
+        self.assertEqual(json.loads(p.stdout)["status"],"PARTIAL")
+        self.assertEqual(p.returncode,2)
