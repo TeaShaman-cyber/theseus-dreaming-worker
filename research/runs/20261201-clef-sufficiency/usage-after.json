@@ -1,0 +1,12 @@
+{
+  "errors": [],
+  "data": {
+    "viewer": {
+      "accounts": [
+        {
+          "aiInferenceAdaptiveGroups": []
+        }
+      ]
+    }
+  }
+}

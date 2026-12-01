@@ -17,6 +17,7 @@ on:
       - research/runs/20261201-bilingual-nli/**
       - research/runs/20261201-hindsight-decision/**
       - research/runs/20261201-hindsight-sufficiency/**
+      - research/runs/20261201-clef-sufficiency/**
       - .github/workflows/evidence-workspace-cpu.yml
   pull_request:
     paths:
@@ -34,6 +35,7 @@ on:
       - research/runs/20261201-bilingual-nli/**
       - research/runs/20261201-hindsight-decision/**
       - research/runs/20261201-hindsight-sufficiency/**
+      - research/runs/20261201-clef-sufficiency/**
       - .github/workflows/evidence-workspace-cpu.yml
 permissions:
   contents: read

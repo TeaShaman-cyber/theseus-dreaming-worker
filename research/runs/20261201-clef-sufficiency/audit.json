@@ -1,0 +1,506 @@
+{
+  "cases": {
+    "actor/C/en": {
+      "clef": {
+        "level": "2",
+        "relation": "C"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "C"
+      },
+      "gold": "C"
+    },
+    "actor/C/ru": {
+      "clef": {
+        "level": "2",
+        "relation": "C"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "C"
+      },
+      "gold": "C"
+    },
+    "actor/N/en": {
+      "clef": {
+        "level": "1",
+        "relation": "N"
+      },
+      "clef-flash": {
+        "level": "0",
+        "relation": "C"
+      },
+      "gold": "N"
+    },
+    "actor/N/ru": {
+      "clef": {
+        "level": "1",
+        "relation": "C"
+      },
+      "clef-flash": {
+        "level": "0",
+        "relation": "C"
+      },
+      "gold": "N"
+    },
+    "actor/S/en": {
+      "clef": {
+        "level": "2",
+        "relation": "S"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "S"
+      },
+      "gold": "S"
+    },
+    "actor/S/ru": {
+      "clef": {
+        "level": "2",
+        "relation": "S"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "S"
+      },
+      "gold": "S"
+    },
+    "all/C/en": {
+      "clef": {
+        "level": "2",
+        "relation": "C"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "C"
+      },
+      "gold": "C"
+    },
+    "all/C/ru": {
+      "clef": {
+        "level": "2",
+        "relation": "C"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "C"
+      },
+      "gold": "C"
+    },
+    "all/N/en": {
+      "clef": {
+        "level": "2",
+        "relation": "C"
+      },
+      "clef-flash": {
+        "level": "1",
+        "relation": "C"
+      },
+      "gold": "N"
+    },
+    "all/N/ru": {
+      "clef": {
+        "level": "2",
+        "relation": "C"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "C"
+      },
+      "gold": "N"
+    },
+    "all/S/en": {
+      "clef": {
+        "level": "2",
+        "relation": "S"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "S"
+      },
+      "gold": "S"
+    },
+    "all/S/ru": {
+      "clef": {
+        "level": "2",
+        "relation": "S"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "S"
+      },
+      "gold": "S"
+    },
+    "condition/C/en": {
+      "clef": {
+        "level": "2",
+        "relation": "C"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "C"
+      },
+      "gold": "C"
+    },
+    "condition/C/ru": {
+      "clef": {
+        "level": "2",
+        "relation": "C"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "C"
+      },
+      "gold": "C"
+    },
+    "condition/N/en": {
+      "clef": {
+        "level": "0",
+        "relation": "N"
+      },
+      "clef-flash": {
+        "level": "0",
+        "relation": "C"
+      },
+      "gold": "N"
+    },
+    "condition/N/ru": {
+      "clef": {
+        "level": "0",
+        "relation": "N"
+      },
+      "clef-flash": {
+        "level": "0",
+        "relation": "N"
+      },
+      "gold": "N"
+    },
+    "condition/S/en": {
+      "clef": {
+        "level": "2",
+        "relation": "S"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "S"
+      },
+      "gold": "S"
+    },
+    "condition/S/ru": {
+      "clef": {
+        "level": "2",
+        "relation": "S"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "S"
+      },
+      "gold": "S"
+    },
+    "revision/C/en": {
+      "clef": {
+        "level": "2",
+        "relation": "C"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "C"
+      },
+      "gold": "C"
+    },
+    "revision/C/ru": {
+      "clef": {
+        "level": "2",
+        "relation": "C"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "C"
+      },
+      "gold": "C"
+    },
+    "revision/N/en": {
+      "clef": {
+        "level": "2",
+        "relation": "C"
+      },
+      "clef-flash": {
+        "level": "0",
+        "relation": "C"
+      },
+      "gold": "N"
+    },
+    "revision/N/ru": {
+      "clef": {
+        "level": "2",
+        "relation": "C"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "C"
+      },
+      "gold": "N"
+    },
+    "revision/S/en": {
+      "clef": {
+        "level": "2",
+        "relation": "S"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "S"
+      },
+      "gold": "S"
+    },
+    "revision/S/ru": {
+      "clef": {
+        "level": "2",
+        "relation": "S"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "S"
+      },
+      "gold": "S"
+    },
+    "threshold/C/en": {
+      "clef": {
+        "level": "2",
+        "relation": "C"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "C"
+      },
+      "gold": "C"
+    },
+    "threshold/C/ru": {
+      "clef": {
+        "level": "2",
+        "relation": "C"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "C"
+      },
+      "gold": "C"
+    },
+    "threshold/N/en": {
+      "clef": {
+        "level": "0",
+        "relation": "N"
+      },
+      "clef-flash": {
+        "level": "0",
+        "relation": "N"
+      },
+      "gold": "N"
+    },
+    "threshold/N/ru": {
+      "clef": {
+        "level": "0",
+        "relation": "N"
+      },
+      "clef-flash": {
+        "level": "0",
+        "relation": "N"
+      },
+      "gold": "N"
+    },
+    "threshold/S/en": {
+      "clef": {
+        "level": "2",
+        "relation": "S"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "S"
+      },
+      "gold": "S"
+    },
+    "threshold/S/ru": {
+      "clef": {
+        "level": "2",
+        "relation": "S"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "S"
+      },
+      "gold": "S"
+    },
+    "time/C/en": {
+      "clef": {
+        "level": "2",
+        "relation": "C"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "C"
+      },
+      "gold": "C"
+    },
+    "time/C/ru": {
+      "clef": {
+        "level": "2",
+        "relation": "C"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "C"
+      },
+      "gold": "C"
+    },
+    "time/N/en": {
+      "clef": {
+        "level": "1",
+        "relation": "N"
+      },
+      "clef-flash": {
+        "level": "0",
+        "relation": "N"
+      },
+      "gold": "N"
+    },
+    "time/N/ru": {
+      "clef": {
+        "level": "1",
+        "relation": "N"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "C"
+      },
+      "gold": "N"
+    },
+    "time/S/en": {
+      "clef": {
+        "level": "2",
+        "relation": "S"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "S"
+      },
+      "gold": "S"
+    },
+    "time/S/ru": {
+      "clef": {
+        "level": "2",
+        "relation": "S"
+      },
+      "clef-flash": {
+        "level": "2",
+        "relation": "S"
+      },
+      "gold": "S"
+    }
+  },
+  "latency": {
+    "clef": {
+      "max_ns": 975210166,
+      "median_ns": 232205434.5,
+      "min_ns": 154354525
+    },
+    "clef-flash": {
+      "max_ns": 232296657,
+      "median_ns": 136950320.5,
+      "min_ns": 109109511
+    }
+  },
+  "result": {
+    "costs": {
+      "clef": {
+        "calls": 36,
+        "input_tokens": 12051,
+        "latency_ns": 11012095006
+      },
+      "clef-flash": {
+        "calls": 36,
+        "input_tokens": 12051,
+        "latency_ns": 5223548430
+      }
+    },
+    "languages": {
+      "en": {
+        "clef": {
+          "contradiction_correct": 6,
+          "correct_decisive": 12,
+          "decisive_deferred": 0,
+          "false_decisive": 2,
+          "neutral_correct": 4,
+          "neutral_deferred": 4,
+          "neutral_full": 2,
+          "observed": 18,
+          "relation_correct": 16,
+          "sufficiency_correct": 16
+        },
+        "clef-flash": {
+          "contradiction_correct": 6,
+          "correct_decisive": 12,
+          "decisive_deferred": 0,
+          "false_decisive": 0,
+          "neutral_correct": 2,
+          "neutral_deferred": 6,
+          "neutral_full": 0,
+          "observed": 18,
+          "relation_correct": 14,
+          "sufficiency_correct": 18
+        }
+      },
+      "ru": {
+        "clef": {
+          "contradiction_correct": 6,
+          "correct_decisive": 12,
+          "decisive_deferred": 0,
+          "false_decisive": 2,
+          "neutral_correct": 3,
+          "neutral_deferred": 4,
+          "neutral_full": 2,
+          "observed": 18,
+          "relation_correct": 15,
+          "sufficiency_correct": 16
+        },
+        "clef-flash": {
+          "contradiction_correct": 6,
+          "correct_decisive": 12,
+          "decisive_deferred": 0,
+          "false_decisive": 3,
+          "neutral_correct": 2,
+          "neutral_deferred": 3,
+          "neutral_full": 3,
+          "observed": 18,
+          "relation_correct": 14,
+          "sufficiency_correct": 15
+        }
+      }
+    },
+    "models": {
+      "clef": {
+        "contradiction_correct": 12,
+        "correct_decisive": 24,
+        "decisive_deferred": 0,
+        "false_decisive": 4,
+        "neutral_correct": 7,
+        "neutral_deferred": 8,
+        "neutral_full": 4,
+        "observed": 36,
+        "relation_correct": 31,
+        "sufficiency_correct": 32
+      },
+      "clef-flash": {
+        "contradiction_correct": 12,
+        "correct_decisive": 24,
+        "decisive_deferred": 0,
+        "false_decisive": 3,
+        "neutral_correct": 4,
+        "neutral_deferred": 9,
+        "neutral_full": 3,
+        "observed": 36,
+        "relation_correct": 28,
+        "sufficiency_correct": 33
+      }
+    }
+  }
+}
