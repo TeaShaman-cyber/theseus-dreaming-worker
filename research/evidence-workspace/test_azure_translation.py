@@ -64,3 +64,15 @@ class AzureTranslationTest(unittest.TestCase):
         self.assertEqual(s["models"]["clef-flash"]["azure"]["false_decisive"],1)
         row["request_sha"]="0"*64
         with self.assertRaises(ValueError):summarize(rows,r)
+
+    def test_partial_cli_has_nonzero_status(self):
+        import json
+        import subprocess
+        import sys
+        import azure_translation as az
+        r=az.verify_translation(json.loads((az.ARCHIVE/"translation.json").read_bytes()))
+        h=dict(**az.header(r),source_sha="a"*40,before=dict(day="2026-12-01",neurons=0,calls=0))
+        p=subprocess.run([sys.executable,"-B",az.__file__,"verify"],
+                         input=wire(h)+b"\n",capture_output=True)
+        self.assertEqual(json.loads(p.stdout)["status"],"PARTIAL")
+        self.assertEqual(p.returncode,2)

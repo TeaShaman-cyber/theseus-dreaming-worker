@@ -46,12 +46,12 @@ def audit(data, prior):
         b={k for k in keys if predictions[k]==GOLD[k]}
         comparison[lang]=dict(deberta_correct=len(a),hindsight_correct=len(b),
             both_correct=len(a&b),deberta_only=len(a-b),hindsight_only=len(b-a),
-            neither=len(set(keys)-(a|b)),agreement=sum(before[k]==predictions[k] for k in keys))
+            neither=len(set(keys)-(a|b)),agreement=sum(before[k]!="X" and before[k]==predictions[k] for k in keys))
     pairs=[(predictions[f"{t}/{g}/en"],predictions[f"{t}/{g}/ru"],g)
            for t in TOPICS for g in LABELS]
-    result["paired"]=dict(observed=len(pairs),agree=sum(a==b for a,b,g in pairs),
+    result["paired"]=dict(observed=len(pairs),agree=sum(a!="X" and a==b for a,b,g in pairs),
                           both_correct=sum(a==b==g for a,b,g in pairs),
-                          both_wrong_agree=sum(a==b!=g for a,b,g in pairs))
+                          both_wrong_agree=sum(a!="X" and a==b!=g for a,b,g in pairs))
     assert result==final["result"]
     return dict(result=result,predictions=predictions,comparison=comparison)
 

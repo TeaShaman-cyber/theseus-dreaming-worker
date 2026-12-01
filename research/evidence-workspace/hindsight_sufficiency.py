@@ -5,12 +5,10 @@ import json
 import math
 import os
 from pathlib import Path
-import sys
 import time
 
-from hindsight_decision_probe import (CASES, MODEL, MAX_TOKENS, MAX_RECEIPT,
-    header as prior_header, request as prior_request, prediction, number, wire)
-from pilot import strict_load
+from hindsight_decision_probe import (CASES, MODEL, MAX_TOKENS,
+    header as prior_header, request as prior_request, prediction, number, wire, verify_receipt, cli)
 
 ARMS=("relation","sufficiency","joint")
 LEVELS=("The evidence does not answer the question",
@@ -124,23 +122,11 @@ def summarize(rows):
 
 
 def verify_protocol(data, *, protocol_header, order, summarize):
-    if len(data)>MAX_RECEIPT:
-        raise ValueError("receipt bound")
-    h,*rows=[strict_load(line) for line in data.splitlines()]
-    source=h.pop("source_sha",None)
-    init=h.pop("init_ns",None)
-    for k in ("run_id","run_attempt"):
-        value=h.pop(k,None)
-        if type(value) is not str or not value.isascii() or not value.isdigit():
-            raise ValueError(k)
-    if (wire(h)!=wire(protocol_header()) or type(source) is not str or len(source)!=40
-        or any(c not in "0123456789abcdef" for c in source) or type(init) is not int or init<0):
-        raise ValueError("header")
-    final=rows.pop() if rows and rows[-1].get("kind")=="summary" else None
-    result=summarize(rows)
-    if final is not None and wire(final)!=wire(dict(kind="summary",result=result)):
-        raise ValueError("summary")
-    return dict(status="COMPLETE" if final and len(rows)==len(order()) else "PARTIAL",source_sha=source,init_ns=init,result=result)
+    return verify_receipt(data,protocol_header=protocol_header,summarize=summarize,expected_rows=len(order()))
+
+
+def verify(data):
+    return verify_protocol(data,protocol_header=header,order=roster,summarize=summarize)
 
 
 def run_protocol(*, protocol_header, order, summarize):
@@ -169,20 +155,9 @@ def run_protocol(*, protocol_header, order, summarize):
         f.write(wire(dict(kind="summary",result=summarize(rows)))+b"\n")
 
 
-def verify(data):
-    return verify_protocol(data,protocol_header=header,order=roster,summarize=summarize)
-
-
 def run():
     run_protocol(protocol_header=header,order=roster,summarize=summarize)
 
 
 if __name__=="__main__":
-    if sys.argv[1:]==["run"]:
-        run()
-    elif sys.argv[1:]==["verify"]:
-        r=verify(sys.stdin.buffer.read(MAX_RECEIPT+1))
-        print(json.dumps(r,indent=2,sort_keys=True))
-        raise SystemExit(0 if r["status"]=="COMPLETE" else 2)
-    else:
-        raise SystemExit("run or verify")
+    cli(run,verify)
