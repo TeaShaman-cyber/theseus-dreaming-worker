@@ -123,7 +123,7 @@ def summarize(rows):
                      policy_equal=sum(policy(*separate[k])==policy(*joint[k]) for k in common)))
 
 
-def verify(data):
+def verify_protocol(data, *, protocol_header, order, summarize):
     if len(data)>MAX_RECEIPT:
         raise ValueError("receipt bound")
     h,*rows=[strict_load(line) for line in data.splitlines()]
@@ -133,17 +133,17 @@ def verify(data):
         value=h.pop(k,None)
         if type(value) is not str or not value.isascii() or not value.isdigit():
             raise ValueError(k)
-    if (wire(h)!=wire(header()) or type(source) is not str or len(source)!=40
+    if (wire(h)!=wire(protocol_header()) or type(source) is not str or len(source)!=40
         or any(c not in "0123456789abcdef" for c in source) or type(init) is not int or init<0):
         raise ValueError("header")
     final=rows.pop() if rows and rows[-1].get("kind")=="summary" else None
     result=summarize(rows)
     if final is not None and wire(final)!=wire(dict(kind="summary",result=result)):
         raise ValueError("summary")
-    return dict(status="COMPLETE" if final and len(rows)==len(roster()) else "PARTIAL",source_sha=source,init_ns=init,result=result)
+    return dict(status="COMPLETE" if final and len(rows)==len(order()) else "PARTIAL",source_sha=source,init_ns=init,result=result)
 
 
-def run():
+def run_protocol(*, protocol_header, order, summarize):
     if (os.environ.get("GITHUB_ACTIONS"),os.environ.get("RUNNER_ENVIRONMENT"))!=("true","github-hosted"):
         raise ValueError("hosted-only")
     import torch
@@ -152,13 +152,13 @@ def run():
     torch.set_num_interop_threads(1)
     t=time.perf_counter_ns()
     model=DecisionModel.from_pretrained("model",device="cpu",dtype="float32",max_request_tokens=MAX_TOKENS)
-    h=dict(**header(),source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],
+    h=dict(**protocol_header(),source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],
            run_attempt=os.environ["GITHUB_RUN_ATTEMPT"],init_ns=time.perf_counter_ns()-t)
     rows=[]
     with Path("receipt.jsonl").open("xb") as f:
         f.write(wire(h)+b"\n")
         f.flush()
-        for c,a in roster():
+        for c,a in order():
             t=time.perf_counter_ns()
             response=model.answer(request(c,a))
             row=dict(case=c["id"],arm=a,request_sha=request_sha(c,a),response=response,latency_ns=time.perf_counter_ns()-t)
@@ -167,6 +167,14 @@ def run():
             answers(c,a,row)
             rows.append(row)
         f.write(wire(dict(kind="summary",result=summarize(rows)))+b"\n")
+
+
+def verify(data):
+    return verify_protocol(data,protocol_header=header,order=roster,summarize=summarize)
+
+
+def run():
+    run_protocol(protocol_header=header,order=roster,summarize=summarize)
 
 
 if __name__=="__main__":
