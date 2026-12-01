@@ -13,6 +13,7 @@ on:
       - research/runs/20261201-insufficient-evidence/**
       - research/runs/20261201-snli-transfer/**
       - research/runs/20261201-snli-framing/**
+      - research/runs/20261201-nli-encoder/**
       - .github/workflows/evidence-workspace-cpu.yml
   pull_request:
     paths:
@@ -26,6 +27,7 @@ on:
       - research/runs/20261201-insufficient-evidence/**
       - research/runs/20261201-snli-transfer/**
       - research/runs/20261201-snli-framing/**
+      - research/runs/20261201-nli-encoder/**
       - .github/workflows/evidence-workspace-cpu.yml
 permissions:
   contents: read

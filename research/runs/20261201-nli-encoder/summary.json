@@ -1,0 +1,244 @@
+{
+  "init_ns": 1329956951,
+  "peak_rss_kib": 503332,
+  "result": {
+    "all": {
+      "eligible": {
+        "cases": 54,
+        "confusion": {
+          "C": {
+            "C": 17,
+            "N": 0,
+            "S": 0,
+            "X": 0
+          },
+          "N": {
+            "C": 1,
+            "N": 16,
+            "S": 3,
+            "X": 0
+          },
+          "S": {
+            "C": 1,
+            "N": 3,
+            "S": 13,
+            "X": 0
+          }
+        },
+        "contradiction_recall_count": 17,
+        "correct": 46,
+        "false_nonneutral": 4,
+        "unresolved": 0
+      },
+      "latency_ns": 818438046,
+      "observed": 54,
+      "raw": {
+        "cases": 54,
+        "confusion": {
+          "C": {
+            "C": 17,
+            "N": 0,
+            "S": 0,
+            "X": 0
+          },
+          "N": {
+            "C": 2,
+            "N": 14,
+            "S": 4,
+            "X": 0
+          },
+          "S": {
+            "C": 1,
+            "N": 3,
+            "S": 13,
+            "X": 0
+          }
+        },
+        "contradiction_recall_count": 17,
+        "correct": 44,
+        "false_nonneutral": 6,
+        "unresolved": 0
+      },
+      "tokens": 1383
+    },
+    "insufficient": {
+      "eligible": {
+        "cases": 12,
+        "confusion": {
+          "C": {
+            "C": 3,
+            "N": 0,
+            "S": 0,
+            "X": 0
+          },
+          "N": {
+            "C": 0,
+            "N": 4,
+            "S": 2,
+            "X": 0
+          },
+          "S": {
+            "C": 1,
+            "N": 0,
+            "S": 2,
+            "X": 0
+          }
+        },
+        "contradiction_recall_count": 3,
+        "correct": 9,
+        "false_nonneutral": 2,
+        "unresolved": 0
+      },
+      "latency_ns": 194589731,
+      "observed": 12,
+      "raw": {
+        "cases": 12,
+        "confusion": {
+          "C": {
+            "C": 3,
+            "N": 0,
+            "S": 0,
+            "X": 0
+          },
+          "N": {
+            "C": 1,
+            "N": 3,
+            "S": 2,
+            "X": 0
+          },
+          "S": {
+            "C": 1,
+            "N": 0,
+            "S": 2,
+            "X": 0
+          }
+        },
+        "contradiction_recall_count": 3,
+        "correct": 8,
+        "false_nonneutral": 3,
+        "unresolved": 0
+      },
+      "tokens": 235
+    },
+    "relation": {
+      "eligible": {
+        "cases": 12,
+        "confusion": {
+          "C": {
+            "C": 4,
+            "N": 0,
+            "S": 0,
+            "X": 0
+          },
+          "N": {
+            "C": 1,
+            "N": 3,
+            "S": 0,
+            "X": 0
+          },
+          "S": {
+            "C": 0,
+            "N": 0,
+            "S": 4,
+            "X": 0
+          }
+        },
+        "contradiction_recall_count": 4,
+        "correct": 11,
+        "false_nonneutral": 1,
+        "unresolved": 0
+      },
+      "latency_ns": 169835527,
+      "observed": 12,
+      "raw": {
+        "cases": 12,
+        "confusion": {
+          "C": {
+            "C": 4,
+            "N": 0,
+            "S": 0,
+            "X": 0
+          },
+          "N": {
+            "C": 1,
+            "N": 2,
+            "S": 1,
+            "X": 0
+          },
+          "S": {
+            "C": 0,
+            "N": 0,
+            "S": 4,
+            "X": 0
+          }
+        },
+        "contradiction_recall_count": 4,
+        "correct": 10,
+        "false_nonneutral": 2,
+        "unresolved": 0
+      },
+      "tokens": 260
+    },
+    "snli": {
+      "eligible": {
+        "cases": 30,
+        "confusion": {
+          "C": {
+            "C": 10,
+            "N": 0,
+            "S": 0,
+            "X": 0
+          },
+          "N": {
+            "C": 0,
+            "N": 9,
+            "S": 1,
+            "X": 0
+          },
+          "S": {
+            "C": 0,
+            "N": 3,
+            "S": 7,
+            "X": 0
+          }
+        },
+        "contradiction_recall_count": 10,
+        "correct": 26,
+        "false_nonneutral": 1,
+        "unresolved": 0
+      },
+      "latency_ns": 454012788,
+      "observed": 30,
+      "raw": {
+        "cases": 30,
+        "confusion": {
+          "C": {
+            "C": 10,
+            "N": 0,
+            "S": 0,
+            "X": 0
+          },
+          "N": {
+            "C": 0,
+            "N": 9,
+            "S": 1,
+            "X": 0
+          },
+          "S": {
+            "C": 0,
+            "N": 3,
+            "S": 7,
+            "X": 0
+          }
+        },
+        "contradiction_recall_count": 10,
+        "correct": 26,
+        "false_nonneutral": 1,
+        "unresolved": 0
+      },
+      "tokens": 888
+    }
+  },
+  "source_sha": "0f6d86c417855e784d6bf7e9b2ad5c56c218ea58",
+  "status": "COMPLETE"
+}
