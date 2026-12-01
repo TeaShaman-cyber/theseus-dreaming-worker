@@ -16,7 +16,7 @@ import zipfile
 
 import nli_encoder as enc
 from azure_translation import ENDPOINT
-from clef_sufficiency import (MODELS, account, api, usage, evaluate, request_bytes,
+from clef_sufficiency import (MODELS, account, api, usage, evaluate_bound, request_bytes,
                               request_sha, NoRedirect, top)
 from hindsight_sufficiency import metrics, policy, LEVELS
 from pilot import strict_load
@@ -93,6 +93,19 @@ def choose():
     root=scratch()
     save(root/"selection.json",selection(load_zip(root/"xnli.zip")))
 
+def translation_mapping(path,raw,texts):
+    with path.open("xb") as f:f.write(raw)
+    response=strict_load(raw)
+    if type(response) is not list or len(response)!=len(texts):raise ValueError("translation cardinality")
+    mapping={}
+    for t,item in zip(texts,response):
+        a=item["translations"]
+        if len(a)!=1 or a[0]["to"]!="en" or not isinstance(a[0]["text"],str) or not a[0]["text"].strip() or len(a[0]["text"])>600:
+            raise ValueError("translation shape")
+        mapping[t]=a[0]["text"]
+    return mapping
+
+
 def translate():
     root=scratch();source=clean_source()
     cases=load_zip(root/"xnli.zip")
@@ -116,14 +129,7 @@ def translate():
     except HTTPError as exc:
         raise RuntimeError("Azure HTTP "+str(exc.code)) from None
     elapsed=time.perf_counter_ns()-start
-    response=strict_load(raw)
-    if type(response) is not list or len(response)!=len(texts):raise ValueError("translation cardinality")
-    mapping={}
-    for t,item in zip(texts,response):
-        a=item["translations"]
-        if len(a)!=1 or a[0]["to"]!="en" or not isinstance(a[0]["text"],str) or not a[0]["text"].strip() or len(a[0]["text"])>600:
-            raise ValueError("translation shape")
-        mapping[t]=a[0]["text"]
+    mapping=translation_mapping(root/"translation-response.raw",raw,texts)
     for c in cases:c["azure"]=[mapping[t] for t in c["ru"]]
     save(root/"private-cases.json",cases)
     manifest=dict(protocol="xnli-translation-v1",source_sha=source,selection_sha=enc.digest(frozen),
@@ -160,8 +166,12 @@ def journal_response(pending, admitted, row, validate):
 
 
 def admit_clef(c,m,record):
+    return admit_clef_bound(c["id"],m,request_sha(c,m),record)
+
+
+def admit_clef_bound(case_id,m,expected_hash,record):
     row={k:v for k,v in record.items() if k not in ("source_sha","day")}
-    evaluate(c,m,row)
+    relation,level=evaluate_bound(case_id,m,expected_hash,row)
     response=row['response']
     # Exact response envelope, without any unrecognized echoed text.
     if set(response)!={"success","errors","messages","result"} or response["messages"]!=[]:
@@ -173,14 +183,16 @@ def admit_clef(c,m,record):
     if set(a["relation"])!={"type","choice","confidence","probabilities"} or set(a["sufficient"])!={"type","score","confidence","legend","probabilities"} or a["sufficient"]["legend"]!=dict(zip(("0","1","2"),LEVELS)):
         raise ValueError("answer fields")
     for key in ("relation","sufficient"):
-        if type(a[key]["confidence"]) not in (int,float):raise ValueError("confidence type")
-    if type(a["sufficient"]["score"]) not in (int,float):raise ValueError("score type")
+        if type(a[key]["confidence"]) not in (int,float) or not 0<=a[key]["confidence"]<=1:raise ValueError("confidence range")
+    if type(a["sufficient"]["score"]) not in (int,float) or not 0<=a["sufficient"]["score"]<=2:raise ValueError("score range")
+    return relation,level
 
 
 def run_clef(count):
     root=scratch();source=clean_source();cases=frozen_cases()
     file=root/"clef.jsonl";pending=root/"clef.pending"
-    if pending.exists() or pending.is_symlink() or file.is_symlink() or os.path.lexists(root/"clef-response.pending.json"):raise ValueError("unreconciled attempt")
+    raw_path=root/"clef-response.raw"
+    if pending.exists() or pending.is_symlink() or file.is_symlink() or os.path.lexists(root/"clef-response.pending.json") or os.path.lexists(raw_path):raise ValueError("unreconciled attempt")
     identifier=account()
     sub=api("/accounts/"+identifier+"/subscriptions")
     if sub.get("success") is not True or sub.get("result")!=[]:raise ValueError("subscription state")
@@ -190,7 +202,7 @@ def run_clef(count):
     rows=read_rows(file)
     for (c,m),r in zip(order,rows):
         if r["source_sha"]!=source:raise ValueError("source changed")
-        evaluate(c,m,{k:v for k,v in r.items() if k not in ("source_sha","day")})
+        admit_clef(c,m,r)
         if r["day"]!=before["day"]:raise ValueError("quota day changed")
     if len(rows)>len(order):raise ValueError("row bound")
     for c,m in order[len(rows):len(rows)+count]:
@@ -198,11 +210,11 @@ def run_clef(count):
         if len(data)>4096:raise ValueError("request bytes")
         with pending.open("xb") as f:f.write(enc.wire(dict(case=c["id"],model=m,request_sha=request_sha(c,m))))
         start=time.perf_counter_ns()
-        response=api("/accounts/"+identifier+"/ai/run/@cf/cloudflare/"+m,data)
+        response=api("/accounts/"+identifier+"/ai/run/@cf/cloudflare/"+m,data,response_path=raw_path)
         row=dict(case=c["id"],model=m,request_sha=request_sha(c,m),latency_ns=time.perf_counter_ns()-start,response=response)
         record=dict(row,source_sha=source,day=before["day"])
         journal_response(root/"clef-response.pending.json",file,record,partial(admit_clef,c,m))
-        pending.unlink();rows.append(row)
+        raw_path.unlink();pending.unlink();rows.append(row)
     print("observed",len(rows),"usage",usage(identifier))
 
 def run_encoder():
@@ -234,6 +246,8 @@ def summary(sel,manifest,clef,encoder):
         raise ValueError("translation manifest identity")
     if any(r.get("source_sha")!=EXECUTION_SOURCE for r in (*clef,*encoder)):
         raise ValueError("execution source identity")
+    if enc.digest(enc.wire(sel)+b"\n")!=manifest["selection_sha"]:
+        raise ValueError("selection identity")
     cases=sel["cases"]
     variants=manifest["variants"]
     # Preserve arm/case roster and bind every observation to frozen hashes.
@@ -244,17 +258,19 @@ def summary(sel,manifest,clef,encoder):
     rel={m:{a:{} for a in ARMS} for m in by}
     gold={c["id"]:c["gold"] for c in cases}
     for (v,m),r in zip(order,clef):
-        if r["case"]!=v["id"] or r["model"]!=m or r["request_sha"]!=v["requests"][m]:raise ValueError("clef identity")
-        a=r["response"]["result"]["answers"]
+        if r.get("day")!="2026-12-01":raise ValueError("quota day identity")
+        pred,level=admit_clef_bound(v["id"],m,v["requests"][m],r)
         u=r["response"]["result"]["usage"]
-        pred=top(a["relation"]["probabilities"],("S","C","N"))
-        level=top(a["sufficient"]["probabilities"],("0","1","2"))
         k=v["id"].rsplit("/",1)[0];arm=v["arm"]
         rel[m][arm][k]=pred
-        by[m][arm][k]=policy(pred,int(level) if level is not None else None)
+        by[m][arm][k]=policy(pred,level)
         costs[m][arm].update(calls=1,input_tokens=u["input_tokens"],latency_ns=r["latency_ns"])
     for v,r in zip(variants,encoder):
-        if r["case"]!=v["id"] or r["pair_sha"]!=v["pair_sha"]:raise ValueError("encoder identity")
+        if (set(r)!={"case","pair_sha","logits","tokens","latency_ns","source_sha"}
+            or r["case"]!=v["id"] or r["pair_sha"]!=v["pair_sha"]
+            or type(r["tokens"]) is not int or not 5<=r["tokens"]<=enc.MAX_LENGTH
+            or type(r["latency_ns"]) is not int or r["latency_ns"]<0):
+            raise ValueError("encoder identity")
         k=v["id"].rsplit("/",1)[0];a=v["arm"]
         pred=enc.classify(r["logits"])
         rel["deberta"][a][k]=by["deberta"][a][k]=pred
