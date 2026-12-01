@@ -157,7 +157,7 @@ def verify(data):
     final=lines.pop() if lines and lines[-1].get("kind")=="summary" else None
     complete=validate_rows(lines)
     result=score(lines)
-    if final is not None and final!={"kind":"summary","result":result}:
+    if final is not None and wire(final)!=wire({"kind":"summary","result":result}):
         raise ValueError("summary mismatch")
     return dict(status="COMPLETE" if complete and final else "PARTIAL",source_sha=source,
                 init_ns=init,peak_rss_kib=rss,result=result)
@@ -261,6 +261,8 @@ if __name__=="__main__":
     if sys.argv[1:]==["run"]:
         run()
     elif sys.argv[1:]==["verify"]:
-        print(json.dumps(verify(sys.stdin.buffer.read(1024*1024+1)),indent=2,sort_keys=True))
+        result=verify(sys.stdin.buffer.read(1024*1024+1))
+        print(json.dumps(result,indent=2,sort_keys=True))
+        raise SystemExit(0 if result["status"]=="COMPLETE" else 2)
     else:
         raise SystemExit("run (private scratch cwd) or verify")
