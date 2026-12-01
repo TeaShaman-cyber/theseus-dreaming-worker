@@ -5,12 +5,10 @@ import json
 import math
 import os
 from pathlib import Path
-import sys
 import time
 
-from hindsight_decision_probe import (CASES, MODEL, MAX_TOKENS, MAX_RECEIPT,
-    header as prior_header, request as prior_request, prediction, number, wire)
-from pilot import strict_load
+from hindsight_decision_probe import (CASES, MODEL, MAX_TOKENS,
+    header as prior_header, request as prior_request, prediction, number, wire, verify_receipt, cli)
 
 ARMS=("relation","sufficiency","joint")
 LEVELS=("The evidence does not answer the question",
@@ -123,27 +121,15 @@ def summarize(rows):
                      policy_equal=sum(policy(*separate[k])==policy(*joint[k]) for k in common)))
 
 
+def verify_protocol(data, *, protocol_header, order, summarize):
+    return verify_receipt(data,protocol_header=protocol_header,summarize=summarize,expected_rows=len(order()))
+
+
 def verify(data):
-    if len(data)>MAX_RECEIPT:
-        raise ValueError("receipt bound")
-    h,*rows=[strict_load(line) for line in data.splitlines()]
-    source=h.pop("source_sha",None)
-    init=h.pop("init_ns",None)
-    for k in ("run_id","run_attempt"):
-        value=h.pop(k,None)
-        if type(value) is not str or not value.isascii() or not value.isdigit():
-            raise ValueError(k)
-    if (wire(h)!=wire(header()) or type(source) is not str or len(source)!=40
-        or any(c not in "0123456789abcdef" for c in source) or type(init) is not int or init<0):
-        raise ValueError("header")
-    final=rows.pop() if rows and rows[-1].get("kind")=="summary" else None
-    result=summarize(rows)
-    if final is not None and wire(final)!=wire(dict(kind="summary",result=result)):
-        raise ValueError("summary")
-    return dict(status="COMPLETE" if final and len(rows)==len(roster()) else "PARTIAL",source_sha=source,init_ns=init,result=result)
+    return verify_protocol(data,protocol_header=header,order=roster,summarize=summarize)
 
 
-def run():
+def run_protocol(*, protocol_header, order, summarize):
     if (os.environ.get("GITHUB_ACTIONS"),os.environ.get("RUNNER_ENVIRONMENT"))!=("true","github-hosted"):
         raise ValueError("hosted-only")
     import torch
@@ -152,13 +138,13 @@ def run():
     torch.set_num_interop_threads(1)
     t=time.perf_counter_ns()
     model=DecisionModel.from_pretrained("model",device="cpu",dtype="float32",max_request_tokens=MAX_TOKENS)
-    h=dict(**header(),source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],
+    h=dict(**protocol_header(),source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],
            run_attempt=os.environ["GITHUB_RUN_ATTEMPT"],init_ns=time.perf_counter_ns()-t)
     rows=[]
     with Path("receipt.jsonl").open("xb") as f:
         f.write(wire(h)+b"\n")
         f.flush()
-        for c,a in roster():
+        for c,a in order():
             t=time.perf_counter_ns()
             response=model.answer(request(c,a))
             row=dict(case=c["id"],arm=a,request_sha=request_sha(c,a),response=response,latency_ns=time.perf_counter_ns()-t)
@@ -169,12 +155,9 @@ def run():
         f.write(wire(dict(kind="summary",result=summarize(rows)))+b"\n")
 
 
+def run():
+    run_protocol(protocol_header=header,order=roster,summarize=summarize)
+
+
 if __name__=="__main__":
-    if sys.argv[1:]==["run"]:
-        run()
-    elif sys.argv[1:]==["verify"]:
-        r=verify(sys.stdin.buffer.read(MAX_RECEIPT+1))
-        print(json.dumps(r,indent=2,sort_keys=True))
-        raise SystemExit(0 if r["status"]=="COMPLETE" else 2)
-    else:
-        raise SystemExit("run or verify")
+    cli(run,verify)

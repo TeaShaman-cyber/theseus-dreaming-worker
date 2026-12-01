@@ -104,7 +104,7 @@ def summarize(rows):
     return result
 
 
-def verify(data):
+def verify_receipt(data, *, protocol_header, summarize, expected_rows):
     if len(data)>MAX_RECEIPT:
         raise ValueError("receipt bound")
     h,*rows=[strict_load(line) for line in data.splitlines()]
@@ -114,7 +114,7 @@ def verify(data):
         value=h.pop(k,None)
         if type(value) is not str or not value.isascii() or not value.isdigit():
             raise ValueError(k)
-    if (wire(h)!=wire(header()) or type(source) is not str or len(source)!=40
+    if (wire(h)!=wire(protocol_header()) or type(source) is not str or len(source)!=40
             or any(c not in "0123456789abcdef" for c in source)
             or type(init) is not int or init<0):
         raise ValueError("header")
@@ -122,9 +122,12 @@ def verify(data):
     result=summarize(rows)
     if final is not None and wire(final)!=wire(dict(kind="summary",result=result)):
         raise ValueError("summary")
-    return dict(status="COMPLETE" if final and len(rows)==len(CASES) else "PARTIAL",
+    return dict(status="COMPLETE" if final and len(rows)==expected_rows else "PARTIAL",
                 source_sha=source,init_ns=init,result=result)
 
+
+def verify(data):
+    return verify_receipt(data,protocol_header=header,summarize=summarize,expected_rows=len(CASES))
 
 def run():
     if (os.environ.get("GITHUB_ACTIONS"),os.environ.get("RUNNER_ENVIRONMENT"))!=("true","github-hosted"):
@@ -156,7 +159,7 @@ def run():
         f.write(wire(dict(kind="summary",result=summarize(rows)))+b"\n")
 
 
-if __name__=="__main__":
+def cli(run,verify):
     if sys.argv[1:]==["run"]:
         run()
     elif sys.argv[1:]==["verify"]:
@@ -165,3 +168,7 @@ if __name__=="__main__":
         raise SystemExit(0 if r["status"]=="COMPLETE" else 2)
     else:
         raise SystemExit("run or verify")
+
+
+if __name__=="__main__":
+    cli(run,verify)
