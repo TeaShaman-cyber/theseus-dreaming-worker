@@ -1,0 +1,103 @@
+{
+  "before": {
+    "calls": 0,
+    "day": "2026-12-01",
+    "neurons": 0
+  },
+  "result": {
+    "costs": {
+      "clef": {
+        "calls": 36,
+        "input_tokens": 12051,
+        "latency_ns": 11012095006
+      },
+      "clef-flash": {
+        "calls": 36,
+        "input_tokens": 12051,
+        "latency_ns": 5223548430
+      }
+    },
+    "languages": {
+      "en": {
+        "clef": {
+          "contradiction_correct": 6,
+          "correct_decisive": 12,
+          "decisive_deferred": 0,
+          "false_decisive": 2,
+          "neutral_correct": 4,
+          "neutral_deferred": 4,
+          "neutral_full": 2,
+          "observed": 18,
+          "relation_correct": 16,
+          "sufficiency_correct": 16
+        },
+        "clef-flash": {
+          "contradiction_correct": 6,
+          "correct_decisive": 12,
+          "decisive_deferred": 0,
+          "false_decisive": 0,
+          "neutral_correct": 2,
+          "neutral_deferred": 6,
+          "neutral_full": 0,
+          "observed": 18,
+          "relation_correct": 14,
+          "sufficiency_correct": 18
+        }
+      },
+      "ru": {
+        "clef": {
+          "contradiction_correct": 6,
+          "correct_decisive": 12,
+          "decisive_deferred": 0,
+          "false_decisive": 2,
+          "neutral_correct": 3,
+          "neutral_deferred": 4,
+          "neutral_full": 2,
+          "observed": 18,
+          "relation_correct": 15,
+          "sufficiency_correct": 16
+        },
+        "clef-flash": {
+          "contradiction_correct": 6,
+          "correct_decisive": 12,
+          "decisive_deferred": 0,
+          "false_decisive": 3,
+          "neutral_correct": 2,
+          "neutral_deferred": 3,
+          "neutral_full": 3,
+          "observed": 18,
+          "relation_correct": 14,
+          "sufficiency_correct": 15
+        }
+      }
+    },
+    "models": {
+      "clef": {
+        "contradiction_correct": 12,
+        "correct_decisive": 24,
+        "decisive_deferred": 0,
+        "false_decisive": 4,
+        "neutral_correct": 7,
+        "neutral_deferred": 8,
+        "neutral_full": 4,
+        "observed": 36,
+        "relation_correct": 31,
+        "sufficiency_correct": 32
+      },
+      "clef-flash": {
+        "contradiction_correct": 12,
+        "correct_decisive": 24,
+        "decisive_deferred": 0,
+        "false_decisive": 3,
+        "neutral_correct": 4,
+        "neutral_deferred": 9,
+        "neutral_full": 3,
+        "observed": 36,
+        "relation_correct": 28,
+        "sufficiency_correct": 33
+      }
+    }
+  },
+  "source_sha": "5edecf20315ba31612f5cd2d85a42c3cab0e9c8c",
+  "status": "COMPLETE"
+}
