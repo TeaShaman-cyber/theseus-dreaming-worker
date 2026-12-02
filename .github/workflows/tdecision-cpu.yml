@@ -76,7 +76,7 @@ jobs:
           TRANSFORMERS_OFFLINE: '1'
         run: |
           receipt="$RUNNER_TEMP/tdecision-receipt"
-          build/bin/llama-server --model model/T-Decision-1-0.8B-Q8_0.gguf --alias T-Decision-1 --host 127.0.0.1 --port 18080 --ctx-size 2048 --batch-size 2048 --ubatch-size 2048 --parallel 1 --threads 4 --threads-batch 4 --no-cache-prompt --no-context-shift --n-gpu-layers 0 --flash-attn on > "$receipt/server.log" 2>&1 &
+          build/bin/llama-server --model model/T-Decision-1-0.8B-Q8_0.gguf --alias T-Decision-1 --host 127.0.0.1 --port 18080 --ctx-size 2048 --batch-size 2048 --ubatch-size 2048 --parallel 1 --threads 4 --threads-batch 4 --no-cache-prompt --no-context-shift --n-gpu-layers 0 --flash-attn on --log-verbosity 4 > "$receipt/server.log" 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true' EXIT
           for i in $(seq 1 120); do
