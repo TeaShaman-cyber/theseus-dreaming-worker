@@ -24,6 +24,45 @@ def load(raw,sha):
     return json.loads(raw)
 
 
+def model_decision(r,choices,cost,expected_journal):
+    check(r["kind"]=="model" and len(r["attempts"]) in (1,2),"model call bound")
+    label_ids=r["label_ids"]
+    check(len(label_ids)==len(set(label_ids))==len(choices),"label count")
+    identity={k:r[k] for k in ("query","arm","request_sha","prompt_sha")}
+    for a in r["attempts"]:
+        expected_journal.extend([dict(kind="start",**identity,n_probs=a["n_probs"]),
+                                 dict(kind="result",**identity,attempt=a)])
+        cost.update(physical_calls=1,input_tokens=a["tokens_evaluated"],
+                    output_tokens=a["tokens_predicted"],latency_ns=a["latency_ns"])
+    raw=dict((i,v) for v,i in r["attempts"][-1]["scores"])
+    check(set(raw)==set(label_ids),"complete label set")
+    mass=sum(math.exp(v) for v in raw.values())
+    check(0<mass<=1+1e-6,"label mass")
+    probs={k:math.exp(raw[i])/mass for k,i in zip(choices,label_ids,strict=True)}
+    a=r["answer"]
+    check(set(a["probabilities"])==set(probs) and
+        all(abs(a["probabilities"][k]-v)<1e-6 for k,v in probs.items()),"probability replay")
+    check(math.isclose(a["x_label_mass"],mass,rel_tol=1e-6,abs_tol=1e-12),"mass replay")
+    scores={k:raw[i] for k,i in zip(choices,label_ids,strict=True)}
+    top=[k for k,v in scores.items() if v==max(scores.values())]
+    check(a["choice"] in top,"reported winner")
+    return top[0] if len(top)==1 else "DEFER"
+
+
+def packet_decision(p,arm,r,choices,cost,expected_journal):
+    if len(p["orders"][arm][:5])<2:
+        check(r==dict(query=p["query"],arm=arm,kind="deterministic",decision="DEFER",
+                     reason="fewer-than-two"),"deterministic bypass")
+        return "DEFER",1
+    return model_decision(r,choices,cost,expected_journal),0
+
+
+def classify(decision,chosen,gold,complete):
+    if decision=="DEFER":
+        return "missed_available" if complete else "deferred_incomplete"
+    return "grounded" if chosen==gold else "wrong_selection"
+
+
 def audit(data,journal,retrieval,previous):
     source=load(retrieval,RETRIEVAL_SHA)
     prior=load(previous,SUMMARY_SHA)
@@ -52,39 +91,10 @@ def audit(data,journal,retrieval,previous):
         choices={f"pair-{i+1}-{j+1}":{ids[i],ids[j]} for i,j in combinations(range(len(ids)),2)}
         choices["DEFER"]=set()
         cost=Counter()
-        if len(ids)<2:
-            check(r==dict(query=query,arm=arm,kind="deterministic",decision="DEFER",
-                          reason="fewer-than-two"),"deterministic bypass")
-            decision="DEFER"
-            deferred+=1
-        else:
-            check(r["kind"]=="model" and len(r["attempts"]) in (1,2),"model call bound")
-            label_ids=r["label_ids"]
-            check(len(label_ids)==len(set(label_ids))==len(choices),"label count")
-            identity={k:r[k] for k in ("query","arm","request_sha","prompt_sha")}
-            for a in r["attempts"]:
-                expected_journal.extend([dict(kind="start",**identity,n_probs=a["n_probs"]),
-                                         dict(kind="result",**identity,attempt=a)])
-                cost.update(physical_calls=1,input_tokens=a["tokens_evaluated"],
-                            output_tokens=a["tokens_predicted"],latency_ns=a["latency_ns"])
-            raw=dict((i,v) for v,i in r["attempts"][-1]["scores"])
-            check(set(raw)==set(label_ids),"complete label set")
-            mass=sum(math.exp(v) for v in raw.values())
-            check(0<mass<=1+1e-6,"label mass")
-            probs={k:math.exp(raw[i])/mass for k,i in zip(choices,label_ids,strict=True)}
-            a=r["answer"]
-            check(set(a["probabilities"])==set(probs) and
-                all(abs(a["probabilities"][k]-v)<1e-6 for k,v in probs.items()),"probability replay")
-            check(math.isclose(a["x_label_mass"],mass,rel_tol=1e-6,abs_tol=1e-12),"mass replay")
-            scores={k:raw[i] for k,i in zip(choices,label_ids,strict=True)}
-            top=[k for k,v in scores.items() if v==max(scores.values())]
-            check(a["choice"] in top,"reported winner")
-            decision=top[0] if len(top)==1 else "DEFER"
+        decision,structural=packet_decision(p,arm,r,choices,cost,expected_journal)
+        deferred+=structural
         chosen=choices[decision]
-        if decision=="DEFER":
-            outcome="missed_available" if complete else "deferred_incomplete"
-        else:
-            outcome="grounded" if chosen==gold else "wrong_selection"
+        outcome=classify(decision,chosen,gold,complete)
         past=prior["per_case"][query][arm]
         by.setdefault(query,{})[arm]=dict(decision=decision,selected=sorted(chosen),
             complete=complete,outcome=outcome,historical=past)

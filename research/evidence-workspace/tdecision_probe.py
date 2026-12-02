@@ -126,13 +126,20 @@ def validate_row(lang,c,qid,row):
                    "label_ids","vocab","attempts","answer"} or row["language"]!=lang
             or row["case"]!=c["id"] or row["question"]!=qid or row["request_sha"]!=request_sha(c,qid)):
         raise ValueError("request identity")
+    labels=("S","C","N") if qid=="relation" else ("0","1","2")
+    p,mass=validate_readout(row,labels)
+    return validate_answer(row["answer"],p,mass,qid)
+
+
+def validate_readout(row,labels):
+    n=len(labels)
     vocab=row["vocab"]
-    if type(vocab) is not int or not 3<=vocab<=1000000:
+    if type(vocab) is not int or not n<=vocab<=1000000:
         raise ValueError("vocab")
     prompt,ids=row["prompt_ids"],row["label_ids"]
     token_vector(prompt,vocab,MAX_TOKENS)
-    token_vector(ids,vocab,3)
-    if len(ids)!=3 or len(set(ids))!=3 or row["prompt_sha"]!=digest(wire(prompt)):
+    token_vector(ids,vocab,n)
+    if len(ids)!=n or len(set(ids))!=n or row["prompt_sha"]!=digest(wire(prompt)):
         raise ValueError("prompt/label identity")
     attempts=row["attempts"]
     if type(attempts) is not list or not 1<=len(attempts)<=2:
@@ -143,9 +150,7 @@ def validate_row(lang,c,qid,row):
         if set(scores)==set(ids) or first==vocab:
             raise ValueError("unnecessary retry")
         scores=attempt_scores(attempts[1],ids,len(prompt),vocab)
-    labels=("S","C","N") if qid=="relation" else ("0","1","2")
-    p,mass=distribution(scores,ids,labels)
-    return validate_answer(row["answer"],p,mass,qid)
+    return distribution(scores,ids,labels)
 
 
 def summarize(rows):
@@ -201,20 +206,18 @@ def physical_call(client,args,ids,identity,journal):
         raise
 
 
-def observe(client,lang,c,qid,journal):
-    req=request(c,qid)
+def observe_question(client,req,identity,qid,n,journal):
     payload,plans=client._plan(req)
     [(ids,args)]=client._llama_calls(payload)
     [prompt]=payload["input_ids"]
     vocab=client._llama_vocab
     token_vector(prompt,vocab,MAX_TOKENS)
-    token_vector(ids,vocab,3)
-    if (len(ids)!=3 or len(set(ids))!=3 or args["prompt"]!=prompt
+    token_vector(ids,vocab,n)
+    if (len(ids)!=n or len(set(ids))!=n or args["prompt"]!=prompt
             or args["n_predict"]!=1 or args["cache_prompt"] is not False
             or args["n_probs"]!=min(vocab,256) or args["post_sampling_probs"] is not False):
         raise ValueError("adapter/runtime contract")
-    identity=dict(language=lang,case=c["id"],question=qid,request_sha=request_sha(c,qid),
-                  prompt_sha=digest(wire(prompt)))
+    identity=dict(identity,prompt_sha=digest(wire(prompt)))
     a,raw=physical_call(client,args,ids,identity,journal)
     attempts=[a]
     if raw is None and args["n_probs"]!=vocab:
@@ -226,13 +229,18 @@ def observe(client,lang,c,qid,journal):
     if (response["model"]!=MODEL or set(response["answers"])!={qid}
             or response["usage"]!={"input_tokens":len(prompt),"output_tokens":0}):
         raise ValueError("adapter response")
-    row=dict(identity,prompt_ids=prompt,label_ids=ids,vocab=vocab,attempts=attempts,
+    return dict(identity,prompt_ids=prompt,label_ids=ids,vocab=vocab,attempts=attempts,
              answer=response["answers"][qid])
+
+
+def observe(client,lang,c,qid,journal):
+    identity=dict(language=lang,case=c["id"],question=qid,request_sha=request_sha(c,qid))
+    row=observe_question(client,request(c,qid),identity,qid,3,journal)
     validate_row(lang,c,qid,row)
     return row
 
 
-def run():
+def run_questions(make_header,entries,observe_row,make_summary):
     if (os.environ.get("GITHUB_ACTIONS"),os.environ.get("RUNNER_ENVIRONMENT"))!=("true","github-hosted"):
         raise ValueError("hosted-only")
     from tdecision_adapter import TDecisionClient
@@ -240,19 +248,24 @@ def run():
     client=TDecisionClient(url="http://127.0.0.1:18080",model_path="model/tokenizer",
                            backend="llama",concurrency=1,timeout=60)
     try:
-        h=dict(header(),source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],
+        h=dict(make_header(),source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],
                run_attempt=os.environ["GITHUB_RUN_ATTEMPT"],init_ns=time.perf_counter_ns()-start)
         rows=[]
         with Path("receipt.jsonl").open("xb") as f, Path("attempts.jsonl").open("xb") as journal:
             append(f,h)
-            for lang,c,qid in roster():
-                row=observe(client,lang,c,qid,journal)
+            for entry in entries():
+                row=observe_row(client,*entry,journal)
                 append(f,row)
                 rows.append(row)
-                print(lang,c["id"],qid,flush=True)
-            append(f,dict(kind="summary",result=summarize(rows)))
+                print(row.get("language",row.get("query")),
+                      row.get("case",row.get("arm")),row.get("question",row.get("kind")),flush=True)
+            append(f,dict(kind="summary",result=make_summary(rows)))
     finally:
         client.close()
+
+
+def run():
+    run_questions(header,roster,observe,summarize)
 
 
 if __name__=="__main__":

@@ -2,14 +2,11 @@
 from itertools import combinations
 import json
 import math
-import os
 from pathlib import Path
-import time
 
 from hindsight_decision_probe import cli, number, verify_receipt
 from tdecision_probe import (MODEL, REVISION, WEIGHT_SHA, ADAPTER_SHA, RUNTIME,
-    MAX_TOKENS, digest, wire, append, token_vector, attempt_scores, distribution,
-    unique_winner, physical_call)
+    MAX_TOKENS, digest, wire, validate_readout, unique_winner, observe_question, run_questions)
 
 ARCHIVE = Path(__file__).resolve().parents[1] / "runs/20261202-tdecision"
 RETRIEVAL_SHA = "4cb0022b929d35ec13ae0dd6c86d66c7e7fe850270332b2205ee78d257739f77"
@@ -116,26 +113,12 @@ def validate_row(p,row):
             or row["request_sha"]!=request_sha(p)):
         raise ValueError("request identity")
     labels=list(options(p))
-    n=len(labels)
-    vocab=row["vocab"]
-    if type(vocab) is not int or not n<=vocab<=1000000:
-        raise ValueError("vocab")
-    prompt,ids=row["prompt_ids"],row["label_ids"]
-    token_vector(prompt,vocab,MAX_TOKENS)
-    token_vector(ids,vocab,n)
-    if len(ids)!=n or len(set(ids))!=n or row["prompt_sha"]!=digest(wire(prompt)):
-        raise ValueError("prompt/label identity")
-    attempts=row["attempts"]
-    if type(attempts) is not list or not 1<=len(attempts)<=2:
-        raise ValueError("physical call bound")
-    first=min(vocab,256)
-    scores=attempt_scores(attempts[0],ids,len(prompt),first)
-    if len(attempts)==2:
-        if set(scores)==set(ids) or first==vocab:
-            raise ValueError("unnecessary retry")
-        scores=attempt_scores(attempts[1],ids,len(prompt),vocab)
-    probs,mass=distribution(scores,ids,labels)
-    a=row["answer"]
+    probs,mass=validate_readout(row,labels)
+    return validate_choice(row["answer"],probs,mass)
+
+
+def validate_choice(a,probs,mass):
+    n=len(probs)
     if (set(a)!={"type","choice","probabilities","confidence","x_label_mass"}
             or a["type"]!="choice" or a["choice"] not in probs
             or probs[a["choice"]]!=max(probs.values())):
@@ -198,57 +181,15 @@ def verify(data):
 def observe(client,p,journal):
     if len(p["ids"])<2:
         return deferred_row(p)
-    req=request(p)
-    payload,plans=client._plan(req)
-    [(ids,args)]=client._llama_calls(payload)
-    [prompt]=payload["input_ids"]
-    vocab=client._llama_vocab
-    n=len(options(p))
-    token_vector(prompt,vocab,MAX_TOKENS)
-    token_vector(ids,vocab,n)
-    if (len(ids)!=n or len(set(ids))!=n or args["prompt"]!=prompt
-            or args["n_predict"]!=1 or args["cache_prompt"] is not False
-            or args["n_probs"]!=min(vocab,256) or args["post_sampling_probs"] is not False):
-        raise ValueError("adapter/runtime contract")
-    ident=dict(identity(p),request_sha=request_sha(p),prompt_sha=digest(wire(prompt)))
-    a,raw=physical_call(client,args,ids,ident,journal)
-    attempts=[a]
-    if raw is None and args["n_probs"]!=vocab:
-        a,raw=physical_call(client,dict(args,n_probs=vocab),ids,ident,journal)
-        attempts.append(a)
-    if raw is None:
-        raise ValueError("missing label IDs")
-    response=client._answer(payload,plans,[raw])
-    if (response["model"]!=MODEL or set(response["answers"])!={"selection"}
-            or response["usage"]!={"input_tokens":len(prompt),"output_tokens":0}):
-        raise ValueError("adapter response")
-    row=dict(ident,kind="model",prompt_ids=prompt,label_ids=ids,vocab=vocab,
-        attempts=attempts,answer=response["answers"]["selection"])
+    ident=dict(identity(p),request_sha=request_sha(p))
+    row=observe_question(client,request(p),ident,"selection",len(options(p)),journal)
+    row["kind"]="model"
     validate_row(p,row)
     return row
 
 
 def run():
-    if (os.environ.get("GITHUB_ACTIONS"),os.environ.get("RUNNER_ENVIRONMENT"))!=("true","github-hosted"):
-        raise ValueError("hosted-only")
-    from tdecision_adapter import TDecisionClient
-    start=time.perf_counter_ns()
-    client=TDecisionClient(url="http://127.0.0.1:18080",model_path="model/tokenizer",
-        backend="llama",concurrency=1,timeout=60)
-    try:
-        h=dict(header(),source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],
-            run_attempt=os.environ["GITHUB_RUN_ATTEMPT"],init_ns=time.perf_counter_ns()-start)
-        rows=[]
-        with Path("receipt.jsonl").open("xb") as f, Path("attempts.jsonl").open("xb") as journal:
-            append(f,h)
-            for p in roster():
-                row=observe(client,p,journal)
-                append(f,row)
-                rows.append(row)
-                print(p["query"],p["arm"],row["kind"],flush=True)
-            append(f,dict(kind="summary",result=summarize(rows)))
-    finally:
-        client.close()
+    run_questions(header,lambda: ((p,) for p in roster()),observe,summarize)
 
 
 if __name__=="__main__":
