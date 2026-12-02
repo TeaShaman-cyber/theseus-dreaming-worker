@@ -1,0 +1,70 @@
+{
+  "init_ns": 3262376264,
+  "result": {
+    "costs": {
+      "azure": {
+        "input_tokens": 6324,
+        "latency_ns": 52915410274,
+        "output_tokens": 48,
+        "physical_calls": 48,
+        "questions": 36
+      },
+      "en": {
+        "input_tokens": 6420,
+        "latency_ns": 53966766345,
+        "output_tokens": 49,
+        "physical_calls": 49,
+        "questions": 36
+      },
+      "ru": {
+        "input_tokens": 6272,
+        "latency_ns": 48725136944,
+        "output_tokens": 45,
+        "physical_calls": 45,
+        "questions": 36
+      }
+    },
+    "languages": {
+      "azure": {
+        "contradiction_correct": 6,
+        "correct_decisive": 12,
+        "decisive_deferred": 0,
+        "false_decisive": 1,
+        "neutral_correct": 4,
+        "neutral_deferred": 5,
+        "neutral_full": 1,
+        "observed": 18,
+        "relation_correct": 16,
+        "sufficiency_correct": 17
+      },
+      "en": {
+        "contradiction_correct": 6,
+        "correct_decisive": 12,
+        "decisive_deferred": 0,
+        "false_decisive": 1,
+        "neutral_correct": 5,
+        "neutral_deferred": 5,
+        "neutral_full": 1,
+        "observed": 18,
+        "relation_correct": 17,
+        "sufficiency_correct": 17
+      },
+      "ru": {
+        "contradiction_correct": 6,
+        "correct_decisive": 11,
+        "decisive_deferred": 1,
+        "false_decisive": 3,
+        "neutral_correct": 2,
+        "neutral_deferred": 3,
+        "neutral_full": 3,
+        "observed": 18,
+        "relation_correct": 14,
+        "sufficiency_correct": 14
+      }
+    },
+    "observed_questions": 108,
+    "physical_calls": 142
+  },
+  "source_sha": "765affeab68003d6686c6087ab2743acd6805d28",
+  "status": "COMPLETE"
+}

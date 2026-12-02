@@ -1,0 +1,413 @@
+{
+  "cases": {
+    "azure": {
+      "actor/C": {
+        "gold": "C",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "actor/N": {
+        "gold": "N",
+        "level": "0",
+        "policy": "DEFER",
+        "relation": "N"
+      },
+      "actor/S": {
+        "gold": "S",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      },
+      "all/C": {
+        "gold": "C",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "all/N": {
+        "gold": "N",
+        "level": "1",
+        "policy": "DEFER",
+        "relation": "C"
+      },
+      "all/S": {
+        "gold": "S",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      },
+      "condition/C": {
+        "gold": "C",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "condition/N": {
+        "gold": "N",
+        "level": "1",
+        "policy": "DEFER",
+        "relation": "N"
+      },
+      "condition/S": {
+        "gold": "S",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      },
+      "revision/C": {
+        "gold": "C",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "revision/N": {
+        "gold": "N",
+        "level": "0",
+        "policy": "DEFER",
+        "relation": "N"
+      },
+      "revision/S": {
+        "gold": "S",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      },
+      "threshold/C": {
+        "gold": "C",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "threshold/N": {
+        "gold": "N",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "threshold/S": {
+        "gold": "S",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      },
+      "time/C": {
+        "gold": "C",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "time/N": {
+        "gold": "N",
+        "level": "0",
+        "policy": "DEFER",
+        "relation": "N"
+      },
+      "time/S": {
+        "gold": "S",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      }
+    },
+    "en": {
+      "actor/C": {
+        "gold": "C",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "actor/N": {
+        "gold": "N",
+        "level": "0",
+        "policy": "DEFER",
+        "relation": "N"
+      },
+      "actor/S": {
+        "gold": "S",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      },
+      "all/C": {
+        "gold": "C",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "all/N": {
+        "gold": "N",
+        "level": "1",
+        "policy": "DEFER",
+        "relation": "N"
+      },
+      "all/S": {
+        "gold": "S",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      },
+      "condition/C": {
+        "gold": "C",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "condition/N": {
+        "gold": "N",
+        "level": "0",
+        "policy": "DEFER",
+        "relation": "N"
+      },
+      "condition/S": {
+        "gold": "S",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      },
+      "revision/C": {
+        "gold": "C",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "revision/N": {
+        "gold": "N",
+        "level": "0",
+        "policy": "DEFER",
+        "relation": "N"
+      },
+      "revision/S": {
+        "gold": "S",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      },
+      "threshold/C": {
+        "gold": "C",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "threshold/N": {
+        "gold": "N",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "threshold/S": {
+        "gold": "S",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      },
+      "time/C": {
+        "gold": "C",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "time/N": {
+        "gold": "N",
+        "level": "0",
+        "policy": "DEFER",
+        "relation": "N"
+      },
+      "time/S": {
+        "gold": "S",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      }
+    },
+    "ru": {
+      "actor/C": {
+        "gold": "C",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "actor/N": {
+        "gold": "N",
+        "level": "0",
+        "policy": "DEFER",
+        "relation": "N"
+      },
+      "actor/S": {
+        "gold": "S",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      },
+      "all/C": {
+        "gold": "C",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "all/N": {
+        "gold": "N",
+        "level": "1",
+        "policy": "DEFER",
+        "relation": "C"
+      },
+      "all/S": {
+        "gold": "S",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      },
+      "condition/C": {
+        "gold": "C",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "condition/N": {
+        "gold": "N",
+        "level": "1",
+        "policy": "DEFER",
+        "relation": "N"
+      },
+      "condition/S": {
+        "gold": "S",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      },
+      "revision/C": {
+        "gold": "C",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "revision/N": {
+        "gold": "N",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "revision/S": {
+        "gold": "S",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      },
+      "threshold/C": {
+        "gold": "C",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "threshold/N": {
+        "gold": "N",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      },
+      "threshold/S": {
+        "gold": "S",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      },
+      "time/C": {
+        "gold": "C",
+        "level": "1",
+        "policy": "DEFER",
+        "relation": "C"
+      },
+      "time/N": {
+        "gold": "N",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      },
+      "time/S": {
+        "gold": "S",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      }
+    }
+  },
+  "result": {
+    "costs": {
+      "azure": {
+        "input_tokens": 6324,
+        "latency_ns": 52915410274,
+        "output_tokens": 48,
+        "physical_calls": 48,
+        "questions": 36
+      },
+      "en": {
+        "input_tokens": 6420,
+        "latency_ns": 53966766345,
+        "output_tokens": 49,
+        "physical_calls": 49,
+        "questions": 36
+      },
+      "ru": {
+        "input_tokens": 6272,
+        "latency_ns": 48725136944,
+        "output_tokens": 45,
+        "physical_calls": 45,
+        "questions": 36
+      }
+    },
+    "languages": {
+      "azure": {
+        "contradiction_correct": 6,
+        "correct_decisive": 12,
+        "decisive_deferred": 0,
+        "false_decisive": 1,
+        "neutral_correct": 4,
+        "neutral_deferred": 5,
+        "neutral_full": 1,
+        "observed": 18,
+        "relation_correct": 16,
+        "sufficiency_correct": 17
+      },
+      "en": {
+        "contradiction_correct": 6,
+        "correct_decisive": 12,
+        "decisive_deferred": 0,
+        "false_decisive": 1,
+        "neutral_correct": 5,
+        "neutral_deferred": 5,
+        "neutral_full": 1,
+        "observed": 18,
+        "relation_correct": 17,
+        "sufficiency_correct": 17
+      },
+      "ru": {
+        "contradiction_correct": 6,
+        "correct_decisive": 11,
+        "decisive_deferred": 1,
+        "false_decisive": 3,
+        "neutral_correct": 2,
+        "neutral_deferred": 3,
+        "neutral_full": 3,
+        "observed": 18,
+        "relation_correct": 14,
+        "sufficiency_correct": 14
+      }
+    },
+    "observed_questions": 108,
+    "physical_calls": 142
+  },
+  "ru_to": {
+    "azure": {
+      "both_correct": 14,
+      "improved": 3,
+      "neither": 1,
+      "regressed": 0
+    },
+    "en": {
+      "both_correct": 14,
+      "improved": 3,
+      "neither": 1,
+      "regressed": 0
+    }
+  }
+}
