@@ -1,16 +1,18 @@
 name: T-Decision bilingual CPU research
 on:
   push:
-    branches: [research/tdecision-166]
+    branches: [research/tdecision-166, research/tdecision-pairs-166]
     paths:
       - research/evidence-workspace/tdecision_probe.py
       - research/evidence-workspace/test_tdecision_probe.py
+      - research/evidence-workspace/tdecision_pairs.py
+      - research/evidence-workspace/test_tdecision_pairs.py
       - .github/workflows/tdecision-cpu.yml
 permissions:
   contents: read
 jobs:
   cpu:
-    if: contains(github.event.head_commit.message, '[run-tdecision-cpu]')
+    if: (github.ref_name == 'research/tdecision-166' && contains(github.event.head_commit.message, '[run-tdecision-cpu]')) || (github.ref_name == 'research/tdecision-pairs-166' && contains(github.event.head_commit.message, '[run-tdecision-pairs-cpu]'))
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -76,6 +78,11 @@ jobs:
           TRANSFORMERS_OFFLINE: '1'
         run: |
           receipt="$RUNNER_TEMP/tdecision-receipt"
+          case "$GITHUB_REF_NAME" in
+            research/tdecision-166) probe=tdecision_probe.py ;;
+            research/tdecision-pairs-166) probe=tdecision_pairs.py ;;
+            *) exit 2 ;;
+          esac
           build/bin/llama-server --model model/T-Decision-1-0.8B-Q8_0.gguf --alias T-Decision-1 --host 127.0.0.1 --port 18080 --ctx-size 2048 --batch-size 2048 --ubatch-size 2048 --parallel 1 --threads 4 --threads-batch 4 --no-cache-prompt --no-context-shift --n-gpu-layers 0 --flash-attn on --log-verbosity 4 > "$receipt/server.log" 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true; wait "$server" 2>/dev/null || true' EXIT
@@ -91,16 +98,21 @@ jobs:
           grep -E 'n_ubatch[[:space:]]*=[[:space:]]*2048' "$receipt/server.log"
           grep -E 'flash_attn[[:space:]]*=[[:space:]]*(enabled|on)' "$receipt/server.log"
           export PYTHONPATH="$PWD/model/src"
-          timeout 600 /usr/bin/time -v -o "$receipt/time.txt" python -B "$GITHUB_WORKSPACE/research/evidence-workspace/tdecision_probe.py" run
+          timeout 600 /usr/bin/time -v -o "$receipt/time.txt" python -B "$GITHUB_WORKSPACE/research/evidence-workspace/$probe" run
       - name: Verify and preserve partial or complete receipt
         if: always()
         working-directory: ${{ runner.temp }}/tdecision
         run: |
           receipt="$RUNNER_TEMP/tdecision-receipt"
+          case "$GITHUB_REF_NAME" in
+            research/tdecision-166) probe=tdecision_probe.py ;;
+            research/tdecision-pairs-166) probe=tdecision_pairs.py ;;
+            *) exit 2 ;;
+          esac
           if test -f attempts.jsonl; then cp attempts.jsonl "$receipt/"; fi
           if test -f receipt.jsonl; then
             cp receipt.jsonl "$receipt/"
-            python -B "$GITHUB_WORKSPACE/research/evidence-workspace/tdecision_probe.py" verify < receipt.jsonl > "$receipt/summary.json"
+            python -B "$GITHUB_WORKSPACE/research/evidence-workspace/$probe" verify < receipt.jsonl > "$receipt/summary.json"
           else
             echo 'No inference receipt' > "$receipt/status.txt"
             exit 1
