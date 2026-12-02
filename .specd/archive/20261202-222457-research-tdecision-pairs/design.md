@@ -9,7 +9,27 @@ No production stage, policy promotion, private history, paid API, new store or s
 - `research/evidence-workspace/tdecision_pairs.py` — public archive, exact request, bounded driver and replay.
 - `research/evidence-workspace/test_tdecision_pairs.py` — deterministic contract and controls.
 - `.github/workflows/tdecision-cpu.yml` — reuse pinned CPU route, explicit branch opt-in.
-- `research/runs/20261203-tdecision-pairs/` — eventual receipts and independent audit.
+- `research/runs/20261203-tdecision-pairs/README.md` — research evidence or audit.
+- `research/runs/20261203-tdecision-pairs/SHA256SUMS` — research evidence or audit.
+- `research/runs/20261203-tdecision-pairs/attempts.jsonl` — research evidence or audit.
+- `research/runs/20261203-tdecision-pairs/audit.json` — research evidence or audit.
+- `research/runs/20261203-tdecision-pairs/cpu.txt` — research evidence or audit.
+- `research/runs/20261203-tdecision-pairs/disk.txt` — research evidence or audit.
+- `research/runs/20261203-tdecision-pairs/health.json` — research evidence or audit.
+- `research/runs/20261203-tdecision-pairs/independent.py` — research evidence or audit.
+- `research/runs/20261203-tdecision-pairs/llama-binary.sha256` — research evidence or audit.
+- `research/runs/20261203-tdecision-pairs/llama-source.txt` — research evidence or audit.
+- `research/runs/20261203-tdecision-pairs/llama-version.txt` — research evidence or audit.
+- `research/runs/20261203-tdecision-pairs/memory.txt` — research evidence or audit.
+- `research/runs/20261203-tdecision-pairs/model-files.sha256` — research evidence or audit.
+- `research/runs/20261203-tdecision-pairs/models.json` — research evidence or audit.
+- `research/runs/20261203-tdecision-pairs/receipt.jsonl` — research evidence or audit.
+- `research/runs/20261203-tdecision-pairs/runtime.txt` — research evidence or audit.
+- `research/runs/20261203-tdecision-pairs/server.log` — research evidence or audit.
+- `research/runs/20261203-tdecision-pairs/summary.json` — research evidence or audit.
+- `research/runs/20261203-tdecision-pairs/time.txt` — research evidence or audit.
+
+- `research/evidence-workspace/test_tdecision_pairs_archive.py` — exact receipt regression.
 
 ## Approach
 
