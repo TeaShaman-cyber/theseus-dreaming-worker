@@ -13,7 +13,7 @@ class TDecisionArchive(unittest.TestCase):
         p=Path(__file__).resolve().parents[1]/"runs/20261202-tdecision"
         manifest=(p/"SHA256SUMS").read_bytes()
         self.assertEqual(hashlib.sha256(manifest).hexdigest(),
-                         "a85fa406e3bc396202b2406794c9b7c9246c097270a0b44f919d496688437e1e")
+                         "d9b6ebd9f025ed55bd3185acf32b7cad981d22f9d32f042eaca78db21e046c66")
         entries=[line.split("  ",1) for line in manifest.decode().splitlines()]
         self.assertEqual(len(entries),len({name for _,name in entries}))
         self.assertEqual({name for _,name in entries},
@@ -28,5 +28,4 @@ class TDecisionArchive(unittest.TestCase):
         result=verify(raw)
         self.assertEqual(result["status"],"COMPLETE")
         self.assertEqual(result,json.loads((p/"summary.json").read_bytes()))
-        self.assertEqual(subprocess.check_output([sys.executable,"-B",str(p/"independent.py"),
-                            str(p/"receipt.jsonl"),str(p/"attempts.jsonl")]),(p/"audit.json").read_bytes())
+        self.assertEqual(subprocess.check_output([sys.executable,"-B",str(p/"independent.py")]),(p/"audit.json").read_bytes())

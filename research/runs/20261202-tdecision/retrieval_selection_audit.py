@@ -10,8 +10,7 @@ SUMMARY_SHA = "8415eb769f3b7e5cb68f3cfae3a8f42af3e010e789f1cdb0786437d025b9736f"
 ARMS = ("recall", "hybrid", "hybrid_cross")
 
 
-def load(path, expected):
-    raw = Path(path).read_bytes()
+def load(raw, expected):
     if hashlib.sha256(raw).hexdigest() != expected:
         raise ValueError("archive identity")
     return json.loads(raw)
@@ -48,7 +47,10 @@ def audit(retrieval, summary):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        raise SystemExit("retrieval_selection_audit.py receipt.json summary.json")
-    print(json.dumps(audit(load(sys.argv[1],RETRIEVAL_SHA),load(sys.argv[2],SUMMARY_SHA)),
-                     sort_keys=True, indent=2))
+    if len(sys.argv) != 1:
+        raise SystemExit("retrieval_selection_audit.py does not accept arguments")
+    archive = Path(__file__).resolve().parent
+    print(json.dumps(audit(
+        load((archive/"ss-retrieval.json").read_bytes(), RETRIEVAL_SHA),
+        load((archive/"ss-agent-summary.json").read_bytes(), SUMMARY_SHA)),
+        sort_keys=True, indent=2))

@@ -100,7 +100,9 @@ def audit(data,journal):
 
 
 if __name__=="__main__":
-    if len(sys.argv)!=3:
-        raise SystemExit("independent.py receipt.jsonl attempts.jsonl")
-    print(json.dumps(audit(Path(sys.argv[1]).read_bytes(),Path(sys.argv[2]).read_bytes()),
+    if len(sys.argv)!=1:
+        raise SystemExit("independent.py does not accept arguments")
+    archive=Path(__file__).resolve().parent
+    print(json.dumps(audit((archive/"receipt.jsonl").read_bytes(),
+                           (archive/"attempts.jsonl").read_bytes()),
                      sort_keys=True,indent=2))
