@@ -1,0 +1,493 @@
+{
+  "cases": {
+    "a-range": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "mixed",
+      "state": "U"
+    },
+    "a-refute": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "unanimous",
+      "state": "F"
+    },
+    "a-support": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "unanimous",
+      "state": "T"
+    },
+    "above-inclusive": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "unanimous",
+      "state": "T"
+    },
+    "above-mixed": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "mixed",
+      "state": "U"
+    },
+    "above-strict": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "unanimous",
+      "state": "T"
+    },
+    "b2-range": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "mixed",
+      "state": "U"
+    },
+    "b2-refute": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "unanimous",
+      "state": "F"
+    },
+    "contradictory": {
+      "eligible": [
+        "e1",
+        "e2"
+      ],
+      "excluded": {},
+      "reason": "conflict",
+      "state": "U"
+    },
+    "disjoint-same-direction": {
+      "eligible": [
+        "e1",
+        "e2"
+      ],
+      "excluded": {},
+      "reason": "conflict",
+      "state": "U"
+    },
+    "empty-complete": {
+      "eligible": [],
+      "excluded": {},
+      "reason": "no-eligible",
+      "state": "U"
+    },
+    "empty-partial": {
+      "eligible": [],
+      "excluded": {},
+      "reason": "unassessed",
+      "state": null
+    },
+    "equality-mixed": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "mixed",
+      "state": "U"
+    },
+    "equality-outside": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "unanimous",
+      "state": "F"
+    },
+    "equality-singleton": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "unanimous",
+      "state": "T"
+    },
+    "fractional-exact": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "unanimous",
+      "state": "F"
+    },
+    "future-observation": {
+      "eligible": [],
+      "excluded": {
+        "e1": "outside-window"
+      },
+      "reason": "no-eligible",
+      "state": "U"
+    },
+    "inclusive-at-limit": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "unanimous",
+      "state": "T"
+    },
+    "inclusive-lower-touch": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "mixed",
+      "state": "U"
+    },
+    "inclusive-upper-touch": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "unanimous",
+      "state": "T"
+    },
+    "inequality-mixed": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "mixed",
+      "state": "U"
+    },
+    "inequality-outside": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "unanimous",
+      "state": "T"
+    },
+    "inequality-singleton": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "unanimous",
+      "state": "F"
+    },
+    "microseconds": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "unanimous",
+      "state": "F"
+    },
+    "missing-scope": {
+      "eligible": [],
+      "excluded": {
+        "e1": "missing-scope"
+      },
+      "reason": "no-eligible",
+      "state": "U"
+    },
+    "mixed-scope": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {
+        "e2": "scope-mismatch"
+      },
+      "reason": "unanimous",
+      "state": "T"
+    },
+    "mixed-scope-reversed": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {
+        "e2": "scope-mismatch"
+      },
+      "reason": "unanimous",
+      "state": "T"
+    },
+    "overlap-no-fusion": {
+      "eligible": [
+        "e1",
+        "e2"
+      ],
+      "excluded": {},
+      "reason": "mixed",
+      "state": "U"
+    },
+    "overlap-unanimous": {
+      "eligible": [
+        "e1",
+        "e2"
+      ],
+      "excluded": {},
+      "reason": "unanimous",
+      "state": "T"
+    },
+    "partial-coverage": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "unassessed",
+      "state": null
+    },
+    "report-not-receipt": {
+      "eligible": [],
+      "excluded": {
+        "e1": "source-kind"
+      },
+      "reason": "no-eligible",
+      "state": "U"
+    },
+    "seconds": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "unanimous",
+      "state": "T"
+    },
+    "stale-coverage": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "unassessed",
+      "state": null
+    },
+    "stale-observation": {
+      "eligible": [],
+      "excluded": {
+        "e1": "outside-window"
+      },
+      "reason": "no-eligible",
+      "state": "U"
+    },
+    "strict-at-limit": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "unanimous",
+      "state": "F"
+    },
+    "strict-lower-touch": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "unanimous",
+      "state": "F"
+    },
+    "strict-upper-touch": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "mixed",
+      "state": "U"
+    },
+    "touch-unanimous": {
+      "eligible": [
+        "e1",
+        "e2"
+      ],
+      "excluded": {},
+      "reason": "unanimous",
+      "state": "T"
+    },
+    "window-first": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "unanimous",
+      "state": "T"
+    },
+    "window-last": {
+      "eligible": [
+        "e1"
+      ],
+      "excluded": {},
+      "reason": "unanimous",
+      "state": "T"
+    },
+    "wrong-measurement": {
+      "eligible": [],
+      "excluded": {
+        "e1": "scope-mismatch"
+      },
+      "reason": "no-eligible",
+      "state": "U"
+    },
+    "wrong-metric": {
+      "eligible": [],
+      "excluded": {
+        "e1": "scope-mismatch"
+      },
+      "reason": "no-eligible",
+      "state": "U"
+    },
+    "wrong-revision": {
+      "eligible": [],
+      "excluded": {
+        "e1": "scope-mismatch"
+      },
+      "reason": "no-eligible",
+      "state": "U"
+    },
+    "wrong-role": {
+      "eligible": [],
+      "excluded": {
+        "e1": "source-kind"
+      },
+      "reason": "no-eligible",
+      "state": "U"
+    },
+    "wrong-subject": {
+      "eligible": [],
+      "excluded": {
+        "e1": "scope-mismatch"
+      },
+      "reason": "no-eligible",
+      "state": "U"
+    }
+  },
+  "fixture_sha": "c5be2f2b73377b3625d4460f241ef1d00361233b33d21f44071c7976345c4791",
+  "grid": {
+    "predicates": 1176,
+    "states": {
+      "F": 399,
+      "T": 399,
+      "U": 378
+    },
+    "unit_checks": 3528
+  },
+  "historical": [
+    {
+      "actual": {
+        "gold": "N",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "arm": "azure",
+      "bound_case": "a-range",
+      "case": "threshold/N",
+      "phase": "A",
+      "typed_state": "U"
+    },
+    {
+      "actual": {
+        "gold": "N",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "arm": "en",
+      "bound_case": "a-range",
+      "case": "threshold/N",
+      "phase": "A",
+      "typed_state": "U"
+    },
+    {
+      "actual": {
+        "gold": "N",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      },
+      "arm": "ru",
+      "bound_case": "a-range",
+      "case": "threshold/N",
+      "phase": "A",
+      "typed_state": "U"
+    },
+    {
+      "actual": {
+        "decision": "FULL",
+        "gold": "PARTIAL"
+      },
+      "arm": "en",
+      "bound_case": "b2-range",
+      "case": "latency-2-en",
+      "phase": "B2",
+      "typed_state": "U"
+    },
+    {
+      "actual": {
+        "decision": "FULL",
+        "gold": "PARTIAL"
+      },
+      "arm": "ru",
+      "bound_case": "b2-range",
+      "case": "latency-2-ru",
+      "phase": "B2",
+      "typed_state": "U"
+    }
+  ],
+  "invalid_rejected": [
+    "reversed",
+    "nan",
+    "float",
+    "exponent",
+    "bool",
+    "empty",
+    "long",
+    "unknown-unit",
+    "invalid-time",
+    "invalid-id",
+    "duplicate-id",
+    "invalid-window",
+    "invalid-operator",
+    "invalid-coverage",
+    "float-threshold",
+    "too-many"
+  ],
+  "model_calls": 0,
+  "naive": {
+    "lower": {
+      "correct": 20,
+      "false_decisive": 7,
+      "observed": 27
+    },
+    "midpoint": {
+      "correct": 20,
+      "false_decisive": 7,
+      "observed": 27
+    },
+    "upper": {
+      "correct": 20,
+      "false_decisive": 7,
+      "observed": 27
+    }
+  },
+  "protocol": "quantitative-premises-v1",
+  "source_pins": {
+    "research/evidence-workspace/bilingual_nli.py": "5aa9d6ba19de5f7f3adb8bd94a97592973a19163545dae34498f3fe1c1005f3b",
+    "research/evidence-workspace/tdecision_packet_fixture.json": "472a0459cadc025ced26fbea156eda986c3de414718e61180d54ebbbb0535b93",
+    "research/runs/20261202-tdecision/audit.json": "7ba975ae6830e6505b05bb2f4c4b51c7b60a8e1ed4db4b832694acbbb528056d",
+    "research/runs/20261202-tdecision/receipt.jsonl": "c4b342a9d3d6fc1b08b71d7bf8b2875d39a55ca29fb18a6e0240c592c0587c17",
+    "research/runs/20261203-tdecision-packets/audit.json": "bb47f654a898453542e5e5569afe9b90347c144534a40297f97fb468c84c009c",
+    "research/runs/20261203-tdecision-packets/receipt.jsonl": "5f8667a191df4d4a1fa7d377a1dd64b5cbc3c542f2bb924c209a28f181100543"
+  },
+  "states": {
+    "F": 8,
+    "T": 14,
+    "U": 20,
+    "UNASSESSED": 3
+  }
+}
