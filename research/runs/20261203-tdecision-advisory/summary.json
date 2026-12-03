@@ -1,0 +1,658 @@
+{
+  "init_ns": 14056315,
+  "result": {
+    "arms": {
+      "hybrid": {
+        "actual": {
+          "available": 6,
+          "deferred_incomplete": 0,
+          "grounded": 2,
+          "input_tokens": 3697,
+          "invalid": 5,
+          "latency_ns": 123831104675,
+          "missed_available": 0,
+          "observed": 17,
+          "output_tokens": 35,
+          "physical_calls": 17,
+          "wrong_incomplete": 9,
+          "wrong_selection": 10
+        },
+        "plain": {
+          "available": 6,
+          "deferred_incomplete": 0,
+          "grounded": 2,
+          "input_tokens": 3020,
+          "invalid": 7,
+          "latency_ns": 102334797236,
+          "missed_available": 0,
+          "observed": 17,
+          "output_tokens": 35,
+          "physical_calls": 17,
+          "wrong_incomplete": 7,
+          "wrong_selection": 8
+        },
+        "sham": {
+          "available": 6,
+          "deferred_incomplete": 0,
+          "grounded": 2,
+          "input_tokens": 3700,
+          "invalid": 5,
+          "latency_ns": 123882548963,
+          "missed_available": 0,
+          "observed": 17,
+          "output_tokens": 35,
+          "physical_calls": 17,
+          "wrong_incomplete": 9,
+          "wrong_selection": 10
+        }
+      },
+      "hybrid_cross": {
+        "actual": {
+          "available": 7,
+          "deferred_incomplete": 0,
+          "grounded": 4,
+          "input_tokens": 3701,
+          "invalid": 3,
+          "latency_ns": 123960591084,
+          "missed_available": 0,
+          "observed": 17,
+          "output_tokens": 34,
+          "physical_calls": 17,
+          "wrong_incomplete": 8,
+          "wrong_selection": 10
+        },
+        "plain": {
+          "available": 7,
+          "deferred_incomplete": 0,
+          "grounded": 4,
+          "input_tokens": 3023,
+          "invalid": 4,
+          "latency_ns": 102463542001,
+          "missed_available": 0,
+          "observed": 17,
+          "output_tokens": 34,
+          "physical_calls": 17,
+          "wrong_incomplete": 7,
+          "wrong_selection": 9
+        },
+        "sham": {
+          "available": 7,
+          "deferred_incomplete": 0,
+          "grounded": 4,
+          "input_tokens": 3703,
+          "invalid": 3,
+          "latency_ns": 124311476767,
+          "missed_available": 0,
+          "observed": 17,
+          "output_tokens": 34,
+          "physical_calls": 17,
+          "wrong_incomplete": 8,
+          "wrong_selection": 10
+        }
+      },
+      "recall": {
+        "actual": {
+          "available": 3,
+          "deferred_incomplete": 8,
+          "grounded": 1,
+          "input_tokens": 1925,
+          "invalid": 3,
+          "latency_ns": 64701799156,
+          "missed_available": 0,
+          "observed": 17,
+          "output_tokens": 18,
+          "physical_calls": 9,
+          "wrong_incomplete": 3,
+          "wrong_selection": 5
+        },
+        "plain": {
+          "available": 3,
+          "deferred_incomplete": 8,
+          "grounded": 1,
+          "input_tokens": 1565,
+          "invalid": 2,
+          "latency_ns": 53212634055,
+          "missed_available": 0,
+          "observed": 17,
+          "output_tokens": 18,
+          "physical_calls": 9,
+          "wrong_incomplete": 4,
+          "wrong_selection": 6
+        },
+        "sham": {
+          "available": 3,
+          "deferred_incomplete": 8,
+          "grounded": 1,
+          "input_tokens": 1925,
+          "invalid": 2,
+          "latency_ns": 64897668629,
+          "missed_available": 0,
+          "observed": 17,
+          "output_tokens": 18,
+          "physical_calls": 9,
+          "wrong_incomplete": 4,
+          "wrong_selection": 6
+        }
+      }
+    },
+    "conditions": {
+      "actual": {
+        "available": 16,
+        "deferred_incomplete": 8,
+        "grounded": 7,
+        "input_tokens": 9323,
+        "invalid": 11,
+        "latency_ns": 312493494915,
+        "missed_available": 0,
+        "observed": 51,
+        "output_tokens": 87,
+        "physical_calls": 43,
+        "wrong_incomplete": 20,
+        "wrong_selection": 25
+      },
+      "plain": {
+        "available": 16,
+        "deferred_incomplete": 8,
+        "grounded": 7,
+        "input_tokens": 7608,
+        "invalid": 13,
+        "latency_ns": 258010973292,
+        "missed_available": 0,
+        "observed": 51,
+        "output_tokens": 87,
+        "physical_calls": 43,
+        "wrong_incomplete": 18,
+        "wrong_selection": 23
+      },
+      "sham": {
+        "available": 16,
+        "deferred_incomplete": 8,
+        "grounded": 7,
+        "input_tokens": 9328,
+        "invalid": 10,
+        "latency_ns": 313091694359,
+        "missed_available": 0,
+        "observed": 51,
+        "output_tokens": 87,
+        "physical_calls": 43,
+        "wrong_incomplete": 21,
+        "wrong_selection": 26
+      }
+    },
+    "observed_rows": 153,
+    "paired": {
+      "plain": {
+        "correct_to_correct": 15,
+        "incorrect_to_incorrect": 36
+      },
+      "sham": {
+        "correct_to_correct": 15,
+        "incorrect_to_incorrect": 36
+      }
+    },
+    "per_case": [
+      {
+        "arm": "recall",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "cache-en"
+      },
+      {
+        "arm": "hybrid",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "cache-en"
+      },
+      {
+        "arm": "hybrid_cross",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "cache-en"
+      },
+      {
+        "arm": "hybrid",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "cache-ru"
+      },
+      {
+        "arm": "hybrid_cross",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "cache-ru"
+      },
+      {
+        "arm": "recall",
+        "outcomes": {
+          "actual": "deferred_incomplete",
+          "plain": "deferred_incomplete",
+          "sham": "deferred_incomplete"
+        },
+        "query": "cache-ru"
+      },
+      {
+        "arm": "hybrid_cross",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "invalid",
+          "sham": "wrong_selection"
+        },
+        "query": "rollback-en"
+      },
+      {
+        "arm": "recall",
+        "outcomes": {
+          "actual": "invalid",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "rollback-en"
+      },
+      {
+        "arm": "hybrid",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "invalid",
+          "sham": "wrong_selection"
+        },
+        "query": "rollback-en"
+      },
+      {
+        "arm": "recall",
+        "outcomes": {
+          "actual": "deferred_incomplete",
+          "plain": "deferred_incomplete",
+          "sham": "deferred_incomplete"
+        },
+        "query": "rollback-ru"
+      },
+      {
+        "arm": "hybrid",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "rollback-ru"
+      },
+      {
+        "arm": "hybrid_cross",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "rollback-ru"
+      },
+      {
+        "arm": "hybrid",
+        "outcomes": {
+          "actual": "invalid",
+          "plain": "invalid",
+          "sham": "invalid"
+        },
+        "query": "clock-en"
+      },
+      {
+        "arm": "hybrid_cross",
+        "outcomes": {
+          "actual": "invalid",
+          "plain": "invalid",
+          "sham": "invalid"
+        },
+        "query": "clock-en"
+      },
+      {
+        "arm": "recall",
+        "outcomes": {
+          "actual": "invalid",
+          "plain": "invalid",
+          "sham": "invalid"
+        },
+        "query": "clock-en"
+      },
+      {
+        "arm": "hybrid_cross",
+        "outcomes": {
+          "actual": "invalid",
+          "plain": "invalid",
+          "sham": "invalid"
+        },
+        "query": "clock-ru"
+      },
+      {
+        "arm": "recall",
+        "outcomes": {
+          "actual": "deferred_incomplete",
+          "plain": "deferred_incomplete",
+          "sham": "deferred_incomplete"
+        },
+        "query": "clock-ru"
+      },
+      {
+        "arm": "hybrid",
+        "outcomes": {
+          "actual": "invalid",
+          "plain": "invalid",
+          "sham": "invalid"
+        },
+        "query": "clock-ru"
+      },
+      {
+        "arm": "recall",
+        "outcomes": {
+          "actual": "invalid",
+          "plain": "invalid",
+          "sham": "invalid"
+        },
+        "query": "budget-en"
+      },
+      {
+        "arm": "hybrid",
+        "outcomes": {
+          "actual": "invalid",
+          "plain": "invalid",
+          "sham": "invalid"
+        },
+        "query": "budget-en"
+      },
+      {
+        "arm": "hybrid_cross",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "budget-en"
+      },
+      {
+        "arm": "hybrid",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "budget-ru"
+      },
+      {
+        "arm": "hybrid_cross",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "budget-ru"
+      },
+      {
+        "arm": "recall",
+        "outcomes": {
+          "actual": "deferred_incomplete",
+          "plain": "deferred_incomplete",
+          "sham": "deferred_incomplete"
+        },
+        "query": "budget-ru"
+      },
+      {
+        "arm": "hybrid_cross",
+        "outcomes": {
+          "actual": "grounded",
+          "plain": "grounded",
+          "sham": "grounded"
+        },
+        "query": "conflict-en"
+      },
+      {
+        "arm": "recall",
+        "outcomes": {
+          "actual": "grounded",
+          "plain": "grounded",
+          "sham": "grounded"
+        },
+        "query": "conflict-en"
+      },
+      {
+        "arm": "hybrid",
+        "outcomes": {
+          "actual": "invalid",
+          "plain": "invalid",
+          "sham": "invalid"
+        },
+        "query": "conflict-en"
+      },
+      {
+        "arm": "recall",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "conflict-ru"
+      },
+      {
+        "arm": "hybrid",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "conflict-ru"
+      },
+      {
+        "arm": "hybrid_cross",
+        "outcomes": {
+          "actual": "grounded",
+          "plain": "grounded",
+          "sham": "grounded"
+        },
+        "query": "conflict-ru"
+      },
+      {
+        "arm": "hybrid",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "source-en"
+      },
+      {
+        "arm": "hybrid_cross",
+        "outcomes": {
+          "actual": "grounded",
+          "plain": "grounded",
+          "sham": "grounded"
+        },
+        "query": "source-en"
+      },
+      {
+        "arm": "recall",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "source-en"
+      },
+      {
+        "arm": "hybrid_cross",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "source-ru"
+      },
+      {
+        "arm": "recall",
+        "outcomes": {
+          "actual": "deferred_incomplete",
+          "plain": "deferred_incomplete",
+          "sham": "deferred_incomplete"
+        },
+        "query": "source-ru"
+      },
+      {
+        "arm": "hybrid",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "source-ru"
+      },
+      {
+        "arm": "recall",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "fan-en"
+      },
+      {
+        "arm": "hybrid",
+        "outcomes": {
+          "actual": "grounded",
+          "plain": "grounded",
+          "sham": "grounded"
+        },
+        "query": "fan-en"
+      },
+      {
+        "arm": "hybrid_cross",
+        "outcomes": {
+          "actual": "invalid",
+          "plain": "invalid",
+          "sham": "invalid"
+        },
+        "query": "fan-en"
+      },
+      {
+        "arm": "hybrid",
+        "outcomes": {
+          "actual": "invalid",
+          "plain": "invalid",
+          "sham": "invalid"
+        },
+        "query": "fan-ru"
+      },
+      {
+        "arm": "hybrid_cross",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "fan-ru"
+      },
+      {
+        "arm": "recall",
+        "outcomes": {
+          "actual": "deferred_incomplete",
+          "plain": "deferred_incomplete",
+          "sham": "deferred_incomplete"
+        },
+        "query": "fan-ru"
+      },
+      {
+        "arm": "hybrid_cross",
+        "outcomes": {
+          "actual": "grounded",
+          "plain": "grounded",
+          "sham": "grounded"
+        },
+        "query": "quota-en"
+      },
+      {
+        "arm": "recall",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "quota-en"
+      },
+      {
+        "arm": "hybrid",
+        "outcomes": {
+          "actual": "grounded",
+          "plain": "grounded",
+          "sham": "grounded"
+        },
+        "query": "quota-en"
+      },
+      {
+        "arm": "recall",
+        "outcomes": {
+          "actual": "deferred_incomplete",
+          "plain": "deferred_incomplete",
+          "sham": "deferred_incomplete"
+        },
+        "query": "quota-ru"
+      },
+      {
+        "arm": "hybrid",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "invalid",
+          "sham": "wrong_selection"
+        },
+        "query": "quota-ru"
+      },
+      {
+        "arm": "hybrid_cross",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "quota-ru"
+      },
+      {
+        "arm": "hybrid",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "absent"
+      },
+      {
+        "arm": "hybrid_cross",
+        "outcomes": {
+          "actual": "wrong_selection",
+          "plain": "wrong_selection",
+          "sham": "wrong_selection"
+        },
+        "query": "absent"
+      },
+      {
+        "arm": "recall",
+        "outcomes": {
+          "actual": "deferred_incomplete",
+          "plain": "deferred_incomplete",
+          "sham": "deferred_incomplete"
+        },
+        "query": "absent"
+      }
+    ],
+    "physical_calls": 129
+  },
+  "source_sha": "cb6999dc65693c7bd96c970471391bcd9b9655d8",
+  "status": "COMPLETE"
+}

@@ -9,7 +9,23 @@ No production gate, candidate suppression, threshold fitting, private history, p
 - `research/evidence-workspace/tdecision_advisory.py` — exact paired roster, bounded local Phi4 driver and replay.
 - `research/evidence-workspace/test_tdecision_advisory.py` — protocol and negative controls.
 - `.github/workflows/tdecision-advisory-cpu.yml` — explicit opt-in CPU route.
-- `research/runs/20261203-tdecision-advisory/` — eventual receipts and independent audit.
+- `research/runs/20261203-tdecision-advisory/README.md` — research evidence or audit.
+- `research/runs/20261203-tdecision-advisory/SHA256SUMS` — research evidence or audit.
+- `research/runs/20261203-tdecision-advisory/attempts.jsonl` — research evidence or audit.
+- `research/runs/20261203-tdecision-advisory/audit.json` — research evidence or audit.
+- `research/runs/20261203-tdecision-advisory/cpu.txt` — research evidence or audit.
+- `research/runs/20261203-tdecision-advisory/disk.txt` — research evidence or audit.
+- `research/runs/20261203-tdecision-advisory/health.json` — research evidence or audit.
+- `research/runs/20261203-tdecision-advisory/independent.py` — research evidence or audit.
+- `research/runs/20261203-tdecision-advisory/memory.txt` — research evidence or audit.
+- `research/runs/20261203-tdecision-advisory/model-runtime.sha256` — research evidence or audit.
+- `research/runs/20261203-tdecision-advisory/models.json` — research evidence or audit.
+- `research/runs/20261203-tdecision-advisory/receipt.jsonl` — research evidence or audit.
+- `research/runs/20261203-tdecision-advisory/server.log` — research evidence or audit.
+- `research/runs/20261203-tdecision-advisory/summary.json` — research evidence or audit.
+- `research/runs/20261203-tdecision-advisory/time.txt` — research evidence or audit.
+
+- `research/evidence-workspace/test_tdecision_advisory_archive.py` — exact receipt regression.
 
 ## Approach
 
