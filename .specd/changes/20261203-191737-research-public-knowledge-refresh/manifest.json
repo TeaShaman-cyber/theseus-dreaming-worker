@@ -70,7 +70,7 @@
           "key": "design",
           "filename": "design.md",
           "state": "complete",
-          "validatedHash": "sha256:8866c7d4a9e0e51693933296a998ee66103a6475d0fada84c28aba72fab23d73"
+          "validatedHash": "sha256:21c4f05522d2de6998dcde479ebd2c9ad0478b03f54172fb8d3ab558c4bc53bb"
         }
       ]
     },
@@ -168,6 +168,64 @@
     {
       "type": "transitioned",
       "at": "2026-12-03T19:17:45.283Z",
+      "by": {
+        "name": "exe.dev user",
+        "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+      },
+      "from": "ready",
+      "to": "implementing"
+    },
+    {
+      "type": "invalidated",
+      "at": "2026-12-03T19:56:41.465Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "cause": "artifact-drift",
+      "message": "Invalidated because validated artifacts drifted: design [design]",
+      "affectedArtifacts": [
+        {
+          "type": "design",
+          "files": [
+            "design"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-03T19:56:41.465Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "from": "implementing",
+      "to": "designing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-03T19:56:53.242Z",
+      "by": {
+        "name": "exe.dev user",
+        "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+      },
+      "from": "designing",
+      "to": "designing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-03T19:56:58.395Z",
+      "by": {
+        "name": "exe.dev user",
+        "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+      },
+      "from": "designing",
+      "to": "ready"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-03T19:56:59.063Z",
       "by": {
         "name": "exe.dev user",
         "email": "exedev@theseus-exe-shell-probe.exe.xyz"

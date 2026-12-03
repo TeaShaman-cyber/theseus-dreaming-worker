@@ -8,6 +8,7 @@ No private conversation access, event deletion, source authority change, automat
 
 - `research/runs/20261203-public-knowledge-refresh/fixture.json` — public source excerpts, scoped gold and provenance.
 - `research/evidence-workspace/public_knowledge_refresh.py` — paired bounded decision protocol.
+- `research/evidence-workspace/tdecision_probe.py` — opt-in request budget; unchanged defaults for prior protocols.
 - `research/evidence-workspace/test_public_knowledge_refresh.py` — exact reuse, source identity, frozen request and accounting controls.
 - `.github/workflows/tdecision-cpu.yml` — existing T-Decision route.
 - `.github/workflows/hindsight-decision-cpu.yml` — existing Hindsight route.
@@ -32,3 +33,7 @@ No-op deltas.
 ## Testing
 
 Exact input digest, source-span identity, gold isolation, exact replay bypass, conservative uncertain policy, complete/partial receipts, usage and route-specific accounting.
+
+## Protocol v2 budget correction
+
+The first two runs stopped before question seven at the 1024-token limit. Preserve partial-v1 receipts. Increase only the shared public-refresh request budget to 1792 tokens within the existing 2048-token CPU runtime; Hindsight model configuration permits the larger input. No question, gold label, source text, model pin or routing policy changes. Prior protocols retain their original bounds. Re-run the same roster; do not aggregate partial-v1 observations with v2.

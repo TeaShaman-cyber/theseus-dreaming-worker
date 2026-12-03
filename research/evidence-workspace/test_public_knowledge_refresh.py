@@ -83,3 +83,35 @@ class PublicRefreshTest(unittest.TestCase):
         self.assertEqual(r.summarize([row],"tdecision")["physical_calls"],1)
         with self.assertRaises(ValueError):
             r.validate(c,dict(row,prompt_sha="0"*64),"tdecision")
+
+    def test_versioned_context_budget_and_legacy_receipts(self):
+        import json
+        self.assertEqual(r.header("hindsight")["max_tokens"],1792)
+        self.assertEqual(r.header("tdecision",max_tokens=1024)["protocol"],
+                         "public-knowledge-refresh-v1")
+        for backend in r.BACKENDS:
+            p=r.ARCHIVE/"partial-v1"/backend
+            self.assertEqual(r.verify((p/"receipt.jsonl").read_bytes(),backend),
+                             json.loads((p/"summary.json").read_bytes()))
+        with self.assertRaises(ValueError):
+            r.header("tdecision",max_tokens=2048)
+
+    def test_long_request_budget_is_local_to_this_protocol(self):
+        import math
+        c=r.roster()[0]
+        p=dict(REUSE=.1,REVIEW=.8,UNCERTAIN=.1)
+        ids=[101,102,103]
+        prompt=[4]*1067
+        row=dict(case=c["id"],kind="model",request_sha=r.request_sha(c,"tdecision"),
+            prompt_ids=prompt,prompt_sha=r.td.digest(r.td.wire(prompt)),vocab=1000,label_ids=ids,
+            attempts=[dict(n_probs=256,tokens_evaluated=len(prompt),tokens_predicted=1,
+                           scores=[(math.log(.5*p[k]),i) for k,i in zip(r.LABELS,ids)],latency_ns=4)],
+            answer=dict(type="choice",choice="REVIEW",probabilities=p,confidence=.7,x_label_mass=.5))
+        self.assertEqual(r.validate(c,row,"tdecision"),"REVIEW")
+        with self.assertRaises(ValueError):
+            r.td.validate_readout(row,r.LABELS)
+        response=dict(model=r.hs.MODEL,usage=dict(input_tokens=1067,output_tokens=0),
+            answers={"refresh":dict(type="choice",choice="REVIEW",probabilities=p,confidence=.7)})
+        self.assertEqual(r.hindsight_choice(response),"REVIEW")
+        with self.assertRaises(ValueError):
+            r.hindsight_choice(response,max_tokens=1024)

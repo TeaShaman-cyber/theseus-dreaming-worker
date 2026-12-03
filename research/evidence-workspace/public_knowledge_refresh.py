@@ -14,6 +14,8 @@ from tdecision_pairs import validate_choice
 ARCHIVE=Path(__file__).resolve().parents[1]/"runs/20261203-public-knowledge-refresh"
 FIXTURE_SHA="4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09"
 BACKENDS=("tdecision","hindsight")
+LEGACY_MAX_TOKENS=1024
+MAX_TOKENS=1792
 LABELS=("REUSE","REVIEW","UNCERTAIN")
 CRITERIA={
     "REUSE":"The incoming record adds no material evidence or change to this selected knowledge item; retain its previous analysis.",
@@ -83,10 +85,13 @@ def request_sha(c,backend):
     return td.digest(json.dumps(request(c,backend),ensure_ascii=False,separators=(",",":")).encode())
 
 
-def header(backend):
-    common=dict(kind="header",protocol="public-knowledge-refresh-v1",backend=backend,
+def header(backend,*,max_tokens=MAX_TOKENS):
+    if max_tokens not in (LEGACY_MAX_TOKENS,MAX_TOKENS):
+        raise ValueError("protocol budget")
+    version=1 if max_tokens==LEGACY_MAX_TOKENS else 2
+    common=dict(kind="header",protocol=f"public-knowledge-refresh-v{version}",backend=backend,
         model=model_name(backend),fixture_sha=FIXTURE_SHA,scope="PUBLICATION_SAFE",
-        max_rows=14,max_questions=11,max_tokens=td.MAX_TOKENS,threads=4)
+        max_rows=14,max_questions=11,max_tokens=max_tokens,threads=4)
     if backend=="tdecision":
         return dict(common,revision=td.REVISION,weight_sha=td.WEIGHT_SHA,
             adapter_sha=td.ADAPTER_SHA,runtime=td.RUNTIME,quantization="Q8_0",
@@ -99,13 +104,13 @@ def replay_row(c):
     return dict(case=c["id"],kind="deterministic",decision="REUSE",reason="exact-source-replay")
 
 
-def hindsight_choice(resp):
+def hindsight_choice(resp,*,max_tokens=MAX_TOKENS):
     if (set(resp)!={"model","answers","usage"} or resp["model"]!=hs.MODEL
             or set(resp["answers"])!={"refresh"}):
         raise ValueError("response identity")
     u=resp["usage"]
     if (set(u)!={"input_tokens","output_tokens"} or type(u["input_tokens"]) is not int
-            or not 1<=u["input_tokens"]<=hs.MAX_TOKENS or type(u["output_tokens"]) is not int
+            or not 1<=u["input_tokens"]<=max_tokens or type(u["output_tokens"]) is not int
             or u["output_tokens"]!=0):
         raise ValueError("usage")
     a=resp["answers"]["refresh"]
@@ -121,7 +126,7 @@ def hindsight_choice(resp):
     return td.unique_winner(p) or "UNCERTAIN"
 
 
-def validate(c,row,backend):
+def validate(c,row,backend,*,max_tokens=MAX_TOKENS):
     if exact_replay(c):
         if row!=replay_row(c):
             raise ValueError("replay identity")
@@ -132,13 +137,13 @@ def validate(c,row,backend):
     if backend=="tdecision":
         if set(row)!={"case","kind","request_sha","prompt_ids","prompt_sha","label_ids","vocab","attempts","answer"}:
             raise ValueError("row shape")
-        p,mass=td.validate_readout(row,LABELS)
+        p,mass=td.validate_readout(row,LABELS,max_tokens=max_tokens)
         key=validate_choice(row["answer"],p,mass)
         return "UNCERTAIN" if key=="DEFER" else key
     if (set(row)!={"case","kind","request_sha","latency_ns","response"}
             or type(row["latency_ns"]) is not int or row["latency_ns"]<0):
         raise ValueError("row shape")
-    return hindsight_choice(row["response"])
+    return hindsight_choice(row["response"],max_tokens=max_tokens)
 
 
 def observe(client,c,backend,journal):
@@ -146,7 +151,7 @@ def observe(client,c,backend,journal):
         return replay_row(c)
     ident=dict(case=c["id"],request_sha=request_sha(c,backend))
     if backend=="tdecision":
-        row=td.observe_question(client,request(c,backend),ident,"refresh",3,journal)
+        row=td.observe_question(client,request(c,backend),ident,"refresh",3,journal,max_tokens=MAX_TOKENS)
         row["kind"]="model"
     else:
         td.append(journal,dict(kind="start",**ident))
@@ -192,19 +197,26 @@ def costs(rows,backend):
         output_tokens=0,latency_ns=sum(r["latency_ns"] for r in model_rows))
 
 
-def summarize(rows,backend):
+def summarize(rows,backend,*,max_tokens=MAX_TOKENS):
     order=roster()
     if type(rows) is not list or len(rows)>len(order):
         raise ValueError("row bound")
     observed=order[:len(rows)]
-    choices=[validate(c,r,backend) for c,r in zip(observed,rows,strict=True)]
+    choices=[validate(c,r,backend,max_tokens=max_tokens) for c,r in zip(observed,rows,strict=True)]
     return dict(observed_rows=len(rows),model_questions=sum(r["kind"]=="model" for r in rows),
                 **costs(rows,backend),outcomes=metrics(observed,choices),baselines=baselines(observed))
 
 
 def verify(data,backend):
-    return hs.verify_receipt(data,protocol_header=lambda:header(backend),
-        summarize=lambda rows:summarize(rows,backend),expected_rows=14)
+    if len(data)>hs.MAX_RECEIPT:
+        raise ValueError("receipt bound")
+    version=hs.strict_load(data.splitlines()[0]).get("protocol")
+    limits={"public-knowledge-refresh-v1":LEGACY_MAX_TOKENS,"public-knowledge-refresh-v2":MAX_TOKENS}
+    if version not in limits:
+        raise ValueError("protocol version")
+    limit=limits[version]
+    return hs.verify_receipt(data,protocol_header=lambda:header(backend,max_tokens=limit),
+        summarize=lambda rows:summarize(rows,backend,max_tokens=limit),expected_rows=14)
 
 
 def run_hindsight():
@@ -215,7 +227,7 @@ def run_hindsight():
     torch.set_num_threads(4)
     torch.set_num_interop_threads(1)
     start=time.perf_counter_ns()
-    model=DecisionModel.from_pretrained("model",device="cpu",dtype="float32",max_request_tokens=hs.MAX_TOKENS)
+    model=DecisionModel.from_pretrained("model",device="cpu",dtype="float32",max_request_tokens=MAX_TOKENS)
     h=dict(header("hindsight"),source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],
         run_attempt=os.environ["GITHUB_RUN_ATTEMPT"],init_ns=time.perf_counter_ns()-start)
     rows=[]
