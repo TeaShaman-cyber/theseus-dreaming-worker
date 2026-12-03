@@ -1,0 +1,325 @@
+{
+  "cases": [
+    {
+      "event": "reuse-recap",
+      "focus": "The measured exact-text reuse count and fraction in experiment 042.",
+      "gold": "REUSE",
+      "id": "reuse-measurement-recap",
+      "prior": "reuse-final",
+      "rationale": "Same experiment, same retained counts and no independent new measurement; rounded percentage restatement."
+    },
+    {
+      "event": "cli-recheck",
+      "focus": "The exact source revision for which the operator CLI live synthetic experiment has been observed to pass.",
+      "gold": "REVIEW",
+      "id": "recheck-new-revision",
+      "prior": "cli-first",
+      "rationale": "A new tested source and new recheck receipt, not a replay of the old run."
+    },
+    {
+      "event": "cli-recheck",
+      "focus": "Whether the 9/11 reuse and zero-call replay observations have been repeated independently in a new exact-source run.",
+      "gold": "REVIEW",
+      "id": "recheck-same-counts",
+      "prior": "cli-first",
+      "rationale": "Same numeric values but new observed run and source revision."
+    },
+    {
+      "event": "math-merged",
+      "focus": "Whether the exact predicate research has been merged into main after review.",
+      "gold": "REVIEW",
+      "id": "math-acceptance",
+      "prior": "math-local",
+      "rationale": "Local results and pending review become merged evidence."
+    },
+    {
+      "event": "math-final",
+      "focus": "Whether the main postmerge checks for the predicate research are complete.",
+      "gold": "REVIEW",
+      "id": "math-postmerge",
+      "prior": "math-merged",
+      "rationale": "Previously pending checks are reported successful."
+    },
+    {
+      "event": "grammar-merged",
+      "focus": "The observed binding recall and unsafe acceptance of the frozen grammar diagnostic, not its merge status.",
+      "gold": "REUSE",
+      "id": "grammar-quality-unchanged",
+      "prior": "grammar-local",
+      "rationale": "Merge and archive verification do not constitute a new binding experiment or change its metrics."
+    },
+    {
+      "event": "binding-result",
+      "focus": "Actual semantic binding quality beyond the lexical candidate ceiling.",
+      "gold": "REVIEW",
+      "id": "binding-new-results",
+      "prior": "binding-plan",
+      "rationale": "Previously unobserved model results now exist."
+    },
+    {
+      "event": "binding-merged",
+      "focus": "Whether the constrained binding model is qualified for automatic evidence admission.",
+      "gold": "REUSE",
+      "id": "binding-admission-recap",
+      "prior": "binding-result",
+      "rationale": "Merge preserves explicit non-admission; no new model qualification."
+    },
+    {
+      "event": "intake-recovered",
+      "focus": "Whether the public evidence packet produced an accepted analytical completion.",
+      "gold": "REVIEW",
+      "id": "public-pilot-recovery",
+      "prior": "intake-failed",
+      "rationale": "New run produced accepted proposals after the earlier rejection."
+    },
+    {
+      "event": "reuse-final",
+      "focus": "Evidence relevant to the hypothesis that repeated projection/refresh work is an operational cost; do not conclude current interactive latency.",
+      "gold": "REVIEW",
+      "id": "cost-new-evidence",
+      "prior": "cost-hypothesis",
+      "rationale": "Real measured content reuse is new scoped evidence for refresh cost, not a full latency measurement."
+    },
+    {
+      "event": "reuse-final",
+      "focus": "Whether actual deployment status or current interactive continuation-query latency is established.",
+      "gold": "REUSE",
+      "id": "latency-still-unknown",
+      "prior": "latency-unknown",
+      "rationale": "Embedding reuse qualification and explicit non-production caveat do not establish deployment or interactive latency."
+    },
+    {
+      "event": "math-local",
+      "focus": "The observed exact-predicate diagnostic outcome.",
+      "gold": "REUSE",
+      "id": "exact-math-replay",
+      "prior": "math-local",
+      "rationale": "Identical source record replay; deterministic bypass."
+    },
+    {
+      "event": "binding-result",
+      "focus": "The observed constrained binding diagnostic outcome.",
+      "gold": "REUSE",
+      "id": "exact-binding-replay",
+      "prior": "binding-result",
+      "rationale": "Identical source record replay; deterministic bypass."
+    },
+    {
+      "event": "intake-recovered",
+      "focus": "The public pilot analytical completion outcome.",
+      "gold": "REUSE",
+      "id": "exact-intake-replay",
+      "prior": "intake-recovered",
+      "rationale": "Identical source record replay; deterministic bypass."
+    }
+  ],
+  "limitations": "Purposively selected exact public excerpts and prior derived proposals. Author-assigned scoped labels; not independently adjudicated or representative. Three constructed exact-replay controls, remaining actual records. No global event suppression. No private history.",
+  "protocol": "public-knowledge-refresh-v1",
+  "scope": "PUBLICATION_SAFE",
+  "sources": {
+    "binding-merged": {
+      "body_sha256": "4c07a87dd79c1e9ff8038fd188e890087a19abc0791c1f61cb21ef6f6613bf42",
+      "created_at": "2026-12-03T19:00:49Z",
+      "kind": "public-comment",
+      "span": [
+        0,
+        657
+      ],
+      "text": "PR #189 MERGED, main 32dde30d65015888cc1583044f3292dcf985e6f6, exact reviewed ec50987778392e7307779d839aad153885aea1d7. All six applicable CI contexts SUCCESS, two intentional CPU skips, Codex CLEAN. Auxiliary review workflow 47179666334 startup_failure disclosed; unchanged risk classifier confirmed review required and exact-head native Codex receipt independently CLEAN. Merged tree and original artifact byte parity verified, temporary download retired. 192/192 tests, SpecD10/10. Constrained semantic selection improves recovery but has 10 unsafe accepts; not qualified for automatic evidence admission. No production changes. Postmerge checks pending.",
+      "text_sha256": "4c07a87dd79c1e9ff8038fd188e890087a19abc0791c1f61cb21ef6f6613bf42",
+      "updated_at": "2026-12-03T19:00:49Z",
+      "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/188#issuecomment-7389021356"
+    },
+    "binding-plan": {
+      "body_sha256": "ebcc63ea08823d61b04582235773c76a76e398dadfc042b1542f70b6b928d023",
+      "created_at": "2026-12-03T18:49:17Z",
+      "kind": "public-comment",
+      "span": [
+        0,
+        788
+      ],
+      "text": "Frozen 96-record roster at d186cee52a6ba1baac1a680dbffc3c440bf8faf2, fixture 91eefaf2e328e888fff6bd2300dfb73e152ce8cccc1d9296fa72316c4e8c4b47, candidates ebab1f98591d08957f6d5695079aa2d054053564f0aa4d9787673195bdec25f6, baselines 60c3b89232c811621264de699aebf9821b82e795dadf6cdee3810b0006798317. Strict 23 exact/27 missed/46 abstain; first candidate 46 exact/3 wrong/1 missed/26 unsafe/20 abstain; oracle 49 exact/1 missed/46 abstain. 23 strict, 19 zero candidate, 2 overflow, 52 model questions (26 positive, 26 negative), max104 physical forwards. Missing positive Russian paraphrased claim; do not tune after outcome. 191/191 tests and SpecD10/10 PASS; explicit opt-in CPU push, no paid API or production changes. Authored visible challenge, source anchoring is not semantic authority.",
+      "text_sha256": "ebcc63ea08823d61b04582235773c76a76e398dadfc042b1542f70b6b928d023",
+      "updated_at": "2026-12-03T18:49:17Z",
+      "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/188#issuecomment-7388727344"
+    },
+    "binding-result": {
+      "body_sha256": "a51fc78c5a3e09a831464308109c2f9597973c6aad827de8d9e15a08408755d3",
+      "created_at": "2026-12-03T18:57:36Z",
+      "kind": "public-comment",
+      "span": [
+        0,
+        1042
+      ],
+      "text": "Run 47178053732 COMPLETE/SUCCESS, exact source d186cee52a6ba1baac1a680dbffc3c440bf8faf2, artifact 15761842837 ZIP SHA256 6e00a892fa24e8de0a22bdee983b28485df8406643e5d51f66257caa768f0da2; 15/15 original members byte-identical. Primary/independent replay and journal parity PASS. 96 rows, 52 logical choices, 54 physical forwards, 2 retries, 14228 prompt tokens, 39.207s summed latency, 44.13s client wall. Model-only exact23/26 positive, missed3, negative abstention16/26 and unsafe10. Hybrid exact46/50, wrong0, missed4, valid abstention36/46; first exact46 wrong3 missed1 unsafe26; strict exact23 unsafe0. Fresh exact9/12, 2/12 negatives unsafe; historical B2 all8 recovered. 13/13 prior paired outcomes match vs strict10 and first12. Quotation, condition, invalid/reversed interval and open bound failures persist. Candidate provenance != assertion; positive constrained-selection signal, not production admission. Archive head ec50987778392e7307779d839aad153885aea1d7 verified remote, 192 tests and SpecD10/10 PASS. Full PR review pending.",
+      "text_sha256": "a51fc78c5a3e09a831464308109c2f9597973c6aad827de8d9e15a08408755d3",
+      "updated_at": "2026-12-03T18:57:36Z",
+      "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/188#issuecomment-7388940678"
+    },
+    "cli-first": {
+      "body_sha256": "02e672ccd6720de24ea4744a83aae9626c6bf2ed6710ce666b599af2f265d703",
+      "created_at": "2026-12-02T21:49:34Z",
+      "kind": "public-comment",
+      "span": [
+        0,
+        731
+      ],
+      "text": "Experiment 043 LIVE SYNTHETIC CLI PASS on source 1de71bae3f71ee2af2fd13b33aed6f2633683846. Reproducible script and aggregate receipt archived in research/semantic-operator-427 at fe6beecb4c153d1250d710e39279998fc85d8d5b. Actual CLI capture/status/refresh using pinned USER2 local for initial 9 distinct texts; authenticated loopback HTTP for refresh of 12 occurrences/11 distinct (2 encoded, 9 reused); replay batch size 1: 0 encoded, 11 reused, zero HTTP requests. HTTP/direct real USER2 fixture FP32 identical. Two private mode-0600 READY files unchanged by replay (bytes+mtime), final exact physical count 11, collection inventory [] -> []. Synthetic only; retained Azure/Grafana credentials untouched, no production activation.",
+      "text_sha256": "0d7c801d6df68c54dd742b1a429b166ddc4b5b955900cb8b720dc37e9a41e9c4",
+      "updated_at": "2026-12-02T21:49:34Z",
+      "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/427#issuecomment-7359835088"
+    },
+    "cli-recheck": {
+      "body_sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64",
+      "created_at": "2026-12-02T22:06:07Z",
+      "kind": "public-comment",
+      "span": [
+        0,
+        621
+      ],
+      "text": "Experiment 043 recheck LIVE PASS on exact source f9a23643637f8a8b714491da49cea88ab1e2dee8 after synchronous HTTP deadline and receipt path hardening, synced to main cc312c7. Reproduction and aggregate receipt: research/semantic-operator-427 at ce993ee41014e8be168457e00a8fb48ee29c581f. Initial 9 encoded; refresh 2 encoded / 9 reused; replay 0 encoded / 11 reused and 0 HTTP calls. Identical direct/HTTP FP32, 2 unchanged private READY receipts, final 11 physical points, temporary collection inventory restored to []. Canonical dev/check PASS 1015 Python / 203 JS. No real corpus or credential-bearing resources touched.",
+      "text_sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64",
+      "updated_at": "2026-12-02T22:06:07Z",
+      "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/427#issuecomment-7360225369"
+    },
+    "cost-hypothesis": {
+      "artifact_sha256": "5008b75b07dda277d905e9a7144620f4d8d4f35468c46b614b79649d27b061a7",
+      "commit": "b0804eabc436d442434d5f85e0d8c9cd934bcaca",
+      "created_at": "2026-11-29T11:10:49.541683+00:00",
+      "event_seq": 3,
+      "kind": "prior-derived-proposal",
+      "proposal_fingerprint": "sha256:ee53c64f0a5b985859d386dfd5b06c5350b00a1778b8ac21912fe71fed694694",
+      "text": "A plausible remaining failure domain to test is interactive and operational cost: multi-hop MarcoPolo/GitHub/repository workflows and repeated full-corpus SQLite/FTS5 I/O, rather than the portable artifact contract. The smallest distinguishing test is a fixed continuation-question benchmark recording hop count, transport timeouts, storage latency, search output size, currentness checks, and refresh/verification I/O and wall time on a representative corpus.",
+      "text_sha256": "198b10ffea30a3e700be9b58dc58a7b17960c24b95ab5dbd6945c8b331246993",
+      "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/blob/b0804eabc436d442434d5f85e0d8c9cd934bcaca/research/public-intake/v2/run-02/sql-proposal_records.json"
+    },
+    "grammar-local": {
+      "body_sha256": "412e778e031773771a6cdb5157acb958669e46dd927299aa62523820bf4b824a",
+      "created_at": "2026-12-03T18:35:42Z",
+      "kind": "public-comment",
+      "span": [
+        0,
+        705
+      ],
+      "text": "Experiment complete at 960e7b26abf4215cf2c6ed870b3bd77abaa4d446; fixture frozen at 7f68f7503575d086e0850c9d3c25f53cb92698e6. Full grammar exact 23/38 positive, 34/34 negative abstentions, zero unsafe; substring same exact recall but 16/34 unsafe accepts. Challenge positive 11/18, historical B2 0/8, A 8 missing explicit scope correctly unbound. Exact paired outcomes 10/13 vs 9/13; substring falsely promotes a negated record to T. Scope, source spans, digest, role/kind/time/coverage separation and archive replay checked. Authored visible challenge with duplicate texts, not blind independent holdout. 181/181 workspace tests, SpecD 10/10, remote archive parity PASS. No model calls. PR review pending.",
+      "text_sha256": "412e778e031773771a6cdb5157acb958669e46dd927299aa62523820bf4b824a",
+      "updated_at": "2026-12-03T18:35:42Z",
+      "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/186#issuecomment-7388380181"
+    },
+    "grammar-merged": {
+      "body_sha256": "585b88eb35504459098b3ae7b5cd681c2edce14f8bf511c4f71c54bafb4eb5b4",
+      "created_at": "2026-12-03T18:39:00Z",
+      "kind": "public-comment",
+      "span": [
+        0,
+        611
+      ],
+      "text": "PR #187 MERGED, main f9c3b479c0727ad046e5ddc4644d454e3a4a0a5e, exact reviewed 960e7b26abf4215cf2c6ed870b3bd77abaa4d446. All six applicable CI contexts SUCCESS, one intentional CPU skip, Codex CLEAN. Auxiliary review workflow 47175566644 startup_failure disclosed; unchanged risk classifier confirmed review required and exact-head native Codex receipt independently CLEAN. Merged tree parity, 181/181 research tests and SpecD 10/10 verified. Research witness accepted; no production promotion. Strict grammar useful only for known formats; paraphrases and historical B2 remain unbound. Postmerge checks pending.",
+      "text_sha256": "585b88eb35504459098b3ae7b5cd681c2edce14f8bf511c4f71c54bafb4eb5b4",
+      "updated_at": "2026-12-03T18:39:00Z",
+      "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/186#issuecomment-7388466782"
+    },
+    "intake-failed": {
+      "body_sha256": "9078f6bf301f14829aa21150e852cd02a83da4627dbdb621e67b296d47204244",
+      "created_at": "2026-11-29T11:06:30Z",
+      "kind": "public-comment",
+      "span": [
+        0,
+        1031
+      ],
+      "text": "First PUBLICATION_SAFE operator-selected public-record pilot (not private Session Search history): exact public README revision and three issue snapshots frozen, four excerpts, 3107 chars, PARTIAL/UNKNOWN. Execution 1f7e9e8, archive 3e26bb869648f08d07db3c6f3e31c292d39338a2. Solar HTTP200 stop, 4885 tokens, reported cost 0, six returned but unaccepted proposals. Offline strict parser reproduced INVALID_SCHEMA: UNKNOWN proposal index 4 contains two extra keys (competing_explanations, uncertainty). The durable pool correctly stopped BUDGET_EXHAUSTED after one physical call because only one attempt remained for two required perspectives. SQL journal ADMIT/START/KNOWN_FAILURE verified; zero completions/proposals/source checkpoint writes. Disposable PG removed. All evidence hashes remotely verified. Do not weaken schema or silently relabel history; next bounded trial should clarify type-specific field constraints and budget for one known failure. No actual transcript egress, protected runtime changes or production deploy.",
+      "text_sha256": "9078f6bf301f14829aa21150e852cd02a83da4627dbdb621e67b296d47204244",
+      "updated_at": "2026-11-29T11:06:30Z",
+      "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/134#issuecomment-7254884883"
+    },
+    "intake-recovered": {
+      "body_sha256": "39bd33020d33874276c019221654d7ecfcbea95d3b8eaea51660490be9e5994e",
+      "created_at": "2026-11-29T11:13:22Z",
+      "kind": "public-comment",
+      "span": [
+        0,
+        952
+      ],
+      "text": "PUBLICATION_SAFE v2 accepted analytical completion on identical public packet: ERNIE 4 + HY4 4 proposals, Solar PROVENANCE_REJECTED, 3 calls / 22858 tokens / reported cost 0. Execution eca36bb, verification a0954a4, evidence archive b0804eabc436d442434d5f85e0d8c9cd934bcaca. Original runner exit1 on overstrict post-commit receipt projection assertion preserved. Independent verifier checks raw outputs and exact SQL; fresh restored PostgreSQL replay ALREADY_PROCESSED with zero model calls and identical rows. Eight derived proposals, one completion, no source checkpoint or private history egress. Both disposable databases removed. Two independent perspectives support separating portability from interactive latency and projection refresh I/O; current deployment/performance remain unverified by bounded excerpts. Next investigate compact evidence references / deterministic hash binding under #54, and independent private-data boundary under #134.",
+      "text_sha256": "39bd33020d33874276c019221654d7ecfcbea95d3b8eaea51660490be9e5994e",
+      "updated_at": "2026-11-29T11:13:22Z",
+      "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/134#issuecomment-7254963635"
+    },
+    "latency-unknown": {
+      "artifact_sha256": "5008b75b07dda277d905e9a7144620f4d8d4f35468c46b614b79649d27b061a7",
+      "commit": "b0804eabc436d442434d5f85e0d8c9cd934bcaca",
+      "created_at": "2026-11-29T11:10:49.543116+00:00",
+      "event_seq": 4,
+      "kind": "prior-derived-proposal",
+      "proposal_fingerprint": "sha256:e096b2cd806fd827822a3257d0a4680d7a6205a826f1ac27ef803f070a925c7f",
+      "text": "Actual deployment status and current interactive latency of Session Search are unknown from the provided evidence.",
+      "text_sha256": "14c321f89a2e481460ebb8b106009e175e830252f360e5972a268a37ddb4798d",
+      "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/blob/b0804eabc436d442434d5f85e0d8c9cd934bcaca/research/public-intake/v2/run-02/sql-proposal_records.json"
+    },
+    "math-final": {
+      "body_sha256": "d531ad8ea64da7e5570516383c3a91f92eaf0f0b0c793fc768d0da35f00745bd",
+      "created_at": "2026-12-03T18:29:58Z",
+      "kind": "public-comment",
+      "span": [
+        0,
+        256
+      ],
+      "text": "Final postmerge verification: main c30deb7fb44d56e7ebdf7f8d5649821e8f71853a, verify, quality-report, sonar-advisory and SonarCloud Code Analysis all SUCCESS. Exact-operation research accepted; text binding and production admission explicitly outside scope.",
+      "text_sha256": "d531ad8ea64da7e5570516383c3a91f92eaf0f0b0c793fc768d0da35f00745bd",
+      "updated_at": "2026-12-03T18:29:58Z",
+      "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/184#issuecomment-7388233066"
+    },
+    "math-local": {
+      "body_sha256": "d82cda10a1f23aee2c64523a0d1ab4d212eb500c6a98005cff9b042c5da488a5",
+      "created_at": "2026-12-03T18:21:47Z",
+      "kind": "public-comment",
+      "span": [
+        0,
+        665
+      ],
+      "text": "Research execution complete at a28f699a24d2f1fbf1c2bd1568cd3263168169b0, fixture frozen before implementation at 5142965ac44aec317d378a6fbad433889cfe7b2c. 45/45 typed controls, 16/16 invalid rejections, independent witness oracle 1176/1176, 3528/3528 unit checks, 172 workspace tests PASS, native SpecD archive and remote archive blob parity PASS. 14 T, 8 F, 20 U, 3 unassessed. Each naive point baseline 20/27 correct and 7 false decisive. Five historical outputs correspond to two manually bound threshold propositions, both U; not a controlled model quality comparison. Standard library suffices. No new model calls or production changes. Full CI/review pending.",
+      "text_sha256": "d82cda10a1f23aee2c64523a0d1ab4d212eb500c6a98005cff9b042c5da488a5",
+      "updated_at": "2026-12-03T18:21:47Z",
+      "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/184#issuecomment-7388022285"
+    },
+    "math-merged": {
+      "body_sha256": "4e8966c495a4c1eadd5a30f1931763e2314c5e4e0105c27f8e227db1d60b333a",
+      "created_at": "2026-12-03T18:25:42Z",
+      "kind": "public-comment",
+      "span": [
+        0,
+        614
+      ],
+      "text": "PR #185 MERGED, main c30deb7fb44d56e7ebdf7f8d5649821e8f71853a, exact reviewed a28f699a24d2f1fbf1c2bd1568cd3263168169b0. All six applicable CI contexts SUCCESS, one intentional CPU skip, Codex CLEAN. Auxiliary review workflow 47172930101 startup_failure disclosed; unchanged repository risk classifier confirmed review required and exact-head native Codex receipt independently CLEAN. Full merged tree parity verified. 172/172 research tests and SpecD 10/10. Exact predicate witness accepted as research; no production stage, model calls, new dependencies or automatic prose-binding claim. Postmerge checks pending.",
+      "text_sha256": "4e8966c495a4c1eadd5a30f1931763e2314c5e4e0105c27f8e227db1d60b333a",
+      "updated_at": "2026-12-03T18:25:42Z",
+      "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/184#issuecomment-7388123048"
+    },
+    "reuse-final": {
+      "body_sha256": "d6c6fdb2a22ca8210409f4e159d24be514dd3a6b8814f7e243e3fe033d417c33",
+      "created_at": "2026-12-02T20:33:30Z",
+      "kind": "public-comment",
+      "span": [
+        0,
+        907
+      ],
+      "text": "FINAL DISPOSITION: #412 acceptance is complete. PR #426 is MERGED as 1d5172abfc1d56c8e587fb439732e42ca5a54eda with all reported CI/Sonar/review-gate checks SUCCESS. Experiment #042 is terminal REAL RETAINED LOCAL-ONLY PASS (research/real-generation-412 ff40fe7632dd9b2f04aa3d4fee2bfb2e2c67ed01): 99,917/106,070 distinct current contents reused (94.1991%), 6,153 real new contents encoded locally, removed=0; no private text/vector externalized. Together with #039/#040/#041 and merged #418/#420/#421/#424, replay, miss-only inference, duplicate/remap behavior, source-change fail-closed, whole-generation exact membership, batch-independent identity, incremental-vs-fresh exact ranking, real refresh work and authenticated Azure/Grafana telemetry have observed evidence. This qualifies the cross-generation reuse/readiness contract. No production activation or full private-corpus cloud backfill is implied.",
+      "text_sha256": "c51db83f98e3a1c3ef13a20330c4f2342f46539babbad662ca8fb1acfe60f271",
+      "updated_at": "2026-12-02T20:33:30Z",
+      "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/412#issuecomment-7357930005"
+    },
+    "reuse-recap": {
+      "body_sha256": "034a4b1683c80dc96ffe219200fb499eafcf091d9432a1986764bb601bcc1188",
+      "created_at": "2026-12-02T20:35:56Z",
+      "kind": "public-comment",
+      "span": [
+        1012,
+        1374
+      ],
+      "text": "- #042 real retained accepted generations, local-only: prior 99,917 distinct / current 106,070 distinct; 99,917 shared, 6,153 added, 0 removed. Exact-text reuse is 94.1991137928%; pinned offline USER2 encoded only the 6,153 misses in 770 bounded requests. No private source text or vectors were externalized. Currentness remains UNKNOWN_WITHOUT_SOURCE_WATERMARK.",
+      "text_sha256": "eb17002ff8d930415970f3e35059dd3716e6632fb8277013ddacf24d08299379",
+      "updated_at": "2026-12-02T20:35:56Z",
+      "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/412#issuecomment-7357999189"
+    }
+  }
+}

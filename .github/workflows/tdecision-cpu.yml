@@ -1,7 +1,7 @@
 name: T-Decision bilingual CPU research
 on:
   push:
-    branches: [research/tdecision-166, research/tdecision-pairs-166, research/tdecision-sufficiency-166, research/semantic-binding]
+    branches: [research/tdecision-166, research/tdecision-pairs-166, research/tdecision-sufficiency-166, research/semantic-binding, research/public-knowledge-refresh]
     paths:
       - research/evidence-workspace/tdecision_probe.py
       - research/evidence-workspace/test_tdecision_probe.py
@@ -14,12 +14,14 @@ on:
       - research/evidence-workspace/test_semantic_binding.py
       - research/runs/20261203-semantic-binding/fixture.json
       - research/runs/20261203-semantic-binding/candidates.json
+      - research/evidence-workspace/public_knowledge_refresh.py
+      - research/evidence-workspace/test_public_knowledge_refresh.py
       - .github/workflows/tdecision-cpu.yml
 permissions:
   contents: read
 jobs:
   cpu:
-    if: (github.ref_name == 'research/tdecision-166' && contains(github.event.head_commit.message, '[run-tdecision-cpu]')) || (github.ref_name == 'research/tdecision-pairs-166' && contains(github.event.head_commit.message, '[run-tdecision-pairs-cpu]')) || (github.ref_name == 'research/tdecision-sufficiency-166' && contains(github.event.head_commit.message, '[run-tdecision-packets-cpu]')) || (github.ref_name == 'research/semantic-binding' && contains(github.event.head_commit.message, '[run-semantic-binding-cpu]'))
+    if: (github.ref_name == 'research/tdecision-166' && contains(github.event.head_commit.message, '[run-tdecision-cpu]')) || (github.ref_name == 'research/tdecision-pairs-166' && contains(github.event.head_commit.message, '[run-tdecision-pairs-cpu]')) || (github.ref_name == 'research/tdecision-sufficiency-166' && contains(github.event.head_commit.message, '[run-tdecision-packets-cpu]')) || (github.ref_name == 'research/semantic-binding' && contains(github.event.head_commit.message, '[run-semantic-binding-cpu]')) || (github.ref_name == 'research/public-knowledge-refresh' && contains(github.event.head_commit.message, '[run-public-refresh-cpu]'))
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -90,6 +92,7 @@ jobs:
             research/tdecision-pairs-166) probe=tdecision_pairs.py ;;
             research/tdecision-sufficiency-166) probe=tdecision_packets.py ;;
             research/semantic-binding) probe=semantic_binding.py ;;
+            research/public-knowledge-refresh) probe=public_knowledge_refresh.py; export PUBLIC_REFRESH_BACKEND=tdecision; export PUBLIC_REFRESH_CONTEXT=native ;;
             *) exit 2 ;;
           esac
           build/bin/llama-server --model model/T-Decision-1-0.8B-Q8_0.gguf --alias T-Decision-1 --host 127.0.0.1 --port 18080 --ctx-size 2048 --batch-size 2048 --ubatch-size 2048 --parallel 1 --threads 4 --threads-batch 4 --no-cache-prompt --no-context-shift --n-gpu-layers 0 --flash-attn on --log-verbosity 4 > "$receipt/server.log" 2>&1 &
@@ -118,6 +121,7 @@ jobs:
             research/tdecision-pairs-166) probe=tdecision_pairs.py ;;
             research/tdecision-sufficiency-166) probe=tdecision_packets.py ;;
             research/semantic-binding) probe=semantic_binding.py ;;
+            research/public-knowledge-refresh) probe=public_knowledge_refresh.py; export PUBLIC_REFRESH_BACKEND=tdecision; export PUBLIC_REFRESH_CONTEXT=native ;;
             *) exit 2 ;;
           esac
           if test -f attempts.jsonl; then cp attempts.jsonl "$receipt/"; fi

@@ -131,13 +131,13 @@ def validate_row(lang,c,qid,row):
     return validate_answer(row["answer"],p,mass,qid)
 
 
-def validate_readout(row,labels):
+def validate_readout(row,labels,*,max_tokens=MAX_TOKENS):
     n=len(labels)
     vocab=row["vocab"]
     if type(vocab) is not int or not n<=vocab<=1000000:
         raise ValueError("vocab")
     prompt,ids=row["prompt_ids"],row["label_ids"]
-    token_vector(prompt,vocab,MAX_TOKENS)
+    token_vector(prompt,vocab,max_tokens)
     token_vector(ids,vocab,n)
     if len(ids)!=n or len(set(ids))!=n or row["prompt_sha"]!=digest(wire(prompt)):
         raise ValueError("prompt/label identity")
@@ -206,12 +206,12 @@ def physical_call(client,args,ids,identity,journal):
         raise
 
 
-def observe_question(client,req,identity,qid,n,journal):
+def observe_question(client,req,identity,qid,n,journal,*,max_tokens=MAX_TOKENS):
     payload,plans=client._plan(req)
     [(ids,args)]=client._llama_calls(payload)
     [prompt]=payload["input_ids"]
     vocab=client._llama_vocab
-    token_vector(prompt,vocab,MAX_TOKENS)
+    token_vector(prompt,vocab,max_tokens)
     token_vector(ids,vocab,n)
     if (len(ids)!=n or len(set(ids))!=n or args["prompt"]!=prompt
             or args["n_predict"]!=1 or args["cache_prompt"] is not False

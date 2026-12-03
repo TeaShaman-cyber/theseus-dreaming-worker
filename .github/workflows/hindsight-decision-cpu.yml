@@ -1,17 +1,19 @@
 name: Hindsight decision CPU research
 on:
   push:
-    branches: [research/hindsight-decision-166, research/hindsight-sufficiency-166, research/translated-local-models-166]
+    branches: [research/hindsight-decision-166, research/hindsight-sufficiency-166, research/translated-local-models-166, research/public-knowledge-refresh]
     paths:
       - research/evidence-workspace/hindsight_decision_probe.py
       - research/evidence-workspace/hindsight_sufficiency.py
       - research/evidence-workspace/translated_local.py
+      - research/evidence-workspace/public_knowledge_refresh.py
+      - research/evidence-workspace/test_public_knowledge_refresh.py
       - .github/workflows/hindsight-decision-cpu.yml
 permissions:
   contents: read
 jobs:
   cpu:
-    if: (github.ref_name == 'research/hindsight-decision-166' && contains(github.event.head_commit.message, '[run-hindsight-cpu]')) || (github.ref_name == 'research/hindsight-sufficiency-166' && contains(github.event.head_commit.message, '[run-sufficiency-cpu]')) || (github.ref_name == 'research/translated-local-models-166' && contains(github.event.head_commit.message, '[run-translated-cpu]'))
+    if: (github.ref_name == 'research/hindsight-decision-166' && contains(github.event.head_commit.message, '[run-hindsight-cpu]')) || (github.ref_name == 'research/hindsight-sufficiency-166' && contains(github.event.head_commit.message, '[run-sufficiency-cpu]')) || (github.ref_name == 'research/translated-local-models-166' && contains(github.event.head_commit.message, '[run-translated-cpu]')) || (github.ref_name == 'research/public-knowledge-refresh' && contains(github.event.head_commit.message, '[run-public-refresh-cpu]'))
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -75,6 +77,7 @@ jobs:
           pilot=hindsight_decision_probe.py
           if [ "$GITHUB_REF_NAME" = research/hindsight-sufficiency-166 ]; then pilot=hindsight_sufficiency.py; fi
           if [ "$GITHUB_REF_NAME" = research/translated-local-models-166 ]; then pilot=translated_local.py; fi
+          if [ "$GITHUB_REF_NAME" = research/public-knowledge-refresh ]; then pilot=public_knowledge_refresh.py; export PUBLIC_REFRESH_BACKEND=hindsight; export PUBLIC_REFRESH_CONTEXT=native; fi
           timeout 600s /usr/bin/time -v -o "$RUNNER_TEMP/hindsight-receipt/time.txt" python -B "$GITHUB_WORKSPACE/research/evidence-workspace/$pilot" run
       - name: Verify and preserve receipt
         if: always()
@@ -83,6 +86,8 @@ jobs:
           pilot=hindsight_decision_probe.py
           if [ "$GITHUB_REF_NAME" = research/hindsight-sufficiency-166 ]; then pilot=hindsight_sufficiency.py; fi
           if [ "$GITHUB_REF_NAME" = research/translated-local-models-166 ]; then pilot=translated_local.py; fi
+          if [ "$GITHUB_REF_NAME" = research/public-knowledge-refresh ]; then pilot=public_knowledge_refresh.py; export PUBLIC_REFRESH_BACKEND=hindsight; export PUBLIC_REFRESH_CONTEXT=native; fi
+          if test -f attempts.jsonl; then cp attempts.jsonl "$RUNNER_TEMP/hindsight-receipt/"; fi
           if test -f receipt.jsonl; then
             cp receipt.jsonl "$RUNNER_TEMP/hindsight-receipt/"
             python -B "$GITHUB_WORKSPACE/research/evidence-workspace/$pilot" verify < receipt.jsonl > "$RUNNER_TEMP/hindsight-receipt/summary.json"

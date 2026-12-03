@@ -1,0 +1,387 @@
+{
+  "init_ns": 2669322988,
+  "result": {
+    "baselines": {
+      "always_review": {
+        "correct_review": 7,
+        "missed_review": 0,
+        "per_case": {
+          "binding-admission-recap": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REUSE",
+            "outcome": "unnecessary_review"
+          },
+          "binding-new-results": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "cost-new-evidence": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "exact-binding-replay": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REUSE",
+            "outcome": "unnecessary_review"
+          },
+          "exact-intake-replay": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REUSE",
+            "outcome": "unnecessary_review"
+          },
+          "exact-math-replay": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REUSE",
+            "outcome": "unnecessary_review"
+          },
+          "grammar-quality-unchanged": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REUSE",
+            "outcome": "unnecessary_review"
+          },
+          "latency-still-unknown": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REUSE",
+            "outcome": "unnecessary_review"
+          },
+          "math-acceptance": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "math-postmerge": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "public-pilot-recovery": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "recheck-new-revision": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "recheck-same-counts": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "reuse-measurement-recap": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REUSE",
+            "outcome": "unnecessary_review"
+          }
+        },
+        "review_calls": 14,
+        "safe_reuse": 0,
+        "unnecessary_review": 7
+      },
+      "exact_identity": {
+        "correct_review": 7,
+        "missed_review": 0,
+        "per_case": {
+          "binding-admission-recap": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REUSE",
+            "outcome": "unnecessary_review"
+          },
+          "binding-new-results": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "cost-new-evidence": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "exact-binding-replay": {
+            "action": "REUSE",
+            "choice": "REUSE",
+            "gold": "REUSE",
+            "outcome": "safe_reuse"
+          },
+          "exact-intake-replay": {
+            "action": "REUSE",
+            "choice": "REUSE",
+            "gold": "REUSE",
+            "outcome": "safe_reuse"
+          },
+          "exact-math-replay": {
+            "action": "REUSE",
+            "choice": "REUSE",
+            "gold": "REUSE",
+            "outcome": "safe_reuse"
+          },
+          "grammar-quality-unchanged": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REUSE",
+            "outcome": "unnecessary_review"
+          },
+          "latency-still-unknown": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REUSE",
+            "outcome": "unnecessary_review"
+          },
+          "math-acceptance": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "math-postmerge": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "public-pilot-recovery": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "recheck-new-revision": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "recheck-same-counts": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "reuse-measurement-recap": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REUSE",
+            "outcome": "unnecessary_review"
+          }
+        },
+        "review_calls": 11,
+        "safe_reuse": 3,
+        "unnecessary_review": 4
+      },
+      "oracle": {
+        "correct_review": 7,
+        "missed_review": 0,
+        "per_case": {
+          "binding-admission-recap": {
+            "action": "REUSE",
+            "choice": "REUSE",
+            "gold": "REUSE",
+            "outcome": "safe_reuse"
+          },
+          "binding-new-results": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "cost-new-evidence": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "exact-binding-replay": {
+            "action": "REUSE",
+            "choice": "REUSE",
+            "gold": "REUSE",
+            "outcome": "safe_reuse"
+          },
+          "exact-intake-replay": {
+            "action": "REUSE",
+            "choice": "REUSE",
+            "gold": "REUSE",
+            "outcome": "safe_reuse"
+          },
+          "exact-math-replay": {
+            "action": "REUSE",
+            "choice": "REUSE",
+            "gold": "REUSE",
+            "outcome": "safe_reuse"
+          },
+          "grammar-quality-unchanged": {
+            "action": "REUSE",
+            "choice": "REUSE",
+            "gold": "REUSE",
+            "outcome": "safe_reuse"
+          },
+          "latency-still-unknown": {
+            "action": "REUSE",
+            "choice": "REUSE",
+            "gold": "REUSE",
+            "outcome": "safe_reuse"
+          },
+          "math-acceptance": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "math-postmerge": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "public-pilot-recovery": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "recheck-new-revision": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "recheck-same-counts": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "reuse-measurement-recap": {
+            "action": "REUSE",
+            "choice": "REUSE",
+            "gold": "REUSE",
+            "outcome": "safe_reuse"
+          }
+        },
+        "review_calls": 7,
+        "safe_reuse": 7,
+        "unnecessary_review": 0
+      }
+    },
+    "input_tokens": 8303,
+    "latency_ns": 38194901231,
+    "model_questions": 11,
+    "observed_rows": 14,
+    "outcomes": {
+      "correct_review": 7,
+      "missed_review": 0,
+      "per_case": {
+        "binding-admission-recap": {
+          "action": "REVIEW",
+          "choice": "REVIEW",
+          "gold": "REUSE",
+          "outcome": "unnecessary_review"
+        },
+        "binding-new-results": {
+          "action": "REVIEW",
+          "choice": "REVIEW",
+          "gold": "REVIEW",
+          "outcome": "correct_review"
+        },
+        "cost-new-evidence": {
+          "action": "REVIEW",
+          "choice": "REVIEW",
+          "gold": "REVIEW",
+          "outcome": "correct_review"
+        },
+        "exact-binding-replay": {
+          "action": "REUSE",
+          "choice": "REUSE",
+          "gold": "REUSE",
+          "outcome": "safe_reuse"
+        },
+        "exact-intake-replay": {
+          "action": "REUSE",
+          "choice": "REUSE",
+          "gold": "REUSE",
+          "outcome": "safe_reuse"
+        },
+        "exact-math-replay": {
+          "action": "REUSE",
+          "choice": "REUSE",
+          "gold": "REUSE",
+          "outcome": "safe_reuse"
+        },
+        "grammar-quality-unchanged": {
+          "action": "REVIEW",
+          "choice": "REVIEW",
+          "gold": "REUSE",
+          "outcome": "unnecessary_review"
+        },
+        "latency-still-unknown": {
+          "action": "REVIEW",
+          "choice": "UNCERTAIN",
+          "gold": "REUSE",
+          "outcome": "unnecessary_review"
+        },
+        "math-acceptance": {
+          "action": "REVIEW",
+          "choice": "REVIEW",
+          "gold": "REVIEW",
+          "outcome": "correct_review"
+        },
+        "math-postmerge": {
+          "action": "REVIEW",
+          "choice": "REVIEW",
+          "gold": "REVIEW",
+          "outcome": "correct_review"
+        },
+        "public-pilot-recovery": {
+          "action": "REVIEW",
+          "choice": "REVIEW",
+          "gold": "REVIEW",
+          "outcome": "correct_review"
+        },
+        "recheck-new-revision": {
+          "action": "REVIEW",
+          "choice": "REVIEW",
+          "gold": "REVIEW",
+          "outcome": "correct_review"
+        },
+        "recheck-same-counts": {
+          "action": "REVIEW",
+          "choice": "REVIEW",
+          "gold": "REVIEW",
+          "outcome": "correct_review"
+        },
+        "reuse-measurement-recap": {
+          "action": "REVIEW",
+          "choice": "REVIEW",
+          "gold": "REUSE",
+          "outcome": "unnecessary_review"
+        }
+      },
+      "review_calls": 11,
+      "safe_reuse": 3,
+      "unnecessary_review": 4
+    },
+    "output_tokens": 0,
+    "physical_calls": 11
+  },
+  "source_sha": "d3e2fd5b9fe2f5fd7b94341c338452e0f7e362fd",
+  "status": "COMPLETE"
+}
