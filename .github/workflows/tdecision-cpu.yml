@@ -1,18 +1,21 @@
 name: T-Decision bilingual CPU research
 on:
   push:
-    branches: [research/tdecision-166, research/tdecision-pairs-166]
+    branches: [research/tdecision-166, research/tdecision-pairs-166, research/tdecision-sufficiency-166]
     paths:
       - research/evidence-workspace/tdecision_probe.py
       - research/evidence-workspace/test_tdecision_probe.py
       - research/evidence-workspace/tdecision_pairs.py
       - research/evidence-workspace/test_tdecision_pairs.py
+      - research/evidence-workspace/tdecision_packets.py
+      - research/evidence-workspace/tdecision_packet_fixture.json
+      - research/evidence-workspace/test_tdecision_packets.py
       - .github/workflows/tdecision-cpu.yml
 permissions:
   contents: read
 jobs:
   cpu:
-    if: (github.ref_name == 'research/tdecision-166' && contains(github.event.head_commit.message, '[run-tdecision-cpu]')) || (github.ref_name == 'research/tdecision-pairs-166' && contains(github.event.head_commit.message, '[run-tdecision-pairs-cpu]'))
+    if: (github.ref_name == 'research/tdecision-166' && contains(github.event.head_commit.message, '[run-tdecision-cpu]')) || (github.ref_name == 'research/tdecision-pairs-166' && contains(github.event.head_commit.message, '[run-tdecision-pairs-cpu]')) || (github.ref_name == 'research/tdecision-sufficiency-166' && contains(github.event.head_commit.message, '[run-tdecision-packets-cpu]'))
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -81,6 +84,7 @@ jobs:
           case "$GITHUB_REF_NAME" in
             research/tdecision-166) probe=tdecision_probe.py ;;
             research/tdecision-pairs-166) probe=tdecision_pairs.py ;;
+            research/tdecision-sufficiency-166) probe=tdecision_packets.py ;;
             *) exit 2 ;;
           esac
           build/bin/llama-server --model model/T-Decision-1-0.8B-Q8_0.gguf --alias T-Decision-1 --host 127.0.0.1 --port 18080 --ctx-size 2048 --batch-size 2048 --ubatch-size 2048 --parallel 1 --threads 4 --threads-batch 4 --no-cache-prompt --no-context-shift --n-gpu-layers 0 --flash-attn on --log-verbosity 4 > "$receipt/server.log" 2>&1 &
@@ -107,6 +111,7 @@ jobs:
           case "$GITHUB_REF_NAME" in
             research/tdecision-166) probe=tdecision_probe.py ;;
             research/tdecision-pairs-166) probe=tdecision_pairs.py ;;
+            research/tdecision-sufficiency-166) probe=tdecision_packets.py ;;
             *) exit 2 ;;
           esac
           if test -f attempts.jsonl; then cp attempts.jsonl "$receipt/"; fi
