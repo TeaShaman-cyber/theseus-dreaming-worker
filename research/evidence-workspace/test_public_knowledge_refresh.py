@@ -115,3 +115,26 @@ class PublicRefreshTest(unittest.TestCase):
         self.assertEqual(r.hindsight_choice(response),"REVIEW")
         with self.assertRaises(ValueError):
             r.hindsight_choice(response,max_tokens=1024)
+
+    def test_complete_archive_replay_and_original_members(self):
+        import json
+        import subprocess
+        import sys
+        archive=r.ARCHIVE
+        self.assertEqual(hashlib.sha256((archive/"SHA256SUMS").read_bytes()).hexdigest(),
+                         "33160f7e126912f41354f63a075a24ea4bf24abadbda98f77599c84050b0ff5a")
+        for line in (archive/"SHA256SUMS").read_text().splitlines():
+            digest,name=line.split("  ",1)
+            self.assertEqual(hashlib.sha256((archive/name).read_bytes()).hexdigest(),digest)
+        for backend in r.BACKENDS:
+            p=archive/"complete-v2"/backend
+            raw=(p/"receipt.jsonl").read_bytes()
+            header=json.loads(raw.splitlines()[0])
+            self.assertEqual(header["source_sha"],"1ea9ba7313c36e86008bc030b3adea2b78161bc1")
+            result=r.verify(raw,backend)
+            self.assertEqual(result["status"],"COMPLETE")
+            self.assertEqual(result,json.loads((p/"summary.json").read_bytes()))
+            self.assertEqual(result["result"]["observed_rows"],14)
+            self.assertEqual(result["result"]["physical_calls"],11)
+        self.assertEqual(subprocess.check_output([sys.executable,"-B",str(archive/"independent.py")]),
+                         (archive/"audit.json").read_bytes())
