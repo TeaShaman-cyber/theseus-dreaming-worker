@@ -1,0 +1,3259 @@
+{
+  "cases": [
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "mixed",
+        "state": "U"
+      },
+      "id": "a-range",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "unanimous",
+        "state": "T"
+      },
+      "id": "a-support",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "43",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "43"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "unanimous",
+        "state": "F"
+      },
+      "id": "a-refute",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "71",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "71"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "p95",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "mixed",
+        "state": "U"
+      },
+      "id": "b2-range",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "p95",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "p95",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "unanimous",
+        "state": "F"
+      },
+      "id": "b2-refute",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "62",
+          "measurement": "run-1",
+          "metric": "p95",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "62"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "unanimous",
+        "state": "F"
+      },
+      "id": "strict-at-limit",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "50",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "50"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "unanimous",
+        "state": "T"
+      },
+      "id": "inclusive-at-limit",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "50",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "50"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "mixed",
+        "state": "U"
+      },
+      "id": "strict-upper-touch",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "50"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "unanimous",
+        "state": "T"
+      },
+      "id": "inclusive-upper-touch",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "50"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "mixed",
+        "state": "U"
+      },
+      "id": "inclusive-lower-touch",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "50",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "unanimous",
+        "state": "F"
+      },
+      "id": "strict-lower-touch",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "50",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": ">",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "unanimous",
+        "state": "T"
+      },
+      "id": "above-strict",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "51",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": ">=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "unanimous",
+        "state": "T"
+      },
+      "id": "above-inclusive",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "50",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": ">=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "mixed",
+        "state": "U"
+      },
+      "id": "above-mixed",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "49",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "51"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "==",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "unanimous",
+        "state": "T"
+      },
+      "id": "equality-singleton",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "50",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "50"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "==",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "mixed",
+        "state": "U"
+      },
+      "id": "equality-mixed",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "49",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "51"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "==",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "unanimous",
+        "state": "F"
+      },
+      "id": "equality-outside",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "51",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "!=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "unanimous",
+        "state": "T"
+      },
+      "id": "inequality-outside",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "51",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "!=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "unanimous",
+        "state": "F"
+      },
+      "id": "inequality-singleton",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "50",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "50"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "!=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "mixed",
+        "state": "U"
+      },
+      "id": "inequality-mixed",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "49",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "51"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "unanimous",
+        "state": "T"
+      },
+      "id": "seconds",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "0.04",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "s",
+          "upper": "0.05"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "unanimous",
+        "state": "F"
+      },
+      "id": "microseconds",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "50001",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "us",
+          "upper": "50002"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "unanimous",
+        "state": "F"
+      },
+      "id": "fractional-exact",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "0.050000000000000001",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "s",
+          "upper": "0.050000000000000002"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [],
+        "excluded": {
+          "e1": "scope-mismatch"
+        },
+        "reason": "no-eligible",
+        "state": "U"
+      },
+      "id": "wrong-revision",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "1",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R6",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "1"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [],
+        "excluded": {
+          "e1": "scope-mismatch"
+        },
+        "reason": "no-eligible",
+        "state": "U"
+      },
+      "id": "wrong-metric",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "1",
+          "measurement": "run-1",
+          "metric": "throughput",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "1"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [],
+        "excluded": {
+          "e1": "scope-mismatch"
+        },
+        "reason": "no-eligible",
+        "state": "U"
+      },
+      "id": "wrong-subject",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "1",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "other",
+          "unit": "ms",
+          "upper": "1"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [],
+        "excluded": {
+          "e1": "scope-mismatch"
+        },
+        "reason": "no-eligible",
+        "state": "U"
+      },
+      "id": "wrong-measurement",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "1",
+          "measurement": "run-2",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "1"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [],
+        "excluded": {
+          "e1": "missing-scope"
+        },
+        "reason": "no-eligible",
+        "state": "U"
+      },
+      "id": "missing-scope",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "1",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "1"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [],
+        "excluded": {
+          "e1": "outside-window"
+        },
+        "reason": "no-eligible",
+        "state": "U"
+      },
+      "id": "stale-observation",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "1",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 99,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "1"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [],
+        "excluded": {
+          "e1": "outside-window"
+        },
+        "reason": "no-eligible",
+        "state": "U"
+      },
+      "id": "future-observation",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "1",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 201,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "1"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "unanimous",
+        "state": "T"
+      },
+      "id": "window-first",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "1",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 100,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "1"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "unanimous",
+        "state": "T"
+      },
+      "id": "window-last",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "1",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 200,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "1"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [],
+        "excluded": {
+          "e1": "source-kind"
+        },
+        "reason": "no-eligible",
+        "state": "U"
+      },
+      "id": "report-not-receipt",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "report",
+          "lower": "1",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "1"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [],
+        "excluded": {
+          "e1": "source-kind"
+        },
+        "reason": "no-eligible",
+        "state": "U"
+      },
+      "id": "wrong-role",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "1",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "assistant",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "1"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "PARTIAL",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "unassessed",
+        "state": null
+      },
+      "id": "partial-coverage",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "1",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "1"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "STALE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {},
+        "reason": "unassessed",
+        "state": null
+      },
+      "id": "stale-coverage",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "80",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "80"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "PARTIAL",
+      "expected": {
+        "eligible": [],
+        "excluded": {},
+        "reason": "unassessed",
+        "state": null
+      },
+      "id": "empty-partial",
+      "rows": []
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [],
+        "excluded": {},
+        "reason": "no-eligible",
+        "state": "U"
+      },
+      "id": "empty-complete",
+      "rows": []
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1",
+          "e2"
+        ],
+        "excluded": {},
+        "reason": "conflict",
+        "state": "U"
+      },
+      "id": "contradictory",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "20",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "40"
+        },
+        {
+          "id": "e2",
+          "kind": "receipt",
+          "lower": "60",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "80"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1",
+          "e2"
+        ],
+        "excluded": {},
+        "reason": "conflict",
+        "state": "U"
+      },
+      "id": "disjoint-same-direction",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "20",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "30"
+        },
+        {
+          "id": "e2",
+          "kind": "receipt",
+          "lower": "35",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "40"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1",
+          "e2"
+        ],
+        "excluded": {},
+        "reason": "mixed",
+        "state": "U"
+      },
+      "id": "overlap-no-fusion",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "20",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "55"
+        },
+        {
+          "id": "e2",
+          "kind": "receipt",
+          "lower": "30",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "45"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1",
+          "e2"
+        ],
+        "excluded": {},
+        "reason": "unanimous",
+        "state": "T"
+      },
+      "id": "overlap-unanimous",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "20",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "40"
+        },
+        {
+          "id": "e2",
+          "kind": "receipt",
+          "lower": "30",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "45"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1",
+          "e2"
+        ],
+        "excluded": {},
+        "reason": "unanimous",
+        "state": "T"
+      },
+      "id": "touch-unanimous",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "20",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "30"
+        },
+        {
+          "id": "e2",
+          "kind": "receipt",
+          "lower": "30",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "45"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {
+          "e2": "scope-mismatch"
+        },
+        "reason": "unanimous",
+        "state": "T"
+      },
+      "id": "mixed-scope",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "20",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "40"
+        },
+        {
+          "id": "e2",
+          "kind": "receipt",
+          "lower": "60",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R6",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "80"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "expected": {
+        "eligible": [
+          "e1"
+        ],
+        "excluded": {
+          "e2": "scope-mismatch"
+        },
+        "reason": "unanimous",
+        "state": "T"
+      },
+      "id": "mixed-scope-reversed",
+      "rows": [
+        {
+          "id": "e2",
+          "kind": "receipt",
+          "lower": "60",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R6",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "80"
+        },
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "20",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "40"
+        }
+      ]
+    }
+  ],
+  "grid": {
+    "maximum": 3,
+    "minimum": -3,
+    "operators": [
+      "<",
+      "<=",
+      ">",
+      ">=",
+      "==",
+      "!="
+    ],
+    "units": [
+      "s",
+      "ms",
+      "us"
+    ]
+  },
+  "historical": [
+    {
+      "actual": {
+        "gold": "N",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "arm": "azure",
+      "bound_case": "a-range",
+      "case": "threshold/N",
+      "phase": "A"
+    },
+    {
+      "actual": {
+        "gold": "N",
+        "level": "2",
+        "policy": "C",
+        "relation": "C"
+      },
+      "arm": "en",
+      "bound_case": "a-range",
+      "case": "threshold/N",
+      "phase": "A"
+    },
+    {
+      "actual": {
+        "gold": "N",
+        "level": "2",
+        "policy": "S",
+        "relation": "S"
+      },
+      "arm": "ru",
+      "bound_case": "a-range",
+      "case": "threshold/N",
+      "phase": "A"
+    },
+    {
+      "actual": {
+        "decision": "FULL",
+        "gold": "PARTIAL"
+      },
+      "arm": "en",
+      "bound_case": "b2-range",
+      "case": "latency-2-en",
+      "phase": "B2"
+    },
+    {
+      "actual": {
+        "decision": "FULL",
+        "gold": "PARTIAL"
+      },
+      "arm": "ru",
+      "bound_case": "b2-range",
+      "case": "latency-2-ru",
+      "phase": "B2"
+    }
+  ],
+  "invalid": [
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "id": "reversed",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "60",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "40"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "id": "nan",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "NaN",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "id": "float",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": 40.0,
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "id": "exponent",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "4e1",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "id": "bool",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": true,
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "id": "empty",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "id": "long",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "111111111111111111111111111111111",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "id": "unknown-unit",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "minute",
+          "upper": "60"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "id": "invalid-time",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": true,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "id": "invalid-id",
+      "rows": [
+        {
+          "id": "",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "id": "duplicate-id",
+      "rows": [
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          200,
+          100
+        ]
+      },
+      "coverage": "COMPLETE",
+      "id": "invalid-window",
+      "rows": []
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "~=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "id": "invalid-operator",
+      "rows": []
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "UNKNOWN",
+      "id": "invalid-coverage",
+      "rows": []
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": 50.0,
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "id": "float-threshold",
+      "rows": []
+    },
+    {
+      "claim": {
+        "measurement": "run-1",
+        "metric": "latency",
+        "op": "<=",
+        "revision": "R7",
+        "subject": "release",
+        "threshold": "50",
+        "unit": "ms",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "coverage": "COMPLETE",
+      "id": "too-many",
+      "rows": [
+        {
+          "id": "e0",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e1",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e2",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e3",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e4",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e5",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e6",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e7",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e8",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e9",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e10",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e11",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e12",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e13",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e14",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e15",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e16",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e17",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e18",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e19",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e20",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e21",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e22",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e23",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e24",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e25",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e26",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e27",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e28",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e29",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e30",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e31",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e32",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e33",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e34",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e35",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e36",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e37",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e38",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e39",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e40",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e41",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e42",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e43",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e44",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e45",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e46",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e47",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e48",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e49",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e50",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e51",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e52",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e53",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e54",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e55",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e56",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e57",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e58",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e59",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e60",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e61",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e62",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e63",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        },
+        {
+          "id": "e64",
+          "kind": "receipt",
+          "lower": "40",
+          "measurement": "run-1",
+          "metric": "latency",
+          "observed_at": 150,
+          "revision": "R7",
+          "role": "independent",
+          "subject": "release",
+          "unit": "ms",
+          "upper": "60"
+        }
+      ]
+    }
+  ],
+  "manual_binding": "Typed fields are authored oracle bindings, not extracted or independently verified source facts. A latency and B2 p95 have separate propositions; synthetic scope/time identifiers assigned for the diagnostic.",
+  "protocol": "quantitative-premises-v1",
+  "source_pins": {
+    "research/evidence-workspace/bilingual_nli.py": "5aa9d6ba19de5f7f3adb8bd94a97592973a19163545dae34498f3fe1c1005f3b",
+    "research/evidence-workspace/tdecision_packet_fixture.json": "472a0459cadc025ced26fbea156eda986c3de414718e61180d54ebbbb0535b93",
+    "research/runs/20261202-tdecision/audit.json": "7ba975ae6830e6505b05bb2f4c4b51c7b60a8e1ed4db4b832694acbbb528056d",
+    "research/runs/20261202-tdecision/receipt.jsonl": "c4b342a9d3d6fc1b08b71d7bf8b2875d39a55ca29fb18a6e0240c592c0587c17",
+    "research/runs/20261203-tdecision-packets/audit.json": "bb47f654a898453542e5e5569afe9b90347c144534a40297f97fb468c84c009c",
+    "research/runs/20261203-tdecision-packets/receipt.jsonl": "5f8667a191df4d4a1fa7d377a1dd64b5cbc3c542f2bb924c209a28f181100543"
+  }
+}
