@@ -16,6 +16,7 @@ FIXTURE_SHA="4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09"
 BACKENDS=("tdecision","hindsight")
 LEGACY_MAX_TOKENS=1024
 MAX_TOKENS=1792
+NATIVE_LIMITS={"hindsight":131072,"tdecision":2047}
 LABELS=("REUSE","REVIEW","UNCERTAIN")
 CRITERIA={
     "REUSE":"The incoming record adds no material evidence or change to this selected knowledge item; retain its previous analysis.",
@@ -86,6 +87,8 @@ def request_sha(c,backend):
 
 
 def header(backend,*,max_tokens=MAX_TOKENS):
+    if max_tokens==NATIVE_LIMITS.get(backend):
+        return native_header(backend)
     if max_tokens not in (LEGACY_MAX_TOKENS,MAX_TOKENS):
         raise ValueError("protocol budget")
     version=1 if max_tokens==LEGACY_MAX_TOKENS else 2
@@ -98,6 +101,12 @@ def header(backend,*,max_tokens=MAX_TOKENS):
             max_physical_calls=22,cache_prompt=False,single_microbatch=True)
     return dict(common,revision=hs.REVISION,weight_sha=hs.WEIGHT_SHA,
         tokenizer_sha=hs.TOKENIZER_SHA,dtype="float32",max_physical_calls=11)
+
+
+def native_header(backend):
+    h=header(backend,max_tokens=MAX_TOKENS)
+    return dict(h,protocol="public-knowledge-refresh-v3",
+                max_tokens=NATIVE_LIMITS[backend],harness_request_limit=None)
 
 
 def replay_row(c):
@@ -146,12 +155,12 @@ def validate(c,row,backend,*,max_tokens=MAX_TOKENS):
     return hindsight_choice(row["response"],max_tokens=max_tokens)
 
 
-def observe(client,c,backend,journal):
+def observe(client,c,backend,journal,*,max_tokens=MAX_TOKENS):
     if exact_replay(c):
         return replay_row(c)
     ident=dict(case=c["id"],request_sha=request_sha(c,backend))
     if backend=="tdecision":
-        row=td.observe_question(client,request(c,backend),ident,"refresh",3,journal,max_tokens=MAX_TOKENS)
+        row=td.observe_question(client,request(c,backend),ident,"refresh",3,journal,max_tokens=max_tokens)
         row["kind"]="model"
     else:
         td.append(journal,dict(kind="start",**ident))
@@ -163,7 +172,7 @@ def observe(client,c,backend,journal):
             raise
         row=dict(ident,kind="model",response=response,latency_ns=time.perf_counter_ns()-start)
         td.append(journal,dict(kind="result",row=row))
-    validate(c,row,backend)
+    validate(c,row,backend,max_tokens=max_tokens)
     return row
 
 
@@ -211,7 +220,8 @@ def verify(data,backend):
     if len(data)>hs.MAX_RECEIPT:
         raise ValueError("receipt bound")
     version=hs.strict_load(data.splitlines()[0]).get("protocol")
-    limits={"public-knowledge-refresh-v1":LEGACY_MAX_TOKENS,"public-knowledge-refresh-v2":MAX_TOKENS}
+    limits={"public-knowledge-refresh-v1":LEGACY_MAX_TOKENS,"public-knowledge-refresh-v2":MAX_TOKENS,
+            "public-knowledge-refresh-v3":NATIVE_LIMITS[backend]}
     if version not in limits:
         raise ValueError("protocol version")
     limit=limits[version]
@@ -219,7 +229,7 @@ def verify(data,backend):
         summarize=lambda rows:summarize(rows,backend,max_tokens=limit),expected_rows=14)
 
 
-def run_hindsight():
+def run_hindsight(*,native=False):
     if (os.environ.get("GITHUB_ACTIONS"),os.environ.get("RUNNER_ENVIRONMENT"))!=("true","github-hosted"):
         raise ValueError("hosted-only")
     import torch
@@ -227,26 +237,33 @@ def run_hindsight():
     torch.set_num_threads(4)
     torch.set_num_interop_threads(1)
     start=time.perf_counter_ns()
-    model=DecisionModel.from_pretrained("model",device="cpu",dtype="float32",max_request_tokens=MAX_TOKENS)
-    h=dict(header("hindsight"),source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],
+    limit=NATIVE_LIMITS["hindsight"] if native else MAX_TOKENS
+    options={} if native else {"max_request_tokens":limit}
+    model=DecisionModel.from_pretrained("model",device="cpu",dtype="float32",**options)
+    if model.settings.max_request_tokens!=limit:
+        raise ValueError("effective model request limit")
+    h=dict(header("hindsight",max_tokens=limit),source_sha=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],
         run_attempt=os.environ["GITHUB_RUN_ATTEMPT"],init_ns=time.perf_counter_ns()-start)
     rows=[]
     with Path("receipt.jsonl").open("xb") as f,Path("attempts.jsonl").open("xb") as journal:
         td.append(f,h)
         for c in roster():
-            row=observe(model,c,"hindsight",journal)
+            row=observe(model,c,"hindsight",journal,max_tokens=limit)
             td.append(f,row)
             rows.append(row)
             print(c["id"],row["kind"],flush=True)
-        td.append(f,dict(kind="summary",result=summarize(rows,"hindsight")))
+        td.append(f,dict(kind="summary",result=summarize(rows,"hindsight",max_tokens=limit)))
 
 
 def run(backend):
+    native=os.environ.get("PUBLIC_REFRESH_CONTEXT")=="native"
+    limit=NATIVE_LIMITS[backend] if native else MAX_TOKENS
     if backend=="hindsight":
-        run_hindsight()
+        run_hindsight(native=native)
     else:
-        td.run_questions(lambda:header(backend),lambda:((c,backend) for c in roster()),
-            observe,lambda rows:summarize(rows,backend))
+        td.run_questions(lambda:header(backend,max_tokens=limit),lambda:((c,backend) for c in roster()),
+            lambda client,c,b,journal:observe(client,c,b,journal,max_tokens=limit),
+            lambda rows:summarize(rows,backend,max_tokens=limit))
 
 
 if __name__=="__main__":

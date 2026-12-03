@@ -92,7 +92,7 @@ jobs:
             research/tdecision-pairs-166) probe=tdecision_pairs.py ;;
             research/tdecision-sufficiency-166) probe=tdecision_packets.py ;;
             research/semantic-binding) probe=semantic_binding.py ;;
-            research/public-knowledge-refresh) probe=public_knowledge_refresh.py; export PUBLIC_REFRESH_BACKEND=tdecision ;;
+            research/public-knowledge-refresh) probe=public_knowledge_refresh.py; export PUBLIC_REFRESH_BACKEND=tdecision; export PUBLIC_REFRESH_CONTEXT=native ;;
             *) exit 2 ;;
           esac
           build/bin/llama-server --model model/T-Decision-1-0.8B-Q8_0.gguf --alias T-Decision-1 --host 127.0.0.1 --port 18080 --ctx-size 2048 --batch-size 2048 --ubatch-size 2048 --parallel 1 --threads 4 --threads-batch 4 --no-cache-prompt --no-context-shift --n-gpu-layers 0 --flash-attn on --log-verbosity 4 > "$receipt/server.log" 2>&1 &
@@ -121,7 +121,7 @@ jobs:
             research/tdecision-pairs-166) probe=tdecision_pairs.py ;;
             research/tdecision-sufficiency-166) probe=tdecision_packets.py ;;
             research/semantic-binding) probe=semantic_binding.py ;;
-            research/public-knowledge-refresh) probe=public_knowledge_refresh.py; export PUBLIC_REFRESH_BACKEND=tdecision ;;
+            research/public-knowledge-refresh) probe=public_knowledge_refresh.py; export PUBLIC_REFRESH_BACKEND=tdecision; export PUBLIC_REFRESH_CONTEXT=native ;;
             *) exit 2 ;;
           esac
           if test -f attempts.jsonl; then cp attempts.jsonl "$receipt/"; fi

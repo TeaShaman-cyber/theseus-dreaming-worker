@@ -138,3 +138,15 @@ class PublicRefreshTest(unittest.TestCase):
             self.assertEqual(result["result"]["physical_calls"],11)
         self.assertEqual(subprocess.check_output([sys.executable,"-B",str(archive/"independent.py")]),
                          (archive/"audit.json").read_bytes())
+
+    def test_native_context_protocol_preserves_request_identity(self):
+        for backend,limit in (("hindsight",131072),("tdecision",2047)):
+            h=r.native_header(backend)
+            self.assertEqual(h["protocol"],"public-knowledge-refresh-v3")
+            self.assertEqual(h["max_tokens"],limit)
+            self.assertIsNone(h["harness_request_limit"])
+        c=r.roster()[0]
+        self.assertEqual(r.request_sha(c,"hindsight"),
+                         "aba2da46fff94b28fd35794ebc72b7c1620aa588d761fc9ed9b0577dc7e8a387")
+        self.assertEqual(r.request_sha(c,"tdecision"),
+                         "1dcb019dfb21f244523fc49262e1e291d7a20a82f821713d7091bab754575b50")

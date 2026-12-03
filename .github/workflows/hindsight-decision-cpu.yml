@@ -77,7 +77,7 @@ jobs:
           pilot=hindsight_decision_probe.py
           if [ "$GITHUB_REF_NAME" = research/hindsight-sufficiency-166 ]; then pilot=hindsight_sufficiency.py; fi
           if [ "$GITHUB_REF_NAME" = research/translated-local-models-166 ]; then pilot=translated_local.py; fi
-          if [ "$GITHUB_REF_NAME" = research/public-knowledge-refresh ]; then pilot=public_knowledge_refresh.py; export PUBLIC_REFRESH_BACKEND=hindsight; fi
+          if [ "$GITHUB_REF_NAME" = research/public-knowledge-refresh ]; then pilot=public_knowledge_refresh.py; export PUBLIC_REFRESH_BACKEND=hindsight; export PUBLIC_REFRESH_CONTEXT=native; fi
           timeout 600s /usr/bin/time -v -o "$RUNNER_TEMP/hindsight-receipt/time.txt" python -B "$GITHUB_WORKSPACE/research/evidence-workspace/$pilot" run
       - name: Verify and preserve receipt
         if: always()
@@ -86,7 +86,7 @@ jobs:
           pilot=hindsight_decision_probe.py
           if [ "$GITHUB_REF_NAME" = research/hindsight-sufficiency-166 ]; then pilot=hindsight_sufficiency.py; fi
           if [ "$GITHUB_REF_NAME" = research/translated-local-models-166 ]; then pilot=translated_local.py; fi
-          if [ "$GITHUB_REF_NAME" = research/public-knowledge-refresh ]; then pilot=public_knowledge_refresh.py; export PUBLIC_REFRESH_BACKEND=hindsight; fi
+          if [ "$GITHUB_REF_NAME" = research/public-knowledge-refresh ]; then pilot=public_knowledge_refresh.py; export PUBLIC_REFRESH_BACKEND=hindsight; export PUBLIC_REFRESH_CONTEXT=native; fi
           if test -f attempts.jsonl; then cp attempts.jsonl "$RUNNER_TEMP/hindsight-receipt/"; fi
           if test -f receipt.jsonl; then
             cp receipt.jsonl "$RUNNER_TEMP/hindsight-receipt/"
