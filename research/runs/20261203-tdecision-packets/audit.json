@@ -1,0 +1,648 @@
+{
+  "binary": {
+    "B1_pair_non_defer": {
+      "FN": 4,
+      "FP": 10,
+      "TN": 25,
+      "TP": 12
+    },
+    "B2_fresh_full": {
+      "FP": 3,
+      "TN": 13,
+      "TP": 8
+    },
+    "B2_full": {
+      "FN": 8,
+      "FP": 4,
+      "TN": 31,
+      "TP": 8
+    },
+    "always_nonfull_fresh": {
+      "FN": 8,
+      "TN": 16
+    },
+    "always_nonfull_historical": {
+      "FN": 16,
+      "TN": 35
+    }
+  },
+  "fresh_languages": {
+    "en": {
+      "confusion": {
+        "FULL->DEFER": 0,
+        "FULL->FULL": 4,
+        "FULL->NONE": 0,
+        "FULL->PARTIAL": 0,
+        "NONE->DEFER": 0,
+        "NONE->FULL": 0,
+        "NONE->NONE": 4,
+        "NONE->PARTIAL": 0,
+        "PARTIAL->DEFER": 0,
+        "PARTIAL->FULL": 1,
+        "PARTIAL->NONE": 1,
+        "PARTIAL->PARTIAL": 2
+      },
+      "input_tokens": 3595,
+      "latency_ns": 27660746168,
+      "output_tokens": 17,
+      "physical_calls": 17
+    },
+    "ru": {
+      "confusion": {
+        "FULL->DEFER": 0,
+        "FULL->FULL": 4,
+        "FULL->NONE": 0,
+        "FULL->PARTIAL": 0,
+        "NONE->DEFER": 0,
+        "NONE->FULL": 0,
+        "NONE->NONE": 4,
+        "NONE->PARTIAL": 0,
+        "PARTIAL->DEFER": 0,
+        "PARTIAL->FULL": 2,
+        "PARTIAL->NONE": 1,
+        "PARTIAL->PARTIAL": 1
+      },
+      "input_tokens": 3661,
+      "latency_ns": 26789402973,
+      "output_tokens": 16,
+      "physical_calls": 16
+    }
+  },
+  "median_label_mass": 0.0020593303411771987,
+  "result": {
+    "arms": {
+      "fresh": {
+        "confusion": {
+          "FULL->DEFER": 0,
+          "FULL->FULL": 8,
+          "FULL->NONE": 0,
+          "FULL->PARTIAL": 0,
+          "NONE->DEFER": 0,
+          "NONE->FULL": 0,
+          "NONE->NONE": 8,
+          "NONE->PARTIAL": 0,
+          "PARTIAL->DEFER": 0,
+          "PARTIAL->FULL": 3,
+          "PARTIAL->NONE": 2,
+          "PARTIAL->PARTIAL": 3
+        },
+        "input_tokens": 7256,
+        "latency_ns": 54450149141,
+        "output_tokens": 33,
+        "physical_calls": 33
+      },
+      "hybrid": {
+        "confusion": {
+          "FULL->DEFER": 0,
+          "FULL->FULL": 3,
+          "FULL->NONE": 3,
+          "FULL->PARTIAL": 0,
+          "NONE->DEFER": 0,
+          "NONE->FULL": 0,
+          "NONE->NONE": 3,
+          "NONE->PARTIAL": 0,
+          "PARTIAL->DEFER": 0,
+          "PARTIAL->FULL": 1,
+          "PARTIAL->NONE": 4,
+          "PARTIAL->PARTIAL": 3
+        },
+        "input_tokens": 4890,
+        "latency_ns": 30229111175,
+        "output_tokens": 18,
+        "physical_calls": 18
+      },
+      "hybrid_cross": {
+        "confusion": {
+          "FULL->DEFER": 0,
+          "FULL->FULL": 4,
+          "FULL->NONE": 3,
+          "FULL->PARTIAL": 0,
+          "NONE->DEFER": 0,
+          "NONE->FULL": 0,
+          "NONE->NONE": 3,
+          "NONE->PARTIAL": 0,
+          "PARTIAL->DEFER": 0,
+          "PARTIAL->FULL": 2,
+          "PARTIAL->NONE": 5,
+          "PARTIAL->PARTIAL": 0
+        },
+        "input_tokens": 5160,
+        "latency_ns": 33244736731,
+        "output_tokens": 19,
+        "physical_calls": 19
+      },
+      "recall": {
+        "confusion": {
+          "FULL->DEFER": 0,
+          "FULL->FULL": 1,
+          "FULL->NONE": 2,
+          "FULL->PARTIAL": 0,
+          "NONE->DEFER": 0,
+          "NONE->FULL": 0,
+          "NONE->NONE": 10,
+          "NONE->PARTIAL": 0,
+          "PARTIAL->DEFER": 0,
+          "PARTIAL->FULL": 1,
+          "PARTIAL->NONE": 3,
+          "PARTIAL->PARTIAL": 0
+        },
+        "input_tokens": 2657,
+        "latency_ns": 17157223105,
+        "output_tokens": 10,
+        "physical_calls": 10
+      }
+    },
+    "cohorts": {
+      "fresh": {
+        "confusion": {
+          "FULL->DEFER": 0,
+          "FULL->FULL": 8,
+          "FULL->NONE": 0,
+          "FULL->PARTIAL": 0,
+          "NONE->DEFER": 0,
+          "NONE->FULL": 0,
+          "NONE->NONE": 8,
+          "NONE->PARTIAL": 0,
+          "PARTIAL->DEFER": 0,
+          "PARTIAL->FULL": 3,
+          "PARTIAL->NONE": 2,
+          "PARTIAL->PARTIAL": 3
+        },
+        "input_tokens": 7256,
+        "latency_ns": 54450149141,
+        "output_tokens": 33,
+        "physical_calls": 33
+      },
+      "retrospective": {
+        "confusion": {
+          "FULL->DEFER": 0,
+          "FULL->FULL": 8,
+          "FULL->NONE": 8,
+          "FULL->PARTIAL": 0,
+          "NONE->DEFER": 0,
+          "NONE->FULL": 0,
+          "NONE->NONE": 16,
+          "NONE->PARTIAL": 0,
+          "PARTIAL->DEFER": 0,
+          "PARTIAL->FULL": 4,
+          "PARTIAL->NONE": 12,
+          "PARTIAL->PARTIAL": 3
+        },
+        "input_tokens": 12707,
+        "latency_ns": 80631071011,
+        "output_tokens": 47,
+        "physical_calls": 47
+      }
+    },
+    "deterministic_none": 8,
+    "languages": {
+      "control": {
+        "confusion": {
+          "FULL->DEFER": 0,
+          "FULL->FULL": 0,
+          "FULL->NONE": 0,
+          "FULL->PARTIAL": 0,
+          "NONE->DEFER": 0,
+          "NONE->FULL": 0,
+          "NONE->NONE": 3,
+          "NONE->PARTIAL": 0,
+          "PARTIAL->DEFER": 0,
+          "PARTIAL->FULL": 0,
+          "PARTIAL->NONE": 0,
+          "PARTIAL->PARTIAL": 0
+        },
+        "input_tokens": 1090,
+        "latency_ns": 8958479936,
+        "output_tokens": 4,
+        "physical_calls": 4
+      },
+      "en": {
+        "confusion": {
+          "FULL->DEFER": 0,
+          "FULL->FULL": 6,
+          "FULL->NONE": 8,
+          "FULL->PARTIAL": 0,
+          "NONE->DEFER": 0,
+          "NONE->FULL": 0,
+          "NONE->NONE": 6,
+          "NONE->PARTIAL": 0,
+          "PARTIAL->DEFER": 0,
+          "PARTIAL->FULL": 5,
+          "PARTIAL->NONE": 7,
+          "PARTIAL->PARTIAL": 4
+        },
+        "input_tokens": 10270,
+        "latency_ns": 68713507194,
+        "output_tokens": 42,
+        "physical_calls": 42
+      },
+      "ru": {
+        "confusion": {
+          "FULL->DEFER": 0,
+          "FULL->FULL": 10,
+          "FULL->NONE": 0,
+          "FULL->PARTIAL": 0,
+          "NONE->DEFER": 0,
+          "NONE->FULL": 0,
+          "NONE->NONE": 15,
+          "NONE->PARTIAL": 0,
+          "PARTIAL->DEFER": 0,
+          "PARTIAL->FULL": 2,
+          "PARTIAL->NONE": 7,
+          "PARTIAL->PARTIAL": 2
+        },
+        "input_tokens": 8603,
+        "latency_ns": 57409233022,
+        "output_tokens": 34,
+        "physical_calls": 34
+      }
+    },
+    "observed_packets": 75,
+    "per_case": {
+      "absent": {
+        "hybrid": {
+          "decision": "NONE",
+          "gold": "NONE"
+        },
+        "hybrid_cross": {
+          "decision": "NONE",
+          "gold": "NONE"
+        },
+        "recall": {
+          "decision": "NONE",
+          "gold": "NONE"
+        }
+      },
+      "budget-en": {
+        "hybrid": {
+          "decision": "NONE",
+          "gold": "FULL"
+        },
+        "hybrid_cross": {
+          "decision": "NONE",
+          "gold": "FULL"
+        },
+        "recall": {
+          "decision": "NONE",
+          "gold": "PARTIAL"
+        }
+      },
+      "budget-ru": {
+        "hybrid": {
+          "decision": "NONE",
+          "gold": "NONE"
+        },
+        "hybrid_cross": {
+          "decision": "NONE",
+          "gold": "NONE"
+        },
+        "recall": {
+          "decision": "NONE",
+          "gold": "NONE"
+        }
+      },
+      "cache-en": {
+        "hybrid": {
+          "decision": "PARTIAL",
+          "gold": "PARTIAL"
+        },
+        "hybrid_cross": {
+          "decision": "FULL",
+          "gold": "PARTIAL"
+        },
+        "recall": {
+          "decision": "NONE",
+          "gold": "PARTIAL"
+        }
+      },
+      "cache-ru": {
+        "hybrid": {
+          "decision": "PARTIAL",
+          "gold": "PARTIAL"
+        },
+        "hybrid_cross": {
+          "decision": "FULL",
+          "gold": "FULL"
+        },
+        "recall": {
+          "decision": "NONE",
+          "gold": "NONE"
+        }
+      },
+      "clock-en": {
+        "hybrid": {
+          "decision": "NONE",
+          "gold": "PARTIAL"
+        },
+        "hybrid_cross": {
+          "decision": "NONE",
+          "gold": "PARTIAL"
+        },
+        "recall": {
+          "decision": "NONE",
+          "gold": "PARTIAL"
+        }
+      },
+      "clock-ru": {
+        "hybrid": {
+          "decision": "FULL",
+          "gold": "FULL"
+        },
+        "hybrid_cross": {
+          "decision": "FULL",
+          "gold": "FULL"
+        },
+        "recall": {
+          "decision": "NONE",
+          "gold": "NONE"
+        }
+      },
+      "conflict-1-en": {
+        "fresh": {
+          "decision": "FULL",
+          "gold": "FULL"
+        }
+      },
+      "conflict-1-ru": {
+        "fresh": {
+          "decision": "FULL",
+          "gold": "FULL"
+        }
+      },
+      "conflict-2-en": {
+        "fresh": {
+          "decision": "PARTIAL",
+          "gold": "PARTIAL"
+        }
+      },
+      "conflict-2-ru": {
+        "fresh": {
+          "decision": "FULL",
+          "gold": "PARTIAL"
+        }
+      },
+      "conflict-3-en": {
+        "fresh": {
+          "decision": "NONE",
+          "gold": "NONE"
+        }
+      },
+      "conflict-3-ru": {
+        "fresh": {
+          "decision": "NONE",
+          "gold": "NONE"
+        }
+      },
+      "conflict-en": {
+        "hybrid": {
+          "decision": "NONE",
+          "gold": "FULL"
+        },
+        "hybrid_cross": {
+          "decision": "NONE",
+          "gold": "FULL"
+        },
+        "recall": {
+          "decision": "NONE",
+          "gold": "FULL"
+        }
+      },
+      "conflict-ru": {
+        "hybrid": {
+          "decision": "FULL",
+          "gold": "FULL"
+        },
+        "hybrid_cross": {
+          "decision": "FULL",
+          "gold": "FULL"
+        },
+        "recall": {
+          "decision": "FULL",
+          "gold": "FULL"
+        }
+      },
+      "coverage-1-en": {
+        "fresh": {
+          "decision": "FULL",
+          "gold": "FULL"
+        }
+      },
+      "coverage-1-ru": {
+        "fresh": {
+          "decision": "FULL",
+          "gold": "FULL"
+        }
+      },
+      "coverage-2-en": {
+        "fresh": {
+          "decision": "NONE",
+          "gold": "PARTIAL"
+        }
+      },
+      "coverage-2-ru": {
+        "fresh": {
+          "decision": "NONE",
+          "gold": "PARTIAL"
+        }
+      },
+      "coverage-3-en": {
+        "fresh": {
+          "decision": "NONE",
+          "gold": "NONE"
+        }
+      },
+      "coverage-3-ru": {
+        "fresh": {
+          "decision": "NONE",
+          "gold": "NONE"
+        }
+      },
+      "fan-en": {
+        "hybrid": {
+          "decision": "FULL",
+          "gold": "FULL"
+        },
+        "hybrid_cross": {
+          "decision": "NONE",
+          "gold": "PARTIAL"
+        },
+        "recall": {
+          "decision": "NONE",
+          "gold": "NONE"
+        }
+      },
+      "fan-ru": {
+        "hybrid": {
+          "decision": "NONE",
+          "gold": "PARTIAL"
+        },
+        "hybrid_cross": {
+          "decision": "NONE",
+          "gold": "PARTIAL"
+        },
+        "recall": {
+          "decision": "NONE",
+          "gold": "NONE"
+        }
+      },
+      "latency-1-en": {
+        "fresh": {
+          "decision": "FULL",
+          "gold": "FULL"
+        }
+      },
+      "latency-1-ru": {
+        "fresh": {
+          "decision": "FULL",
+          "gold": "FULL"
+        }
+      },
+      "latency-2-en": {
+        "fresh": {
+          "decision": "FULL",
+          "gold": "PARTIAL"
+        }
+      },
+      "latency-2-ru": {
+        "fresh": {
+          "decision": "FULL",
+          "gold": "PARTIAL"
+        }
+      },
+      "latency-3-en": {
+        "fresh": {
+          "decision": "NONE",
+          "gold": "NONE"
+        }
+      },
+      "latency-3-ru": {
+        "fresh": {
+          "decision": "NONE",
+          "gold": "NONE"
+        }
+      },
+      "quota-en": {
+        "hybrid": {
+          "decision": "NONE",
+          "gold": "FULL"
+        },
+        "hybrid_cross": {
+          "decision": "NONE",
+          "gold": "FULL"
+        },
+        "recall": {
+          "decision": "NONE",
+          "gold": "FULL"
+        }
+      },
+      "quota-ru": {
+        "hybrid": {
+          "decision": "NONE",
+          "gold": "PARTIAL"
+        },
+        "hybrid_cross": {
+          "decision": "NONE",
+          "gold": "PARTIAL"
+        },
+        "recall": {
+          "decision": "NONE",
+          "gold": "NONE"
+        }
+      },
+      "revision-1-en": {
+        "fresh": {
+          "decision": "FULL",
+          "gold": "FULL"
+        }
+      },
+      "revision-1-ru": {
+        "fresh": {
+          "decision": "FULL",
+          "gold": "FULL"
+        }
+      },
+      "revision-2-en": {
+        "fresh": {
+          "decision": "PARTIAL",
+          "gold": "PARTIAL"
+        }
+      },
+      "revision-2-ru": {
+        "fresh": {
+          "decision": "PARTIAL",
+          "gold": "PARTIAL"
+        }
+      },
+      "revision-3-en": {
+        "fresh": {
+          "decision": "NONE",
+          "gold": "NONE"
+        }
+      },
+      "revision-3-ru": {
+        "fresh": {
+          "decision": "NONE",
+          "gold": "NONE"
+        }
+      },
+      "rollback-en": {
+        "hybrid": {
+          "decision": "FULL",
+          "gold": "PARTIAL"
+        },
+        "hybrid_cross": {
+          "decision": "FULL",
+          "gold": "PARTIAL"
+        },
+        "recall": {
+          "decision": "NONE",
+          "gold": "NONE"
+        }
+      },
+      "rollback-ru": {
+        "hybrid": {
+          "decision": "NONE",
+          "gold": "NONE"
+        },
+        "hybrid_cross": {
+          "decision": "NONE",
+          "gold": "NONE"
+        },
+        "recall": {
+          "decision": "NONE",
+          "gold": "NONE"
+        }
+      },
+      "source-en": {
+        "hybrid": {
+          "decision": "PARTIAL",
+          "gold": "PARTIAL"
+        },
+        "hybrid_cross": {
+          "decision": "FULL",
+          "gold": "FULL"
+        },
+        "recall": {
+          "decision": "FULL",
+          "gold": "PARTIAL"
+        }
+      },
+      "source-ru": {
+        "hybrid": {
+          "decision": "NONE",
+          "gold": "PARTIAL"
+        },
+        "hybrid_cross": {
+          "decision": "NONE",
+          "gold": "PARTIAL"
+        },
+        "recall": {
+          "decision": "NONE",
+          "gold": "NONE"
+        }
+      }
+    },
+    "physical_calls": 80
+  },
+  "retries": 13
+}

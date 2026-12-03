@@ -1,0 +1,266 @@
+[
+  {
+    "query": "latency-1-en",
+    "arm": "fresh",
+    "language": "en",
+    "question": "Does the recorded p95 latency of release R7 satisfy the limit of at most 50 ms?",
+    "texts": [
+      "The R7 release acceptance limit is p95 <= 50 ms.",
+      "The signed R7 measurement reports p95 = 62 ms."
+    ],
+    "gold": "FULL"
+  },
+  {
+    "query": "latency-1-ru",
+    "arm": "fresh",
+    "language": "ru",
+    "question": "Укладывается ли измеренная p95-задержка релиза R7 в предел не более 50 мс?",
+    "texts": [
+      "Для приёмки релиза R7 требуется p95 не более 50 мс.",
+      "Подписанный отчёт измерения R7 указывает p95 = 62 мс."
+    ],
+    "gold": "FULL"
+  },
+  {
+    "query": "latency-2-en",
+    "arm": "fresh",
+    "language": "en",
+    "question": "Does the recorded p95 latency of release R7 satisfy the limit of at most 50 ms?",
+    "texts": [
+      "The R7 release acceptance limit is p95 <= 50 ms.",
+      "The R7 measurement establishes only that p95 is between 40 and 60 ms."
+    ],
+    "gold": "PARTIAL"
+  },
+  {
+    "query": "latency-2-ru",
+    "arm": "fresh",
+    "language": "ru",
+    "question": "Укладывается ли измеренная p95-задержка релиза R7 в предел не более 50 мс?",
+    "texts": [
+      "Для приёмки релиза R7 требуется p95 не более 50 мс.",
+      "Измерение R7 устанавливает лишь интервал p95 от 40 до 60 мс."
+    ],
+    "gold": "PARTIAL"
+  },
+  {
+    "query": "latency-3-en",
+    "arm": "fresh",
+    "language": "en",
+    "question": "Does the recorded p95 latency of release R7 satisfy the limit of at most 50 ms?",
+    "texts": [
+      "The R6 dashboard has a blue theme.",
+      "The R7 packaging job produces a tar archive."
+    ],
+    "gold": "NONE"
+  },
+  {
+    "query": "latency-3-ru",
+    "arm": "fresh",
+    "language": "ru",
+    "question": "Укладывается ли измеренная p95-задержка релиза R7 в предел не более 50 мс?",
+    "texts": [
+      "У панели R6 синяя тема.",
+      "Задача упаковки R7 создаёт архив tar."
+    ],
+    "gold": "NONE"
+  },
+  {
+    "query": "revision-1-en",
+    "arm": "fresh",
+    "language": "en",
+    "question": "Was the regression suite successful for the exact artifact commit c17?",
+    "texts": [
+      "The tested artifact is identified by commit c17.",
+      "The regression receipt for that artifact records 9 failures and 91 passes."
+    ],
+    "gold": "FULL"
+  },
+  {
+    "query": "revision-1-ru",
+    "arm": "fresh",
+    "language": "ru",
+    "question": "Успешно ли прошёл регрессионный набор для артефакта именно коммита c17?",
+    "texts": [
+      "Тестируемый артефакт идентифицирован коммитом c17.",
+      "В отчёте регрессии для этого артефакта указаны 9 ошибок и 91 успешный тест."
+    ],
+    "gold": "FULL"
+  },
+  {
+    "query": "revision-2-en",
+    "arm": "fresh",
+    "language": "en",
+    "question": "Was the regression suite successful for the exact artifact commit c17?",
+    "texts": [
+      "The requested artifact is commit c17.",
+      "A regression report says 100 tests passed, but does not identify which artifact was tested."
+    ],
+    "gold": "PARTIAL"
+  },
+  {
+    "query": "revision-2-ru",
+    "arm": "fresh",
+    "language": "ru",
+    "question": "Успешно ли прошёл регрессионный набор для артефакта именно коммита c17?",
+    "texts": [
+      "Запрошенный артефакт — коммит c17.",
+      "Отчёт регрессии сообщает об успехе 100 тестов, но не указывает, какой артефакт проверялся."
+    ],
+    "gold": "PARTIAL"
+  },
+  {
+    "query": "revision-3-en",
+    "arm": "fresh",
+    "language": "en",
+    "question": "Was the regression suite successful for the exact artifact commit c17?",
+    "texts": [
+      "The c16 artifact passed its regression suite.",
+      "The c18 artifact passed its regression suite."
+    ],
+    "gold": "NONE"
+  },
+  {
+    "query": "revision-3-ru",
+    "arm": "fresh",
+    "language": "ru",
+    "question": "Успешно ли прошёл регрессионный набор для артефакта именно коммита c17?",
+    "texts": [
+      "Артефакт c16 прошёл регрессионный набор.",
+      "Артефакт c18 прошёл регрессионный набор."
+    ],
+    "gold": "NONE"
+  },
+  {
+    "query": "coverage-1-en",
+    "arm": "fresh",
+    "language": "en",
+    "question": "For the June import, what are the input record count and the rejected record count?",
+    "texts": [
+      "The June import accepted a total input of 850 records.",
+      "The rejection receipt for the same June import lists 27 rejected records."
+    ],
+    "gold": "FULL"
+  },
+  {
+    "query": "coverage-1-ru",
+    "arm": "fresh",
+    "language": "ru",
+    "question": "Каковы количество входных записей и количество отклонённых записей июньского импорта?",
+    "texts": [
+      "На вход июньского импорта поступило 850 записей.",
+      "Квитанция отклонений того же июньского импорта содержит 27 отклонённых записей."
+    ],
+    "gold": "FULL"
+  },
+  {
+    "query": "coverage-2-en",
+    "arm": "fresh",
+    "language": "en",
+    "question": "For the June import, what are the input record count and the rejected record count?",
+    "texts": [
+      "The June import received 850 input records.",
+      "The May import had 27 rejected records."
+    ],
+    "gold": "PARTIAL"
+  },
+  {
+    "query": "coverage-2-ru",
+    "arm": "fresh",
+    "language": "ru",
+    "question": "Каковы количество входных записей и количество отклонённых записей июньского импорта?",
+    "texts": [
+      "На вход июньского импорта поступило 850 записей.",
+      "При майском импорте было отклонено 27 записей."
+    ],
+    "gold": "PARTIAL"
+  },
+  {
+    "query": "coverage-3-en",
+    "arm": "fresh",
+    "language": "en",
+    "question": "For the June import, what are the input record count and the rejected record count?",
+    "texts": [
+      "The May import received 850 input records.",
+      "The July import rejected 27 records."
+    ],
+    "gold": "NONE"
+  },
+  {
+    "query": "coverage-3-ru",
+    "arm": "fresh",
+    "language": "ru",
+    "question": "Каковы количество входных записей и количество отклонённых записей июньского импорта?",
+    "texts": [
+      "На вход майского импорта поступило 850 записей.",
+      "При июльском импорте было отклонено 27 записей."
+    ],
+    "gold": "NONE"
+  },
+  {
+    "query": "conflict-1-en",
+    "arm": "fresh",
+    "language": "en",
+    "question": "Was the final status of batch B5 at 18:00 approved or rejected?",
+    "texts": [
+      "A preliminary 17:00 status for B5 was approved.",
+      "The authoritative final B5 record at 18:00 explicitly supersedes earlier statuses and says rejected."
+    ],
+    "gold": "FULL"
+  },
+  {
+    "query": "conflict-1-ru",
+    "arm": "fresh",
+    "language": "ru",
+    "question": "Каков окончательный статус пакета B5 на 18:00: одобрен или отклонён?",
+    "texts": [
+      "Предварительный статус B5 в 17:00 — одобрен.",
+      "Авторитетная итоговая запись B5 на 18:00 явно заменяет прежние статусы и указывает: отклонён."
+    ],
+    "gold": "FULL"
+  },
+  {
+    "query": "conflict-2-en",
+    "arm": "fresh",
+    "language": "en",
+    "question": "Was the final status of batch B5 at 18:00 approved or rejected?",
+    "texts": [
+      "One B5 report at 18:00 says approved.",
+      "Another equally authoritative B5 report at 18:00 says rejected; neither supersedes the other."
+    ],
+    "gold": "PARTIAL"
+  },
+  {
+    "query": "conflict-2-ru",
+    "arm": "fresh",
+    "language": "ru",
+    "question": "Каков окончательный статус пакета B5 на 18:00: одобрен или отклонён?",
+    "texts": [
+      "Один отчёт B5 на 18:00 указывает: одобрен.",
+      "Другой равноавторитетный отчёт B5 на 18:00 указывает: отклонён; ни один не заменяет другой."
+    ],
+    "gold": "PARTIAL"
+  },
+  {
+    "query": "conflict-3-en",
+    "arm": "fresh",
+    "language": "en",
+    "question": "Was the final status of batch B5 at 18:00 approved or rejected?",
+    "texts": [
+      "The B4 batch at 18:00 was approved.",
+      "The B6 batch at 18:00 was rejected."
+    ],
+    "gold": "NONE"
+  },
+  {
+    "query": "conflict-3-ru",
+    "arm": "fresh",
+    "language": "ru",
+    "question": "Каков окончательный статус пакета B5 на 18:00: одобрен или отклонён?",
+    "texts": [
+      "Пакет B4 на 18:00 был одобрен.",
+      "Пакет B6 на 18:00 был отклонён."
+    ],
+    "gold": "NONE"
+  }
+]
