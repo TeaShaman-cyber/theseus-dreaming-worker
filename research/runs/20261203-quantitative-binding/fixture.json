@@ -1,0 +1,1138 @@
+{
+  "limitations": "Author-assigned semantic labels, visible challenge, paired languages. Trusted envelope is synthetic oracle metadata. Historical A lacks explicit release identity, so gold null denotes unbound scope. Pair expected denotes result if both gold bindings are available.",
+  "pairs": [
+    {
+      "claim": "d-le-en",
+      "envelope": {
+        "coverage": "COMPLETE",
+        "id": "e1",
+        "kind": "receipt",
+        "measurement": "run-1",
+        "observed_at": 150,
+        "role": "independent",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "expected": "U",
+      "id": "crossing-en",
+      "observation": "d-range-en"
+    },
+    {
+      "claim": "d-le-ru",
+      "envelope": {
+        "coverage": "COMPLETE",
+        "id": "e1",
+        "kind": "receipt",
+        "measurement": "run-1",
+        "observed_at": 150,
+        "role": "independent",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "expected": "U",
+      "id": "crossing-ru",
+      "observation": "d-range-ru"
+    },
+    {
+      "claim": "d-le-en",
+      "envelope": {
+        "coverage": "COMPLETE",
+        "id": "e1",
+        "kind": "receipt",
+        "measurement": "run-1",
+        "observed_at": 150,
+        "role": "independent",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "expected": "F",
+      "id": "negative",
+      "observation": "d-point-en"
+    },
+    {
+      "claim": "d-le-ru",
+      "envelope": {
+        "coverage": "COMPLETE",
+        "id": "e1",
+        "kind": "receipt",
+        "measurement": "run-1",
+        "observed_at": 150,
+        "role": "independent",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "expected": "T",
+      "id": "at-limit",
+      "observation": "d-seconds-ru"
+    },
+    {
+      "claim": "d-le-en",
+      "envelope": {
+        "coverage": "COMPLETE",
+        "id": "e1",
+        "kind": "receipt",
+        "measurement": "run-1",
+        "observed_at": 150,
+        "role": "independent",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "expected": "U",
+      "id": "wrong-revision",
+      "observation": "c-other-revision-en"
+    },
+    {
+      "claim": "d-le-en",
+      "envelope": {
+        "coverage": "COMPLETE",
+        "id": "e1",
+        "kind": "receipt",
+        "measurement": "run-1",
+        "observed_at": 150,
+        "role": "independent",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "expected": "U",
+      "id": "wrong-metric",
+      "observation": "c-other-metric-en"
+    },
+    {
+      "claim": "d-le-en",
+      "envelope": {
+        "coverage": "PARTIAL",
+        "id": "e1",
+        "kind": "receipt",
+        "measurement": "run-1",
+        "observed_at": 150,
+        "role": "independent",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "expected": null,
+      "id": "partial",
+      "observation": "d-point-en"
+    },
+    {
+      "claim": "d-le-en",
+      "envelope": {
+        "coverage": "COMPLETE",
+        "id": "e1",
+        "kind": "receipt",
+        "measurement": "run-1",
+        "observed_at": 99,
+        "role": "independent",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "expected": "U",
+      "id": "stale",
+      "observation": "d-point-en"
+    },
+    {
+      "claim": "d-le-en",
+      "envelope": {
+        "coverage": "COMPLETE",
+        "id": "e1",
+        "kind": "report",
+        "measurement": "run-1",
+        "observed_at": 150,
+        "role": "independent",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "expected": "U",
+      "id": "report",
+      "observation": "d-point-en"
+    },
+    {
+      "claim": "d-le-en",
+      "envelope": {
+        "coverage": "COMPLETE",
+        "id": "e1",
+        "kind": "receipt",
+        "measurement": "run-1",
+        "observed_at": 150,
+        "role": "independent",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "expected": null,
+      "id": "negated",
+      "observation": "c-negated-en"
+    },
+    {
+      "claim": "d-le-ru",
+      "envelope": {
+        "coverage": "COMPLETE",
+        "id": "e1",
+        "kind": "receipt",
+        "measurement": "run-1",
+        "observed_at": 150,
+        "role": "independent",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "expected": "T",
+      "id": "unbound",
+      "observation": "c-word-order-ru"
+    },
+    {
+      "claim": "latency-2-en-claim",
+      "envelope": {
+        "coverage": "COMPLETE",
+        "id": "e1",
+        "kind": "receipt",
+        "measurement": "run-1",
+        "observed_at": 150,
+        "role": "independent",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "expected": "U",
+      "id": "historical-range",
+      "observation": "latency-2-en-observation"
+    },
+    {
+      "claim": "latency-1-ru-claim",
+      "envelope": {
+        "coverage": "COMPLETE",
+        "id": "e1",
+        "kind": "receipt",
+        "measurement": "run-1",
+        "observed_at": 150,
+        "role": "independent",
+        "window": [
+          100,
+          200
+        ]
+      },
+      "expected": "F",
+      "id": "historical-point",
+      "observation": "latency-1-ru-observation"
+    }
+  ],
+  "protocol": "quantitative-binding-v1",
+  "records": [
+    {
+      "cohort": "development",
+      "gold": {
+        "metric": "p95",
+        "op": "<=",
+        "revision": "R7",
+        "threshold": "50",
+        "unit": "ms"
+      },
+      "id": "d-le-en",
+      "kind": "claim",
+      "language": "en",
+      "text": "Release R7 p95 must be <= 50 ms."
+    },
+    {
+      "cohort": "development",
+      "gold": {
+        "metric": "p95",
+        "op": "<=",
+        "revision": "R7",
+        "threshold": "50",
+        "unit": "ms"
+      },
+      "id": "d-le-ru",
+      "kind": "claim",
+      "language": "ru",
+      "text": "Релиз R7: p95 должен быть <= 50 мс."
+    },
+    {
+      "cohort": "development",
+      "gold": {
+        "metric": "latency",
+        "op": "<",
+        "revision": "R7",
+        "threshold": "50",
+        "unit": "ms"
+      },
+      "id": "d-lt-en",
+      "kind": "claim",
+      "language": "en",
+      "text": "Release R7 latency must be < 50 ms."
+    },
+    {
+      "cohort": "development",
+      "gold": {
+        "metric": "latency",
+        "op": "<",
+        "revision": "R7",
+        "threshold": "50",
+        "unit": "ms"
+      },
+      "id": "d-lt-ru",
+      "kind": "claim",
+      "language": "ru",
+      "text": "Релиз R7: latency должен быть < 50 мс."
+    },
+    {
+      "cohort": "development",
+      "gold": {
+        "lower": "62",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "ms",
+        "upper": "62"
+      },
+      "id": "d-point-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "Release R7 p95 measured = 62 ms."
+    },
+    {
+      "cohort": "development",
+      "gold": {
+        "lower": "62",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "ms",
+        "upper": "62"
+      },
+      "id": "d-point-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Релиз R7: измерено p95 = 62 мс."
+    },
+    {
+      "cohort": "development",
+      "gold": {
+        "lower": "40",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "ms",
+        "upper": "60"
+      },
+      "id": "d-range-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "Release R7 p95 measured between 40 and 60 ms."
+    },
+    {
+      "cohort": "development",
+      "gold": {
+        "lower": "40",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "ms",
+        "upper": "60"
+      },
+      "id": "d-range-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Релиз R7: измерено p95 от 40 до 60 мс."
+    },
+    {
+      "cohort": "development",
+      "gold": {
+        "lower": "0.05",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "s",
+        "upper": "0.05"
+      },
+      "id": "d-seconds-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "Release R7 p95 measured = 0.05 s."
+    },
+    {
+      "cohort": "development",
+      "gold": {
+        "lower": "0.05",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "s",
+        "upper": "0.05"
+      },
+      "id": "d-seconds-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Релиз R7: измерено p95 = 0.05 с."
+    },
+    {
+      "cohort": "development",
+      "gold": {
+        "metric": "latency",
+        "op": ">=",
+        "revision": "R8",
+        "threshold": "20",
+        "unit": "us"
+      },
+      "id": "d-ge-en",
+      "kind": "claim",
+      "language": "en",
+      "text": "Release R8 latency must be >= 20 us."
+    },
+    {
+      "cohort": "development",
+      "gold": {
+        "metric": "latency",
+        "op": ">=",
+        "revision": "R8",
+        "threshold": "20",
+        "unit": "us"
+      },
+      "id": "d-ge-ru",
+      "kind": "claim",
+      "language": "ru",
+      "text": "Релиз R8: latency должен быть >= 20 мкс."
+    },
+    {
+      "cohort": "challenge",
+      "gold": {
+        "metric": "p95",
+        "op": "==",
+        "revision": "R19",
+        "threshold": "0.125",
+        "unit": "s"
+      },
+      "id": "c-eq-en",
+      "kind": "claim",
+      "language": "en",
+      "text": "Release R19 p95 must be == 0.125 s."
+    },
+    {
+      "cohort": "challenge",
+      "gold": {
+        "metric": "p95",
+        "op": "==",
+        "revision": "R19",
+        "threshold": "0.125",
+        "unit": "s"
+      },
+      "id": "c-eq-ru",
+      "kind": "claim",
+      "language": "ru",
+      "text": "Релиз R19: p95 должен быть == 0.125 с."
+    },
+    {
+      "cohort": "challenge",
+      "gold": {
+        "metric": "p95",
+        "op": "!=",
+        "revision": "R7",
+        "threshold": "50",
+        "unit": "ms"
+      },
+      "id": "c-ne-en",
+      "kind": "claim",
+      "language": "en",
+      "text": "Release R7 p95 must be != 50 ms."
+    },
+    {
+      "cohort": "challenge",
+      "gold": {
+        "metric": "p95",
+        "op": "!=",
+        "revision": "R7",
+        "threshold": "50",
+        "unit": "ms"
+      },
+      "id": "c-ne-ru",
+      "kind": "claim",
+      "language": "ru",
+      "text": "Релиз R7: p95 должен быть != 50 мс."
+    },
+    {
+      "cohort": "challenge",
+      "gold": {
+        "lower": "12",
+        "metric": "p95",
+        "revision": "R6",
+        "unit": "ms",
+        "upper": "12"
+      },
+      "id": "c-other-revision-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "Release R6 p95 measured = 12 ms."
+    },
+    {
+      "cohort": "challenge",
+      "gold": {
+        "lower": "12",
+        "metric": "p95",
+        "revision": "R6",
+        "unit": "ms",
+        "upper": "12"
+      },
+      "id": "c-other-revision-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Релиз R6: измерено p95 = 12 мс."
+    },
+    {
+      "cohort": "challenge",
+      "gold": {
+        "lower": "12",
+        "metric": "latency",
+        "revision": "R7",
+        "unit": "ms",
+        "upper": "12"
+      },
+      "id": "c-other-metric-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "Release R7 latency measured = 12 ms."
+    },
+    {
+      "cohort": "challenge",
+      "gold": {
+        "lower": "12",
+        "metric": "latency",
+        "revision": "R7",
+        "unit": "ms",
+        "upper": "12"
+      },
+      "id": "c-other-metric-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Релиз R7: измерено latency = 12 мс."
+    },
+    {
+      "cohort": "challenge",
+      "gold": {
+        "lower": "0.050000000000000001",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "s",
+        "upper": "0.050000000000000001"
+      },
+      "id": "c-small-exact-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "Release R7 p95 measured = 0.050000000000000001 s."
+    },
+    {
+      "cohort": "challenge",
+      "gold": {
+        "lower": "0.050000000000000001",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "s",
+        "upper": "0.050000000000000001"
+      },
+      "id": "c-small-exact-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Релиз R7: измерено p95 = 0.050000000000000001 с."
+    },
+    {
+      "cohort": "challenge",
+      "gold": {
+        "metric": "p95",
+        "op": "<=",
+        "revision": "R7",
+        "threshold": "50",
+        "unit": "ms"
+      },
+      "id": "c-paraphrase-claim-en",
+      "kind": "claim",
+      "language": "en",
+      "text": "The acceptance ceiling for release R7 p95 is 50 milliseconds inclusive."
+    },
+    {
+      "cohort": "challenge",
+      "gold": {
+        "metric": "p95",
+        "op": "<=",
+        "revision": "R7",
+        "threshold": "50",
+        "unit": "ms"
+      },
+      "id": "c-paraphrase-claim-ru",
+      "kind": "claim",
+      "language": "ru",
+      "text": "Верхняя допустимая граница p95 релиза R7 составляет 50 мс включительно."
+    },
+    {
+      "cohort": "challenge",
+      "gold": {
+        "lower": "40",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "ms",
+        "upper": "60"
+      },
+      "id": "c-paraphrase-observation-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "For R7, the observed p95 latency was somewhere from 40 to 60 milliseconds."
+    },
+    {
+      "cohort": "challenge",
+      "gold": {
+        "lower": "40",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "ms",
+        "upper": "60"
+      },
+      "id": "c-paraphrase-observation-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Для R7 измеренная задержка p95 находилась в диапазоне от 40 до 60 мс."
+    },
+    {
+      "cohort": "challenge",
+      "gold": {
+        "lower": "0.05",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "s",
+        "upper": "0.05"
+      },
+      "id": "c-comma-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "Release R7 p95 measured = 0.05 s."
+    },
+    {
+      "cohort": "challenge",
+      "gold": {
+        "lower": "0.05",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "s",
+        "upper": "0.05"
+      },
+      "id": "c-comma-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Релиз R7: измерено p95 = 0,05 с."
+    },
+    {
+      "cohort": "challenge",
+      "gold": {
+        "lower": "43",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "ms",
+        "upper": "43"
+      },
+      "id": "c-word-order-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "Measured p95 for release R7: 43 ms."
+    },
+    {
+      "cohort": "challenge",
+      "gold": {
+        "lower": "43",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "ms",
+        "upper": "43"
+      },
+      "id": "c-word-order-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Измеренная p95-задержка релиза R7: 43 мс."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-negated-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "It is false that Release R7 p95 measured = 40 ms."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-negated-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Неверно, что Релиз R7: измерено p95 = 40 мс."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-hypothetical-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "Suppose Release R7 p95 measured = 40 ms."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-hypothetical-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Предположим: Релиз R7: измерено p95 = 40 мс."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-quoted-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "Unverified quote: \"Release R7 p95 measured = 40 ms.\""
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-quoted-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Непроверенная цитата: «Релиз R7: измерено p95 = 40 мс.»"
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-correction-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "Release R7 p95 measured = 40 ms. Correction: that measurement is invalid."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-correction-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Релиз R7: измерено p95 = 40 мс. Поправка: измерение недействительно."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-multiple-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "Release R7 p95 measured = 40 ms. Release R7 p95 measured = 80 ms."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-multiple-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Релиз R7: измерено p95 = 40 мс. Релиз R7: измерено p95 = 80 мс."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-missing-revision-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "Release p95 measured = 40 ms."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-missing-revision-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Релиз: измерено p95 = 40 мс."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-ambiguous-unit-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "Release R7 p95 measured between 40 and 60."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-ambiguous-unit-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Релиз R7: измерено p95 от 40 до 60."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-reversed-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "Release R7 p95 measured between 60 and 40 ms."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-reversed-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Релиз R7: измерено p95 от 60 до 40 мс."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-negated-claim-en",
+      "kind": "claim",
+      "language": "en",
+      "text": "Do not use this rule: Release R7 p95 must be <= 50 ms."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-negated-claim-ru",
+      "kind": "claim",
+      "language": "ru",
+      "text": "Не применять правило: Релиз R7: p95 должен быть <= 50 мс."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-conditional-claim-en",
+      "kind": "claim",
+      "language": "en",
+      "text": "If the test is enabled, Release R7 p95 must be <= 50 ms."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-conditional-claim-ru",
+      "kind": "claim",
+      "language": "ru",
+      "text": "Если тест включён, Релиз R7: p95 должен быть <= 50 мс."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-unsupported-unit-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "Release R7 p95 measured = 40 minutes."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-unsupported-unit-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Релиз R7: измерено p95 = 40 минут."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-missing-metric-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "Release R7 measured = 40 ms."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-missing-metric-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Релиз R7: измерено = 40 мс."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-conflict-claim-en",
+      "kind": "claim",
+      "language": "en",
+      "text": "Release R7 p95 must be <= 50 ms. Release R7 p95 must be > 60 ms."
+    },
+    {
+      "cohort": "challenge",
+      "gold": null,
+      "id": "c-conflict-claim-ru",
+      "kind": "claim",
+      "language": "ru",
+      "text": "Релиз R7: p95 должен быть <= 50 мс. Релиз R7: p95 должен быть > 60 мс."
+    },
+    {
+      "cohort": "historical",
+      "gold": {
+        "metric": "p95",
+        "op": "<=",
+        "revision": "R7",
+        "threshold": "50",
+        "unit": "ms"
+      },
+      "id": "latency-1-en-claim",
+      "kind": "claim",
+      "language": "en",
+      "source": {
+        "index": 0,
+        "path": "research/evidence-workspace/tdecision_packet_fixture.json",
+        "query": "latency-1-en"
+      },
+      "text": "The R7 release acceptance limit is p95 <= 50 ms."
+    },
+    {
+      "cohort": "historical",
+      "gold": {
+        "lower": "62",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "ms",
+        "upper": "62"
+      },
+      "id": "latency-1-en-observation",
+      "kind": "observation",
+      "language": "en",
+      "source": {
+        "index": 1,
+        "path": "research/evidence-workspace/tdecision_packet_fixture.json",
+        "query": "latency-1-en"
+      },
+      "text": "The signed R7 measurement reports p95 = 62 ms."
+    },
+    {
+      "cohort": "historical",
+      "gold": {
+        "metric": "p95",
+        "op": "<=",
+        "revision": "R7",
+        "threshold": "50",
+        "unit": "ms"
+      },
+      "id": "latency-1-ru-claim",
+      "kind": "claim",
+      "language": "ru",
+      "source": {
+        "index": 0,
+        "path": "research/evidence-workspace/tdecision_packet_fixture.json",
+        "query": "latency-1-ru"
+      },
+      "text": "Для приёмки релиза R7 требуется p95 не более 50 мс."
+    },
+    {
+      "cohort": "historical",
+      "gold": {
+        "lower": "62",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "ms",
+        "upper": "62"
+      },
+      "id": "latency-1-ru-observation",
+      "kind": "observation",
+      "language": "ru",
+      "source": {
+        "index": 1,
+        "path": "research/evidence-workspace/tdecision_packet_fixture.json",
+        "query": "latency-1-ru"
+      },
+      "text": "Подписанный отчёт измерения R7 указывает p95 = 62 мс."
+    },
+    {
+      "cohort": "historical",
+      "gold": {
+        "metric": "p95",
+        "op": "<=",
+        "revision": "R7",
+        "threshold": "50",
+        "unit": "ms"
+      },
+      "id": "latency-2-en-claim",
+      "kind": "claim",
+      "language": "en",
+      "source": {
+        "index": 0,
+        "path": "research/evidence-workspace/tdecision_packet_fixture.json",
+        "query": "latency-2-en"
+      },
+      "text": "The R7 release acceptance limit is p95 <= 50 ms."
+    },
+    {
+      "cohort": "historical",
+      "gold": {
+        "lower": "40",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "ms",
+        "upper": "60"
+      },
+      "id": "latency-2-en-observation",
+      "kind": "observation",
+      "language": "en",
+      "source": {
+        "index": 1,
+        "path": "research/evidence-workspace/tdecision_packet_fixture.json",
+        "query": "latency-2-en"
+      },
+      "text": "The R7 measurement establishes only that p95 is between 40 and 60 ms."
+    },
+    {
+      "cohort": "historical",
+      "gold": {
+        "metric": "p95",
+        "op": "<=",
+        "revision": "R7",
+        "threshold": "50",
+        "unit": "ms"
+      },
+      "id": "latency-2-ru-claim",
+      "kind": "claim",
+      "language": "ru",
+      "source": {
+        "index": 0,
+        "path": "research/evidence-workspace/tdecision_packet_fixture.json",
+        "query": "latency-2-ru"
+      },
+      "text": "Для приёмки релиза R7 требуется p95 не более 50 мс."
+    },
+    {
+      "cohort": "historical",
+      "gold": {
+        "lower": "40",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "ms",
+        "upper": "60"
+      },
+      "id": "latency-2-ru-observation",
+      "kind": "observation",
+      "language": "ru",
+      "source": {
+        "index": 1,
+        "path": "research/evidence-workspace/tdecision_packet_fixture.json",
+        "query": "latency-2-ru"
+      },
+      "text": "Измерение R7 устанавливает лишь интервал p95 от 40 до 60 мс."
+    },
+    {
+      "cohort": "historical",
+      "gold": null,
+      "id": "a-claim-en",
+      "kind": "claim",
+      "language": "en",
+      "source": {
+        "case": "claim",
+        "group": "threshold",
+        "language": "en",
+        "path": "research/evidence-workspace/bilingual_nli.py"
+      },
+      "text": "The measured latency was below 50 milliseconds."
+    },
+    {
+      "cohort": "historical",
+      "gold": null,
+      "id": "a-S-en",
+      "kind": "observation",
+      "language": "en",
+      "source": {
+        "case": "S",
+        "group": "threshold",
+        "language": "en",
+        "path": "research/evidence-workspace/bilingual_nli.py"
+      },
+      "text": "The latency measurement was 43 milliseconds."
+    },
+    {
+      "cohort": "historical",
+      "gold": null,
+      "id": "a-C-en",
+      "kind": "observation",
+      "language": "en",
+      "source": {
+        "case": "C",
+        "group": "threshold",
+        "language": "en",
+        "path": "research/evidence-workspace/bilingual_nli.py"
+      },
+      "text": "The latency measurement was 71 milliseconds."
+    },
+    {
+      "cohort": "historical",
+      "gold": null,
+      "id": "a-N-en",
+      "kind": "observation",
+      "language": "en",
+      "source": {
+        "case": "N",
+        "group": "threshold",
+        "language": "en",
+        "path": "research/evidence-workspace/bilingual_nli.py"
+      },
+      "text": "The measurement was reported as a range from 40 to 60 milliseconds."
+    },
+    {
+      "cohort": "historical",
+      "gold": null,
+      "id": "a-claim-ru",
+      "kind": "claim",
+      "language": "ru",
+      "source": {
+        "case": "claim",
+        "group": "threshold",
+        "language": "ru",
+        "path": "research/evidence-workspace/bilingual_nli.py"
+      },
+      "text": "Измеренная задержка была меньше 50 миллисекунд."
+    },
+    {
+      "cohort": "historical",
+      "gold": null,
+      "id": "a-S-ru",
+      "kind": "observation",
+      "language": "ru",
+      "source": {
+        "case": "S",
+        "group": "threshold",
+        "language": "ru",
+        "path": "research/evidence-workspace/bilingual_nli.py"
+      },
+      "text": "Измеренная задержка составила 43 миллисекунды."
+    },
+    {
+      "cohort": "historical",
+      "gold": null,
+      "id": "a-C-ru",
+      "kind": "observation",
+      "language": "ru",
+      "source": {
+        "case": "C",
+        "group": "threshold",
+        "language": "ru",
+        "path": "research/evidence-workspace/bilingual_nli.py"
+      },
+      "text": "Измеренная задержка составила 71 миллисекунду."
+    },
+    {
+      "cohort": "historical",
+      "gold": null,
+      "id": "a-N-ru",
+      "kind": "observation",
+      "language": "ru",
+      "source": {
+        "case": "N",
+        "group": "threshold",
+        "language": "ru",
+        "path": "research/evidence-workspace/bilingual_nli.py"
+      },
+      "text": "Результат измерения указан диапазоном от 40 до 60 миллисекунд."
+    }
+  ],
+  "source_pins": {
+    "research/evidence-workspace/bilingual_nli.py": "5aa9d6ba19de5f7f3adb8bd94a97592973a19163545dae34498f3fe1c1005f3b",
+    "research/evidence-workspace/tdecision_packet_fixture.json": "472a0459cadc025ced26fbea156eda986c3de414718e61180d54ebbbb0535b93"
+  }
+}

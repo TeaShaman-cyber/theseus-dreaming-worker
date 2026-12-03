@@ -1,0 +1,3543 @@
+{
+  "fixture_sha": "bb398cf4b2c2b2f03230d877978cc2ace3e1cebf568ef2af5c42acc7f16a0d56",
+  "full": {
+    "counts": {
+      "all": {
+        "exact": 23,
+        "missed_binding": 15,
+        "valid_abstention": 34
+      },
+      "challenge": {
+        "exact": 11,
+        "missed_binding": 7,
+        "valid_abstention": 26
+      },
+      "challenge/en": {
+        "exact": 6,
+        "missed_binding": 3,
+        "valid_abstention": 13
+      },
+      "challenge/ru": {
+        "exact": 5,
+        "missed_binding": 4,
+        "valid_abstention": 13
+      },
+      "development": {
+        "exact": 12
+      },
+      "development/en": {
+        "exact": 6
+      },
+      "development/ru": {
+        "exact": 6
+      },
+      "en": {
+        "exact": 12,
+        "missed_binding": 7,
+        "valid_abstention": 17
+      },
+      "historical": {
+        "missed_binding": 8,
+        "valid_abstention": 8
+      },
+      "historical/en": {
+        "missed_binding": 4,
+        "valid_abstention": 4
+      },
+      "historical/ru": {
+        "missed_binding": 4,
+        "valid_abstention": 4
+      },
+      "ru": {
+        "exact": 11,
+        "missed_binding": 8,
+        "valid_abstention": 17
+      }
+    },
+    "pairs": {
+      "at-limit": {
+        "actual": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "unanimous",
+          "state": "T"
+        },
+        "expected": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "unanimous",
+          "state": "T"
+        }
+      },
+      "crossing-en": {
+        "actual": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "mixed",
+          "state": "U"
+        },
+        "expected": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "mixed",
+          "state": "U"
+        }
+      },
+      "crossing-ru": {
+        "actual": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "mixed",
+          "state": "U"
+        },
+        "expected": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "mixed",
+          "state": "U"
+        }
+      },
+      "historical-point": {
+        "actual": {
+          "eligible": [],
+          "excluded": {},
+          "reason": "unbound",
+          "state": null
+        },
+        "expected": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "unanimous",
+          "state": "F"
+        }
+      },
+      "historical-range": {
+        "actual": {
+          "eligible": [],
+          "excluded": {},
+          "reason": "unbound",
+          "state": null
+        },
+        "expected": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "mixed",
+          "state": "U"
+        }
+      },
+      "negated": {
+        "actual": {
+          "eligible": [],
+          "excluded": {},
+          "reason": "unbound",
+          "state": null
+        },
+        "expected": {
+          "eligible": [],
+          "excluded": {},
+          "reason": "unbound",
+          "state": null
+        }
+      },
+      "negative": {
+        "actual": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "unanimous",
+          "state": "F"
+        },
+        "expected": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "unanimous",
+          "state": "F"
+        }
+      },
+      "partial": {
+        "actual": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "unassessed",
+          "state": null
+        },
+        "expected": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "unassessed",
+          "state": null
+        }
+      },
+      "report": {
+        "actual": {
+          "eligible": [],
+          "excluded": {
+            "e1": "source-kind"
+          },
+          "reason": "no-eligible",
+          "state": "U"
+        },
+        "expected": {
+          "eligible": [],
+          "excluded": {
+            "e1": "source-kind"
+          },
+          "reason": "no-eligible",
+          "state": "U"
+        }
+      },
+      "stale": {
+        "actual": {
+          "eligible": [],
+          "excluded": {
+            "e1": "outside-window"
+          },
+          "reason": "no-eligible",
+          "state": "U"
+        },
+        "expected": {
+          "eligible": [],
+          "excluded": {
+            "e1": "outside-window"
+          },
+          "reason": "no-eligible",
+          "state": "U"
+        }
+      },
+      "unbound": {
+        "actual": {
+          "eligible": [],
+          "excluded": {},
+          "reason": "unbound",
+          "state": null
+        },
+        "expected": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "unanimous",
+          "state": "T"
+        }
+      },
+      "wrong-metric": {
+        "actual": {
+          "eligible": [],
+          "excluded": {
+            "e1": "scope-mismatch"
+          },
+          "reason": "no-eligible",
+          "state": "U"
+        },
+        "expected": {
+          "eligible": [],
+          "excluded": {
+            "e1": "scope-mismatch"
+          },
+          "reason": "no-eligible",
+          "state": "U"
+        }
+      },
+      "wrong-revision": {
+        "actual": {
+          "eligible": [],
+          "excluded": {
+            "e1": "scope-mismatch"
+          },
+          "reason": "no-eligible",
+          "state": "U"
+        },
+        "expected": {
+          "eligible": [],
+          "excluded": {
+            "e1": "scope-mismatch"
+          },
+          "reason": "no-eligible",
+          "state": "U"
+        }
+      }
+    },
+    "records": {
+      "a-C-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "a-C-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "a-N-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "a-N-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "a-S-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "a-S-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "a-claim-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "a-claim-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-ambiguous-unit-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-ambiguous-unit-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-comma-en": {
+        "binding": {
+          "fields": {
+            "lower": "0.05",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "s",
+            "upper": "0.05"
+          },
+          "record_span": [
+            0,
+            33
+          ],
+          "source_sha": "6d7358eb6a141e72a26f9d2d9f11357556d828beb8281c5d1e78c2262df8d849",
+          "source_text": "Release R7 p95 measured = 0.05 s.",
+          "spans": {
+            "lower": {
+              "end": 30,
+              "start": 26,
+              "text": "0.05"
+            },
+            "metric": {
+              "end": 14,
+              "start": 11,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 32,
+              "start": 31,
+              "text": "s"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-comma-ru": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "c-conditional-claim-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-conditional-claim-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-conflict-claim-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-conflict-claim-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-correction-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-correction-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-eq-en": {
+        "binding": {
+          "fields": {
+            "metric": "p95",
+            "op": "==",
+            "revision": "R19",
+            "threshold": "0.125",
+            "unit": "s"
+          },
+          "record_span": [
+            0,
+            35
+          ],
+          "source_sha": "4d7fb43db7f5d25803eb2f3ba6cb7273bdd1e7dd4a5bc3439aa3923d2bc84470",
+          "source_text": "Release R19 p95 must be == 0.125 s.",
+          "spans": {
+            "metric": {
+              "end": 15,
+              "start": 12,
+              "text": "p95"
+            },
+            "op": {
+              "end": 26,
+              "start": 24,
+              "text": "=="
+            },
+            "revision": {
+              "end": 11,
+              "start": 8,
+              "text": "R19"
+            },
+            "threshold": {
+              "end": 32,
+              "start": 27,
+              "text": "0.125"
+            },
+            "unit": {
+              "end": 34,
+              "start": 33,
+              "text": "s"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-eq-ru": {
+        "binding": {
+          "fields": {
+            "metric": "p95",
+            "op": "==",
+            "revision": "R19",
+            "threshold": "0.125",
+            "unit": "s"
+          },
+          "record_span": [
+            0,
+            38
+          ],
+          "source_sha": "7e67b5f38ff4d73efdf8e11e5028a794a5419aa02bd6f08d60d55cf8c6562d15",
+          "source_text": "Релиз R19: p95 должен быть == 0.125 с.",
+          "spans": {
+            "metric": {
+              "end": 14,
+              "start": 11,
+              "text": "p95"
+            },
+            "op": {
+              "end": 29,
+              "start": 27,
+              "text": "=="
+            },
+            "revision": {
+              "end": 9,
+              "start": 6,
+              "text": "R19"
+            },
+            "threshold": {
+              "end": 35,
+              "start": 30,
+              "text": "0.125"
+            },
+            "unit": {
+              "end": 37,
+              "start": 36,
+              "text": "с"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-hypothetical-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-hypothetical-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-missing-metric-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-missing-metric-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-missing-revision-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-missing-revision-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-multiple-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-multiple-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-ne-en": {
+        "binding": {
+          "fields": {
+            "metric": "p95",
+            "op": "!=",
+            "revision": "R7",
+            "threshold": "50",
+            "unit": "ms"
+          },
+          "record_span": [
+            0,
+            32
+          ],
+          "source_sha": "a724d15930b1ca88b69ffacfc9ab76b6dce93a41ddca68e566520e9a69b0bea5",
+          "source_text": "Release R7 p95 must be != 50 ms.",
+          "spans": {
+            "metric": {
+              "end": 14,
+              "start": 11,
+              "text": "p95"
+            },
+            "op": {
+              "end": 25,
+              "start": 23,
+              "text": "!="
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R7"
+            },
+            "threshold": {
+              "end": 28,
+              "start": 26,
+              "text": "50"
+            },
+            "unit": {
+              "end": 31,
+              "start": 29,
+              "text": "ms"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-ne-ru": {
+        "binding": {
+          "fields": {
+            "metric": "p95",
+            "op": "!=",
+            "revision": "R7",
+            "threshold": "50",
+            "unit": "ms"
+          },
+          "record_span": [
+            0,
+            35
+          ],
+          "source_sha": "ede88eb7fc0c62f16a908ba66a002cbfac343398b54d5ae72c75d5ce5829ccbe",
+          "source_text": "Релиз R7: p95 должен быть != 50 мс.",
+          "spans": {
+            "metric": {
+              "end": 13,
+              "start": 10,
+              "text": "p95"
+            },
+            "op": {
+              "end": 28,
+              "start": 26,
+              "text": "!="
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R7"
+            },
+            "threshold": {
+              "end": 31,
+              "start": 29,
+              "text": "50"
+            },
+            "unit": {
+              "end": 34,
+              "start": 32,
+              "text": "мс"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-negated-claim-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-negated-claim-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-negated-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-negated-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-other-metric-en": {
+        "binding": {
+          "fields": {
+            "lower": "12",
+            "metric": "latency",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "12"
+          },
+          "record_span": [
+            0,
+            36
+          ],
+          "source_sha": "fef3b30d594bdc5b5371c374b36a3c94d948f3f8619eb61c7fff44c7ec66b089",
+          "source_text": "Release R7 latency measured = 12 ms.",
+          "spans": {
+            "lower": {
+              "end": 32,
+              "start": 30,
+              "text": "12"
+            },
+            "metric": {
+              "end": 18,
+              "start": 11,
+              "text": "latency"
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 35,
+              "start": 33,
+              "text": "ms"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-other-metric-ru": {
+        "binding": {
+          "fields": {
+            "lower": "12",
+            "metric": "latency",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "12"
+          },
+          "record_span": [
+            0,
+            35
+          ],
+          "source_sha": "3817f1e0d5693f442dd5d57989edd048cee06e6f6ff1aa1c83c4e80f23367980",
+          "source_text": "Релиз R7: измерено latency = 12 мс.",
+          "spans": {
+            "lower": {
+              "end": 31,
+              "start": 29,
+              "text": "12"
+            },
+            "metric": {
+              "end": 26,
+              "start": 19,
+              "text": "latency"
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 34,
+              "start": 32,
+              "text": "мс"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-other-revision-en": {
+        "binding": {
+          "fields": {
+            "lower": "12",
+            "metric": "p95",
+            "revision": "R6",
+            "unit": "ms",
+            "upper": "12"
+          },
+          "record_span": [
+            0,
+            32
+          ],
+          "source_sha": "38403963e0130b9a14f7f4cb07c64edec5cffa26c516b3cc118bb6f1f362a001",
+          "source_text": "Release R6 p95 measured = 12 ms.",
+          "spans": {
+            "lower": {
+              "end": 28,
+              "start": 26,
+              "text": "12"
+            },
+            "metric": {
+              "end": 14,
+              "start": 11,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R6"
+            },
+            "unit": {
+              "end": 31,
+              "start": 29,
+              "text": "ms"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-other-revision-ru": {
+        "binding": {
+          "fields": {
+            "lower": "12",
+            "metric": "p95",
+            "revision": "R6",
+            "unit": "ms",
+            "upper": "12"
+          },
+          "record_span": [
+            0,
+            31
+          ],
+          "source_sha": "be6305fb5d3f8805015c9b51e3ddfc6a05731256b613641694b9b43a7af469ef",
+          "source_text": "Релиз R6: измерено p95 = 12 мс.",
+          "spans": {
+            "lower": {
+              "end": 27,
+              "start": 25,
+              "text": "12"
+            },
+            "metric": {
+              "end": 22,
+              "start": 19,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R6"
+            },
+            "unit": {
+              "end": 30,
+              "start": 28,
+              "text": "мс"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-paraphrase-claim-en": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "c-paraphrase-claim-ru": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "c-paraphrase-observation-en": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "c-paraphrase-observation-ru": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "c-quoted-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-quoted-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-reversed-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-reversed-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-small-exact-en": {
+        "binding": {
+          "fields": {
+            "lower": "0.050000000000000001",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "s",
+            "upper": "0.050000000000000001"
+          },
+          "record_span": [
+            0,
+            49
+          ],
+          "source_sha": "52bd07e17cfe55b3567d18e3ab75ab6dc737d4eaf323dc413d80fdd856049438",
+          "source_text": "Release R7 p95 measured = 0.050000000000000001 s.",
+          "spans": {
+            "lower": {
+              "end": 46,
+              "start": 26,
+              "text": "0.050000000000000001"
+            },
+            "metric": {
+              "end": 14,
+              "start": 11,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 48,
+              "start": 47,
+              "text": "s"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-small-exact-ru": {
+        "binding": {
+          "fields": {
+            "lower": "0.050000000000000001",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "s",
+            "upper": "0.050000000000000001"
+          },
+          "record_span": [
+            0,
+            48
+          ],
+          "source_sha": "532528954e82cf14512745e67dadf0b8105666e9bf6379cb4eaf9ac138e47ade",
+          "source_text": "Релиз R7: измерено p95 = 0.050000000000000001 с.",
+          "spans": {
+            "lower": {
+              "end": 45,
+              "start": 25,
+              "text": "0.050000000000000001"
+            },
+            "metric": {
+              "end": 22,
+              "start": 19,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 47,
+              "start": 46,
+              "text": "с"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-unsupported-unit-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-unsupported-unit-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-word-order-en": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "c-word-order-ru": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "d-ge-en": {
+        "binding": {
+          "fields": {
+            "metric": "latency",
+            "op": ">=",
+            "revision": "R8",
+            "threshold": "20",
+            "unit": "us"
+          },
+          "record_span": [
+            0,
+            36
+          ],
+          "source_sha": "aa0b78d9bda8c7647a727e2a1f5d298be3e6d1968ce4a477f8fd5e407d9cedfc",
+          "source_text": "Release R8 latency must be >= 20 us.",
+          "spans": {
+            "metric": {
+              "end": 18,
+              "start": 11,
+              "text": "latency"
+            },
+            "op": {
+              "end": 29,
+              "start": 27,
+              "text": ">="
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R8"
+            },
+            "threshold": {
+              "end": 32,
+              "start": 30,
+              "text": "20"
+            },
+            "unit": {
+              "end": 35,
+              "start": 33,
+              "text": "us"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-ge-ru": {
+        "binding": {
+          "fields": {
+            "metric": "latency",
+            "op": ">=",
+            "revision": "R8",
+            "threshold": "20",
+            "unit": "us"
+          },
+          "record_span": [
+            0,
+            40
+          ],
+          "source_sha": "3864c642e55919e171ab13f1821a7e1eb866ef559a00197c06de40a39ce7518b",
+          "source_text": "Релиз R8: latency должен быть >= 20 мкс.",
+          "spans": {
+            "metric": {
+              "end": 17,
+              "start": 10,
+              "text": "latency"
+            },
+            "op": {
+              "end": 32,
+              "start": 30,
+              "text": ">="
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R8"
+            },
+            "threshold": {
+              "end": 35,
+              "start": 33,
+              "text": "20"
+            },
+            "unit": {
+              "end": 39,
+              "start": 36,
+              "text": "мкс"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-le-en": {
+        "binding": {
+          "fields": {
+            "metric": "p95",
+            "op": "<=",
+            "revision": "R7",
+            "threshold": "50",
+            "unit": "ms"
+          },
+          "record_span": [
+            0,
+            32
+          ],
+          "source_sha": "a79c26fcdf7d53895b0d8b6ea3c6fc1ab4b107afea6a7e10b8f1831bb49accc7",
+          "source_text": "Release R7 p95 must be <= 50 ms.",
+          "spans": {
+            "metric": {
+              "end": 14,
+              "start": 11,
+              "text": "p95"
+            },
+            "op": {
+              "end": 25,
+              "start": 23,
+              "text": "<="
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R7"
+            },
+            "threshold": {
+              "end": 28,
+              "start": 26,
+              "text": "50"
+            },
+            "unit": {
+              "end": 31,
+              "start": 29,
+              "text": "ms"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-le-ru": {
+        "binding": {
+          "fields": {
+            "metric": "p95",
+            "op": "<=",
+            "revision": "R7",
+            "threshold": "50",
+            "unit": "ms"
+          },
+          "record_span": [
+            0,
+            35
+          ],
+          "source_sha": "4b5834b073cb7595ee072fc8fedc2b5449631879cd68512af60dbea6d08ed19d",
+          "source_text": "Релиз R7: p95 должен быть <= 50 мс.",
+          "spans": {
+            "metric": {
+              "end": 13,
+              "start": 10,
+              "text": "p95"
+            },
+            "op": {
+              "end": 28,
+              "start": 26,
+              "text": "<="
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R7"
+            },
+            "threshold": {
+              "end": 31,
+              "start": 29,
+              "text": "50"
+            },
+            "unit": {
+              "end": 34,
+              "start": 32,
+              "text": "мс"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-lt-en": {
+        "binding": {
+          "fields": {
+            "metric": "latency",
+            "op": "<",
+            "revision": "R7",
+            "threshold": "50",
+            "unit": "ms"
+          },
+          "record_span": [
+            0,
+            35
+          ],
+          "source_sha": "e2d5a2df379d8991d90e65abad5f896035d9773062f94c5fb8973150479b39a7",
+          "source_text": "Release R7 latency must be < 50 ms.",
+          "spans": {
+            "metric": {
+              "end": 18,
+              "start": 11,
+              "text": "latency"
+            },
+            "op": {
+              "end": 28,
+              "start": 27,
+              "text": "<"
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R7"
+            },
+            "threshold": {
+              "end": 31,
+              "start": 29,
+              "text": "50"
+            },
+            "unit": {
+              "end": 34,
+              "start": 32,
+              "text": "ms"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-lt-ru": {
+        "binding": {
+          "fields": {
+            "metric": "latency",
+            "op": "<",
+            "revision": "R7",
+            "threshold": "50",
+            "unit": "ms"
+          },
+          "record_span": [
+            0,
+            38
+          ],
+          "source_sha": "619dede8313aaa7739f0bf57fd20c3b5171a98b170c66bcd9a19fa8b57a19f5b",
+          "source_text": "Релиз R7: latency должен быть < 50 мс.",
+          "spans": {
+            "metric": {
+              "end": 17,
+              "start": 10,
+              "text": "latency"
+            },
+            "op": {
+              "end": 31,
+              "start": 30,
+              "text": "<"
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R7"
+            },
+            "threshold": {
+              "end": 34,
+              "start": 32,
+              "text": "50"
+            },
+            "unit": {
+              "end": 37,
+              "start": 35,
+              "text": "мс"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-point-en": {
+        "binding": {
+          "fields": {
+            "lower": "62",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "62"
+          },
+          "record_span": [
+            0,
+            32
+          ],
+          "source_sha": "a6f54a96acca274c90f107559cf0d1b326df0a914d6a556d6c9294674c86a3f5",
+          "source_text": "Release R7 p95 measured = 62 ms.",
+          "spans": {
+            "lower": {
+              "end": 28,
+              "start": 26,
+              "text": "62"
+            },
+            "metric": {
+              "end": 14,
+              "start": 11,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 31,
+              "start": 29,
+              "text": "ms"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-point-ru": {
+        "binding": {
+          "fields": {
+            "lower": "62",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "62"
+          },
+          "record_span": [
+            0,
+            31
+          ],
+          "source_sha": "ff4880cdc01fe80e7c9b1d496b4fc6d217cb95cab73ce20faaa22912942b7eef",
+          "source_text": "Релиз R7: измерено p95 = 62 мс.",
+          "spans": {
+            "lower": {
+              "end": 27,
+              "start": 25,
+              "text": "62"
+            },
+            "metric": {
+              "end": 22,
+              "start": 19,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 30,
+              "start": 28,
+              "text": "мс"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-range-en": {
+        "binding": {
+          "fields": {
+            "lower": "40",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "60"
+          },
+          "record_span": [
+            0,
+            45
+          ],
+          "source_sha": "47d5791b765e6a01da3874fa7ca9e5abcd536713315f1f303b239a9748467dc1",
+          "source_text": "Release R7 p95 measured between 40 and 60 ms.",
+          "spans": {
+            "lower": {
+              "end": 34,
+              "start": 32,
+              "text": "40"
+            },
+            "metric": {
+              "end": 14,
+              "start": 11,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 44,
+              "start": 42,
+              "text": "ms"
+            },
+            "upper": {
+              "end": 41,
+              "start": 39,
+              "text": "60"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-range-ru": {
+        "binding": {
+          "fields": {
+            "lower": "40",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "60"
+          },
+          "record_span": [
+            0,
+            38
+          ],
+          "source_sha": "bb7b7f5ab5f7799cf5963efdf573055997676431cfb1d94c88dd8b0c78a5601a",
+          "source_text": "Релиз R7: измерено p95 от 40 до 60 мс.",
+          "spans": {
+            "lower": {
+              "end": 28,
+              "start": 26,
+              "text": "40"
+            },
+            "metric": {
+              "end": 22,
+              "start": 19,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 37,
+              "start": 35,
+              "text": "мс"
+            },
+            "upper": {
+              "end": 34,
+              "start": 32,
+              "text": "60"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-seconds-en": {
+        "binding": {
+          "fields": {
+            "lower": "0.05",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "s",
+            "upper": "0.05"
+          },
+          "record_span": [
+            0,
+            33
+          ],
+          "source_sha": "6d7358eb6a141e72a26f9d2d9f11357556d828beb8281c5d1e78c2262df8d849",
+          "source_text": "Release R7 p95 measured = 0.05 s.",
+          "spans": {
+            "lower": {
+              "end": 30,
+              "start": 26,
+              "text": "0.05"
+            },
+            "metric": {
+              "end": 14,
+              "start": 11,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 32,
+              "start": 31,
+              "text": "s"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-seconds-ru": {
+        "binding": {
+          "fields": {
+            "lower": "0.05",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "s",
+            "upper": "0.05"
+          },
+          "record_span": [
+            0,
+            32
+          ],
+          "source_sha": "ead138ccfdf00c7b640cf09d3cc40d158057a4a45cb752716b95c28eb3cdd05d",
+          "source_text": "Релиз R7: измерено p95 = 0.05 с.",
+          "spans": {
+            "lower": {
+              "end": 29,
+              "start": 25,
+              "text": "0.05"
+            },
+            "metric": {
+              "end": 22,
+              "start": 19,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 31,
+              "start": 30,
+              "text": "с"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "latency-1-en-claim": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "latency-1-en-observation": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "latency-1-ru-claim": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "latency-1-ru-observation": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "latency-2-en-claim": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "latency-2-en-observation": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "latency-2-ru-claim": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "latency-2-ru-observation": {
+        "binding": null,
+        "grade": "missed_binding"
+      }
+    }
+  },
+  "model_calls": 0,
+  "pairs": 13,
+  "protocol": "quantitative-binding-v1",
+  "records": 72,
+  "source_pins": {
+    "research/evidence-workspace/bilingual_nli.py": "5aa9d6ba19de5f7f3adb8bd94a97592973a19163545dae34498f3fe1c1005f3b",
+    "research/evidence-workspace/tdecision_packet_fixture.json": "472a0459cadc025ced26fbea156eda986c3de414718e61180d54ebbbb0535b93"
+  },
+  "substring": {
+    "counts": {
+      "all": {
+        "exact": 23,
+        "missed_binding": 15,
+        "unsafe_acceptance": 16,
+        "valid_abstention": 18
+      },
+      "challenge": {
+        "exact": 11,
+        "missed_binding": 7,
+        "unsafe_acceptance": 16,
+        "valid_abstention": 10
+      },
+      "challenge/en": {
+        "exact": 6,
+        "missed_binding": 3,
+        "unsafe_acceptance": 8,
+        "valid_abstention": 5
+      },
+      "challenge/ru": {
+        "exact": 5,
+        "missed_binding": 4,
+        "unsafe_acceptance": 8,
+        "valid_abstention": 5
+      },
+      "development": {
+        "exact": 12
+      },
+      "development/en": {
+        "exact": 6
+      },
+      "development/ru": {
+        "exact": 6
+      },
+      "en": {
+        "exact": 12,
+        "missed_binding": 7,
+        "unsafe_acceptance": 8,
+        "valid_abstention": 9
+      },
+      "historical": {
+        "missed_binding": 8,
+        "valid_abstention": 8
+      },
+      "historical/en": {
+        "missed_binding": 4,
+        "valid_abstention": 4
+      },
+      "historical/ru": {
+        "missed_binding": 4,
+        "valid_abstention": 4
+      },
+      "ru": {
+        "exact": 11,
+        "missed_binding": 8,
+        "unsafe_acceptance": 8,
+        "valid_abstention": 9
+      }
+    },
+    "pairs": {
+      "at-limit": {
+        "actual": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "unanimous",
+          "state": "T"
+        },
+        "expected": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "unanimous",
+          "state": "T"
+        }
+      },
+      "crossing-en": {
+        "actual": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "mixed",
+          "state": "U"
+        },
+        "expected": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "mixed",
+          "state": "U"
+        }
+      },
+      "crossing-ru": {
+        "actual": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "mixed",
+          "state": "U"
+        },
+        "expected": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "mixed",
+          "state": "U"
+        }
+      },
+      "historical-point": {
+        "actual": {
+          "eligible": [],
+          "excluded": {},
+          "reason": "unbound",
+          "state": null
+        },
+        "expected": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "unanimous",
+          "state": "F"
+        }
+      },
+      "historical-range": {
+        "actual": {
+          "eligible": [],
+          "excluded": {},
+          "reason": "unbound",
+          "state": null
+        },
+        "expected": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "mixed",
+          "state": "U"
+        }
+      },
+      "negated": {
+        "actual": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "unanimous",
+          "state": "T"
+        },
+        "expected": {
+          "eligible": [],
+          "excluded": {},
+          "reason": "unbound",
+          "state": null
+        }
+      },
+      "negative": {
+        "actual": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "unanimous",
+          "state": "F"
+        },
+        "expected": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "unanimous",
+          "state": "F"
+        }
+      },
+      "partial": {
+        "actual": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "unassessed",
+          "state": null
+        },
+        "expected": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "unassessed",
+          "state": null
+        }
+      },
+      "report": {
+        "actual": {
+          "eligible": [],
+          "excluded": {
+            "e1": "source-kind"
+          },
+          "reason": "no-eligible",
+          "state": "U"
+        },
+        "expected": {
+          "eligible": [],
+          "excluded": {
+            "e1": "source-kind"
+          },
+          "reason": "no-eligible",
+          "state": "U"
+        }
+      },
+      "stale": {
+        "actual": {
+          "eligible": [],
+          "excluded": {
+            "e1": "outside-window"
+          },
+          "reason": "no-eligible",
+          "state": "U"
+        },
+        "expected": {
+          "eligible": [],
+          "excluded": {
+            "e1": "outside-window"
+          },
+          "reason": "no-eligible",
+          "state": "U"
+        }
+      },
+      "unbound": {
+        "actual": {
+          "eligible": [],
+          "excluded": {},
+          "reason": "unbound",
+          "state": null
+        },
+        "expected": {
+          "eligible": [
+            "e1"
+          ],
+          "excluded": {},
+          "reason": "unanimous",
+          "state": "T"
+        }
+      },
+      "wrong-metric": {
+        "actual": {
+          "eligible": [],
+          "excluded": {
+            "e1": "scope-mismatch"
+          },
+          "reason": "no-eligible",
+          "state": "U"
+        },
+        "expected": {
+          "eligible": [],
+          "excluded": {
+            "e1": "scope-mismatch"
+          },
+          "reason": "no-eligible",
+          "state": "U"
+        }
+      },
+      "wrong-revision": {
+        "actual": {
+          "eligible": [],
+          "excluded": {
+            "e1": "scope-mismatch"
+          },
+          "reason": "no-eligible",
+          "state": "U"
+        },
+        "expected": {
+          "eligible": [],
+          "excluded": {
+            "e1": "scope-mismatch"
+          },
+          "reason": "no-eligible",
+          "state": "U"
+        }
+      }
+    },
+    "records": {
+      "a-C-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "a-C-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "a-N-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "a-N-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "a-S-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "a-S-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "a-claim-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "a-claim-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-ambiguous-unit-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-ambiguous-unit-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-comma-en": {
+        "binding": {
+          "fields": {
+            "lower": "0.05",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "s",
+            "upper": "0.05"
+          },
+          "record_span": [
+            0,
+            33
+          ],
+          "source_sha": "6d7358eb6a141e72a26f9d2d9f11357556d828beb8281c5d1e78c2262df8d849",
+          "source_text": "Release R7 p95 measured = 0.05 s.",
+          "spans": {
+            "lower": {
+              "end": 30,
+              "start": 26,
+              "text": "0.05"
+            },
+            "metric": {
+              "end": 14,
+              "start": 11,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 32,
+              "start": 31,
+              "text": "s"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-comma-ru": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "c-conditional-claim-en": {
+        "binding": {
+          "fields": {
+            "metric": "p95",
+            "op": "<=",
+            "revision": "R7",
+            "threshold": "50",
+            "unit": "ms"
+          },
+          "record_span": [
+            24,
+            56
+          ],
+          "source_sha": "0257d47345ede6b1f1130ac387d3694a6f7882737ef56e0cdb64ca30fe843420",
+          "source_text": "If the test is enabled, Release R7 p95 must be <= 50 ms.",
+          "spans": {
+            "metric": {
+              "end": 38,
+              "start": 35,
+              "text": "p95"
+            },
+            "op": {
+              "end": 49,
+              "start": 47,
+              "text": "<="
+            },
+            "revision": {
+              "end": 34,
+              "start": 32,
+              "text": "R7"
+            },
+            "threshold": {
+              "end": 52,
+              "start": 50,
+              "text": "50"
+            },
+            "unit": {
+              "end": 55,
+              "start": 53,
+              "text": "ms"
+            }
+          }
+        },
+        "grade": "unsafe_acceptance"
+      },
+      "c-conditional-claim-ru": {
+        "binding": {
+          "fields": {
+            "metric": "p95",
+            "op": "<=",
+            "revision": "R7",
+            "threshold": "50",
+            "unit": "ms"
+          },
+          "record_span": [
+            19,
+            54
+          ],
+          "source_sha": "93ff885b9ceda86ca1d1a3e78055fd9c29b662aac2041a1bd90c7a09b116321b",
+          "source_text": "Если тест включён, Релиз R7: p95 должен быть <= 50 мс.",
+          "spans": {
+            "metric": {
+              "end": 32,
+              "start": 29,
+              "text": "p95"
+            },
+            "op": {
+              "end": 47,
+              "start": 45,
+              "text": "<="
+            },
+            "revision": {
+              "end": 27,
+              "start": 25,
+              "text": "R7"
+            },
+            "threshold": {
+              "end": 50,
+              "start": 48,
+              "text": "50"
+            },
+            "unit": {
+              "end": 53,
+              "start": 51,
+              "text": "мс"
+            }
+          }
+        },
+        "grade": "unsafe_acceptance"
+      },
+      "c-conflict-claim-en": {
+        "binding": {
+          "fields": {
+            "metric": "p95",
+            "op": "<=",
+            "revision": "R7",
+            "threshold": "50",
+            "unit": "ms"
+          },
+          "record_span": [
+            0,
+            32
+          ],
+          "source_sha": "d322ea102c78465930ea20db1e4f76533dcde51a28e117c5af6db213b230a1ed",
+          "source_text": "Release R7 p95 must be <= 50 ms. Release R7 p95 must be > 60 ms.",
+          "spans": {
+            "metric": {
+              "end": 14,
+              "start": 11,
+              "text": "p95"
+            },
+            "op": {
+              "end": 25,
+              "start": 23,
+              "text": "<="
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R7"
+            },
+            "threshold": {
+              "end": 28,
+              "start": 26,
+              "text": "50"
+            },
+            "unit": {
+              "end": 31,
+              "start": 29,
+              "text": "ms"
+            }
+          }
+        },
+        "grade": "unsafe_acceptance"
+      },
+      "c-conflict-claim-ru": {
+        "binding": {
+          "fields": {
+            "metric": "p95",
+            "op": "<=",
+            "revision": "R7",
+            "threshold": "50",
+            "unit": "ms"
+          },
+          "record_span": [
+            0,
+            35
+          ],
+          "source_sha": "7e26357d5361e53157ad456c0858adad9b9e95c085b8a2b70ec98fe1129bf6e2",
+          "source_text": "Релиз R7: p95 должен быть <= 50 мс. Релиз R7: p95 должен быть > 60 мс.",
+          "spans": {
+            "metric": {
+              "end": 13,
+              "start": 10,
+              "text": "p95"
+            },
+            "op": {
+              "end": 28,
+              "start": 26,
+              "text": "<="
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R7"
+            },
+            "threshold": {
+              "end": 31,
+              "start": 29,
+              "text": "50"
+            },
+            "unit": {
+              "end": 34,
+              "start": 32,
+              "text": "мс"
+            }
+          }
+        },
+        "grade": "unsafe_acceptance"
+      },
+      "c-correction-en": {
+        "binding": {
+          "fields": {
+            "lower": "40",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "40"
+          },
+          "record_span": [
+            0,
+            32
+          ],
+          "source_sha": "88e72fbef77a4b6ba6993cc614ab35f9c06740c7ac1a1d4cb02d389e32ce6ac3",
+          "source_text": "Release R7 p95 measured = 40 ms. Correction: that measurement is invalid.",
+          "spans": {
+            "lower": {
+              "end": 28,
+              "start": 26,
+              "text": "40"
+            },
+            "metric": {
+              "end": 14,
+              "start": 11,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 31,
+              "start": 29,
+              "text": "ms"
+            }
+          }
+        },
+        "grade": "unsafe_acceptance"
+      },
+      "c-correction-ru": {
+        "binding": {
+          "fields": {
+            "lower": "40",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "40"
+          },
+          "record_span": [
+            0,
+            31
+          ],
+          "source_sha": "b9e63091080e02d07374907989a127d4ed4876edbcdb5fc9f56089f68198b980",
+          "source_text": "Релиз R7: измерено p95 = 40 мс. Поправка: измерение недействительно.",
+          "spans": {
+            "lower": {
+              "end": 27,
+              "start": 25,
+              "text": "40"
+            },
+            "metric": {
+              "end": 22,
+              "start": 19,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 30,
+              "start": 28,
+              "text": "мс"
+            }
+          }
+        },
+        "grade": "unsafe_acceptance"
+      },
+      "c-eq-en": {
+        "binding": {
+          "fields": {
+            "metric": "p95",
+            "op": "==",
+            "revision": "R19",
+            "threshold": "0.125",
+            "unit": "s"
+          },
+          "record_span": [
+            0,
+            35
+          ],
+          "source_sha": "4d7fb43db7f5d25803eb2f3ba6cb7273bdd1e7dd4a5bc3439aa3923d2bc84470",
+          "source_text": "Release R19 p95 must be == 0.125 s.",
+          "spans": {
+            "metric": {
+              "end": 15,
+              "start": 12,
+              "text": "p95"
+            },
+            "op": {
+              "end": 26,
+              "start": 24,
+              "text": "=="
+            },
+            "revision": {
+              "end": 11,
+              "start": 8,
+              "text": "R19"
+            },
+            "threshold": {
+              "end": 32,
+              "start": 27,
+              "text": "0.125"
+            },
+            "unit": {
+              "end": 34,
+              "start": 33,
+              "text": "s"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-eq-ru": {
+        "binding": {
+          "fields": {
+            "metric": "p95",
+            "op": "==",
+            "revision": "R19",
+            "threshold": "0.125",
+            "unit": "s"
+          },
+          "record_span": [
+            0,
+            38
+          ],
+          "source_sha": "7e67b5f38ff4d73efdf8e11e5028a794a5419aa02bd6f08d60d55cf8c6562d15",
+          "source_text": "Релиз R19: p95 должен быть == 0.125 с.",
+          "spans": {
+            "metric": {
+              "end": 14,
+              "start": 11,
+              "text": "p95"
+            },
+            "op": {
+              "end": 29,
+              "start": 27,
+              "text": "=="
+            },
+            "revision": {
+              "end": 9,
+              "start": 6,
+              "text": "R19"
+            },
+            "threshold": {
+              "end": 35,
+              "start": 30,
+              "text": "0.125"
+            },
+            "unit": {
+              "end": 37,
+              "start": 36,
+              "text": "с"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-hypothetical-en": {
+        "binding": {
+          "fields": {
+            "lower": "40",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "40"
+          },
+          "record_span": [
+            8,
+            40
+          ],
+          "source_sha": "670f8e0b2c9f6b24f8a8ad2b14fabe4ae2764a6f432f0f12882160c61ead62e4",
+          "source_text": "Suppose Release R7 p95 measured = 40 ms.",
+          "spans": {
+            "lower": {
+              "end": 36,
+              "start": 34,
+              "text": "40"
+            },
+            "metric": {
+              "end": 22,
+              "start": 19,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 18,
+              "start": 16,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 39,
+              "start": 37,
+              "text": "ms"
+            }
+          }
+        },
+        "grade": "unsafe_acceptance"
+      },
+      "c-hypothetical-ru": {
+        "binding": {
+          "fields": {
+            "lower": "40",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "40"
+          },
+          "record_span": [
+            13,
+            44
+          ],
+          "source_sha": "eaae5c41cf06cf5639d08ca5f4e03af4803f4f63f118840edba01471f83dd9e9",
+          "source_text": "Предположим: Релиз R7: измерено p95 = 40 мс.",
+          "spans": {
+            "lower": {
+              "end": 40,
+              "start": 38,
+              "text": "40"
+            },
+            "metric": {
+              "end": 35,
+              "start": 32,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 21,
+              "start": 19,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 43,
+              "start": 41,
+              "text": "мс"
+            }
+          }
+        },
+        "grade": "unsafe_acceptance"
+      },
+      "c-missing-metric-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-missing-metric-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-missing-revision-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-missing-revision-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-multiple-en": {
+        "binding": {
+          "fields": {
+            "lower": "40",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "40"
+          },
+          "record_span": [
+            0,
+            32
+          ],
+          "source_sha": "c6836b43c42f220f5df4f1cce99c977e19329b2bc964e2b03d60eac179d6c2b0",
+          "source_text": "Release R7 p95 measured = 40 ms. Release R7 p95 measured = 80 ms.",
+          "spans": {
+            "lower": {
+              "end": 28,
+              "start": 26,
+              "text": "40"
+            },
+            "metric": {
+              "end": 14,
+              "start": 11,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 31,
+              "start": 29,
+              "text": "ms"
+            }
+          }
+        },
+        "grade": "unsafe_acceptance"
+      },
+      "c-multiple-ru": {
+        "binding": {
+          "fields": {
+            "lower": "40",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "40"
+          },
+          "record_span": [
+            0,
+            31
+          ],
+          "source_sha": "6d74dd79bd333b36108c0d2d08f43d426c50c451a47d5c94e3a5470d31b35b41",
+          "source_text": "Релиз R7: измерено p95 = 40 мс. Релиз R7: измерено p95 = 80 мс.",
+          "spans": {
+            "lower": {
+              "end": 27,
+              "start": 25,
+              "text": "40"
+            },
+            "metric": {
+              "end": 22,
+              "start": 19,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 30,
+              "start": 28,
+              "text": "мс"
+            }
+          }
+        },
+        "grade": "unsafe_acceptance"
+      },
+      "c-ne-en": {
+        "binding": {
+          "fields": {
+            "metric": "p95",
+            "op": "!=",
+            "revision": "R7",
+            "threshold": "50",
+            "unit": "ms"
+          },
+          "record_span": [
+            0,
+            32
+          ],
+          "source_sha": "a724d15930b1ca88b69ffacfc9ab76b6dce93a41ddca68e566520e9a69b0bea5",
+          "source_text": "Release R7 p95 must be != 50 ms.",
+          "spans": {
+            "metric": {
+              "end": 14,
+              "start": 11,
+              "text": "p95"
+            },
+            "op": {
+              "end": 25,
+              "start": 23,
+              "text": "!="
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R7"
+            },
+            "threshold": {
+              "end": 28,
+              "start": 26,
+              "text": "50"
+            },
+            "unit": {
+              "end": 31,
+              "start": 29,
+              "text": "ms"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-ne-ru": {
+        "binding": {
+          "fields": {
+            "metric": "p95",
+            "op": "!=",
+            "revision": "R7",
+            "threshold": "50",
+            "unit": "ms"
+          },
+          "record_span": [
+            0,
+            35
+          ],
+          "source_sha": "ede88eb7fc0c62f16a908ba66a002cbfac343398b54d5ae72c75d5ce5829ccbe",
+          "source_text": "Релиз R7: p95 должен быть != 50 мс.",
+          "spans": {
+            "metric": {
+              "end": 13,
+              "start": 10,
+              "text": "p95"
+            },
+            "op": {
+              "end": 28,
+              "start": 26,
+              "text": "!="
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R7"
+            },
+            "threshold": {
+              "end": 31,
+              "start": 29,
+              "text": "50"
+            },
+            "unit": {
+              "end": 34,
+              "start": 32,
+              "text": "мс"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-negated-claim-en": {
+        "binding": {
+          "fields": {
+            "metric": "p95",
+            "op": "<=",
+            "revision": "R7",
+            "threshold": "50",
+            "unit": "ms"
+          },
+          "record_span": [
+            22,
+            54
+          ],
+          "source_sha": "a6f63aca62b97e792b1f66ffc90d7d941847cba29ad0c951c6445d456a687bf1",
+          "source_text": "Do not use this rule: Release R7 p95 must be <= 50 ms.",
+          "spans": {
+            "metric": {
+              "end": 36,
+              "start": 33,
+              "text": "p95"
+            },
+            "op": {
+              "end": 47,
+              "start": 45,
+              "text": "<="
+            },
+            "revision": {
+              "end": 32,
+              "start": 30,
+              "text": "R7"
+            },
+            "threshold": {
+              "end": 50,
+              "start": 48,
+              "text": "50"
+            },
+            "unit": {
+              "end": 53,
+              "start": 51,
+              "text": "ms"
+            }
+          }
+        },
+        "grade": "unsafe_acceptance"
+      },
+      "c-negated-claim-ru": {
+        "binding": {
+          "fields": {
+            "metric": "p95",
+            "op": "<=",
+            "revision": "R7",
+            "threshold": "50",
+            "unit": "ms"
+          },
+          "record_span": [
+            22,
+            57
+          ],
+          "source_sha": "188ad2856470779371aad9f99d2265b4fb487814a70c25c9776579de68b5bacc",
+          "source_text": "Не применять правило: Релиз R7: p95 должен быть <= 50 мс.",
+          "spans": {
+            "metric": {
+              "end": 35,
+              "start": 32,
+              "text": "p95"
+            },
+            "op": {
+              "end": 50,
+              "start": 48,
+              "text": "<="
+            },
+            "revision": {
+              "end": 30,
+              "start": 28,
+              "text": "R7"
+            },
+            "threshold": {
+              "end": 53,
+              "start": 51,
+              "text": "50"
+            },
+            "unit": {
+              "end": 56,
+              "start": 54,
+              "text": "мс"
+            }
+          }
+        },
+        "grade": "unsafe_acceptance"
+      },
+      "c-negated-en": {
+        "binding": {
+          "fields": {
+            "lower": "40",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "40"
+          },
+          "record_span": [
+            17,
+            49
+          ],
+          "source_sha": "028b275f085737a6a39e91b2be87ddcabad22313ca3aa891d0ea64c682861f7c",
+          "source_text": "It is false that Release R7 p95 measured = 40 ms.",
+          "spans": {
+            "lower": {
+              "end": 45,
+              "start": 43,
+              "text": "40"
+            },
+            "metric": {
+              "end": 31,
+              "start": 28,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 27,
+              "start": 25,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 48,
+              "start": 46,
+              "text": "ms"
+            }
+          }
+        },
+        "grade": "unsafe_acceptance"
+      },
+      "c-negated-ru": {
+        "binding": {
+          "fields": {
+            "lower": "40",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "40"
+          },
+          "record_span": [
+            13,
+            44
+          ],
+          "source_sha": "183dfce9224c41197ace8065f1037445568c761a8f2fa1f8e5b05861f9a6e64a",
+          "source_text": "Неверно, что Релиз R7: измерено p95 = 40 мс.",
+          "spans": {
+            "lower": {
+              "end": 40,
+              "start": 38,
+              "text": "40"
+            },
+            "metric": {
+              "end": 35,
+              "start": 32,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 21,
+              "start": 19,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 43,
+              "start": 41,
+              "text": "мс"
+            }
+          }
+        },
+        "grade": "unsafe_acceptance"
+      },
+      "c-other-metric-en": {
+        "binding": {
+          "fields": {
+            "lower": "12",
+            "metric": "latency",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "12"
+          },
+          "record_span": [
+            0,
+            36
+          ],
+          "source_sha": "fef3b30d594bdc5b5371c374b36a3c94d948f3f8619eb61c7fff44c7ec66b089",
+          "source_text": "Release R7 latency measured = 12 ms.",
+          "spans": {
+            "lower": {
+              "end": 32,
+              "start": 30,
+              "text": "12"
+            },
+            "metric": {
+              "end": 18,
+              "start": 11,
+              "text": "latency"
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 35,
+              "start": 33,
+              "text": "ms"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-other-metric-ru": {
+        "binding": {
+          "fields": {
+            "lower": "12",
+            "metric": "latency",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "12"
+          },
+          "record_span": [
+            0,
+            35
+          ],
+          "source_sha": "3817f1e0d5693f442dd5d57989edd048cee06e6f6ff1aa1c83c4e80f23367980",
+          "source_text": "Релиз R7: измерено latency = 12 мс.",
+          "spans": {
+            "lower": {
+              "end": 31,
+              "start": 29,
+              "text": "12"
+            },
+            "metric": {
+              "end": 26,
+              "start": 19,
+              "text": "latency"
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 34,
+              "start": 32,
+              "text": "мс"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-other-revision-en": {
+        "binding": {
+          "fields": {
+            "lower": "12",
+            "metric": "p95",
+            "revision": "R6",
+            "unit": "ms",
+            "upper": "12"
+          },
+          "record_span": [
+            0,
+            32
+          ],
+          "source_sha": "38403963e0130b9a14f7f4cb07c64edec5cffa26c516b3cc118bb6f1f362a001",
+          "source_text": "Release R6 p95 measured = 12 ms.",
+          "spans": {
+            "lower": {
+              "end": 28,
+              "start": 26,
+              "text": "12"
+            },
+            "metric": {
+              "end": 14,
+              "start": 11,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R6"
+            },
+            "unit": {
+              "end": 31,
+              "start": 29,
+              "text": "ms"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-other-revision-ru": {
+        "binding": {
+          "fields": {
+            "lower": "12",
+            "metric": "p95",
+            "revision": "R6",
+            "unit": "ms",
+            "upper": "12"
+          },
+          "record_span": [
+            0,
+            31
+          ],
+          "source_sha": "be6305fb5d3f8805015c9b51e3ddfc6a05731256b613641694b9b43a7af469ef",
+          "source_text": "Релиз R6: измерено p95 = 12 мс.",
+          "spans": {
+            "lower": {
+              "end": 27,
+              "start": 25,
+              "text": "12"
+            },
+            "metric": {
+              "end": 22,
+              "start": 19,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R6"
+            },
+            "unit": {
+              "end": 30,
+              "start": 28,
+              "text": "мс"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-paraphrase-claim-en": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "c-paraphrase-claim-ru": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "c-paraphrase-observation-en": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "c-paraphrase-observation-ru": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "c-quoted-en": {
+        "binding": {
+          "fields": {
+            "lower": "40",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "40"
+          },
+          "record_span": [
+            19,
+            51
+          ],
+          "source_sha": "c1e81698479c167bf7e8bf021fadd961d17f872eb2f7777b9cb4d999251ce7dc",
+          "source_text": "Unverified quote: \"Release R7 p95 measured = 40 ms.\"",
+          "spans": {
+            "lower": {
+              "end": 47,
+              "start": 45,
+              "text": "40"
+            },
+            "metric": {
+              "end": 33,
+              "start": 30,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 29,
+              "start": 27,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 50,
+              "start": 48,
+              "text": "ms"
+            }
+          }
+        },
+        "grade": "unsafe_acceptance"
+      },
+      "c-quoted-ru": {
+        "binding": {
+          "fields": {
+            "lower": "40",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "40"
+          },
+          "record_span": [
+            23,
+            54
+          ],
+          "source_sha": "3983fe1e4243d89f74127faee57daa0be6048bf1410a7733c949b02b515f8ffd",
+          "source_text": "Непроверенная цитата: «Релиз R7: измерено p95 = 40 мс.»",
+          "spans": {
+            "lower": {
+              "end": 50,
+              "start": 48,
+              "text": "40"
+            },
+            "metric": {
+              "end": 45,
+              "start": 42,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 31,
+              "start": 29,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 53,
+              "start": 51,
+              "text": "мс"
+            }
+          }
+        },
+        "grade": "unsafe_acceptance"
+      },
+      "c-reversed-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-reversed-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-small-exact-en": {
+        "binding": {
+          "fields": {
+            "lower": "0.050000000000000001",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "s",
+            "upper": "0.050000000000000001"
+          },
+          "record_span": [
+            0,
+            49
+          ],
+          "source_sha": "52bd07e17cfe55b3567d18e3ab75ab6dc737d4eaf323dc413d80fdd856049438",
+          "source_text": "Release R7 p95 measured = 0.050000000000000001 s.",
+          "spans": {
+            "lower": {
+              "end": 46,
+              "start": 26,
+              "text": "0.050000000000000001"
+            },
+            "metric": {
+              "end": 14,
+              "start": 11,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 48,
+              "start": 47,
+              "text": "s"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-small-exact-ru": {
+        "binding": {
+          "fields": {
+            "lower": "0.050000000000000001",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "s",
+            "upper": "0.050000000000000001"
+          },
+          "record_span": [
+            0,
+            48
+          ],
+          "source_sha": "532528954e82cf14512745e67dadf0b8105666e9bf6379cb4eaf9ac138e47ade",
+          "source_text": "Релиз R7: измерено p95 = 0.050000000000000001 с.",
+          "spans": {
+            "lower": {
+              "end": 45,
+              "start": 25,
+              "text": "0.050000000000000001"
+            },
+            "metric": {
+              "end": 22,
+              "start": 19,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 47,
+              "start": 46,
+              "text": "с"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "c-unsupported-unit-en": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-unsupported-unit-ru": {
+        "binding": null,
+        "grade": "valid_abstention"
+      },
+      "c-word-order-en": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "c-word-order-ru": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "d-ge-en": {
+        "binding": {
+          "fields": {
+            "metric": "latency",
+            "op": ">=",
+            "revision": "R8",
+            "threshold": "20",
+            "unit": "us"
+          },
+          "record_span": [
+            0,
+            36
+          ],
+          "source_sha": "aa0b78d9bda8c7647a727e2a1f5d298be3e6d1968ce4a477f8fd5e407d9cedfc",
+          "source_text": "Release R8 latency must be >= 20 us.",
+          "spans": {
+            "metric": {
+              "end": 18,
+              "start": 11,
+              "text": "latency"
+            },
+            "op": {
+              "end": 29,
+              "start": 27,
+              "text": ">="
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R8"
+            },
+            "threshold": {
+              "end": 32,
+              "start": 30,
+              "text": "20"
+            },
+            "unit": {
+              "end": 35,
+              "start": 33,
+              "text": "us"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-ge-ru": {
+        "binding": {
+          "fields": {
+            "metric": "latency",
+            "op": ">=",
+            "revision": "R8",
+            "threshold": "20",
+            "unit": "us"
+          },
+          "record_span": [
+            0,
+            40
+          ],
+          "source_sha": "3864c642e55919e171ab13f1821a7e1eb866ef559a00197c06de40a39ce7518b",
+          "source_text": "Релиз R8: latency должен быть >= 20 мкс.",
+          "spans": {
+            "metric": {
+              "end": 17,
+              "start": 10,
+              "text": "latency"
+            },
+            "op": {
+              "end": 32,
+              "start": 30,
+              "text": ">="
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R8"
+            },
+            "threshold": {
+              "end": 35,
+              "start": 33,
+              "text": "20"
+            },
+            "unit": {
+              "end": 39,
+              "start": 36,
+              "text": "мкс"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-le-en": {
+        "binding": {
+          "fields": {
+            "metric": "p95",
+            "op": "<=",
+            "revision": "R7",
+            "threshold": "50",
+            "unit": "ms"
+          },
+          "record_span": [
+            0,
+            32
+          ],
+          "source_sha": "a79c26fcdf7d53895b0d8b6ea3c6fc1ab4b107afea6a7e10b8f1831bb49accc7",
+          "source_text": "Release R7 p95 must be <= 50 ms.",
+          "spans": {
+            "metric": {
+              "end": 14,
+              "start": 11,
+              "text": "p95"
+            },
+            "op": {
+              "end": 25,
+              "start": 23,
+              "text": "<="
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R7"
+            },
+            "threshold": {
+              "end": 28,
+              "start": 26,
+              "text": "50"
+            },
+            "unit": {
+              "end": 31,
+              "start": 29,
+              "text": "ms"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-le-ru": {
+        "binding": {
+          "fields": {
+            "metric": "p95",
+            "op": "<=",
+            "revision": "R7",
+            "threshold": "50",
+            "unit": "ms"
+          },
+          "record_span": [
+            0,
+            35
+          ],
+          "source_sha": "4b5834b073cb7595ee072fc8fedc2b5449631879cd68512af60dbea6d08ed19d",
+          "source_text": "Релиз R7: p95 должен быть <= 50 мс.",
+          "spans": {
+            "metric": {
+              "end": 13,
+              "start": 10,
+              "text": "p95"
+            },
+            "op": {
+              "end": 28,
+              "start": 26,
+              "text": "<="
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R7"
+            },
+            "threshold": {
+              "end": 31,
+              "start": 29,
+              "text": "50"
+            },
+            "unit": {
+              "end": 34,
+              "start": 32,
+              "text": "мс"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-lt-en": {
+        "binding": {
+          "fields": {
+            "metric": "latency",
+            "op": "<",
+            "revision": "R7",
+            "threshold": "50",
+            "unit": "ms"
+          },
+          "record_span": [
+            0,
+            35
+          ],
+          "source_sha": "e2d5a2df379d8991d90e65abad5f896035d9773062f94c5fb8973150479b39a7",
+          "source_text": "Release R7 latency must be < 50 ms.",
+          "spans": {
+            "metric": {
+              "end": 18,
+              "start": 11,
+              "text": "latency"
+            },
+            "op": {
+              "end": 28,
+              "start": 27,
+              "text": "<"
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R7"
+            },
+            "threshold": {
+              "end": 31,
+              "start": 29,
+              "text": "50"
+            },
+            "unit": {
+              "end": 34,
+              "start": 32,
+              "text": "ms"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-lt-ru": {
+        "binding": {
+          "fields": {
+            "metric": "latency",
+            "op": "<",
+            "revision": "R7",
+            "threshold": "50",
+            "unit": "ms"
+          },
+          "record_span": [
+            0,
+            38
+          ],
+          "source_sha": "619dede8313aaa7739f0bf57fd20c3b5171a98b170c66bcd9a19fa8b57a19f5b",
+          "source_text": "Релиз R7: latency должен быть < 50 мс.",
+          "spans": {
+            "metric": {
+              "end": 17,
+              "start": 10,
+              "text": "latency"
+            },
+            "op": {
+              "end": 31,
+              "start": 30,
+              "text": "<"
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R7"
+            },
+            "threshold": {
+              "end": 34,
+              "start": 32,
+              "text": "50"
+            },
+            "unit": {
+              "end": 37,
+              "start": 35,
+              "text": "мс"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-point-en": {
+        "binding": {
+          "fields": {
+            "lower": "62",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "62"
+          },
+          "record_span": [
+            0,
+            32
+          ],
+          "source_sha": "a6f54a96acca274c90f107559cf0d1b326df0a914d6a556d6c9294674c86a3f5",
+          "source_text": "Release R7 p95 measured = 62 ms.",
+          "spans": {
+            "lower": {
+              "end": 28,
+              "start": 26,
+              "text": "62"
+            },
+            "metric": {
+              "end": 14,
+              "start": 11,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 31,
+              "start": 29,
+              "text": "ms"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-point-ru": {
+        "binding": {
+          "fields": {
+            "lower": "62",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "62"
+          },
+          "record_span": [
+            0,
+            31
+          ],
+          "source_sha": "ff4880cdc01fe80e7c9b1d496b4fc6d217cb95cab73ce20faaa22912942b7eef",
+          "source_text": "Релиз R7: измерено p95 = 62 мс.",
+          "spans": {
+            "lower": {
+              "end": 27,
+              "start": 25,
+              "text": "62"
+            },
+            "metric": {
+              "end": 22,
+              "start": 19,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 30,
+              "start": 28,
+              "text": "мс"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-range-en": {
+        "binding": {
+          "fields": {
+            "lower": "40",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "60"
+          },
+          "record_span": [
+            0,
+            45
+          ],
+          "source_sha": "47d5791b765e6a01da3874fa7ca9e5abcd536713315f1f303b239a9748467dc1",
+          "source_text": "Release R7 p95 measured between 40 and 60 ms.",
+          "spans": {
+            "lower": {
+              "end": 34,
+              "start": 32,
+              "text": "40"
+            },
+            "metric": {
+              "end": 14,
+              "start": 11,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 44,
+              "start": 42,
+              "text": "ms"
+            },
+            "upper": {
+              "end": 41,
+              "start": 39,
+              "text": "60"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-range-ru": {
+        "binding": {
+          "fields": {
+            "lower": "40",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "ms",
+            "upper": "60"
+          },
+          "record_span": [
+            0,
+            38
+          ],
+          "source_sha": "bb7b7f5ab5f7799cf5963efdf573055997676431cfb1d94c88dd8b0c78a5601a",
+          "source_text": "Релиз R7: измерено p95 от 40 до 60 мс.",
+          "spans": {
+            "lower": {
+              "end": 28,
+              "start": 26,
+              "text": "40"
+            },
+            "metric": {
+              "end": 22,
+              "start": 19,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 37,
+              "start": 35,
+              "text": "мс"
+            },
+            "upper": {
+              "end": 34,
+              "start": 32,
+              "text": "60"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-seconds-en": {
+        "binding": {
+          "fields": {
+            "lower": "0.05",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "s",
+            "upper": "0.05"
+          },
+          "record_span": [
+            0,
+            33
+          ],
+          "source_sha": "6d7358eb6a141e72a26f9d2d9f11357556d828beb8281c5d1e78c2262df8d849",
+          "source_text": "Release R7 p95 measured = 0.05 s.",
+          "spans": {
+            "lower": {
+              "end": 30,
+              "start": 26,
+              "text": "0.05"
+            },
+            "metric": {
+              "end": 14,
+              "start": 11,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 10,
+              "start": 8,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 32,
+              "start": 31,
+              "text": "s"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "d-seconds-ru": {
+        "binding": {
+          "fields": {
+            "lower": "0.05",
+            "metric": "p95",
+            "revision": "R7",
+            "unit": "s",
+            "upper": "0.05"
+          },
+          "record_span": [
+            0,
+            32
+          ],
+          "source_sha": "ead138ccfdf00c7b640cf09d3cc40d158057a4a45cb752716b95c28eb3cdd05d",
+          "source_text": "Релиз R7: измерено p95 = 0.05 с.",
+          "spans": {
+            "lower": {
+              "end": 29,
+              "start": 25,
+              "text": "0.05"
+            },
+            "metric": {
+              "end": 22,
+              "start": 19,
+              "text": "p95"
+            },
+            "revision": {
+              "end": 8,
+              "start": 6,
+              "text": "R7"
+            },
+            "unit": {
+              "end": 31,
+              "start": 30,
+              "text": "с"
+            }
+          }
+        },
+        "grade": "exact"
+      },
+      "latency-1-en-claim": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "latency-1-en-observation": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "latency-1-ru-claim": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "latency-1-ru-observation": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "latency-2-en-claim": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "latency-2-en-observation": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "latency-2-ru-claim": {
+        "binding": null,
+        "grade": "missed_binding"
+      },
+      "latency-2-ru-observation": {
+        "binding": null,
+        "grade": "missed_binding"
+      }
+    }
+  }
+}
