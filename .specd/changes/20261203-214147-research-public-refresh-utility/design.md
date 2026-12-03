@@ -31,3 +31,7 @@ No-op deltas.
 ## Testing
 
 Red/green parsing and invalid outputs, prompt identity and no gold, exact source and route identity, cost accounting and replay.
+
+## Revised prompt control
+
+Protocol v1 completed all eleven calls but yielded no fully useful artifact against the frozen rubric, including six literal placeholder copies and three length stops. Preserve v1. V2 changes only the system prompt, removing literal serialization examples and requesting one or two short substantive sentences; same user-state bytes, grammar, physical context, output budget, model/runtime, rubric and routing receipts. This is post-outcome repair on a reused diagnostic, not independent validation.

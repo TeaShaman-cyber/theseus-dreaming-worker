@@ -53,3 +53,16 @@ class RefreshUtilityTest(unittest.TestCase):
         self.assertEqual(u.header()["max_model_calls"],11)
         self.assertEqual(u.payload(u.roster()[0])["max_tokens"],192)
         self.assertEqual(u.summarize([])["observed_rows"],0)
+
+    def test_revised_prompt_removes_literal_template_and_preserves_input(self):
+        c=u.roster()[0]
+        a=u.payload(c)
+        b=u.payload(c,version=2)
+        self.assertEqual(a["messages"][1],b["messages"][1])
+        self.assertEqual({k:v for k,v in a.items() if k!="messages"},
+                         {k:v for k,v in b.items() if k!="messages"})
+        self.assertNotIn(" | claim | ",b["messages"][0]["content"])
+        self.assertNotEqual(u.payload_sha(c),u.payload_sha(c,version=2))
+        self.assertEqual(u.header(version=2)["protocol"],"public-refresh-utility-v2")
+        with self.assertRaises(ValueError):
+            u.payload(c,version=3)

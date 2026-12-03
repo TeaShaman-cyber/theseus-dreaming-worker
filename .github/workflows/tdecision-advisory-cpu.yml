@@ -67,7 +67,7 @@ jobs:
           curl --noproxy '*' -fsS --max-time 5 http://127.0.0.1:18080/v1/models > "$receipt/models.json"
           cd "$work"
           probe=tdecision_advisory.py
-          if [ "$GITHUB_REF_NAME" = research/public-refresh-utility ]; then probe=public_refresh_utility.py; fi
+          if [ "$GITHUB_REF_NAME" = research/public-refresh-utility ]; then probe=public_refresh_utility.py; export PUBLIC_REFRESH_UTILITY_VERSION=2; fi
           timeout 900 /usr/bin/time -v -o "$receipt/time.txt" python -B "$GITHUB_WORKSPACE/research/evidence-workspace/$probe" run
       - name: Verify and preserve partial or complete receipt
         if: always()
