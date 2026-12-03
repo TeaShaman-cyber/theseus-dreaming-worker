@@ -12,7 +12,25 @@ No free-form JSON, automatic authority, private data, production fallback, paid 
 - `research/runs/20261203-semantic-binding/fixture.json` — fresh labels and prior source pin.
 - `research/runs/20261203-semantic-binding/candidates.json` — pre-outcome exact roster.
 - `research/runs/20261203-semantic-binding/baselines.json` — frozen deterministic controls.
-- `research/runs/20261203-semantic-binding/` — eventual receipts and audit.
+- `research/runs/20261203-semantic-binding/README.md` — research evidence or audit.
+- `research/runs/20261203-semantic-binding/SHA256SUMS` — research evidence or audit.
+- `research/runs/20261203-semantic-binding/attempts.jsonl` — research evidence or audit.
+- `research/runs/20261203-semantic-binding/audit.json` — research evidence or audit.
+- `research/runs/20261203-semantic-binding/cpu.txt` — research evidence or audit.
+- `research/runs/20261203-semantic-binding/disk.txt` — research evidence or audit.
+- `research/runs/20261203-semantic-binding/health.json` — research evidence or audit.
+- `research/runs/20261203-semantic-binding/independent.py` — research evidence or audit.
+- `research/runs/20261203-semantic-binding/llama-binary.sha256` — research evidence or audit.
+- `research/runs/20261203-semantic-binding/llama-source.txt` — research evidence or audit.
+- `research/runs/20261203-semantic-binding/llama-version.txt` — research evidence or audit.
+- `research/runs/20261203-semantic-binding/memory.txt` — research evidence or audit.
+- `research/runs/20261203-semantic-binding/model-files.sha256` — research evidence or audit.
+- `research/runs/20261203-semantic-binding/models.json` — research evidence or audit.
+- `research/runs/20261203-semantic-binding/receipt.jsonl` — research evidence or audit.
+- `research/runs/20261203-semantic-binding/runtime.txt` — research evidence or audit.
+- `research/runs/20261203-semantic-binding/server.log` — research evidence or audit.
+- `research/runs/20261203-semantic-binding/summary.json` — research evidence or audit.
+- `research/runs/20261203-semantic-binding/time.txt` — research evidence or audit.
 
 ## Approach
 

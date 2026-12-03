@@ -97,3 +97,27 @@ class SemanticBindingTest(unittest.TestCase):
             s.validate_row(r,dict(row,request_sha="0"*64))
         self.assertEqual(s.summarize([])["observed_rows"],0)
         self.assertEqual(s.summarize([])["result"]["pairs"],{})
+
+    def test_exact_model_archive(self):
+        import json
+        import subprocess
+        import sys
+        archive=s.ARCHIVE
+        manifest=(archive/"SHA256SUMS").read_bytes()
+        self.assertEqual(hashlib.sha256(manifest).hexdigest(),
+                         "86b67a9ee6f4c1cedc73dc775cd8b040a363f345c0fbf70ee574bfa110a4f98d")
+        entries=[line.split("  ",1) for line in manifest.decode().splitlines()]
+        self.assertEqual(len(entries),len({name for _,name in entries}))
+        self.assertEqual({name for _,name in entries},
+                         {f.name for f in archive.iterdir() if f.is_file() and f.name not in ("README.md","SHA256SUMS")})
+        for sha,name in entries:
+            self.assertEqual(hashlib.sha256((archive/name).read_bytes()).hexdigest(),sha)
+        raw=(archive/"receipt.jsonl").read_bytes()
+        head=json.loads(raw.splitlines()[0])
+        self.assertEqual((head["source_sha"],head["run_id"],head["run_attempt"]),
+                         ("d186cee52a6ba1baac1a680dbffc3c440bf8faf2","47178053732","1"))
+        result=s.verify(raw)
+        self.assertEqual(result["status"],"COMPLETE")
+        self.assertEqual(result,json.loads((archive/"summary.json").read_bytes()))
+        self.assertEqual(subprocess.check_output([sys.executable,"-B",str(archive/"independent.py")]),
+                         (archive/"audit.json").read_bytes())
