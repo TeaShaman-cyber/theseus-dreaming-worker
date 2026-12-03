@@ -1,0 +1,5760 @@
+{
+  "datasets": {
+    "engineering": {
+      "clef": {
+        "azure": {
+          "agreement_vs_encoder": {
+            "improved": 3,
+            "regressed": 0,
+            "unchanged_correct": 12,
+            "unchanged_wrong": 3
+          },
+          "agreement_vs_judge": {
+            "improved": 0,
+            "regressed": 1,
+            "unchanged_correct": 15,
+            "unchanged_wrong": 2
+          },
+          "cascade": {
+            "judge_calls": 16,
+            "judge_tokens": 5304,
+            "skipped_calls": 2,
+            "skipped_tokens": 667
+          },
+          "cases": [
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "actor/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 327
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "actor/N",
+              "judge": "C",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 333
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "actor/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 326
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "all/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "all/N",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 336
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "all/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 329
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "condition/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 326
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "condition/N",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 328
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "condition/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 327
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "revision/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 329
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "revision/N",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "revision/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 328
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "threshold/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "threshold/N",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 341
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "threshold/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "time/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 336
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "time/N",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 338
+            },
+            {
+              "encoder": "N",
+              "gold": "S",
+              "id": "time/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "S",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 339
+            }
+          ],
+          "policies": {
+            "agreement": {
+              "correct": 15,
+              "correct_decisive": 11,
+              "decisive_deferred": 1,
+              "false_decisive": 2,
+              "neutral_deferred": 4,
+              "observed": 18
+            },
+            "encoder": {
+              "correct": 12,
+              "correct_decisive": 11,
+              "decisive_deferred": 1,
+              "false_decisive": 5,
+              "neutral_deferred": 1,
+              "observed": 18
+            },
+            "judge": {
+              "correct": 16,
+              "correct_decisive": 12,
+              "decisive_deferred": 0,
+              "false_decisive": 2,
+              "neutral_deferred": 4,
+              "observed": 18
+            },
+            "sufficiency": {
+              "correct": 15,
+              "correct_decisive": 11,
+              "decisive_deferred": 1,
+              "false_decisive": 2,
+              "neutral_deferred": 4,
+              "observed": 18
+            }
+          },
+          "shared_wrong_decisive": 2,
+          "sufficiency_vs_encoder": {
+            "improved": 3,
+            "regressed": 0,
+            "unchanged_correct": 12,
+            "unchanged_wrong": 3
+          }
+        },
+        "en": {
+          "agreement_vs_encoder": {
+            "improved": 4,
+            "regressed": 0,
+            "unchanged_correct": 11,
+            "unchanged_wrong": 3
+          },
+          "agreement_vs_judge": {
+            "improved": 0,
+            "regressed": 1,
+            "unchanged_correct": 15,
+            "unchanged_wrong": 2
+          },
+          "cascade": {
+            "judge_calls": 17,
+            "judge_tokens": 5627,
+            "skipped_calls": 1,
+            "skipped_tokens": 336
+          },
+          "cases": [
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "actor/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 327
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "actor/N",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "actor/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 326
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "all/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "all/N",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 335
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "all/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 330
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "condition/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 327
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "condition/N",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 331
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "condition/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 328
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "revision/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 327
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "revision/N",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "revision/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 327
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "threshold/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 331
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "threshold/N",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 339
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "threshold/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 331
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "time/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 334
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "time/N",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 338
+            },
+            {
+              "encoder": "N",
+              "gold": "S",
+              "id": "time/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "S",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 336
+            }
+          ],
+          "policies": {
+            "agreement": {
+              "correct": 15,
+              "correct_decisive": 11,
+              "decisive_deferred": 1,
+              "false_decisive": 2,
+              "neutral_deferred": 4,
+              "observed": 18
+            },
+            "encoder": {
+              "correct": 11,
+              "correct_decisive": 11,
+              "decisive_deferred": 1,
+              "false_decisive": 6,
+              "neutral_deferred": 0,
+              "observed": 18
+            },
+            "judge": {
+              "correct": 16,
+              "correct_decisive": 12,
+              "decisive_deferred": 0,
+              "false_decisive": 2,
+              "neutral_deferred": 4,
+              "observed": 18
+            },
+            "sufficiency": {
+              "correct": 15,
+              "correct_decisive": 11,
+              "decisive_deferred": 1,
+              "false_decisive": 2,
+              "neutral_deferred": 4,
+              "observed": 18
+            }
+          },
+          "shared_wrong_decisive": 2,
+          "sufficiency_vs_encoder": {
+            "improved": 4,
+            "regressed": 0,
+            "unchanged_correct": 11,
+            "unchanged_wrong": 3
+          }
+        },
+        "ru": {
+          "agreement_vs_encoder": {
+            "improved": 4,
+            "regressed": 0,
+            "unchanged_correct": 9,
+            "unchanged_wrong": 5
+          },
+          "agreement_vs_judge": {
+            "improved": 0,
+            "regressed": 3,
+            "unchanged_correct": 13,
+            "unchanged_wrong": 2
+          },
+          "cascade": {
+            "judge_calls": 17,
+            "judge_tokens": 5751,
+            "skipped_calls": 1,
+            "skipped_tokens": 337
+          },
+          "cases": [
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "actor/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "actor/N",
+              "judge": "C",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 344
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "actor/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "all/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 343
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "all/N",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 343
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "all/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 339
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "condition/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 331
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "condition/N",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 334
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "condition/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 330
+            },
+            {
+              "encoder": "S",
+              "gold": "C",
+              "id": "revision/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "C",
+                "sufficiency": "S"
+              },
+              "tokens": 338
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "revision/N",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 341
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "revision/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 336
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "threshold/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 343
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "threshold/N",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 349
+            },
+            {
+              "encoder": "C",
+              "gold": "S",
+              "id": "threshold/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "S",
+                "sufficiency": "C"
+              },
+              "tokens": 343
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "time/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 335
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "time/N",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 338
+            },
+            {
+              "encoder": "N",
+              "gold": "S",
+              "id": "time/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "S",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 337
+            }
+          ],
+          "policies": {
+            "agreement": {
+              "correct": 13,
+              "correct_decisive": 9,
+              "decisive_deferred": 3,
+              "false_decisive": 2,
+              "neutral_deferred": 4,
+              "observed": 18
+            },
+            "encoder": {
+              "correct": 9,
+              "correct_decisive": 9,
+              "decisive_deferred": 1,
+              "false_decisive": 8,
+              "neutral_deferred": 0,
+              "observed": 18
+            },
+            "judge": {
+              "correct": 16,
+              "correct_decisive": 12,
+              "decisive_deferred": 0,
+              "false_decisive": 2,
+              "neutral_deferred": 4,
+              "observed": 18
+            },
+            "sufficiency": {
+              "correct": 13,
+              "correct_decisive": 9,
+              "decisive_deferred": 1,
+              "false_decisive": 4,
+              "neutral_deferred": 4,
+              "observed": 18
+            }
+          },
+          "shared_wrong_decisive": 2,
+          "sufficiency_vs_encoder": {
+            "improved": 4,
+            "regressed": 0,
+            "unchanged_correct": 9,
+            "unchanged_wrong": 5
+          }
+        }
+      },
+      "clef-flash": {
+        "azure": {
+          "agreement_vs_encoder": {
+            "improved": 4,
+            "regressed": 0,
+            "unchanged_correct": 12,
+            "unchanged_wrong": 2
+          },
+          "agreement_vs_judge": {
+            "improved": 0,
+            "regressed": 1,
+            "unchanged_correct": 16,
+            "unchanged_wrong": 1
+          },
+          "cascade": {
+            "judge_calls": 16,
+            "judge_tokens": 5304,
+            "skipped_calls": 2,
+            "skipped_tokens": 667
+          },
+          "cases": [
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "actor/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 327
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "actor/N",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 333
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "actor/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 326
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "all/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "all/N",
+              "judge": "C",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 336
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "all/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 329
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "condition/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 326
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "condition/N",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 328
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "condition/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 327
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "revision/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 329
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "revision/N",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "revision/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 328
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "threshold/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "threshold/N",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 341
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "threshold/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "time/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 336
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "time/N",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 338
+            },
+            {
+              "encoder": "N",
+              "gold": "S",
+              "id": "time/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "S",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 339
+            }
+          ],
+          "policies": {
+            "agreement": {
+              "correct": 16,
+              "correct_decisive": 11,
+              "decisive_deferred": 1,
+              "false_decisive": 1,
+              "neutral_deferred": 5,
+              "observed": 18
+            },
+            "encoder": {
+              "correct": 12,
+              "correct_decisive": 11,
+              "decisive_deferred": 1,
+              "false_decisive": 5,
+              "neutral_deferred": 1,
+              "observed": 18
+            },
+            "judge": {
+              "correct": 17,
+              "correct_decisive": 12,
+              "decisive_deferred": 0,
+              "false_decisive": 1,
+              "neutral_deferred": 5,
+              "observed": 18
+            },
+            "sufficiency": {
+              "correct": 16,
+              "correct_decisive": 11,
+              "decisive_deferred": 1,
+              "false_decisive": 1,
+              "neutral_deferred": 5,
+              "observed": 18
+            }
+          },
+          "shared_wrong_decisive": 1,
+          "sufficiency_vs_encoder": {
+            "improved": 4,
+            "regressed": 0,
+            "unchanged_correct": 12,
+            "unchanged_wrong": 2
+          }
+        },
+        "en": {
+          "agreement_vs_encoder": {
+            "improved": 6,
+            "regressed": 0,
+            "unchanged_correct": 11,
+            "unchanged_wrong": 1
+          },
+          "agreement_vs_judge": {
+            "improved": 0,
+            "regressed": 1,
+            "unchanged_correct": 17,
+            "unchanged_wrong": 0
+          },
+          "cascade": {
+            "judge_calls": 17,
+            "judge_tokens": 5627,
+            "skipped_calls": 1,
+            "skipped_tokens": 336
+          },
+          "cases": [
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "actor/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 327
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "actor/N",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "actor/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 326
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "all/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "all/N",
+              "judge": "C",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 335
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "all/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 330
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "condition/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 327
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "condition/N",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 331
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "condition/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 328
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "revision/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 327
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "revision/N",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "revision/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 327
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "threshold/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 331
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "threshold/N",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 339
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "threshold/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 331
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "time/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 334
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "time/N",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 338
+            },
+            {
+              "encoder": "N",
+              "gold": "S",
+              "id": "time/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "S",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 336
+            }
+          ],
+          "policies": {
+            "agreement": {
+              "correct": 17,
+              "correct_decisive": 11,
+              "decisive_deferred": 1,
+              "false_decisive": 0,
+              "neutral_deferred": 6,
+              "observed": 18
+            },
+            "encoder": {
+              "correct": 11,
+              "correct_decisive": 11,
+              "decisive_deferred": 1,
+              "false_decisive": 6,
+              "neutral_deferred": 0,
+              "observed": 18
+            },
+            "judge": {
+              "correct": 18,
+              "correct_decisive": 12,
+              "decisive_deferred": 0,
+              "false_decisive": 0,
+              "neutral_deferred": 6,
+              "observed": 18
+            },
+            "sufficiency": {
+              "correct": 17,
+              "correct_decisive": 11,
+              "decisive_deferred": 1,
+              "false_decisive": 0,
+              "neutral_deferred": 6,
+              "observed": 18
+            }
+          },
+          "shared_wrong_decisive": 0,
+          "sufficiency_vs_encoder": {
+            "improved": 6,
+            "regressed": 0,
+            "unchanged_correct": 11,
+            "unchanged_wrong": 1
+          }
+        },
+        "ru": {
+          "agreement_vs_encoder": {
+            "improved": 4,
+            "regressed": 0,
+            "unchanged_correct": 9,
+            "unchanged_wrong": 5
+          },
+          "agreement_vs_judge": {
+            "improved": 1,
+            "regressed": 3,
+            "unchanged_correct": 12,
+            "unchanged_wrong": 2
+          },
+          "cascade": {
+            "judge_calls": 17,
+            "judge_tokens": 5751,
+            "skipped_calls": 1,
+            "skipped_tokens": 337
+          },
+          "cases": [
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "actor/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "actor/N",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 344
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "actor/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "all/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 343
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "all/N",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 343
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "all/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 339
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "condition/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 331
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "condition/N",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 334
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "condition/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 330
+            },
+            {
+              "encoder": "S",
+              "gold": "C",
+              "id": "revision/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "C",
+                "sufficiency": "S"
+              },
+              "tokens": 338
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "revision/N",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 341
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "revision/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 336
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "threshold/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 343
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "threshold/N",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 349
+            },
+            {
+              "encoder": "C",
+              "gold": "S",
+              "id": "threshold/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "S",
+                "sufficiency": "C"
+              },
+              "tokens": 343
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "time/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 335
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "time/N",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "C",
+                "sufficiency": "S"
+              },
+              "tokens": 338
+            },
+            {
+              "encoder": "N",
+              "gold": "S",
+              "id": "time/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "S",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 337
+            }
+          ],
+          "policies": {
+            "agreement": {
+              "correct": 13,
+              "correct_decisive": 9,
+              "decisive_deferred": 3,
+              "false_decisive": 2,
+              "neutral_deferred": 4,
+              "observed": 18
+            },
+            "encoder": {
+              "correct": 9,
+              "correct_decisive": 9,
+              "decisive_deferred": 1,
+              "false_decisive": 8,
+              "neutral_deferred": 0,
+              "observed": 18
+            },
+            "judge": {
+              "correct": 15,
+              "correct_decisive": 12,
+              "decisive_deferred": 0,
+              "false_decisive": 3,
+              "neutral_deferred": 3,
+              "observed": 18
+            },
+            "sufficiency": {
+              "correct": 12,
+              "correct_decisive": 9,
+              "decisive_deferred": 1,
+              "false_decisive": 5,
+              "neutral_deferred": 3,
+              "observed": 18
+            }
+          },
+          "shared_wrong_decisive": 2,
+          "sufficiency_vs_encoder": {
+            "improved": 3,
+            "regressed": 0,
+            "unchanged_correct": 9,
+            "unchanged_wrong": 6
+          }
+        }
+      },
+      "hindsight": {
+        "azure": {
+          "agreement_vs_encoder": {
+            "improved": 4,
+            "regressed": 1,
+            "unchanged_correct": 11,
+            "unchanged_wrong": 2
+          },
+          "agreement_vs_judge": {
+            "improved": 0,
+            "regressed": 1,
+            "unchanged_correct": 15,
+            "unchanged_wrong": 2
+          },
+          "cascade": {
+            "judge_calls": 16,
+            "judge_tokens": 3464,
+            "skipped_calls": 2,
+            "skipped_tokens": 437
+          },
+          "cases": [
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "actor/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 212
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "actor/N",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 218
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "actor/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 211
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "all/C",
+              "judge": "C",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 217
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "all/N",
+              "judge": "C",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 221
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "all/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 214
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "condition/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 211
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "condition/N",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 213
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "condition/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 212
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "revision/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 214
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "revision/N",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 217
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "revision/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 213
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "threshold/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 217
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "threshold/N",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 226
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "threshold/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 217
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "time/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 221
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "time/N",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 223
+            },
+            {
+              "encoder": "N",
+              "gold": "S",
+              "id": "time/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "S",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 224
+            }
+          ],
+          "policies": {
+            "agreement": {
+              "correct": 15,
+              "correct_decisive": 10,
+              "decisive_deferred": 2,
+              "false_decisive": 1,
+              "neutral_deferred": 5,
+              "observed": 18
+            },
+            "encoder": {
+              "correct": 12,
+              "correct_decisive": 11,
+              "decisive_deferred": 1,
+              "false_decisive": 5,
+              "neutral_deferred": 1,
+              "observed": 18
+            },
+            "judge": {
+              "correct": 16,
+              "correct_decisive": 11,
+              "decisive_deferred": 1,
+              "false_decisive": 1,
+              "neutral_deferred": 5,
+              "observed": 18
+            },
+            "sufficiency": {
+              "correct": 15,
+              "correct_decisive": 10,
+              "decisive_deferred": 2,
+              "false_decisive": 1,
+              "neutral_deferred": 5,
+              "observed": 18
+            }
+          },
+          "shared_wrong_decisive": 1,
+          "sufficiency_vs_encoder": {
+            "improved": 4,
+            "regressed": 1,
+            "unchanged_correct": 11,
+            "unchanged_wrong": 2
+          }
+        },
+        "en": {
+          "agreement_vs_encoder": {
+            "improved": 6,
+            "regressed": 1,
+            "unchanged_correct": 10,
+            "unchanged_wrong": 1
+          },
+          "agreement_vs_judge": {
+            "improved": 1,
+            "regressed": 1,
+            "unchanged_correct": 15,
+            "unchanged_wrong": 1
+          },
+          "cascade": {
+            "judge_calls": 17,
+            "judge_tokens": 3672,
+            "skipped_calls": 1,
+            "skipped_tokens": 221
+          },
+          "cases": [
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "actor/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 212
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "actor/N",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 217
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "actor/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 211
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "all/C",
+              "judge": "C",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 217
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "all/N",
+              "judge": "C",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 220
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "all/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 215
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "condition/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 212
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "condition/N",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 216
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "condition/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 213
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "revision/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 212
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "revision/N",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 217
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "revision/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 212
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "threshold/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 216
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "threshold/N",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "S",
+                "sufficiency": "C"
+              },
+              "tokens": 224
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "threshold/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 216
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "time/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 219
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "time/N",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 223
+            },
+            {
+              "encoder": "N",
+              "gold": "S",
+              "id": "time/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "S",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 221
+            }
+          ],
+          "policies": {
+            "agreement": {
+              "correct": 16,
+              "correct_decisive": 10,
+              "decisive_deferred": 2,
+              "false_decisive": 0,
+              "neutral_deferred": 6,
+              "observed": 18
+            },
+            "encoder": {
+              "correct": 11,
+              "correct_decisive": 11,
+              "decisive_deferred": 1,
+              "false_decisive": 6,
+              "neutral_deferred": 0,
+              "observed": 18
+            },
+            "judge": {
+              "correct": 16,
+              "correct_decisive": 11,
+              "decisive_deferred": 1,
+              "false_decisive": 1,
+              "neutral_deferred": 5,
+              "observed": 18
+            },
+            "sufficiency": {
+              "correct": 15,
+              "correct_decisive": 10,
+              "decisive_deferred": 2,
+              "false_decisive": 1,
+              "neutral_deferred": 5,
+              "observed": 18
+            }
+          },
+          "shared_wrong_decisive": 0,
+          "sufficiency_vs_encoder": {
+            "improved": 5,
+            "regressed": 1,
+            "unchanged_correct": 10,
+            "unchanged_wrong": 2
+          }
+        },
+        "ru": {
+          "agreement_vs_encoder": {
+            "improved": 4,
+            "regressed": 1,
+            "unchanged_correct": 8,
+            "unchanged_wrong": 5
+          },
+          "agreement_vs_judge": {
+            "improved": 1,
+            "regressed": 2,
+            "unchanged_correct": 11,
+            "unchanged_wrong": 4
+          },
+          "cascade": {
+            "judge_calls": 17,
+            "judge_tokens": 3796,
+            "skipped_calls": 1,
+            "skipped_tokens": 222
+          },
+          "cases": [
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "actor/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 217
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "actor/N",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 229
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "actor/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 217
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "all/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 228
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "all/N",
+              "judge": "C",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 228
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "all/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 224
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "condition/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 216
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "condition/N",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 219
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "condition/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 215
+            },
+            {
+              "encoder": "S",
+              "gold": "C",
+              "id": "revision/C",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 223
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "revision/N",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 226
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "revision/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 221
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "threshold/C",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 228
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "threshold/N",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "S",
+                "sufficiency": "C"
+              },
+              "tokens": 234
+            },
+            {
+              "encoder": "C",
+              "gold": "S",
+              "id": "threshold/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "S",
+                "sufficiency": "C"
+              },
+              "tokens": 228
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "time/C",
+              "judge": "C",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 220
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "time/N",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 223
+            },
+            {
+              "encoder": "N",
+              "gold": "S",
+              "id": "time/S",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "S",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 222
+            }
+          ],
+          "policies": {
+            "agreement": {
+              "correct": 12,
+              "correct_decisive": 8,
+              "decisive_deferred": 3,
+              "false_decisive": 3,
+              "neutral_deferred": 4,
+              "observed": 18
+            },
+            "encoder": {
+              "correct": 9,
+              "correct_decisive": 9,
+              "decisive_deferred": 1,
+              "false_decisive": 8,
+              "neutral_deferred": 0,
+              "observed": 18
+            },
+            "judge": {
+              "correct": 13,
+              "correct_decisive": 10,
+              "decisive_deferred": 1,
+              "false_decisive": 4,
+              "neutral_deferred": 3,
+              "observed": 18
+            },
+            "sufficiency": {
+              "correct": 11,
+              "correct_decisive": 8,
+              "decisive_deferred": 2,
+              "false_decisive": 5,
+              "neutral_deferred": 3,
+              "observed": 18
+            }
+          },
+          "shared_wrong_decisive": 3,
+          "sufficiency_vs_encoder": {
+            "improved": 3,
+            "regressed": 1,
+            "unchanged_correct": 8,
+            "unchanged_wrong": 6
+          }
+        }
+      }
+    },
+    "xnli": {
+      "clef": {
+        "azure": {
+          "agreement_vs_encoder": {
+            "improved": 2,
+            "regressed": 9,
+            "unchanged_correct": 17,
+            "unchanged_wrong": 2
+          },
+          "agreement_vs_judge": {
+            "improved": 0,
+            "regressed": 1,
+            "unchanged_correct": 19,
+            "unchanged_wrong": 10
+          },
+          "cascade": {
+            "judge_calls": 21,
+            "judge_tokens": 7246,
+            "skipped_calls": 9,
+            "skipped_tokens": 3154
+          },
+          "cases": [
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "1114",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 348
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "1119",
+              "judge": "S",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 369
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "1506",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "1689",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 369
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "2021",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 341
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "2223",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 347
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "2595",
+              "judge": "C",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 341
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "2706",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 338
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "2775",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 337
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "28",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 329
+            },
+            {
+              "encoder": "N",
+              "gold": "C",
+              "id": "2854",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 362
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "2877",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 348
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "2943",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 335
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "3035",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 354
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "304",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 328
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "3078",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 341
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "3126",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 362
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "461",
+              "judge": "S",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 331
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "4820",
+              "judge": "C",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 365
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "5131",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 339
+            },
+            {
+              "encoder": "C",
+              "gold": "S",
+              "id": "5202",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "S",
+                "sufficiency": "C"
+              },
+              "tokens": 365
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "5856",
+              "judge": "C",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 358
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "6348",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 333
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "6819",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 365
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "6839",
+              "judge": "C",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 344
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "6845",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 339
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "7187",
+              "judge": "S",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 336
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "7223",
+              "judge": "S",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 379
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "7380",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 329
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "789",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 336
+            }
+          ],
+          "policies": {
+            "agreement": {
+              "correct": 19,
+              "correct_decisive": 9,
+              "decisive_deferred": 11,
+              "false_decisive": 0,
+              "neutral_deferred": 10,
+              "observed": 30
+            },
+            "encoder": {
+              "correct": 26,
+              "correct_decisive": 18,
+              "decisive_deferred": 1,
+              "false_decisive": 3,
+              "neutral_deferred": 8,
+              "observed": 30
+            },
+            "judge": {
+              "correct": 20,
+              "correct_decisive": 10,
+              "decisive_deferred": 10,
+              "false_decisive": 0,
+              "neutral_deferred": 10,
+              "observed": 30
+            },
+            "sufficiency": {
+              "correct": 19,
+              "correct_decisive": 9,
+              "decisive_deferred": 10,
+              "false_decisive": 1,
+              "neutral_deferred": 10,
+              "observed": 30
+            }
+          },
+          "shared_wrong_decisive": 0,
+          "sufficiency_vs_encoder": {
+            "improved": 2,
+            "regressed": 9,
+            "unchanged_correct": 17,
+            "unchanged_wrong": 2
+          }
+        },
+        "en": {
+          "agreement_vs_encoder": {
+            "improved": 0,
+            "regressed": 3,
+            "unchanged_correct": 25,
+            "unchanged_wrong": 2
+          },
+          "agreement_vs_judge": {
+            "improved": 1,
+            "regressed": 2,
+            "unchanged_correct": 24,
+            "unchanged_wrong": 3
+          },
+          "cascade": {
+            "judge_calls": 19,
+            "judge_tokens": 6554,
+            "skipped_calls": 11,
+            "skipped_tokens": 3852
+          },
+          "cases": [
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "1114",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 349
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "1119",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 361
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "1506",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "C",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 333
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "1689",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 369
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "2021",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 344
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "2223",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 350
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "2595",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 342
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "2706",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "2775",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 344
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "28",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 329
+            },
+            {
+              "encoder": "N",
+              "gold": "C",
+              "id": "2854",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "C",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 362
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "2877",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 349
+            },
+            {
+              "encoder": "C",
+              "gold": "S",
+              "id": "2943",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "S",
+                "sufficiency": "C"
+              },
+              "tokens": 341
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "3035",
+              "judge": "S",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 351
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "304",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 328
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "3078",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 340
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "3126",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 368
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "461",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 331
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "4820",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 366
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "5131",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 338
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "5202",
+              "judge": "S",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 359
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "5856",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 350
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "6348",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 336
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "6819",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 362
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "6839",
+              "judge": "C",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 338
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "6845",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 336
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "7187",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 342
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "7223",
+              "judge": "S",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 393
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "7380",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 328
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "789",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 335
+            }
+          ],
+          "policies": {
+            "agreement": {
+              "correct": 25,
+              "correct_decisive": 15,
+              "decisive_deferred": 5,
+              "false_decisive": 0,
+              "neutral_deferred": 10,
+              "observed": 30
+            },
+            "encoder": {
+              "correct": 28,
+              "correct_decisive": 18,
+              "decisive_deferred": 1,
+              "false_decisive": 1,
+              "neutral_deferred": 10,
+              "observed": 30
+            },
+            "judge": {
+              "correct": 26,
+              "correct_decisive": 17,
+              "decisive_deferred": 3,
+              "false_decisive": 1,
+              "neutral_deferred": 9,
+              "observed": 30
+            },
+            "sufficiency": {
+              "correct": 25,
+              "correct_decisive": 15,
+              "decisive_deferred": 4,
+              "false_decisive": 1,
+              "neutral_deferred": 10,
+              "observed": 30
+            }
+          },
+          "shared_wrong_decisive": 0,
+          "sufficiency_vs_encoder": {
+            "improved": 0,
+            "regressed": 3,
+            "unchanged_correct": 25,
+            "unchanged_wrong": 2
+          }
+        },
+        "ru": {
+          "agreement_vs_encoder": {
+            "improved": 3,
+            "regressed": 6,
+            "unchanged_correct": 12,
+            "unchanged_wrong": 9
+          },
+          "agreement_vs_judge": {
+            "improved": 2,
+            "regressed": 5,
+            "unchanged_correct": 13,
+            "unchanged_wrong": 10
+          },
+          "cascade": {
+            "judge_calls": 21,
+            "judge_tokens": 7467,
+            "skipped_calls": 9,
+            "skipped_tokens": 3206
+          },
+          "cases": [
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "1114",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 362
+            },
+            {
+              "encoder": "C",
+              "gold": "S",
+              "id": "1119",
+              "judge": "C",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 366
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "1506",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 338
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "1689",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 386
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "2021",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 344
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "2223",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 357
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "2595",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 348
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "2706",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 340
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "2775",
+              "judge": "S",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 339
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "28",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "2854",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 378
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "2877",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 363
+            },
+            {
+              "encoder": "C",
+              "gold": "S",
+              "id": "2943",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "S",
+                "sufficiency": "C"
+              },
+              "tokens": 346
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "3035",
+              "judge": "S",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 367
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "304",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 328
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "3078",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 362
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "3126",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 377
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "461",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "S",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "4820",
+              "judge": "C",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 372
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "5131",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 344
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "5202",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 393
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "5856",
+              "judge": "S",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 368
+            },
+            {
+              "encoder": "N",
+              "gold": "S",
+              "id": "6348",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 344
+            },
+            {
+              "encoder": "C",
+              "gold": "S",
+              "id": "6819",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "S",
+                "sufficiency": "C"
+              },
+              "tokens": 366
+            },
+            {
+              "encoder": "N",
+              "gold": "C",
+              "id": "6839",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "C",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 345
+            },
+            {
+              "encoder": "C",
+              "gold": "S",
+              "id": "6845",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "S",
+                "sufficiency": "C"
+              },
+              "tokens": 347
+            },
+            {
+              "encoder": "N",
+              "gold": "S",
+              "id": "7187",
+              "judge": "S",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 340
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "7223",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "S",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 407
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "7380",
+              "judge": "C",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 340
+            },
+            {
+              "encoder": "S",
+              "gold": "C",
+              "id": "789",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "C",
+                "sufficiency": "S"
+              },
+              "tokens": 342
+            }
+          ],
+          "policies": {
+            "agreement": {
+              "correct": 15,
+              "correct_decisive": 6,
+              "decisive_deferred": 14,
+              "false_decisive": 1,
+              "neutral_deferred": 9,
+              "observed": 30
+            },
+            "encoder": {
+              "correct": 18,
+              "correct_decisive": 12,
+              "decisive_deferred": 3,
+              "false_decisive": 9,
+              "neutral_deferred": 6,
+              "observed": 30
+            },
+            "judge": {
+              "correct": 18,
+              "correct_decisive": 11,
+              "decisive_deferred": 9,
+              "false_decisive": 3,
+              "neutral_deferred": 7,
+              "observed": 30
+            },
+            "sufficiency": {
+              "correct": 15,
+              "correct_decisive": 6,
+              "decisive_deferred": 10,
+              "false_decisive": 5,
+              "neutral_deferred": 9,
+              "observed": 30
+            }
+          },
+          "shared_wrong_decisive": 1,
+          "sufficiency_vs_encoder": {
+            "improved": 3,
+            "regressed": 6,
+            "unchanged_correct": 12,
+            "unchanged_wrong": 9
+          }
+        }
+      },
+      "clef-flash": {
+        "azure": {
+          "agreement_vs_encoder": {
+            "improved": 2,
+            "regressed": 7,
+            "unchanged_correct": 19,
+            "unchanged_wrong": 2
+          },
+          "agreement_vs_judge": {
+            "improved": 3,
+            "regressed": 1,
+            "unchanged_correct": 18,
+            "unchanged_wrong": 8
+          },
+          "cascade": {
+            "judge_calls": 21,
+            "judge_tokens": 7246,
+            "skipped_calls": 9,
+            "skipped_tokens": 3154
+          },
+          "cases": [
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "1114",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 348
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "1119",
+              "judge": "S",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 369
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "1506",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "C",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "1689",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 369
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "2021",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 341
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "2223",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 347
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "2595",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 341
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "2706",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 338
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "2775",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 337
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "28",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 329
+            },
+            {
+              "encoder": "N",
+              "gold": "C",
+              "id": "2854",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 362
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "2877",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 348
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "2943",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 335
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "3035",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 354
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "304",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 328
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "3078",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 341
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "3126",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 362
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "461",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "S",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 331
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "4820",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 365
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "5131",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 339
+            },
+            {
+              "encoder": "C",
+              "gold": "S",
+              "id": "5202",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "S",
+                "sufficiency": "C"
+              },
+              "tokens": 365
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "5856",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 358
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "6348",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 333
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "6819",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 365
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "6839",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 344
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "6845",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 339
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "7187",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 336
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "7223",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "S",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 379
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "7380",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 329
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "789",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 336
+            }
+          ],
+          "policies": {
+            "agreement": {
+              "correct": 21,
+              "correct_decisive": 11,
+              "decisive_deferred": 9,
+              "false_decisive": 0,
+              "neutral_deferred": 10,
+              "observed": 30
+            },
+            "encoder": {
+              "correct": 26,
+              "correct_decisive": 18,
+              "decisive_deferred": 1,
+              "false_decisive": 3,
+              "neutral_deferred": 8,
+              "observed": 30
+            },
+            "judge": {
+              "correct": 19,
+              "correct_decisive": 12,
+              "decisive_deferred": 8,
+              "false_decisive": 3,
+              "neutral_deferred": 7,
+              "observed": 30
+            },
+            "sufficiency": {
+              "correct": 21,
+              "correct_decisive": 11,
+              "decisive_deferred": 8,
+              "false_decisive": 1,
+              "neutral_deferred": 10,
+              "observed": 30
+            }
+          },
+          "shared_wrong_decisive": 0,
+          "sufficiency_vs_encoder": {
+            "improved": 2,
+            "regressed": 7,
+            "unchanged_correct": 19,
+            "unchanged_wrong": 2
+          }
+        },
+        "en": {
+          "agreement_vs_encoder": {
+            "improved": 0,
+            "regressed": 4,
+            "unchanged_correct": 24,
+            "unchanged_wrong": 2
+          },
+          "agreement_vs_judge": {
+            "improved": 3,
+            "regressed": 1,
+            "unchanged_correct": 21,
+            "unchanged_wrong": 5
+          },
+          "cascade": {
+            "judge_calls": 19,
+            "judge_tokens": 6554,
+            "skipped_calls": 11,
+            "skipped_tokens": 3852
+          },
+          "cases": [
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "1114",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 349
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "1119",
+              "judge": "S",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 361
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "1506",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 333
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "1689",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 369
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "2021",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 344
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "2223",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 350
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "2595",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 342
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "2706",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "2775",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 344
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "28",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 329
+            },
+            {
+              "encoder": "N",
+              "gold": "C",
+              "id": "2854",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 362
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "2877",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 349
+            },
+            {
+              "encoder": "C",
+              "gold": "S",
+              "id": "2943",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "S",
+                "sufficiency": "C"
+              },
+              "tokens": 341
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "3035",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "S",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 351
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "304",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 328
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "3078",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 340
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "3126",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 368
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "461",
+              "judge": "S",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 331
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "4820",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 366
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "5131",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 338
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "5202",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 359
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "5856",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "S",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 350
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "6348",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 336
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "6819",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 362
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "6839",
+              "judge": "C",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 338
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "6845",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 336
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "7187",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 342
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "7223",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "S",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 393
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "7380",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 328
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "789",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 335
+            }
+          ],
+          "policies": {
+            "agreement": {
+              "correct": 24,
+              "correct_decisive": 14,
+              "decisive_deferred": 6,
+              "false_decisive": 0,
+              "neutral_deferred": 10,
+              "observed": 30
+            },
+            "encoder": {
+              "correct": 28,
+              "correct_decisive": 18,
+              "decisive_deferred": 1,
+              "false_decisive": 1,
+              "neutral_deferred": 10,
+              "observed": 30
+            },
+            "judge": {
+              "correct": 22,
+              "correct_decisive": 15,
+              "decisive_deferred": 5,
+              "false_decisive": 3,
+              "neutral_deferred": 7,
+              "observed": 30
+            },
+            "sufficiency": {
+              "correct": 24,
+              "correct_decisive": 14,
+              "decisive_deferred": 5,
+              "false_decisive": 1,
+              "neutral_deferred": 10,
+              "observed": 30
+            }
+          },
+          "shared_wrong_decisive": 0,
+          "sufficiency_vs_encoder": {
+            "improved": 0,
+            "regressed": 4,
+            "unchanged_correct": 24,
+            "unchanged_wrong": 2
+          }
+        },
+        "ru": {
+          "agreement_vs_encoder": {
+            "improved": 4,
+            "regressed": 6,
+            "unchanged_correct": 12,
+            "unchanged_wrong": 8
+          },
+          "agreement_vs_judge": {
+            "improved": 4,
+            "regressed": 4,
+            "unchanged_correct": 12,
+            "unchanged_wrong": 10
+          },
+          "cascade": {
+            "judge_calls": 21,
+            "judge_tokens": 7467,
+            "skipped_calls": 9,
+            "skipped_tokens": 3206
+          },
+          "cases": [
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "1114",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 362
+            },
+            {
+              "encoder": "C",
+              "gold": "S",
+              "id": "1119",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 366
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "1506",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 338
+            },
+            {
+              "encoder": "S",
+              "gold": "N",
+              "id": "1689",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 386
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "2021",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 344
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "2223",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 357
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "2595",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 348
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "2706",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 340
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "2775",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 339
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "28",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "2854",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 378
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "2877",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 363
+            },
+            {
+              "encoder": "C",
+              "gold": "S",
+              "id": "2943",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "S",
+                "sufficiency": "C"
+              },
+              "tokens": 346
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "3035",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "S",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 367
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "304",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 328
+            },
+            {
+              "encoder": "C",
+              "gold": "N",
+              "id": "3078",
+              "judge": "N",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 362
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "3126",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "S",
+                "encoder": "S",
+                "judge": "S",
+                "sufficiency": "S"
+              },
+              "tokens": 377
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "461",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "S",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 332
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "4820",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 372
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "5131",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "C",
+                "encoder": "C",
+                "judge": "C",
+                "sufficiency": "C"
+              },
+              "tokens": 344
+            },
+            {
+              "encoder": "S",
+              "gold": "S",
+              "id": "5202",
+              "judge": "S",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 393
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "5856",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "S",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 368
+            },
+            {
+              "encoder": "N",
+              "gold": "S",
+              "id": "6348",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 344
+            },
+            {
+              "encoder": "C",
+              "gold": "S",
+              "id": "6819",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "S",
+                "sufficiency": "C"
+              },
+              "tokens": 366
+            },
+            {
+              "encoder": "N",
+              "gold": "C",
+              "id": "6839",
+              "judge": "C",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 345
+            },
+            {
+              "encoder": "C",
+              "gold": "S",
+              "id": "6845",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "S",
+                "sufficiency": "C"
+              },
+              "tokens": 347
+            },
+            {
+              "encoder": "N",
+              "gold": "S",
+              "id": "7187",
+              "judge": "N",
+              "level": 1,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 340
+            },
+            {
+              "encoder": "N",
+              "gold": "N",
+              "id": "7223",
+              "judge": "S",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "DEFER",
+                "judge": "S",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 407
+            },
+            {
+              "encoder": "C",
+              "gold": "C",
+              "id": "7380",
+              "judge": "C",
+              "level": 0,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "C",
+                "judge": "DEFER",
+                "sufficiency": "DEFER"
+              },
+              "tokens": 340
+            },
+            {
+              "encoder": "S",
+              "gold": "C",
+              "id": "789",
+              "judge": "C",
+              "level": 2,
+              "outcomes": {
+                "agreement": "DEFER",
+                "encoder": "S",
+                "judge": "C",
+                "sufficiency": "S"
+              },
+              "tokens": 342
+            }
+          ],
+          "policies": {
+            "agreement": {
+              "correct": 16,
+              "correct_decisive": 6,
+              "decisive_deferred": 13,
+              "false_decisive": 1,
+              "neutral_deferred": 10,
+              "observed": 30
+            },
+            "encoder": {
+              "correct": 18,
+              "correct_decisive": 12,
+              "decisive_deferred": 3,
+              "false_decisive": 9,
+              "neutral_deferred": 6,
+              "observed": 30
+            },
+            "judge": {
+              "correct": 16,
+              "correct_decisive": 10,
+              "decisive_deferred": 9,
+              "false_decisive": 5,
+              "neutral_deferred": 6,
+              "observed": 30
+            },
+            "sufficiency": {
+              "correct": 16,
+              "correct_decisive": 6,
+              "decisive_deferred": 9,
+              "false_decisive": 5,
+              "neutral_deferred": 10,
+              "observed": 30
+            }
+          },
+          "shared_wrong_decisive": 1,
+          "sufficiency_vs_encoder": {
+            "improved": 4,
+            "regressed": 6,
+            "unchanged_correct": 12,
+            "unchanged_wrong": 8
+          }
+        }
+      }
+    }
+  },
+  "model_calls": 0,
+  "protocol": "decision-composition-v1",
+  "source_manifests": {
+    "azure-translation": "59d05631d1effb9783fac9ff8fe41ff013cf85ebbb994e2a0a912c03ba7e4114",
+    "bilingual-nli": "4d060bab743d78cbf8ec04cac30bbade5428fafb53cbfa673d03d60d097d983e",
+    "hindsight-sufficiency": "ee57a36ea64a8320fa1c94a20b07d3108415abcd8ef8d696e9cf8e8b7b84281f",
+    "translated-local": "86c49945b13129de76f4faa19ab19d933ecd8743cbda7abc6f99a787f844cbcd",
+    "xnli-transfer": "3fcb5031c2d2e272797d20237e5e697f5dc62f09b66d76fb030ed6adea0d262e"
+  }
+}
