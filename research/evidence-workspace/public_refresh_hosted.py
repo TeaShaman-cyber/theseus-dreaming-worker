@@ -18,6 +18,7 @@ from refresh_hosted_transport.network_deadline import (
 from refresh_hosted_transport.response_journal import ResponseJournal, final_content
 from refresh_hosted_transport.stream_evidence import StreamEvidence, read_sse
 from refresh_hosted_transport.wire_debug import WireDebug, MAX_RESPONSE
+from refresh_hosted_transport import curl_capture
 
 PROFILES = {
     "super": dict(host="nvidi-nim.int.exe.xyz", model="nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -61,6 +62,11 @@ def check_catalog(profile,data):
 
 def preflight(profile):
     p=PROFILES[profile]
+    if profile=="solar":
+        raw=subprocess.check_output(["curl","-q","--silent","--show-error","--fail",
+            "--retry","0","--max-time","20","--max-filesize",str(8*1024*1024),
+            "https://"+p["host"]+"/v1/models"])
+        return check_catalog(profile,json.loads(raw))
     conn=http.client.HTTPSConnection(p["host"],timeout=20)
     try:
         conn.request("GET","/v1/models")
@@ -89,7 +95,7 @@ def classify(row,events,model):
     if row["finish"]!="stop":
         return "NONFINAL_STOP"
     identities={e["model"] for e in events if e.get("model")}
-    if identities!={model}:
+    if row.get("projection_version",1)==1 and identities!={model}:
         return "MODEL_IDENTITY_UNKNOWN"
     try:
         if not final_content(events).strip():
@@ -102,7 +108,14 @@ def classify(row,events,model):
 def project(row,c,events):
     outcome=classify(row,events,row["model"])
     candidate=utility.parse(c,final_content(events),"stop") if outcome=="COMPLETE" else None
-    return dict(outcome=outcome,candidate=candidate)
+    result=dict(outcome=outcome,candidate=candidate)
+    if row.get("projection_version",1)==2:
+        ids=sorted({e["model"] for e in events if isinstance(e.get("model"),str) and e["model"]})
+        identity=("EXACT_REPORTED_ID" if ids==[row["model"]] else
+                  "DIFFERENT_REPORTED_ID" if len(ids)==1 else
+                  "MISSING" if not ids else "MULTIPLE")
+        result.update(observed_models=ids,model_identity=identity)
+    return result
 
 
 def exchange(folder,profile,c,*,connection=None,path=PATH,deadlines=DEADLINES,
@@ -111,7 +124,7 @@ def exchange(folder,profile,c,*,connection=None,path=PATH,deadlines=DEADLINES,
     payload=wire(profile,c)
     p=PROFILES[profile]
     folder.mkdir(mode=0o700)
-    row=dict(profile=profile,case=c["id"],model=p["model"],source_sha=source_sha,
+    row=dict(projection_version=2,profile=profile,case=c["id"],model=p["model"],source_sha=source_sha,
              request_sha=digest(payload),http=None,finish=None,usage=None,
              reasoning_tokens=None,tools=[])
     evidence=StreamEvidence(row)
@@ -161,13 +174,75 @@ def exchange(folder,profile,c,*,connection=None,path=PATH,deadlines=DEADLINES,
             elif str(exc)=="unsafe or excessive provider response":
                 row["transport_reason"]="CAPTURE_BOUND"
             row["stream_done"]=evidence.done
-            row.update(outcome=classify(row,events,p["model"]),candidate=None)
+            row.update(project(row,c,events))
         finally:
             row["latency_ns"]=time.monotonic_ns()-start
             debug.finish(row)
         row.update(raw_sha=debug.digest.hexdigest(),raw_bytes=debug.size,
                    capture_truncated=debug.truncated)
         debug.write_record("result.json",json.dumps(row,ensure_ascii=False,sort_keys=True,indent=2).encode()+b"\n")
+    return row
+
+
+def exchange_curl(folder,profile,c,*,url=None,deadlines=DEADLINES,source_sha=None,catalog=None):
+    if profile!="solar":
+        raise ValueError("curl profile is Solar only")
+    payload=wire(profile,c)
+    p=PROFILES[profile]
+    folder.mkdir(mode=0o700)
+    row=dict(projection_version=2,profile=profile,case=c["id"],model=p["model"],
+             source_sha=source_sha,request_sha=digest(payload),http=None,finish=None,
+             usage=None,reasoning_tokens=None,tools=[],transport="curl")
+    evidence=StreamEvidence(row)
+    events=[]
+    start=time.monotonic_ns()
+    with ExitStack() as stack:
+        fd=os.open(folder,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+        stack.callback(os.close,fd)
+        debug=WireDebug(fd)
+        def record(name,value):
+            debug.write_record(name,json.dumps(value,ensure_ascii=False,sort_keys=True).encode()+b"\n")
+        debug.write_record("provider-request.json",payload)
+        record("admission.json",dict(source_sha=source_sha,profile=profile,case=c["id"],
+            request_sha=row["request_sha"],catalog=catalog,deadlines=vars(deadlines),
+            capture_bytes=MAX_RESPONSE,transport="curl"))
+        result=curl_capture.capture(folder,url or "https://"+p["host"]+PATH,
+                                    folder/"provider-request.json",deadlines,MAX_RESPONSE)
+        row["http"]=result["http"]
+        row["curl_exit"]=result["exit"]
+        record("provider-response-meta.json",dict(http=row["http"],headers=result["headers"]))
+        raw=(folder/"provider-response.sse").read_bytes()
+        if len(raw)>MAX_RESPONSE:
+            row.update(transport_error=True,transport_reason="CAPTURE_BOUND")
+        elif result["reason"] or result["exit"]:
+            row.update(transport_error=True,transport_error_class="CurlExit")
+            if result["reason"]:
+                row["network_timeout_kind"]=result["reason"]
+            elif result["exit"]==63:
+                row["transport_reason"]="CAPTURE_BOUND"
+            elif result["exit"]==28:
+                row["network_timeout_kind"]="CURL_TIMEOUT"
+        elif row["http"]==200 and "text/event-stream" in result["headers"].get("content-type",""):
+            try:
+                for _,event in read_sse(io.BytesIO(raw),evidence,max_stream=MAX_RESPONSE,max_line=MAX_RESPONSE):
+                    if event is not None:
+                        events.append(event)
+            except (ValueError,TypeError,KeyError) as exc:
+                row.update(transport_error=True,transport_error_class=type(exc).__name__)
+                if str(exc)=="provider stream error":
+                    row["transport_reason"]="PROVIDER_STREAM_ERROR"
+        else:
+            row.update(transport_error=True,transport_error_class="RejectedResponse")
+        row["stream_done"]=evidence.done
+        row.update(project(row,c,events))
+        if row["outcome"]=="COMPLETE":
+            row["capture_sha256"]=ResponseJournal(fd,row["request_sha"]).save(row,events,payload)
+        row.update(latency_ns=time.monotonic_ns()-start,raw_sha=digest(raw),
+                   raw_bytes=len(raw),capture_truncated=bool(result["exit"]==63 or len(raw)>MAX_RESPONSE))
+        record("wire-terminal.json",dict(response_sha256=row["raw_sha"],bytes=len(raw),
+            truncated=row["capture_truncated"],**{k:row.get(k) for k in (
+                "http","finish","stream_done","outcome","usage","reasoning_tokens","transport_error_class")}))
+        record("result.json",row)
     return row
 
 
@@ -199,6 +274,8 @@ def readback(folder):
             raise ValueError("HTTP evidence mismatch")
     if row["http"]==200 and not row.get("transport_error"):
         replay=dict(model=row["model"],http=200,finish=None,usage=None,reasoning_tokens=None,tools=[])
+        if "projection_version" in row:
+            replay["projection_version"]=row["projection_version"]
         evidence=StreamEvidence(replay)
         events=[e for _,e in read_sse(io.BytesIO(raw),evidence,
                     max_stream=MAX_RESPONSE,max_line=MAX_RESPONSE) if e is not None]
@@ -208,6 +285,9 @@ def readback(folder):
                     "output_chars","reasoning_chars"):
             if row[key]!=replay[key]:
                 raise ValueError("projection mismatch: "+key)
+        for key in ("observed_models","model_identity"):
+            if key in row and row[key]!=replay[key]:
+                raise ValueError("reported model projection mismatch")
     if row["outcome"]=="COMPLETE":
         data=(folder/"provider-final.json").read_bytes()
         final=json.loads(data)
@@ -236,7 +316,8 @@ def run(root,profile,case):
         raise ValueError("clean frozen checkout required")
     source=subprocess.check_output(["git","-C",str(repo),"rev-parse","HEAD"],text=True).strip()
     catalog=preflight(profile)
-    result=exchange(folder,profile,c,source_sha=source,catalog=catalog)
+    invoke=exchange_curl if profile=="solar" else exchange
+    result=invoke(folder,profile,c,source_sha=source,catalog=catalog)
     if readback(folder)!=result:
         raise ValueError("readback")
     print(json.dumps(result,ensure_ascii=False,sort_keys=True),flush=True)

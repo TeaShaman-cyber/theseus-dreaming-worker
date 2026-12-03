@@ -30,3 +30,18 @@ No-op deltas.
 ## Testing
 
 Donor integrity, synthetic long SSE, missing terminal, length, error, partial custody and deadlines, exact roster and private reservation, provider-specific settings and source binding.
+
+## Observed transport correction
+
+The first Super request completed at 69.748s with stop/DONE and 8093
+reasoning tokens, but the provider reported a different backend ID.
+Preserve the original strict receipt; projection v2 separates reported
+identity from completion without asserting an alias or checkpoint.
+The direct Python Nous catalog probe returned HTML HTTP403, whereas
+the established native curl client returned HTTP200. No Solar POST was
+dispatched. Solar uses the known native curl route without identity
+spoofing, retry, redirects or credential changes. Reuse the same SSE
+decoder, final journal and readback. The small curl adapter applies native
+connect/total clocks and polls header/body phase deadlines (50ms polling,
+not a hard realtime guarantee); raw body and header custody remain
+private. Only sanitized metadata and public candidates enter Git.

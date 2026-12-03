@@ -172,3 +172,79 @@ class HostedTransportTest(unittest.TestCase):
                 release.set()
                 server.shutdown()
                 thread.join()
+
+    def test_served_model_identity_is_independent_of_completion(self):
+        c=h.utility.roster()[0]
+        model=h.PROFILES["super"]["model"]
+        row=dict(projection_version=2,http=200,stream_done=True,finish="stop",
+                 model=model,output_chars=27)
+        events=[dict(model="reported-backend-id",choices=[
+            dict(index=0,delta={"content":"RETAIN | Same result. | PI"},finish_reason="stop")])]
+        result=h.project(row,c,events)
+        self.assertEqual(result["outcome"],"COMPLETE")
+        self.assertEqual(result["observed_models"],["reported-backend-id"])
+        self.assertEqual(result["model_identity"],"DIFFERENT_REPORTED_ID")
+        self.assertEqual(result["candidate"]["claim"],"Same result.")
+
+    def test_native_curl_keeps_exact_body_and_reported_identity(self):
+        body=event({"content":"RETAIN | Same result. | PI"},"stop")+DONE
+        class Handler(BaseHTTPRequestHandler):
+            calls=0
+            def do_POST(self):
+                Handler.calls+=1
+                self.rfile.read(int(self.headers["Content-Length"]))
+                self.send_response(200)
+                self.send_header("Content-Type","text/event-stream")
+                self.send_header("Content-Length",str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            def log_message(self,*args):
+                pass
+        with tempfile.TemporaryDirectory() as d, HTTPServer(("127.0.0.1",0),Handler) as server:
+            thread=threading.Thread(target=server.serve_forever,daemon=True)
+            thread.start()
+            try:
+                folder=Path(d)/"attempt"
+                row=h.exchange_curl(folder,"solar",h.utility.roster()[0],
+                    url=f"http://127.0.0.1:{server.server_port}/test",
+                    deadlines=h.NetworkDeadlines(2,2,4))
+                self.assertEqual(row["outcome"],"COMPLETE")
+                self.assertEqual(row["model_identity"],"DIFFERENT_REPORTED_ID")
+                self.assertEqual((folder/"provider-response.sse").read_bytes(),body)
+                self.assertEqual(h.readback(folder),row)
+                self.assertEqual(Handler.calls,1)
+            finally:
+                server.shutdown()
+                thread.join()
+
+    def test_native_curl_body_deadline_retains_prefix(self):
+        prefix=event({"reasoning_content":"started"})+b'data: {"choices":'
+        release=threading.Event()
+        class Handler(BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.rfile.read(int(self.headers["Content-Length"]))
+                self.send_response(200)
+                self.send_header("Content-Type","text/event-stream")
+                self.send_header("Content-Length",str(len(prefix)+100))
+                self.end_headers()
+                self.wfile.write(prefix)
+                self.wfile.flush()
+                release.wait(5)
+            def log_message(self,*args):
+                pass
+        with tempfile.TemporaryDirectory() as d, HTTPServer(("127.0.0.1",0),Handler) as server:
+            thread=threading.Thread(target=server.serve_forever,daemon=True)
+            thread.start()
+            try:
+                folder=Path(d)/"attempt"
+                row=h.exchange_curl(folder,"solar",h.utility.roster()[0],
+                    url=f"http://127.0.0.1:{server.server_port}/test",
+                    deadlines=h.NetworkDeadlines(2,.3,3))
+                self.assertEqual(row["network_timeout_kind"],"BODY_TIMEOUT")
+                self.assertEqual((folder/"provider-response.sse").read_bytes(),prefix)
+                self.assertIsNone(row["candidate"])
+                self.assertEqual(h.readback(folder),row)
+            finally:
+                release.set()
+                server.shutdown()
+                thread.join()
