@@ -58,3 +58,23 @@ class ClefRefreshTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     c.check_scratch(root)
                 account.assert_not_called()
+
+    def test_complete_archive_replay(self):
+        import hashlib
+        import json
+        from pathlib import Path
+        import subprocess
+        import sys
+        p=Path(__file__).resolve().parents[1]/"runs/20261203-clef-refresh"
+        manifest=(p/"SHA256SUMS").read_bytes()
+        self.assertEqual(hashlib.sha256(manifest).hexdigest(),
+                         "461ad99547f49835160deb0b33b78ed9cebbebced6f2c46c6f06b300d6f6c11b")
+        for line in manifest.decode().splitlines():
+            digest,name=line.split("  ",1)
+            self.assertEqual(hashlib.sha256((p/name).read_bytes()).hexdigest(),digest)
+        result=c.verify((p/"receipt.jsonl").read_bytes())
+        self.assertEqual(result["status"],"COMPLETE")
+        self.assertEqual(result,json.loads((p/"summary.json").read_bytes()))
+        self.assertEqual(result["result"]["observed_calls"],22)
+        self.assertEqual(subprocess.check_output([sys.executable,"-B",str(p/"independent.py")]),
+                         (p/"audit.json").read_bytes())
