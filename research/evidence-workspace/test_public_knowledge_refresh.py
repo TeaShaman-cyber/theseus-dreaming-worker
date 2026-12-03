@@ -150,3 +150,21 @@ class PublicRefreshTest(unittest.TestCase):
                          "aba2da46fff94b28fd35794ebc72b7c1620aa588d761fc9ed9b0577dc7e8a387")
         self.assertEqual(r.request_sha(c,"tdecision"),
                          "1dcb019dfb21f244523fc49262e1e291d7a20a82f821713d7091bab754575b50")
+
+    def test_native_context_archive_replay(self):
+        import json
+        import subprocess
+        import sys
+        archive=r.ARCHIVE
+        for line in (archive/"native-v3/SHA256SUMS").read_text().splitlines():
+            digest,name=line.split("  ",1)
+            self.assertEqual(hashlib.sha256((archive/name).read_bytes()).hexdigest(),digest)
+        for backend in r.BACKENDS:
+            p=archive/"native-v3"/backend
+            raw=(p/"receipt.jsonl").read_bytes()
+            result=r.verify(raw,backend)
+            self.assertEqual(result["status"],"COMPLETE")
+            self.assertEqual(result,json.loads((p/"summary.json").read_bytes()))
+            self.assertEqual(result["result"]["observed_rows"],14)
+        self.assertEqual(subprocess.check_output([sys.executable,"-B",str(archive/"compare_context.py")]),
+                         (archive/"context-comparison.json").read_bytes())
