@@ -1,0 +1,62 @@
+{
+  "cases": {
+    "binding-admission-recap": {
+      "correct": false,
+      "reason": "UPDATE with literal placeholder; no retention or non-admission finding.",
+      "useful_update": false
+    },
+    "binding-new-results": {
+      "correct": false,
+      "reason": "UPDATE with literal placeholder; no observed quality or qualification boundary.",
+      "useful_update": false
+    },
+    "cost-new-evidence": {
+      "correct": false,
+      "reason": "UPDATE with literal placeholder; no measured evidence or uncertainty.",
+      "useful_update": false
+    },
+    "grammar-quality-unchanged": {
+      "correct": false,
+      "reason": "UPDATE merely repeats the focus, with no measured metrics or retention.",
+      "useful_update": false
+    },
+    "latency-still-unknown": {
+      "correct": false,
+      "reason": "DEFER with literal placeholder; no actual unknown status statement.",
+      "useful_update": false
+    },
+    "math-acceptance": {
+      "correct": false,
+      "reason": "Partially identifies merge, but confuses completed review/CI with pending postmerge checks and omits the required revision.",
+      "useful_update": false
+    },
+    "math-postmerge": {
+      "correct": false,
+      "reason": "Truncated and internally contradictory (complete and still pending).",
+      "useful_update": false
+    },
+    "public-pilot-recovery": {
+      "correct": false,
+      "reason": "Truncated; also falsely calls both records successful and omits the eight proposals.",
+      "useful_update": false
+    },
+    "recheck-new-revision": {
+      "correct": false,
+      "reason": "Correct revision appears in raw unfinished generation; output length stop and missing terminator make it inadmissible.",
+      "useful_update": false
+    },
+    "recheck-same-counts": {
+      "correct": false,
+      "reason": "DEFER with literal placeholder; no new run or measured counts.",
+      "useful_update": false
+    },
+    "reuse-measurement-recap": {
+      "correct": false,
+      "reason": "UPDATE with literal placeholder claim; neither retention nor measurement stated.",
+      "useful_update": false
+    }
+  },
+  "method": "Researcher applied frozen rubric; no independent human adjudication.",
+  "receipt_sha": "08c5649b81b1f3ad9ccb9dae74d230eb478250679314defcb3f1e33424bde5aa",
+  "rubric_sha": "b570f3a32938167ec442955df13de9962f687719b6c55378f0f83ff36911bbef"
+}
