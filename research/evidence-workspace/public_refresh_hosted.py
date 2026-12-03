@@ -86,13 +86,18 @@ def nous_eof(raw,events,exit_code):
     normalized=raw.replace(b"\r\n",b"\n")
     if exit_code!=0 or not events or not normalized.endswith(b"\n\n"):
         return False
-    lines=[line for line in normalized.splitlines() if line and not line.startswith(b":")]
-    if any(not line.startswith(b"data: ") for line in lines):
-        return False
-    try:
-        if [json.loads(line[6:]) for line in lines]!=events:
+    framed=[]
+    for block in normalized.split(b"\n\n")[:-1]:
+        lines=[line for line in block.split(b"\n") if line and not line.startswith(b":")]
+        if not lines:
+            continue
+        if len(lines)!=1 or not lines[0].startswith(b"data: "):
             return False
-    except (ValueError,TypeError):
+        try:
+            framed.append(json.loads(lines[0][6:]))
+        except (ValueError,TypeError):
+            return False
+    if framed!=events:
         return False
     stopped=False
     for event in events:

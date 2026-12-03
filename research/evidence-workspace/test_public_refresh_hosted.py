@@ -257,6 +257,8 @@ class HostedTransportTest(unittest.TestCase):
         def raw(events):
             return b"".join(b"data: "+json.dumps(e).encode()+b"\n\n" for e in events)
         self.assertTrue(h.nous_eof(raw([a,b]),[a,b],0))
+        malformed=raw([a,b]).replace(b"\n\ndata: ",b"\ndata: ",1)
+        self.assertFalse(h.nous_eof(malformed,[a,b],0))
         self.assertFalse(h.nous_eof(raw([a,b])[:-1],[a,b],0))
         self.assertFalse(h.nous_eof(raw([a,b]),[a,b],28))
         self.assertFalse(h.nous_eof(raw([a]),[a],0))
