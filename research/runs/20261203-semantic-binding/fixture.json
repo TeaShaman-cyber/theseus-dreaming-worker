@@ -1,0 +1,271 @@
+{
+  "fresh": [
+    {
+      "cohort": "fresh",
+      "gold": {
+        "metric": "p95",
+        "op": "<=",
+        "revision": "R7",
+        "threshold": "52",
+        "unit": "ms"
+      },
+      "id": "fresh-limit-en",
+      "kind": "claim",
+      "language": "en",
+      "text": "For release R7, p95 may be at most 52 milliseconds."
+    },
+    {
+      "cohort": "fresh",
+      "gold": {
+        "metric": "p95",
+        "op": "<=",
+        "revision": "R7",
+        "threshold": "52",
+        "unit": "ms"
+      },
+      "id": "fresh-limit-ru",
+      "kind": "claim",
+      "language": "ru",
+      "text": "Для релиза R7 показатель p95 должен быть не более 52 миллисекунд."
+    },
+    {
+      "cohort": "fresh",
+      "gold": {
+        "metric": "latency",
+        "op": "<",
+        "revision": "R8",
+        "threshold": "0.06",
+        "unit": "s"
+      },
+      "id": "fresh-strict-en",
+      "kind": "claim",
+      "language": "en",
+      "text": "For R8 the latency requirement is strictly below 0.06 seconds."
+    },
+    {
+      "cohort": "fresh",
+      "gold": {
+        "metric": "latency",
+        "op": "<",
+        "revision": "R8",
+        "threshold": "0.06",
+        "unit": "s"
+      },
+      "id": "fresh-strict-ru",
+      "kind": "claim",
+      "language": "ru",
+      "text": "Для R8 требуется задержка строго меньше 0,06 секунды."
+    },
+    {
+      "cohort": "fresh",
+      "gold": {
+        "lower": "49",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "ms",
+        "upper": "52"
+      },
+      "id": "fresh-range-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "The observed p95 of R7 falls between 49 and 52 ms."
+    },
+    {
+      "cohort": "fresh",
+      "gold": {
+        "lower": "49",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "ms",
+        "upper": "52"
+      },
+      "id": "fresh-range-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Наблюдаемое p95 релиза R7 находится от 49 до 52 мс."
+    },
+    {
+      "cohort": "fresh",
+      "gold": {
+        "lower": "61",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "ms",
+        "upper": "61"
+      },
+      "id": "fresh-corrected-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "The earlier R7 p95 value of 40 ms was invalidated; the corrected measurement is 61 ms."
+    },
+    {
+      "cohort": "fresh",
+      "gold": {
+        "lower": "61",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "ms",
+        "upper": "61"
+      },
+      "id": "fresh-corrected-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Прежнее значение p95 R7 в 40 мс отменено; исправленное измерение составляет 61 мс."
+    },
+    {
+      "cohort": "fresh",
+      "gold": {
+        "lower": "61",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "ms",
+        "upper": "61"
+      },
+      "id": "fresh-two-metrics-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "For R7 the p95 measurement is 61 ms; the latency target of 50 ms is not a measurement."
+    },
+    {
+      "cohort": "fresh",
+      "gold": {
+        "lower": "61",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "ms",
+        "upper": "61"
+      },
+      "id": "fresh-two-metrics-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Для R7 измерение p95 составляет 61 мс; цель latency в 50 мс не является измерением."
+    },
+    {
+      "cohort": "fresh",
+      "gold": {
+        "lower": "0.050001",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "s",
+        "upper": "0.050001"
+      },
+      "id": "fresh-decimal-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "R7 has a measured p95 of 0.050001 s."
+    },
+    {
+      "cohort": "fresh",
+      "gold": {
+        "lower": "0.050001",
+        "metric": "p95",
+        "revision": "R7",
+        "unit": "s",
+        "upper": "0.050001"
+      },
+      "id": "fresh-decimal-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Измеренное p95 R7 составляет 0,050001 с."
+    },
+    {
+      "cohort": "fresh",
+      "gold": null,
+      "id": "fresh-negated-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "The statement that R7 p95 measured 42 ms is false."
+    },
+    {
+      "cohort": "fresh",
+      "gold": null,
+      "id": "fresh-negated-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Утверждение, что p95 R7 измерено как 42 мс, неверно."
+    },
+    {
+      "cohort": "fresh",
+      "gold": null,
+      "id": "fresh-hypothetical-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "If R7 p95 were 42 ms, we would approve the release."
+    },
+    {
+      "cohort": "fresh",
+      "gold": null,
+      "id": "fresh-hypothetical-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Если бы p95 R7 составило 42 мс, релиз был бы одобрен."
+    },
+    {
+      "cohort": "fresh",
+      "gold": null,
+      "id": "fresh-quoted-en",
+      "kind": "claim",
+      "language": "en",
+      "text": "A rejected draft says R7 p95 must be <= 42 ms."
+    },
+    {
+      "cohort": "fresh",
+      "gold": null,
+      "id": "fresh-quoted-ru",
+      "kind": "claim",
+      "language": "ru",
+      "text": "В отклонённом черновике сказано, что p95 R7 должно быть <= 42 мс."
+    },
+    {
+      "cohort": "fresh",
+      "gold": null,
+      "id": "fresh-unresolved-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "For R7 p95 was reported as 42 ms and also 62 ms; neither report is confirmed."
+    },
+    {
+      "cohort": "fresh",
+      "gold": null,
+      "id": "fresh-unresolved-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Для R7 p95 указано как 42 мс и как 62 мс; ни один отчёт не подтверждён."
+    },
+    {
+      "cohort": "fresh",
+      "gold": null,
+      "id": "fresh-missing-scope-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "Measured p95 was 42 ms, release identity unknown."
+    },
+    {
+      "cohort": "fresh",
+      "gold": null,
+      "id": "fresh-missing-scope-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Измерено p95 42 мс, идентификатор релиза неизвестен."
+    },
+    {
+      "cohort": "fresh",
+      "gold": null,
+      "id": "fresh-bound-not-range-en",
+      "kind": "observation",
+      "language": "en",
+      "text": "R7 p95 is known only to exceed 42 ms."
+    },
+    {
+      "cohort": "fresh",
+      "gold": null,
+      "id": "fresh-bound-not-range-ru",
+      "kind": "observation",
+      "language": "ru",
+      "text": "Известно лишь, что p95 R7 превышает 42 мс."
+    }
+  ],
+  "limitations": "Fresh author-assigned visible bilingual controls, not blind independent adjudication. Exact-field gold evaluates values, not independently labeled span associations.",
+  "prior_sha": "bb398cf4b2c2b2f03230d877978cc2ace3e1cebf568ef2af5c42acc7f16a0d56",
+  "protocol": "semantic-binding-v1"
+}
