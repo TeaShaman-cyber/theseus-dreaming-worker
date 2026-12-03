@@ -51,3 +51,18 @@ class ClefTest(unittest.TestCase):
         p=subprocess.run([sys.executable,"-B",cf.__file__,"verify"],input=data,capture_output=True)
         self.assertEqual(json.loads(p.stdout)["status"],"PARTIAL")
         self.assertEqual(p.returncode,2)
+
+    def test_raw_response_journal_precedes_decode(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch,MagicMock
+        from clef_sufficiency import api
+        response=MagicMock()
+        response.status=200
+        response.read.return_value=b'{malformed'
+        with TemporaryDirectory() as d,patch("clef_sufficiency.build_opener") as opener:
+            opener.return_value.open.return_value.__enter__.return_value=response
+            path=Path(d)/"raw"
+            with self.assertRaises(ValueError):
+                api("/test",b"{}",response_path=path)
+            self.assertEqual(path.read_bytes(),b'{malformed')

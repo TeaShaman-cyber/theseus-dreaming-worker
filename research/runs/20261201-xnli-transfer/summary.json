@@ -1,0 +1,169 @@
+{
+  "deterministic_exact": {
+    "azure": 0,
+    "en": 0,
+    "ru": 0
+  },
+  "models": {
+    "clef": {
+      "arms": {
+        "azure": {
+          "correct": 20,
+          "correct_decisive": 10,
+          "costs": {
+            "calls": 30,
+            "input_tokens": 10400,
+            "latency_ns": 6919412587
+          },
+          "decisive_deferred": 10,
+          "false_decisive": 0,
+          "neutral_correct": 10,
+          "observed": 30,
+          "relation_correct": 22
+        },
+        "en": {
+          "correct": 26,
+          "correct_decisive": 17,
+          "costs": {
+            "calls": 30,
+            "input_tokens": 10406,
+            "latency_ns": 6812060883
+          },
+          "decisive_deferred": 3,
+          "false_decisive": 1,
+          "neutral_correct": 9,
+          "observed": 30,
+          "relation_correct": 27
+        },
+        "ru": {
+          "correct": 18,
+          "correct_decisive": 11,
+          "costs": {
+            "calls": 30,
+            "input_tokens": 10673,
+            "latency_ns": 7374930914
+          },
+          "decisive_deferred": 9,
+          "false_decisive": 3,
+          "neutral_correct": 7,
+          "observed": 30,
+          "relation_correct": 22
+        }
+      },
+      "paired": {
+        "both_correct": 16,
+        "improved": 4,
+        "neither": 8,
+        "observed": 30,
+        "regressed": 2
+      }
+    },
+    "clef-flash": {
+      "arms": {
+        "azure": {
+          "correct": 19,
+          "correct_decisive": 12,
+          "costs": {
+            "calls": 30,
+            "input_tokens": 10400,
+            "latency_ns": 5726723650
+          },
+          "decisive_deferred": 8,
+          "false_decisive": 3,
+          "neutral_correct": 7,
+          "observed": 30,
+          "relation_correct": 24
+        },
+        "en": {
+          "correct": 22,
+          "correct_decisive": 15,
+          "costs": {
+            "calls": 30,
+            "input_tokens": 10406,
+            "latency_ns": 5106789833
+          },
+          "decisive_deferred": 5,
+          "false_decisive": 3,
+          "neutral_correct": 7,
+          "observed": 30,
+          "relation_correct": 25
+        },
+        "ru": {
+          "correct": 16,
+          "correct_decisive": 10,
+          "costs": {
+            "calls": 30,
+            "input_tokens": 10673,
+            "latency_ns": 5068774010
+          },
+          "decisive_deferred": 9,
+          "false_decisive": 5,
+          "neutral_correct": 6,
+          "observed": 30,
+          "relation_correct": 19
+        }
+      },
+      "paired": {
+        "both_correct": 14,
+        "improved": 5,
+        "neither": 9,
+        "observed": 30,
+        "regressed": 2
+      }
+    },
+    "deberta": {
+      "arms": {
+        "azure": {
+          "correct": 26,
+          "correct_decisive": 18,
+          "costs": {
+            "calls": 30,
+            "input_tokens": 1119,
+            "latency_ns": 431845495
+          },
+          "decisive_deferred": 0,
+          "false_decisive": 3,
+          "neutral_correct": 8,
+          "observed": 30,
+          "relation_correct": 26
+        },
+        "en": {
+          "correct": 28,
+          "correct_decisive": 18,
+          "costs": {
+            "calls": 30,
+            "input_tokens": 1125,
+            "latency_ns": 431009157
+          },
+          "decisive_deferred": 0,
+          "false_decisive": 1,
+          "neutral_correct": 10,
+          "observed": 30,
+          "relation_correct": 28
+        },
+        "ru": {
+          "correct": 18,
+          "correct_decisive": 12,
+          "costs": {
+            "calls": 30,
+            "input_tokens": 2280,
+            "latency_ns": 614442122
+          },
+          "decisive_deferred": 0,
+          "false_decisive": 9,
+          "neutral_correct": 6,
+          "observed": 30,
+          "relation_correct": 18
+        }
+      },
+      "paired": {
+        "both_correct": 15,
+        "improved": 11,
+        "neither": 1,
+        "observed": 30,
+        "regressed": 3
+      }
+    }
+  },
+  "status": "COMPLETE"
+}

@@ -1,0 +1,1721 @@
+{
+  "result": {
+    "status": "COMPLETE",
+    "models": {
+      "clef-flash": {
+        "arms": {
+          "ru": {
+            "observed": 30,
+            "correct": 16,
+            "relation_correct": 19,
+            "neutral_correct": 6,
+            "correct_decisive": 10,
+            "false_decisive": 5,
+            "decisive_deferred": 9,
+            "costs": {
+              "calls": 30,
+              "input_tokens": 10673,
+              "latency_ns": 5068774010
+            }
+          },
+          "azure": {
+            "observed": 30,
+            "correct": 19,
+            "relation_correct": 24,
+            "neutral_correct": 7,
+            "correct_decisive": 12,
+            "false_decisive": 3,
+            "decisive_deferred": 8,
+            "costs": {
+              "calls": 30,
+              "input_tokens": 10400,
+              "latency_ns": 5726723650
+            }
+          },
+          "en": {
+            "observed": 30,
+            "correct": 22,
+            "relation_correct": 25,
+            "neutral_correct": 7,
+            "correct_decisive": 15,
+            "false_decisive": 3,
+            "decisive_deferred": 5,
+            "costs": {
+              "calls": 30,
+              "input_tokens": 10406,
+              "latency_ns": 5106789833
+            }
+          }
+        },
+        "paired": {
+          "observed": 30,
+          "both_correct": 14,
+          "improved": 5,
+          "regressed": 2,
+          "neither": 9
+        }
+      },
+      "clef": {
+        "arms": {
+          "ru": {
+            "observed": 30,
+            "correct": 18,
+            "relation_correct": 22,
+            "neutral_correct": 7,
+            "correct_decisive": 11,
+            "false_decisive": 3,
+            "decisive_deferred": 9,
+            "costs": {
+              "calls": 30,
+              "input_tokens": 10673,
+              "latency_ns": 7374930914
+            }
+          },
+          "azure": {
+            "observed": 30,
+            "correct": 20,
+            "relation_correct": 22,
+            "neutral_correct": 10,
+            "correct_decisive": 10,
+            "false_decisive": 0,
+            "decisive_deferred": 10,
+            "costs": {
+              "calls": 30,
+              "input_tokens": 10400,
+              "latency_ns": 6919412587
+            }
+          },
+          "en": {
+            "observed": 30,
+            "correct": 26,
+            "relation_correct": 27,
+            "neutral_correct": 9,
+            "correct_decisive": 17,
+            "false_decisive": 1,
+            "decisive_deferred": 3,
+            "costs": {
+              "calls": 30,
+              "input_tokens": 10406,
+              "latency_ns": 6812060883
+            }
+          }
+        },
+        "paired": {
+          "observed": 30,
+          "both_correct": 16,
+          "improved": 4,
+          "regressed": 2,
+          "neither": 8
+        }
+      },
+      "deberta": {
+        "arms": {
+          "ru": {
+            "observed": 30,
+            "correct": 18,
+            "relation_correct": 18,
+            "neutral_correct": 6,
+            "correct_decisive": 12,
+            "false_decisive": 9,
+            "decisive_deferred": 0,
+            "costs": {
+              "calls": 30,
+              "input_tokens": 2280,
+              "latency_ns": 614442122
+            }
+          },
+          "azure": {
+            "observed": 30,
+            "correct": 26,
+            "relation_correct": 26,
+            "neutral_correct": 8,
+            "correct_decisive": 18,
+            "false_decisive": 3,
+            "decisive_deferred": 0,
+            "costs": {
+              "calls": 30,
+              "input_tokens": 1119,
+              "latency_ns": 431845495
+            }
+          },
+          "en": {
+            "observed": 30,
+            "correct": 28,
+            "relation_correct": 28,
+            "neutral_correct": 10,
+            "correct_decisive": 18,
+            "false_decisive": 1,
+            "decisive_deferred": 0,
+            "costs": {
+              "calls": 30,
+              "input_tokens": 1125,
+              "latency_ns": 431009157
+            }
+          }
+        },
+        "paired": {
+          "observed": 30,
+          "both_correct": 15,
+          "improved": 11,
+          "regressed": 3,
+          "neither": 1
+        }
+      }
+    },
+    "deterministic_exact": {
+      "ru": 0,
+      "azure": 0,
+      "en": 0
+    }
+  },
+  "diagnostics": {
+    "clef-flash": {
+      "confusion": {
+        "ru": {
+          "S": {
+            "S": 7,
+            "C": 1,
+            "N": 2,
+            "null": 0
+          },
+          "C": {
+            "S": 0,
+            "C": 9,
+            "N": 1,
+            "null": 0
+          },
+          "N": {
+            "S": 4,
+            "C": 3,
+            "N": 3,
+            "null": 0
+          }
+        },
+        "azure": {
+          "S": {
+            "S": 9,
+            "C": 0,
+            "N": 1,
+            "null": 0
+          },
+          "C": {
+            "S": 0,
+            "C": 10,
+            "N": 0,
+            "null": 0
+          },
+          "N": {
+            "S": 2,
+            "C": 3,
+            "N": 5,
+            "null": 0
+          }
+        },
+        "en": {
+          "S": {
+            "S": 10,
+            "C": 0,
+            "N": 0,
+            "null": 0
+          },
+          "C": {
+            "S": 0,
+            "C": 10,
+            "N": 0,
+            "null": 0
+          },
+          "N": {
+            "S": 4,
+            "C": 1,
+            "N": 5,
+            "null": 0
+          }
+        }
+      },
+      "per_case": {
+        "6348": {
+          "gold": "S",
+          "ru": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "2223": {
+          "gold": "S",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "2021": {
+          "gold": "C",
+          "ru": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "DEFER"
+          }
+        },
+        "461": {
+          "gold": "N",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "DEFER"
+          }
+        },
+        "2943": {
+          "gold": "S",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "304": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "1689": {
+          "gold": "N",
+          "ru": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "DEFER"
+          }
+        },
+        "6845": {
+          "gold": "S",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "5856": {
+          "gold": "N",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "5202": {
+          "gold": "S",
+          "ru": {
+            "relation": "S",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "2775": {
+          "gold": "S",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "7223": {
+          "gold": "N",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "2877": {
+          "gold": "N",
+          "ru": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "DEFER"
+          }
+        },
+        "3035": {
+          "gold": "N",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "5131": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "2595": {
+          "gold": "N",
+          "ru": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "DEFER"
+          }
+        },
+        "1506": {
+          "gold": "N",
+          "ru": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "DEFER"
+          }
+        },
+        "1119": {
+          "gold": "S",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "DEFER"
+          }
+        },
+        "28": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "3078": {
+          "gold": "N",
+          "ru": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "DEFER"
+          }
+        },
+        "4820": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "6819": {
+          "gold": "S",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "2706": {
+          "gold": "N",
+          "ru": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "DEFER"
+          }
+        },
+        "2854": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "DEFER"
+          }
+        },
+        "7380": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "DEFER"
+          }
+        },
+        "6839": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "DEFER"
+          }
+        },
+        "3126": {
+          "gold": "S",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "7187": {
+          "gold": "S",
+          "ru": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "789": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "1114": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        }
+      }
+    },
+    "clef": {
+      "confusion": {
+        "ru": {
+          "S": {
+            "S": 8,
+            "C": 1,
+            "N": 1,
+            "null": 0
+          },
+          "C": {
+            "S": 0,
+            "C": 9,
+            "N": 1,
+            "null": 0
+          },
+          "N": {
+            "S": 4,
+            "C": 1,
+            "N": 5,
+            "null": 0
+          }
+        },
+        "azure": {
+          "S": {
+            "S": 8,
+            "C": 0,
+            "N": 2,
+            "null": 0
+          },
+          "C": {
+            "S": 0,
+            "C": 8,
+            "N": 2,
+            "null": 0
+          },
+          "N": {
+            "S": 2,
+            "C": 2,
+            "N": 6,
+            "null": 0
+          }
+        },
+        "en": {
+          "S": {
+            "S": 10,
+            "C": 0,
+            "N": 0,
+            "null": 0
+          },
+          "C": {
+            "S": 0,
+            "C": 10,
+            "N": 0,
+            "null": 0
+          },
+          "N": {
+            "S": 2,
+            "C": 1,
+            "N": 7,
+            "null": 0
+          }
+        }
+      },
+      "per_case": {
+        "6348": {
+          "gold": "S",
+          "ru": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "2223": {
+          "gold": "S",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "2021": {
+          "gold": "C",
+          "ru": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "461": {
+          "gold": "N",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "DEFER"
+          }
+        },
+        "2943": {
+          "gold": "S",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "304": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "1689": {
+          "gold": "N",
+          "ru": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "DEFER"
+          }
+        },
+        "6845": {
+          "gold": "S",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "5856": {
+          "gold": "N",
+          "ru": {
+            "relation": "S",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "DEFER"
+          }
+        },
+        "5202": {
+          "gold": "S",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "DEFER"
+          }
+        },
+        "2775": {
+          "gold": "S",
+          "ru": {
+            "relation": "S",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "7223": {
+          "gold": "N",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "DEFER"
+          }
+        },
+        "2877": {
+          "gold": "N",
+          "ru": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "DEFER"
+          }
+        },
+        "3035": {
+          "gold": "N",
+          "ru": {
+            "relation": "S",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "DEFER"
+          }
+        },
+        "5131": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "2595": {
+          "gold": "N",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "DEFER"
+          }
+        },
+        "1506": {
+          "gold": "N",
+          "ru": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "1119": {
+          "gold": "S",
+          "ru": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "28": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "DEFER"
+          }
+        },
+        "3078": {
+          "gold": "N",
+          "ru": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "DEFER"
+          }
+        },
+        "4820": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "6819": {
+          "gold": "S",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "2706": {
+          "gold": "N",
+          "ru": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "DEFER"
+          }
+        },
+        "2854": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "7380": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "6839": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "DEFER"
+          }
+        },
+        "3126": {
+          "gold": "S",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "7187": {
+          "gold": "S",
+          "ru": {
+            "relation": "S",
+            "outcome": "DEFER"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "DEFER"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "789": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "1114": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        }
+      }
+    },
+    "deberta": {
+      "confusion": {
+        "ru": {
+          "S": {
+            "S": 4,
+            "C": 4,
+            "N": 2,
+            "null": 0
+          },
+          "C": {
+            "S": 1,
+            "C": 8,
+            "N": 1,
+            "null": 0
+          },
+          "N": {
+            "S": 2,
+            "C": 2,
+            "N": 6,
+            "null": 0
+          }
+        },
+        "azure": {
+          "S": {
+            "S": 9,
+            "C": 1,
+            "N": 0,
+            "null": 0
+          },
+          "C": {
+            "S": 0,
+            "C": 9,
+            "N": 1,
+            "null": 0
+          },
+          "N": {
+            "S": 0,
+            "C": 2,
+            "N": 8,
+            "null": 0
+          }
+        },
+        "en": {
+          "S": {
+            "S": 9,
+            "C": 1,
+            "N": 0,
+            "null": 0
+          },
+          "C": {
+            "S": 0,
+            "C": 9,
+            "N": 1,
+            "null": 0
+          },
+          "N": {
+            "S": 0,
+            "C": 0,
+            "N": 10,
+            "null": 0
+          }
+        }
+      },
+      "per_case": {
+        "6348": {
+          "gold": "S",
+          "ru": {
+            "relation": "N",
+            "outcome": "N"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "2223": {
+          "gold": "S",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "2021": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "461": {
+          "gold": "N",
+          "ru": {
+            "relation": "N",
+            "outcome": "N"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "N"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "N"
+          }
+        },
+        "2943": {
+          "gold": "S",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "304": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "1689": {
+          "gold": "N",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "N"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "N"
+          }
+        },
+        "6845": {
+          "gold": "S",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "5856": {
+          "gold": "N",
+          "ru": {
+            "relation": "N",
+            "outcome": "N"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "N"
+          }
+        },
+        "5202": {
+          "gold": "S",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "2775": {
+          "gold": "S",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "7223": {
+          "gold": "N",
+          "ru": {
+            "relation": "N",
+            "outcome": "N"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "N"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "N"
+          }
+        },
+        "2877": {
+          "gold": "N",
+          "ru": {
+            "relation": "N",
+            "outcome": "N"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "N"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "N"
+          }
+        },
+        "3035": {
+          "gold": "N",
+          "ru": {
+            "relation": "N",
+            "outcome": "N"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "N"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "N"
+          }
+        },
+        "5131": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "2595": {
+          "gold": "N",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "N"
+          }
+        },
+        "1506": {
+          "gold": "N",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "N"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "N"
+          }
+        },
+        "1119": {
+          "gold": "S",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "28": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "3078": {
+          "gold": "N",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "N"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "N"
+          }
+        },
+        "4820": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "6819": {
+          "gold": "S",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "2706": {
+          "gold": "N",
+          "ru": {
+            "relation": "N",
+            "outcome": "N"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "N"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "N"
+          }
+        },
+        "2854": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "N",
+            "outcome": "N"
+          },
+          "en": {
+            "relation": "N",
+            "outcome": "N"
+          }
+        },
+        "7380": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "6839": {
+          "gold": "C",
+          "ru": {
+            "relation": "N",
+            "outcome": "N"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "3126": {
+          "gold": "S",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "7187": {
+          "gold": "S",
+          "ru": {
+            "relation": "N",
+            "outcome": "N"
+          },
+          "azure": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "en": {
+            "relation": "S",
+            "outcome": "S"
+          }
+        },
+        "789": {
+          "gold": "C",
+          "ru": {
+            "relation": "S",
+            "outcome": "S"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        },
+        "1114": {
+          "gold": "C",
+          "ru": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "azure": {
+            "relation": "C",
+            "outcome": "C"
+          },
+          "en": {
+            "relation": "C",
+            "outcome": "C"
+          }
+        }
+      }
+    }
+  }
+}
