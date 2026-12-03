@@ -1,0 +1,32 @@
+# Design: research-hosted-refresh-utility
+
+## Non-goals
+
+No production change, new paid route, private data egress, memory admission, tool calls, retry or automatic failover.
+
+## Affected areas
+
+- `research/evidence-workspace/refresh_hosted_transport/` — pinned MIT transport primitives, isolated from production.
+- `research/evidence-workspace/public_refresh_hosted.py` — public-only frozen request dispatch and receipt classification.
+- `research/evidence-workspace/test_public_refresh_hosted.py` — local transport and generation-limit controls.
+- `research/runs/20261203-hosted-refresh-utility/` — sanitized provenance, results and limitations.
+
+## Approach
+
+Reuse the donor WireDebug, DeadlineReader, ResponseWindow, StreamEvidence and ResponseJournal at the exact Model Usage Lab revision. Preserve license and original file digests; only import isolation changes. Use existing #190 fixture/rubric and v2 system/user text without CPU-only grammar. Super retains prior tested 131072 max_tokens and high reasoning, temperature 1/top_p .95. Solar uses fresh literal free-route catalog ceiling 131072, zero prices, provider defaults. Neither has a lowered thinking budget. The maximum is a ceiling, not a required output length. A single explicit model/case dispatch writes a private durable reservation before POST; no replay of reserved attempts. Reuse 120/3600/3720-second response deadlines and 32 MiB capture, plus separate socket timeout. Connect/write remain outside the header/body hard deadline proof. Distinguish HTTP refusal, missing DONE, interrupted stream, length finish, empty final, unexpected model, format and semantic quality. Keep raw streams/reasoning in private local custody, publish only public evidence-linked final candidates and aggregate usage, hashes and status. Missing usage is unknown. Same source/rubric across providers, profile differences explicit; no inference on exact repeats or gold in prompts.
+
+## Key decisions
+
+Transfer mechanisms, not DeepSeek Harness or production settings. No threshold fitting, no retries after refusal, no claim of end-to-end wall-time savings from replay.
+
+## Trade-offs
+
+Hosted checkpoint and billing may remain unknown. Provider-native limits still exist. Long streams may exceed explicit operational custody/deadline bounds; those are incomplete attempts, not semantic failures.
+
+## Spec impact
+
+No-op deltas.
+
+## Testing
+
+Donor integrity, synthetic long SSE, missing terminal, length, error, partial custody and deadlines, exact roster and private reservation, provider-specific settings and source binding.
