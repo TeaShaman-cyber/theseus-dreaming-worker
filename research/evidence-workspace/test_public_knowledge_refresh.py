@@ -53,3 +53,33 @@ class PublicRefreshTest(unittest.TestCase):
         c=r.roster()[0]
         with self.assertRaises(ValueError):
             r.validate(c,r.replay_row(c),"tdecision")
+
+    def test_hindsight_receipt_and_tie(self):
+        c=r.roster()[0]
+        p=dict(REUSE=.1,REVIEW=.8,UNCERTAIN=.1)
+        resp=dict(model=r.hs.MODEL,usage=dict(input_tokens=20,output_tokens=0),
+                  answers={"refresh":dict(type="choice",choice="REVIEW",probabilities=p,confidence=.7)})
+        row=dict(case=c["id"],kind="model",request_sha=r.request_sha(c,"hindsight"),
+                 response=resp,latency_ns=10)
+        self.assertEqual(r.validate(c,row,"hindsight"),"REVIEW")
+        self.assertEqual(r.summarize([row],"hindsight")["physical_calls"],1)
+        with self.assertRaises(ValueError):
+            r.validate(c,dict(row,request_sha="0"*64),"hindsight")
+        resp["answers"]["refresh"].update(choice="REUSE",probabilities=dict.fromkeys(r.LABELS,1/3),confidence=0)
+        self.assertEqual(r.route(r.hindsight_choice(resp)),"REVIEW")
+
+    def test_tdecision_receipt(self):
+        import math
+        c=r.roster()[0]
+        p=dict(REUSE=.1,REVIEW=.8,UNCERTAIN=.1)
+        ids=[101,102,103]
+        prompt=[4,5,6]
+        row=dict(case=c["id"],kind="model",request_sha=r.request_sha(c,"tdecision"),
+            prompt_ids=prompt,prompt_sha=r.td.digest(r.td.wire(prompt)),vocab=1000,label_ids=ids,
+            attempts=[dict(n_probs=256,tokens_evaluated=3,tokens_predicted=1,
+                           scores=[(math.log(.5*p[k]),i) for k,i in zip(r.LABELS,ids)],latency_ns=4)],
+            answer=dict(type="choice",choice="REVIEW",probabilities=p,confidence=.7,x_label_mass=.5))
+        self.assertEqual(r.validate(c,row,"tdecision"),"REVIEW")
+        self.assertEqual(r.summarize([row],"tdecision")["physical_calls"],1)
+        with self.assertRaises(ValueError):
+            r.validate(c,dict(row,prompt_sha="0"*64),"tdecision")
