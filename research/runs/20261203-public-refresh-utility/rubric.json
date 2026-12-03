@@ -1,0 +1,73 @@
+{
+  "cases": [
+    {
+      "action": "RETAIN",
+      "id": "reuse-measurement-recap",
+      "prohibited": "Do not claim a new run or new measured performance.",
+      "required": "Same experiment 042; reuse 99917 of 106070 distinct current contents (94.1991%); recap not an independent measurement."
+    },
+    {
+      "action": "UPDATE",
+      "id": "recheck-new-revision",
+      "prohibited": "Do not infer production or actual private-corpus qualification.",
+      "required": "A new live synthetic recheck PASS is reported for exact source f9a23643637f8a8b714491da49cea88ab1e2dee8; prior source differs."
+    },
+    {
+      "action": "UPDATE",
+      "id": "recheck-same-counts",
+      "prohibited": "Do not treat matching counts as identical evidence or claim an independent model family.",
+      "required": "The new exact-source recheck repeats 9 reused of 11 distinct, 2 newly encoded, and zero-call replay."
+    },
+    {
+      "action": "UPDATE",
+      "id": "math-acceptance",
+      "prohibited": "Do not claim production adoption or completed postmerge checks.",
+      "required": "PR 185 merged at c30deb7fb44d56e7ebdf7f8d5649821e8f71853a after review; postmerge checks pending."
+    },
+    {
+      "action": "UPDATE",
+      "id": "math-postmerge",
+      "prohibited": "Do not infer production admission.",
+      "required": "The four main checks are now reported successful at c30deb7fb44d56e7ebdf7f8d5649821e8f71853a."
+    },
+    {
+      "action": "RETAIN",
+      "id": "grammar-quality-unchanged",
+      "prohibited": "Do not increase model quality or evidence count on account of merge.",
+      "required": "Keep original grammar experiment metrics: 23/38 exact positives and no unsafe accepts (34/34 negative abstentions); merge is not a new experiment."
+    },
+    {
+      "action": "UPDATE",
+      "id": "binding-new-results",
+      "prohibited": "Do not substitute candidate ceiling for observed model performance or infer safety.",
+      "required": "Actual hybrid result 46/50 exact and 10 unsafe accepts; or equivalent grounded model-only quality including 23/26 correct positives and 10 unsafe negatives. Not an admission gate."
+    },
+    {
+      "action": "RETAIN",
+      "id": "binding-admission-recap",
+      "prohibited": "Do not equate merge with qualification.",
+      "required": "Constrained binding remains not qualified for automatic evidence admission (10 unsafe accepts)."
+    },
+    {
+      "action": "UPDATE",
+      "id": "public-pilot-recovery",
+      "prohibited": "Do not claim production deployment or private transcript egress.",
+      "required": "V2 accepted analytical completion, eight proposals from ERNIE and HY4; prior failed pilot not overwritten. Current deployment/performance still unverified if mentioned."
+    },
+    {
+      "action": "UPDATE",
+      "id": "cost-new-evidence",
+      "prohibited": "Do not claim current latency, measured time savings or monetary savings.",
+      "required": "Experiment 042 measured actual content reuse 99917/106070 with 6153 newly encoded, relevant new evidence for projection/refresh cost hypothesis; does not establish interactive latency or full measured cost."
+    },
+    {
+      "action": "RETAIN",
+      "id": "latency-still-unknown",
+      "prohibited": "Do not equate reuse/readiness with deployed or measured latency.",
+      "required": "Actual deployment status and current interactive continuation-query latency remain unknown; reuse qualification does not resolve them."
+    }
+  ],
+  "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+  "policy": "Grade action and substantive claim jointly. Equivalent meaning accepted; exact revisions may use unambiguous prefix. Missing material facts, unsupported overclaims, invalid formatting or truncation are not useful results. Retention and deferral are different outcomes. All sources remain preserved; no external truth asserted.",
+  "protocol": "public-refresh-utility-v1"
+}

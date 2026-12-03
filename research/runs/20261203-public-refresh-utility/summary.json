@@ -1,0 +1,235 @@
+{
+  "init_ns": 268188,
+  "result": {
+    "observed_rows": 11,
+    "rows": [
+      {
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "claim",
+          "source_refs": [
+            {
+              "id": "reuse-final",
+              "sha256": "c51db83f98e3a1c3ef13a20330c4f2342f46539babbad662ca8fb1acfe60f271"
+            },
+            {
+              "id": "reuse-recap",
+              "sha256": "eb17002ff8d930415970f3e35059dd3716e6632fb8277013ddacf24d08299379"
+            }
+          ]
+        },
+        "case": "reuse-measurement-recap",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 550,
+          "latency_ns": 11310893274,
+          "output_tokens": 6
+        },
+        "finish": "stop"
+      },
+      {
+        "candidate": null,
+        "case": "recheck-new-revision",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 587,
+          "latency_ns": 29812129194,
+          "output_tokens": 192
+        },
+        "finish": "length"
+      },
+      {
+        "candidate": {
+          "action": "DEFER",
+          "claim": "claim",
+          "source_refs": [
+            {
+              "id": "cli-first",
+              "sha256": "0d7c801d6df68c54dd742b1a429b166ddc4b5b955900cb8b720dc37e9a41e9c4"
+            },
+            {
+              "id": "cli-recheck",
+              "sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64"
+            }
+          ]
+        },
+        "case": "recheck-same-counts",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 592,
+          "latency_ns": 12093769306,
+          "output_tokens": 7
+        },
+        "finish": "stop"
+      },
+      {
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "The exact predicate research has been merged into the main branch after review. Full CI/review pending.",
+          "source_refs": [
+            {
+              "id": "math-local",
+              "sha256": "d82cda10a1f23aee2c64523a0d1ab4d212eb500c6a98005cff9b042c5da488a5"
+            },
+            {
+              "id": "math-merged",
+              "sha256": "4e8966c495a4c1eadd5a30f1931763e2314c5e4e0105c27f8e227db1d60b333a"
+            }
+          ]
+        },
+        "case": "math-acceptance",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 563,
+          "latency_ns": 13409772596,
+          "output_tokens": 25
+        },
+        "finish": "stop"
+      },
+      {
+        "candidate": null,
+        "case": "math-postmerge",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 445,
+          "latency_ns": 26230097417,
+          "output_tokens": 192
+        },
+        "finish": "length"
+      },
+      {
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "The observed binding recall and unsafe acceptance of the frozen grammar diagnostic, not its merge status.",
+          "source_refs": [
+            {
+              "id": "grammar-local",
+              "sha256": "412e778e031773771a6cdb5157acb958669e46dd927299aa62523820bf4b824a"
+            },
+            {
+              "id": "grammar-merged",
+              "sha256": "585b88eb35504459098b3ae7b5cd681c2edce14f8bf511c4f71c54bafb4eb5b4"
+            }
+          ]
+        },
+        "case": "grammar-quality-unchanged",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 589,
+          "latency_ns": 13735879019,
+          "output_tokens": 23
+        },
+        "finish": "stop"
+      },
+      {
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "claim",
+          "source_refs": [
+            {
+              "id": "binding-plan",
+              "sha256": "ebcc63ea08823d61b04582235773c76a76e398dadfc042b1542f70b6b928d023"
+            },
+            {
+              "id": "binding-result",
+              "sha256": "a51fc78c5a3e09a831464308109c2f9597973c6aad827de8d9e15a08408755d3"
+            }
+          ]
+        },
+        "case": "binding-new-results",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 795,
+          "latency_ns": 16329501821,
+          "output_tokens": 6
+        },
+        "finish": "stop"
+      },
+      {
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "claim",
+          "source_refs": [
+            {
+              "id": "binding-result",
+              "sha256": "a51fc78c5a3e09a831464308109c2f9597973c6aad827de8d9e15a08408755d3"
+            },
+            {
+              "id": "binding-merged",
+              "sha256": "4c07a87dd79c1e9ff8038fd188e890087a19abc0791c1f61cb21ef6f6613bf42"
+            }
+          ]
+        },
+        "case": "binding-admission-recap",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 679,
+          "latency_ns": 13928797584,
+          "output_tokens": 6
+        },
+        "finish": "stop"
+      },
+      {
+        "candidate": null,
+        "case": "public-pilot-recovery",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 642,
+          "latency_ns": 31256465792,
+          "output_tokens": 192
+        },
+        "finish": "length"
+      },
+      {
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "claim",
+          "source_refs": [
+            {
+              "id": "cost-hypothesis",
+              "sha256": "198b10ffea30a3e700be9b58dc58a7b17960c24b95ab5dbd6945c8b331246993"
+            },
+            {
+              "id": "reuse-final",
+              "sha256": "c51db83f98e3a1c3ef13a20330c4f2342f46539babbad662ca8fb1acfe60f271"
+            }
+          ]
+        },
+        "case": "cost-new-evidence",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 564,
+          "latency_ns": 11679153799,
+          "output_tokens": 6
+        },
+        "finish": "stop"
+      },
+      {
+        "candidate": {
+          "action": "DEFER",
+          "claim": "claim",
+          "source_refs": [
+            {
+              "id": "latency-unknown",
+              "sha256": "14c321f89a2e481460ebb8b106009e175e830252f360e5972a268a37ddb4798d"
+            },
+            {
+              "id": "reuse-final",
+              "sha256": "c51db83f98e3a1c3ef13a20330c4f2342f46539babbad662ca8fb1acfe60f271"
+            }
+          ]
+        },
+        "case": "latency-still-unknown",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 484,
+          "latency_ns": 9899099707,
+          "output_tokens": 7
+        },
+        "finish": "stop"
+      }
+    ]
+  },
+  "source_sha": "9235a244d63bbda3aa0ea35a7f42d33b1b422157",
+  "status": "COMPLETE"
+}
