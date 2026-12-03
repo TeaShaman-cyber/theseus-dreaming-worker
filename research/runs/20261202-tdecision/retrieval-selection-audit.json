@@ -1,0 +1,52 @@
+{
+  "hybrid": {
+    "complete": {
+      "grounded": 3,
+      "invalid": 2,
+      "wrong_selection": 1
+    },
+    "decision_calls": 17,
+    "incomplete": {
+      "invalid": 4,
+      "wrong_selection": 7
+    },
+    "option_counts": {
+      "11": 17
+    },
+    "oracle_ceiling": 6
+  },
+  "hybrid_cross": {
+    "complete": {
+      "grounded": 3,
+      "invalid": 1,
+      "wrong_selection": 3
+    },
+    "decision_calls": 17,
+    "incomplete": {
+      "invalid": 2,
+      "wrong_selection": 8
+    },
+    "option_counts": {
+      "11": 17
+    },
+    "oracle_ceiling": 7
+  },
+  "recall": {
+    "complete": {
+      "grounded": 1,
+      "wrong_selection": 2
+    },
+    "decision_calls": 9,
+    "incomplete": {
+      "deferred_incomplete": 8,
+      "invalid": 2,
+      "wrong_selection": 4
+    },
+    "option_counts": {
+      "1": 8,
+      "11": 8,
+      "7": 1
+    },
+    "oracle_ceiling": 3
+  }
+}
