@@ -1,16 +1,18 @@
 name: Matched T-Decision advisory CPU research
 on:
   push:
-    branches: [research/tdecision-advisory-166]
+    branches: [research/tdecision-advisory-166, research/public-refresh-utility]
     paths:
       - research/evidence-workspace/tdecision_advisory.py
       - research/evidence-workspace/test_tdecision_advisory.py
+      - research/evidence-workspace/public_refresh_utility.py
+      - research/evidence-workspace/test_public_refresh_utility.py
       - .github/workflows/tdecision-advisory-cpu.yml
 permissions:
   contents: read
 jobs:
   cpu:
-    if: contains(github.event.head_commit.message, '[run-tdecision-advisory-cpu]')
+    if: (github.ref_name == 'research/tdecision-advisory-166' && contains(github.event.head_commit.message, '[run-tdecision-advisory-cpu]')) || (github.ref_name == 'research/public-refresh-utility' && contains(github.event.head_commit.message, '[run-public-refresh-utility]'))
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
@@ -64,7 +66,9 @@ jobs:
           curl --noproxy '*' -fsS --max-time 5 http://127.0.0.1:18080/health > "$receipt/health.json"
           curl --noproxy '*' -fsS --max-time 5 http://127.0.0.1:18080/v1/models > "$receipt/models.json"
           cd "$work"
-          timeout 900 /usr/bin/time -v -o "$receipt/time.txt" python -B "$GITHUB_WORKSPACE/research/evidence-workspace/tdecision_advisory.py" run
+          probe=tdecision_advisory.py
+          if [ "$GITHUB_REF_NAME" = research/public-refresh-utility ]; then probe=public_refresh_utility.py; fi
+          timeout 900 /usr/bin/time -v -o "$receipt/time.txt" python -B "$GITHUB_WORKSPACE/research/evidence-workspace/$probe" run
       - name: Verify and preserve partial or complete receipt
         if: always()
         working-directory: ${{ runner.temp }}/advisory
@@ -73,7 +77,9 @@ jobs:
           if test -f attempts.jsonl; then cp attempts.jsonl "$receipt/"; fi
           if test -f receipt.jsonl; then
             cp receipt.jsonl "$receipt/"
-            python -B "$GITHUB_WORKSPACE/research/evidence-workspace/tdecision_advisory.py" verify < receipt.jsonl > "$receipt/summary.json"
+            probe=tdecision_advisory.py
+            if [ "$GITHUB_REF_NAME" = research/public-refresh-utility ]; then probe=public_refresh_utility.py; fi
+            python -B "$GITHUB_WORKSPACE/research/evidence-workspace/$probe" verify < receipt.jsonl > "$receipt/summary.json"
           else
             echo 'No inference receipt' > "$receipt/status.txt"
             exit 1
