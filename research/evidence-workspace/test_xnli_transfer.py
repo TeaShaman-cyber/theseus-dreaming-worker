@@ -57,3 +57,14 @@ class XnliTransferTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 translation_mapping(p,raw,["test"])
             self.assertEqual(p.read_bytes(),raw)
+
+    def test_oversized_azure_response_survives_before_rejection(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from xnli_transfer import translation_mapping
+        with TemporaryDirectory() as d:
+            raw=b"x"*65537
+            p=Path(d)/"raw"
+            with self.assertRaisesRegex(ValueError,"translation transport"):
+                translation_mapping(p,raw,["test"])
+            self.assertEqual(p.read_bytes(),raw)

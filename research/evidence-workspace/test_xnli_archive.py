@@ -71,3 +71,14 @@ class XnliArchive(unittest.TestCase):
             if mutation=="extra":r["result"]["echo"]="unexpected text"
             with self.subTest(mutation=mutation),self.assertRaises(ValueError):
                 summary(sel,translation,[bad,*clef[1:]],encoder)
+
+    def test_score_matches_rounded_probability_expectation(self):
+        import copy
+        sel=json.loads((ARCHIVE/"selection.json").read_bytes())
+        translation=json.loads((ARCHIVE/"translation.json").read_bytes())
+        clef=read_rows(ARCHIVE/"clef.jsonl")
+        encoder=read_rows(ARCHIVE/"encoder.jsonl")
+        bad=copy.deepcopy(clef[0])
+        bad["response"]["result"]["answers"]["sufficient"]["score"]=0
+        with self.assertRaisesRegex(ValueError,"score expected value"):
+            summary(sel,translation,[bad,*clef[1:]],encoder)
