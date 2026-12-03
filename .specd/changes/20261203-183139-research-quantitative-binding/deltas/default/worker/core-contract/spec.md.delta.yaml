@@ -1,0 +1,2 @@
+- op: no-op
+  description: Offline text binding research only; preserve core contract.
