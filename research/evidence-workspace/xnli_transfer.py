@@ -3,6 +3,7 @@ from collections import Counter
 from functools import partial
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -93,8 +94,9 @@ def choose():
     root=scratch()
     save(root/"selection.json",selection(load_zip(root/"xnli.zip")))
 
-def translation_mapping(path,raw,texts):
+def translation_mapping(path,raw,texts,*,status=200):
     with path.open("xb") as f:f.write(raw)
+    if status!=200 or len(raw)>65536:raise ValueError("translation transport")
     response=strict_load(raw)
     if type(response) is not list or len(response)!=len(texts):raise ValueError("translation cardinality")
     mapping={}
@@ -125,11 +127,11 @@ def translate():
     try:
         with build_opener(NoRedirect()).open(req,timeout=30) as resp:
             raw=resp.read(65537)
-            if resp.status!=200 or len(raw)>65536:raise ValueError("translation transport")
+            status=resp.status
     except HTTPError as exc:
         raise RuntimeError("Azure HTTP "+str(exc.code)) from None
     elapsed=time.perf_counter_ns()-start
-    mapping=translation_mapping(root/"translation-response.raw",raw,texts)
+    mapping=translation_mapping(root/"translation-response.raw",raw,texts,status=status)
     for c in cases:c["azure"]=[mapping[t] for t in c["ru"]]
     save(root/"private-cases.json",cases)
     manifest=dict(protocol="xnli-translation-v1",source_sha=source,selection_sha=enc.digest(frozen),
@@ -185,6 +187,13 @@ def admit_clef_bound(case_id,m,expected_hash,record):
     for key in ("relation","sufficient"):
         if type(a[key]["confidence"]) not in (int,float) or not 0<=a[key]["confidence"]<=1:raise ValueError("confidence range")
     if type(a["sufficient"]["score"]) not in (int,float) or not 0<=a["sufficient"]["score"]<=2:raise ValueError("score range")
+    # Four-decimal provider rounding: score error <= .5e-4 and
+    # weighted probability error <= (1+2)*.5e-4.
+    score=a["sufficient"]["score"]
+    probabilities=a["sufficient"]["probabilities"]
+    if not math.isclose(score,sum(int(k)*v for k,v in probabilities.items()),
+                        rel_tol=0,abs_tol=0.000200000001):
+        raise ValueError("score expected value")
     return relation,level
 
 
