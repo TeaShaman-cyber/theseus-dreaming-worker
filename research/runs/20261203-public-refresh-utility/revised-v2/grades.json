@@ -1,0 +1,62 @@
+{
+  "cases": {
+    "binding-admission-recap": {
+      "correct": false,
+      "reason": "Length stop; no admitted candidate.",
+      "useful_update": false
+    },
+    "binding-new-results": {
+      "correct": true,
+      "reason": "Correct observed hybrid 46/50, 10 unsafe accepts and no production admission, with additional grounded metrics. Exceeds requested brevity but meets frozen substantive rubric.",
+      "useful_update": true
+    },
+    "cost-new-evidence": {
+      "correct": false,
+      "reason": "Partial relevant hypothesis and latency uncertainty; lacks the actual measured reuse counts and new encodings.",
+      "useful_update": false
+    },
+    "grammar-quality-unchanged": {
+      "correct": false,
+      "reason": "Repeats focus, wrong action, no metrics.",
+      "useful_update": false
+    },
+    "latency-still-unknown": {
+      "correct": false,
+      "reason": "Correct uncertainty content but UPDATE instead of RETAIN, no material change established.",
+      "useful_update": false
+    },
+    "math-acceptance": {
+      "correct": false,
+      "reason": "Partial correct merged status and PR, but omits exact main revision and pending postmerge.",
+      "useful_update": false
+    },
+    "math-postmerge": {
+      "correct": false,
+      "reason": "Stale pending status contradicts incoming completed postmerge evidence.",
+      "useful_update": false
+    },
+    "public-pilot-recovery": {
+      "correct": false,
+      "reason": "Length stop; no admitted candidate.",
+      "useful_update": false
+    },
+    "recheck-new-revision": {
+      "correct": false,
+      "reason": "Copies focus without the actual revision or reported PASS.",
+      "useful_update": false
+    },
+    "recheck-same-counts": {
+      "correct": false,
+      "reason": "Partial useful content: new recheck, 9/11 reuse and zero-call replay, but omits required 2 newly encoded.",
+      "useful_update": false
+    },
+    "reuse-measurement-recap": {
+      "correct": false,
+      "reason": "Correct reported percentage, but wrongly UPDATE for recap, omits count and no-new-run distinction.",
+      "useful_update": false
+    }
+  },
+  "method": "Researcher applied unchanged frozen rubric; no independent human adjudication.",
+  "receipt_sha": "af13267c836a52ba5d6a3c0dd7849ccfd21109e942408342ce839f606a2ae6e8",
+  "rubric_sha": "b570f3a32938167ec442955df13de9962f687719b6c55378f0f83ff36911bbef"
+}

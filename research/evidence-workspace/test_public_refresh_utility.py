@@ -66,3 +66,23 @@ class RefreshUtilityTest(unittest.TestCase):
         self.assertEqual(u.header(version=2)["protocol"],"public-refresh-utility-v2")
         with self.assertRaises(ValueError):
             u.payload(c,version=3)
+
+    def test_paired_archive_replay(self):
+        import hashlib
+        import json
+        import subprocess
+        import sys
+        p=u.ARCHIVE
+        manifest=p/"revised-v2/SHA256SUMS"
+        self.assertEqual(hashlib.sha256(manifest.read_bytes()).hexdigest(),
+                         "1b34e59b8fecc2064b1c694c8104470ac47a8086046477b24bfad13d88c0c852")
+        for path in (p/"SHA256SUMS",manifest):
+            for line in path.read_text().splitlines():
+                digest,name=line.split("  ",1)
+                self.assertEqual(hashlib.sha256((p/name).read_bytes()).hexdigest(),digest)
+        for folder in (p,p/"revised-v2"):
+            result=u.verify((folder/"receipt.jsonl").read_bytes())
+            self.assertEqual(result["status"],"COMPLETE")
+            self.assertEqual(result,json.loads((folder/"summary.json").read_bytes()))
+        self.assertEqual(subprocess.check_output([sys.executable,"-B",str(p/"paired_audit.py")]),
+                         (p/"paired-comparison.json").read_bytes())

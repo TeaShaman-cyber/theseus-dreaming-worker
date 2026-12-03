@@ -1,0 +1,248 @@
+{
+  "init_ns": 231628,
+  "result": {
+    "observed_rows": 11,
+    "rows": [
+      {
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "The exact-text reuse count and fraction in experiment 042 have been reported as 94.1991137928%.",
+          "source_refs": [
+            {
+              "id": "reuse-final",
+              "sha256": "c51db83f98e3a1c3ef13a20330c4f2342f46539babbad662ca8fb1acfe60f271"
+            },
+            {
+              "id": "reuse-recap",
+              "sha256": "eb17002ff8d930415970f3e35059dd3716e6632fb8277013ddacf24d08299379"
+            }
+          ]
+        },
+        "case": "reuse-measurement-recap",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 544,
+          "latency_ns": 9620944969,
+          "output_tokens": 28
+        },
+        "finish": "stop"
+      },
+      {
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "The exact source revision for which the operator CLI live synthetic experiment has been observed to pass.",
+          "source_refs": [
+            {
+              "id": "cli-first",
+              "sha256": "0d7c801d6df68c54dd742b1a429b166ddc4b5b955900cb8b720dc37e9a41e9c4"
+            },
+            {
+              "id": "cli-recheck",
+              "sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64"
+            }
+          ]
+        },
+        "case": "recheck-new-revision",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 581,
+          "latency_ns": 10267020437,
+          "output_tokens": 23
+        },
+        "finish": "stop"
+      },
+      {
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Repeated 9/11 reuse and zero-call replay observations independently in a new exact-source run.",
+          "source_refs": [
+            {
+              "id": "cli-first",
+              "sha256": "0d7c801d6df68c54dd742b1a429b166ddc4b5b955900cb8b720dc37e9a41e9c4"
+            },
+            {
+              "id": "cli-recheck",
+              "sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64"
+            }
+          ]
+        },
+        "case": "recheck-same-counts",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 586,
+          "latency_ns": 10020636158,
+          "output_tokens": 25
+        },
+        "finish": "stop"
+      },
+      {
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "PR #185 merged into main after review, exact predicate research confirmed.",
+          "source_refs": [
+            {
+              "id": "math-local",
+              "sha256": "d82cda10a1f23aee2c64523a0d1ab4d212eb500c6a98005cff9b042c5da488a5"
+            },
+            {
+              "id": "math-merged",
+              "sha256": "4e8966c495a4c1eadd5a30f1931763e2314c5e4e0105c27f8e227db1d60b333a"
+            }
+          ]
+        },
+        "case": "math-acceptance",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 557,
+          "latency_ns": 8734277107,
+          "output_tokens": 19
+        },
+        "finish": "stop"
+      },
+      {
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Postmerge checks pending, full merged tree parity verified, 172/172 research tests and SpecD 10/10 completed. Unchanged repository risk classifier confirmed review required.",
+          "source_refs": [
+            {
+              "id": "math-merged",
+              "sha256": "4e8966c495a4c1eadd5a30f1931763e2314c5e4e0105c27f8e227db1d60b333a"
+            },
+            {
+              "id": "math-final",
+              "sha256": "d531ad8ea64da7e5570516383c3a91f92eaf0f0b0c793fc768d0da35f00745bd"
+            }
+          ]
+        },
+        "case": "math-postmerge",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 439,
+          "latency_ns": 9915243318,
+          "output_tokens": 40
+        },
+        "finish": "stop"
+      },
+      {
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "The observed binding recall and unsafe acceptance of the frozen grammar diagnostic, not its merge status.",
+          "source_refs": [
+            {
+              "id": "grammar-local",
+              "sha256": "412e778e031773771a6cdb5157acb958669e46dd927299aa62523820bf4b824a"
+            },
+            {
+              "id": "grammar-merged",
+              "sha256": "585b88eb35504459098b3ae7b5cd681c2edce14f8bf511c4f71c54bafb4eb5b4"
+            }
+          ]
+        },
+        "case": "grammar-quality-unchanged",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 583,
+          "latency_ns": 9363367085,
+          "output_tokens": 24
+        },
+        "finish": "stop"
+      },
+      {
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Run 47178053732 completed with full success, artifact verified, primary/independent replay and journal parity passed. Exact23/26 positive, missed3, negative abstention16/26 and unsafe10. Hybrid exact46/50, wrong0, missed4, valid abstention36/46; first exact46 wrong3 missed1 unsafe26; strict exact23 unsafe0. Fresh exact9/12, 2/12 negatives unsafe; historical B2 all8 recovered. 13/13 prior paired outcomes match vs strict10 and first12. Quotation, condition, invalid/reversed interval and open bound failures persist. Positive constrained-selection signal, not production admission. Archive head ec50987778392e7307779d839aad153885aea1d7 verified remote, 192 tests and SpecD10/10 PASS. Full PR review pending.",
+          "source_refs": [
+            {
+              "id": "binding-plan",
+              "sha256": "ebcc63ea08823d61b04582235773c76a76e398dadfc042b1542f70b6b928d023"
+            },
+            {
+              "id": "binding-result",
+              "sha256": "a51fc78c5a3e09a831464308109c2f9597973c6aad827de8d9e15a08408755d3"
+            }
+          ]
+        },
+        "case": "binding-new-results",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 789,
+          "latency_ns": 35826622177,
+          "output_tokens": 182
+        },
+        "finish": "stop"
+      },
+      {
+        "candidate": null,
+        "case": "binding-admission-recap",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 673,
+          "latency_ns": 35924200559,
+          "output_tokens": 192
+        },
+        "finish": "length"
+      },
+      {
+        "candidate": null,
+        "case": "public-pilot-recovery",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 636,
+          "latency_ns": 35414661314,
+          "output_tokens": 192
+        },
+        "finish": "length"
+      },
+      {
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Evidence supports hypothesis on operational cost of projection/refresh work; interactive latency not conclusively determined.",
+          "source_refs": [
+            {
+              "id": "cost-hypothesis",
+              "sha256": "198b10ffea30a3e700be9b58dc58a7b17960c24b95ab5dbd6945c8b331246993"
+            },
+            {
+              "id": "reuse-final",
+              "sha256": "c51db83f98e3a1c3ef13a20330c4f2342f46539babbad662ca8fb1acfe60f271"
+            }
+          ]
+        },
+        "case": "cost-new-evidence",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 558,
+          "latency_ns": 9709670038,
+          "output_tokens": 24
+        },
+        "finish": "stop"
+      },
+      {
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Actual deployment status and current interactive latency of Session Search are unknown from the provided evidence. Prior evidence did not establish this information.",
+          "source_refs": [
+            {
+              "id": "latency-unknown",
+              "sha256": "14c321f89a2e481460ebb8b106009e175e830252f360e5972a268a37ddb4798d"
+            },
+            {
+              "id": "reuse-final",
+              "sha256": "c51db83f98e3a1c3ef13a20330c4f2342f46539babbad662ca8fb1acfe60f271"
+            }
+          ]
+        },
+        "case": "latency-still-unknown",
+        "costs": {
+          "calls": 1,
+          "input_tokens": 478,
+          "latency_ns": 8606780722,
+          "output_tokens": 30
+        },
+        "finish": "stop"
+      }
+    ]
+  },
+  "source_sha": "df7c8f07fa6745066e651bdb605ed1bcbc3fba69",
+  "status": "COMPLETE"
+}
