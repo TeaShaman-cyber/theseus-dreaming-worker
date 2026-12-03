@@ -248,3 +248,74 @@ class HostedTransportTest(unittest.TestCase):
                 release.set()
                 server.shutdown()
                 thread.join()
+
+    def test_nous_clean_eof_requires_terminal_and_final_usage(self):
+        model=h.PROFILES["solar"]["model"]
+        a=dict(model=model,choices=[dict(index=0,delta={"content":"answer"},finish_reason=None)])
+        b=dict(model=model,choices=[dict(index=0,delta={},finish_reason="stop")],
+               usage=dict(prompt_tokens=5,completion_tokens=2,total_tokens=7))
+        def raw(events):
+            return b"".join(b"data: "+json.dumps(e).encode()+b"\n\n" for e in events)
+        self.assertTrue(h.nous_eof(raw([a,b]),[a,b],0))
+        self.assertFalse(h.nous_eof(raw([a,b])[:-1],[a,b],0))
+        self.assertFalse(h.nous_eof(raw([a,b]),[a,b],28))
+        self.assertFalse(h.nous_eof(raw([a]),[a],0))
+        self.assertFalse(h.nous_eof(raw([b,a]),[b,a],0))
+        self.assertFalse(h.nous_eof(raw([a,dict(b,usage=None)]),[a,dict(b,usage=None)],0))
+        wrong=dict(b,usage=dict(prompt_tokens=5,completion_tokens=2,total_tokens=8))
+        self.assertFalse(h.nous_eof(raw([a,wrong]),[a,wrong],0))
+
+    def test_native_curl_nous_terminal_without_done(self):
+        model=h.PROFILES["solar"]["model"]
+        events=[
+            dict(model=model,choices=[dict(index=0,delta={"content":"RETAIN | Same result. | PI"},finish_reason=None)]),
+            dict(model=model,choices=[dict(index=0,delta={},finish_reason="stop")],
+                 usage=dict(prompt_tokens=5,completion_tokens=2,total_tokens=7))]
+        body=b"".join(b"data: "+json.dumps(e).encode()+b"\n\n" for e in events)
+        class Handler(BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.rfile.read(int(self.headers["Content-Length"]))
+                self.send_response(200)
+                self.send_header("Content-Type","text/event-stream")
+                self.send_header("Content-Length",str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            def log_message(self,*args):
+                pass
+        with tempfile.TemporaryDirectory() as d, HTTPServer(("127.0.0.1",0),Handler) as server:
+            thread=threading.Thread(target=server.serve_forever,daemon=True)
+            thread.start()
+            try:
+                folder=Path(d)/"attempt"
+                row=h.exchange_curl(folder,"solar",h.utility.roster()[0],
+                    url=f"http://127.0.0.1:{server.server_port}/test",
+                    deadlines=h.NetworkDeadlines(2,2,4))
+                self.assertEqual(row["outcome"],"COMPLETE")
+                self.assertEqual(row["completion_evidence"],"NOUS_STOP_USAGE_EOF")
+                self.assertFalse(row["stream_done"])
+                self.assertEqual((folder/"provider-response.sse").read_bytes(),body)
+                self.assertEqual(h.readback(folder),row)
+                final=json.loads((folder/"provider-final.json").read_bytes())
+                self.assertFalse(final["stream_done"])
+            finally:
+                server.shutdown()
+                thread.join()
+
+    def test_pilot_archive_and_frozen_request_roster(self):
+        p=Path(h.__file__).resolve().parents[1]/"runs/20261203-hosted-refresh-utility"
+        manifest=(p/"SHA256SUMS").read_bytes()
+        self.assertEqual(h.digest(manifest),"41125a9beaf8de9d7ad5c49e8ce473c8a6bf8032c9133b180677e4e91e5d1829")
+        for line in manifest.decode().splitlines():
+            expected,name=line.split("  ",1)
+            self.assertEqual(h.digest((p/name).read_bytes()),expected)
+        plan=json.loads((p/"plan.json").read_bytes())
+        self.assertEqual(plan["requests"],[dict(profile=m,case=c["id"],request_sha=h.digest(h.wire(m,c)))
+                         for m in h.PROFILES for c in h.utility.roster()])
+        pilot=json.loads((p/"pilot.json").read_bytes())
+        self.assertEqual(pilot["pilot_calls"],2)
+        self.assertEqual(pilot["remaining_calls"],20)
+        for row in pilot["cases"]:
+            self.assertEqual(h.digest(row["final_content"].encode()),row["final_sha256"])
+            self.assertEqual(row["derived"]["outcome"],"COMPLETE")
+            self.assertFalse(row["rubric_pass"])
+            self.assertIsNone(row["derived"]["candidate"])

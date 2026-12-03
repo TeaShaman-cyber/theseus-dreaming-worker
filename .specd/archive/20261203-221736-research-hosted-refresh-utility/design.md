@@ -45,3 +45,13 @@ decoder, final journal and readback. The small curl adapter applies native
 connect/total clocks and polls header/body phase deadlines (50ms polling,
 not a hard realtime guarantee); raw body and header custody remain
 private. Only sanitized metadata and public candidates enter Git.
+
+## Provider-specific terminal evidence
+
+Solar returned HTTP200, clean curl exit, complete SSE framing, stop and final
+usage but no DONE. See Hermes Agent #90848. A narrow Nous-only predicate
+recognizes clean EOF after stop with complete final usage and no later
+content/error; it never synthesizes a sentinel. Preserve original v1/v2
+receipts; v3 projection and local controls are separate. Two pilot calls
+complete the transport calibration; the remaining 20 planned model calls
+are unstarted. Neither pilot passes the frozen content/format rubric.

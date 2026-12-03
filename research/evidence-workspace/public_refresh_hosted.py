@@ -81,6 +81,43 @@ def preflight(profile):
         conn.close()
 
 
+def nous_eof(raw,events,exit_code):
+    """Provider-specific terminal evidence; never invent a DONE marker."""
+    normalized=raw.replace(b"\r\n",b"\n")
+    if exit_code!=0 or not events or not normalized.endswith(b"\n\n"):
+        return False
+    lines=[line for line in normalized.splitlines() if line and not line.startswith(b":")]
+    if any(not line.startswith(b"data: ") for line in lines):
+        return False
+    try:
+        if [json.loads(line[6:]) for line in lines]!=events:
+            return False
+    except (ValueError,TypeError):
+        return False
+    stopped=False
+    for event in events:
+        if event.get("error"):
+            return False
+        choices=event.get("choices")
+        if not isinstance(choices,list) or len(choices)>1:
+            return False
+        for choice in choices:
+            delta=choice.get("delta") or {}
+            finish=choice.get("finish_reason")
+            if choice.get("index",0)!=0 or delta.get("tool_calls") or delta.get("function_call"):
+                return False
+            if stopped and any(delta.get(k) for k in ("content","reasoning","reasoning_content")):
+                return False
+            if finish not in (None,"stop"):
+                return False
+            stopped=stopped or finish=="stop"
+    usage=events[-1].get("usage")
+    if not isinstance(usage,dict):
+        return False
+    counts=[usage.get(k) for k in ("prompt_tokens","completion_tokens","total_tokens")]
+    return stopped and all(type(x) is int and x>=0 for x in counts) and counts[0]+counts[1]==counts[2]
+
+
 def classify(row,events,model):
     if row["http"]==429:
         return "RATE_LIMITED"
@@ -88,7 +125,7 @@ def classify(row,events,model):
         return "HTTP_ERROR"
     if row.get("transport_error"):
         return row.get("transport_reason","TRANSPORT_INCOMPLETE")
-    if not row["stream_done"]:
+    if not row["stream_done"] and row.get("completion_evidence")!="NOUS_STOP_USAGE_EOF":
         return "INCOMPLETE_STREAM"
     if row["finish"]=="length":
         return "OUTPUT_BUDGET_EXHAUSTED"
@@ -109,7 +146,7 @@ def project(row,c,events):
     outcome=classify(row,events,row["model"])
     candidate=utility.parse(c,final_content(events),"stop") if outcome=="COMPLETE" else None
     result=dict(outcome=outcome,candidate=candidate)
-    if row.get("projection_version",1)==2:
+    if row.get("projection_version",1) in (2,3):
         ids=sorted({e["model"] for e in events if isinstance(e.get("model"),str) and e["model"]})
         identity=("EXACT_REPORTED_ID" if ids==[row["model"]] else
                   "DIFFERENT_REPORTED_ID" if len(ids)==1 else
@@ -190,7 +227,7 @@ def exchange_curl(folder,profile,c,*,url=None,deadlines=DEADLINES,source_sha=Non
     payload=wire(profile,c)
     p=PROFILES[profile]
     folder.mkdir(mode=0o700)
-    row=dict(projection_version=2,profile=profile,case=c["id"],model=p["model"],
+    row=dict(projection_version=3,profile=profile,case=c["id"],model=p["model"],
              source_sha=source_sha,request_sha=digest(payload),http=None,finish=None,
              usage=None,reasoning_tokens=None,tools=[],transport="curl")
     evidence=StreamEvidence(row)
@@ -234,9 +271,22 @@ def exchange_curl(folder,profile,c,*,url=None,deadlines=DEADLINES,source_sha=Non
         else:
             row.update(transport_error=True,transport_error_class="RejectedResponse")
         row["stream_done"]=evidence.done
+        row["completion_evidence"]="SSE_DONE" if evidence.done else "NONE"
+        if not row.get("transport_error") and row["http"]==200 and not evidence.done and nous_eof(raw,events,result["exit"]):
+            row["completion_evidence"]="NOUS_STOP_USAGE_EOF"
         row.update(project(row,c,events))
         if row["outcome"]=="COMPLETE":
-            row["capture_sha256"]=ResponseJournal(fd,row["request_sha"]).save(row,events,payload)
+            journal=ResponseJournal(fd,row["request_sha"])
+            if evidence.done:
+                row["capture_sha256"]=journal.save(row,events,payload)
+            else:
+                content=final_content(events)
+                data=json.dumps(dict(schema=2,provider_complete=True,
+                    stream_done=False,completion_evidence=row["completion_evidence"],
+                    wire_sha256=row["request_sha"],final_sha256=digest(content.encode()),
+                    final_content=content),ensure_ascii=False,sort_keys=True).encode()+b"\n"
+                journal.commit(data)
+                row["capture_sha256"]=digest(data)
         row.update(latency_ns=time.monotonic_ns()-start,raw_sha=digest(raw),
                    raw_bytes=len(raw),capture_truncated=bool(result["exit"]==63 or len(raw)>MAX_RESPONSE))
         record("wire-terminal.json",dict(response_sha256=row["raw_sha"],bytes=len(raw),
@@ -280,6 +330,12 @@ def readback(folder):
         events=[e for _,e in read_sse(io.BytesIO(raw),evidence,
                     max_stream=MAX_RESPONSE,max_line=MAX_RESPONSE) if e is not None]
         replay["stream_done"]=evidence.done
+        if row.get("projection_version")==3:
+            completion="SSE_DONE" if evidence.done else (
+                "NOUS_STOP_USAGE_EOF" if nous_eof(raw,events,row["curl_exit"]) else "NONE")
+            if row["completion_evidence"]!=completion:
+                raise ValueError("terminal evidence mismatch")
+            replay["completion_evidence"]=completion
         replay.update(project(replay,c,events))
         for key in ("outcome","candidate","stream_done","finish","usage","reasoning_tokens",
                     "output_chars","reasoning_chars"):
