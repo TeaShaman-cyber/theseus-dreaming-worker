@@ -65,7 +65,7 @@ def analyze(rows):
     result=dict(policies={p:score(rows,outputs) for p,outputs in outcomes.items()},
         cascade=dict(judge_calls=len(active),skipped_calls=len(rows)-len(active),judge_tokens=active_tokens,
                      skipped_tokens=sum(r["tokens"] for r in rows)-active_tokens),
-        shared_wrong_decisive=sum(r["encoder"] in DECISIVE and r["encoder"]==r["judge"]!=r["gold"] for r in rows),
+        shared_wrong_decisive=sum(o in DECISIVE and o!=r["gold"] for r,o in zip(rows,outcomes["agreement"],strict=True)),
         agreement_vs_judge=changes(rows,outcomes["judge"],outcomes["agreement"]),
         agreement_vs_encoder=changes(rows,outcomes["encoder"],outcomes["agreement"]),
         sufficiency_vs_encoder=changes(rows,outcomes["encoder"],outcomes["sufficiency"]),

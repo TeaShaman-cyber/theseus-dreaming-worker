@@ -51,7 +51,8 @@ class CompositionTest(unittest.TestCase):
         import hashlib
         archive=Path(__file__).resolve().parents[1]/"runs/20261201-decision-composition/result.json"
         raw=archive.read_bytes()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(),"f53c6e95c96d9d1e99aa6ec104a60f1167b778f7aacb9cd1b28bdf8167d2acc8")
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),"38d96227b80153a598d8d2fd65c5af1d8d7cf0a4aa5fdbd163fad450871e48ba")
+        self.assertEqual(hashlib.sha256(archive.with_name("result-v1-original.json").read_bytes()).hexdigest(),"f53c6e95c96d9d1e99aa6ec104a60f1167b778f7aacb9cd1b28bdf8167d2acc8")
         result=run()
         self.assertEqual(result,json.loads(raw))
         for dataset in result["datasets"].values():
@@ -63,6 +64,7 @@ class CompositionTest(unittest.TestCase):
                     judge={c["id"]:c["judge"] for c in cases if c["level"]==2 and c["judge"] in ("S","C")}
                     sufficient={k:v for k,v in encoder.items() if any(c["id"]==k and c["level"]==2 for c in cases)}
                     agreement=dict(encoder.items() & judge.items())
+                    self.assertEqual(r["shared_wrong_decisive"],len(set(agreement.items())-set(expected.items())))
                     for p,decisive in (("encoder",encoder),("judge",judge),("sufficiency",sufficient),("agreement",agreement)):
                         correct=set(decisive.items()) & set(expected.items())
                         neutral={k for k,g in expected.items() if g=="N"}
@@ -80,3 +82,11 @@ class CompositionTest(unittest.TestCase):
         self.assertEqual(matched_encoder(("C",pair_digest(case)),case),"C")
         with self.assertRaises(ValueError):
             matched_encoder(("C",pair_digest(case)),dict(case,premise="different"))
+
+    def test_shared_wrong_counts_only_decisive_agreement(self):
+        for level in (0,1,2,None):
+            for gold in ("S","C","N"):
+                with self.subTest(level=level,gold=gold):
+                    r=analyze([dict(id="1",gold=gold,encoder="C",judge="C",level=level,tokens=1)])
+                    self.assertEqual(r["shared_wrong_decisive"],int(level==2 and gold!="C"))
+                    self.assertEqual(r["shared_wrong_decisive"],r["policies"]["agreement"]["false_decisive"])

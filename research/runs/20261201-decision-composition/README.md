@@ -69,3 +69,12 @@ Replay: python -B research/evidence-workspace/decision_composition.py
 Five focused tests include the 64-state policy table, shared-error
 control, input mismatch rejection, exact archive replay, independent
 set-based aggregate oracle for all fifteen arms.
+
+## Derived counter correction
+
+Codex identified that the original shared_wrong_decisive counter included
+shared wrong relations with insufficient evidence. Count only actual
+decisive agreement outcomes. Original result preserved in
+result-v1-original.json; correction.json records exact hashes and changes.
+All policy outputs, costs, input receipts and other metrics are unchanged.
+No new inference.

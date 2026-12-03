@@ -1,0 +1,78 @@
+{
+  "changed_fields": [
+    {
+      "arm": "azure",
+      "corrected": 2,
+      "dataset": "engineering",
+      "model": "clef",
+      "previous": 3
+    },
+    {
+      "arm": "azure",
+      "corrected": 1,
+      "dataset": "engineering",
+      "model": "clef-flash",
+      "previous": 3
+    },
+    {
+      "arm": "en",
+      "corrected": 0,
+      "dataset": "engineering",
+      "model": "clef-flash",
+      "previous": 4
+    },
+    {
+      "arm": "azure",
+      "corrected": 1,
+      "dataset": "engineering",
+      "model": "hindsight",
+      "previous": 4
+    },
+    {
+      "arm": "en",
+      "corrected": 0,
+      "dataset": "engineering",
+      "model": "hindsight",
+      "previous": 3
+    },
+    {
+      "arm": "ru",
+      "corrected": 3,
+      "dataset": "engineering",
+      "model": "hindsight",
+      "previous": 4
+    },
+    {
+      "arm": "azure",
+      "corrected": 0,
+      "dataset": "xnli",
+      "model": "clef",
+      "previous": 2
+    },
+    {
+      "arm": "ru",
+      "corrected": 1,
+      "dataset": "xnli",
+      "model": "clef",
+      "previous": 2
+    },
+    {
+      "arm": "azure",
+      "corrected": 0,
+      "dataset": "xnli",
+      "model": "clef-flash",
+      "previous": 2
+    },
+    {
+      "arm": "ru",
+      "corrected": 1,
+      "dataset": "xnli",
+      "model": "clef-flash",
+      "previous": 2
+    }
+  ],
+  "corrected_sha256": "38d96227b80153a598d8d2fd65c5af1d8d7cf0a4aa5fdbd163fad450871e48ba",
+  "model_calls": 0,
+  "original_sha256": "f53c6e95c96d9d1e99aa6ec104a60f1167b778f7aacb9cd1b28bdf8167d2acc8",
+  "reason": "Count only decisive agreement outcomes, not deferred shared relation errors"
+}
