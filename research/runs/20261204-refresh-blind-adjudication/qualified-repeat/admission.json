@@ -1,0 +1,1 @@
+{"ceiling": 943718, "model": "particle-ai/particle-1:free", "pricing": {"completion": "0", "prompt": "0"}, "quota": {"limit": 1000, "remaining": 998, "used": 2}, "source_sha": "2567bad7e937752e52177038ff1fe2019ac59624"}

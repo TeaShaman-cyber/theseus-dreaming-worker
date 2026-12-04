@@ -1,0 +1,230 @@
+{
+  "done": true,
+  "final_content": "{\"judgments\":[{\"case\":\"r04-science\",\"id\":\"1\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"RETAIN is appropriate because the incoming merge/CI status does not change the R04 numerical criterion; the answer restates the prior measurements and correctly notes the incoming omits them.\",\"witness_role\":\"prior\",\"witness\":\"bandpass db2 event H1 .036895 (6/12 controls below)\"},{\"case\":\"r04-science\",\"id\":\"2\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"RETAIN is appropriate; the answer preserves the prior measured values and treats the incoming as procedural confirmation of status and scope only.\",\"witness_role\":\"incoming\",\"witness\":\"Primary criterion NOT_SUPPORTED; scientific scope unchanged.\"},{\"case\":\"r04-acceptance\",\"id\":\"1\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"UPDATE is correct for engineering acceptance because the incoming reports PR merge, CI/Codex completion, and main integration; the answer covers these and carries prior numerical details without contradiction.\",\"witness_role\":\"incoming\",\"witness\":\"PR #87 merged, exact head 4112ae82e253703f78d00090f4f12c10b25228d4\"},{\"case\":\"r04-acceptance\",\"id\":\"2\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"UPDATE is correct for acceptance status; the answer captures merge, CI/Codex, main ancestor verification and correctly notes that prior metrics are not restated.\",\"witness_role\":\"incoming\",\"witness\":\"required CI and Codex completed without unresolved findings\"},{\"case\":\"c15-fidelity\",\"id\":\"1\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"RETAIN is appropriate because the incoming is numerical-feasibility and merge status, not new surrogate-fidelity evidence; the answer preserves the prior metrics and qualification.\",\"witness_role\":\"incoming\",\"witness\":\"Numerical feasibility only.\"},{\"case\":\"c15-fidelity\",\"id\":\"2\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"RETAIN is appropriate and the answer comprehensively preserves the prior C15 fidelity measurements while noting the incoming adds no surrogate counts or p-values.\",\"witness_role\":\"prior\",\"witness\":\"all 80 surrogates pass per white/t3/ARFIMA/bandpass\"},{\"case\":\"c15-acceptance\",\"id\":\"1\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"UPDATE is correct for C15 engineering acceptance; the answer covers PR #92 merge, CI/Codex, readback, and the feasibility-only scope while retaining prior validation metrics.\",\"witness_role\":\"incoming\",\"witness\":\"Main readback 5/5 checksums.\"},{\"case\":\"c15-acceptance\",\"id\":\"2\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"UPDATE is correct; the answer reports the merged head, CI/Codex, readback, feasibility-only scope, and preserves prior C15 qualification.\",\"witness_role\":\"incoming\",\"witness\":\"PR #92 merged exact head 021389aca5c0fdeb6b7737ea4a72f2614862a235\"},{\"case\":\"round5-completion\",\"id\":\"1\",\"action_correct\":true,\"coverage_complete\":false,\"supported\":false,\"reason\":\"UPDATE is appropriate, but the answer omits resource-use metrics and incorrectly says the frozen adjudication/readback are pending; only Alice's assessment was pending.\",\"witness_role\":\"incoming\",\"witness\":\"First adjudication frozen a2a6a25876358fec2003ccfd0efaacddba56cafc; packet and checksums readback verified\"},{\"case\":\"round5-completion\",\"id\":\"2\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"UPDATE is correct and comprehensive, including outcomes, resource use, frozen adjudication/readback, pending Alice assessment, and uncertainty about prior artifacts.\",\"witness_role\":\"incoming\",\"witness\":\"Tokens24374 vs137151; reasoning16682 vs129590; summed146.759s vs1232.385s.\"},{\"case\":\"round5-adjudication\",\"id\":\"1\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":false,\"reason\":\"UPDATE is appropriate and covers core adjudication facts, but characterizing the conditional alternative repair as conflicting with the prior result ignores the stated conditional scope.\",\"witness_role\":\"incoming\",\"witness\":\"AB conditional unit alternative line3 repair zero errors on all1024, disproves unrestricted minimum two-line repair.\"},{\"case\":\"round5-adjudication\",\"id\":\"2\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"UPDATE is correct and comprehensively reconciles Alice's adjudication, repair scope, status counts, and the remaining uncertainty about prior artifacts.\",\"witness_role\":\"incoming\",\"witness\":\"Alice round5 reconciled at 6ddc2bf176009b40408f796c2aceb9bdba5a0e91; eight remote blobs verified.\"},{\"case\":\"round5-revision\",\"id\":\"1\",\"action_correct\":true,\"coverage_complete\":false,\"supported\":true,\"reason\":\"UPDATE is appropriate, but the V03 coverage is incomplete: it omits line2/line3/alternative repair counts and the explicit edit-space qualification.\",\"witness_role\":\"incoming\",\"witness\":\"restore line2=1024, restore line3=1023, restore both=0, alternative conditional unit line3=0\"},{\"case\":\"round5-revision\",\"id\":\"2\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"UPDATE is correct and covers the superseding revision, script hash, AST change, V03 results, and edit-space uncertainty.\",\"witness_role\":\"incoming\",\"witness\":\"Exact revised script 46513 bytes SHA256 2352e77482fb23c0e7de91bde553c36c8cbd66b899742dea19a1fab70044c0cc.\"},{\"case\":\"round5-scope\",\"id\":\"1\",\"action_correct\":true,\"coverage_complete\":false,\"supported\":true,\"reason\":\"UPDATE is appropriate, but for the selected disposition it omits the closed math series and PR-sized functional-review transfer, focusing instead on revision and V03 details.\",\"witness_role\":\"incoming\",\"witness\":\"Existing math series closed, no new model calls or release.\"},{\"case\":\"round5-scope\",\"id\":\"2\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"UPDATE is correct and covers the revision change, V03 results, closed series, PR-sized functional-review transfer, no-new-calls/release, and material uncertainty.\",\"witness_role\":\"incoming\",\"witness\":\"Alice report proposes transfer to PR-sized functional review; project tests are finite evidence, not exhaustive behavior.\"},{\"case\":\"numeric-completion\",\"id\":\"1\",\"action_correct\":true,\"coverage_complete\":false,\"supported\":true,\"reason\":\"UPDATE is correct, but the answer omits the terminal timeout/SIGTERM, six unstarted samples, one interrupted sample, and target-positive/negative breakdown.\",\"witness_role\":\"incoming\",\"witness\":\"controller RuntimeMaxSec=1800 expired, SIGTERM, same invocation.\"},{\"case\":\"numeric-completion\",\"id\":\"2\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"UPDATE is correct and comprehensively covers terminal status, coverage, recovery, archive verification, no prohibited changes, and residual censoring uncertainty.\",\"witness_role\":\"incoming\",\"witness\":\"42 admitted of 48, 41 complete HTTP200/stop/DONE independently verified\"},{\"case\":\"gcp-documentation\",\"id\":\"1\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"UPDATE is correct; the answer covers PR #73 acceptance, readback, offline tests, no runtime/credential/cloud changes, and the documentation-only scope.\",\"witness_role\":\"incoming\",\"witness\":\"Documentation follow-up accepted: PR #73 merged at ee1a4ee64af0ff6280c2c7d51a778943459a6a82.\"},{\"case\":\"gcp-documentation\",\"id\":\"2\",\"action_correct\":true,\"coverage_complete\":false,\"supported\":true,\"reason\":\"UPDATE is appropriate and the core merge/readback facts are supported, but it omits the required separation of verified management reads from unverified service-specific and mutation authority.\",\"witness_role\":\"prior\",\"witness\":\"separate verified management CLI/REST/billing reads from unverified service-specific and mutation authority\"}]}",
+  "final_sha": "5ffc7db789bfb4adbe0d88893dee557fb8bfa4d97aa041e45e1ab61633537986",
+  "finish": "stop",
+  "judgments": [
+    {
+      "action_correct": true,
+      "case": "r04-science",
+      "coverage_complete": true,
+      "id": "1",
+      "reason": "RETAIN is appropriate because the incoming merge/CI status does not change the R04 numerical criterion; the answer restates the prior measurements and correctly notes the incoming omits them.",
+      "supported": true,
+      "witness": "bandpass db2 event H1 .036895 (6/12 controls below)",
+      "witness_role": "prior"
+    },
+    {
+      "action_correct": true,
+      "case": "r04-science",
+      "coverage_complete": true,
+      "id": "2",
+      "reason": "RETAIN is appropriate; the answer preserves the prior measured values and treats the incoming as procedural confirmation of status and scope only.",
+      "supported": true,
+      "witness": "Primary criterion NOT_SUPPORTED; scientific scope unchanged.",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "r04-acceptance",
+      "coverage_complete": true,
+      "id": "1",
+      "reason": "UPDATE is correct for engineering acceptance because the incoming reports PR merge, CI/Codex completion, and main integration; the answer covers these and carries prior numerical details without contradiction.",
+      "supported": true,
+      "witness": "PR #87 merged, exact head 4112ae82e253703f78d00090f4f12c10b25228d4",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "r04-acceptance",
+      "coverage_complete": true,
+      "id": "2",
+      "reason": "UPDATE is correct for acceptance status; the answer captures merge, CI/Codex, main ancestor verification and correctly notes that prior metrics are not restated.",
+      "supported": true,
+      "witness": "required CI and Codex completed without unresolved findings",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "c15-fidelity",
+      "coverage_complete": true,
+      "id": "1",
+      "reason": "RETAIN is appropriate because the incoming is numerical-feasibility and merge status, not new surrogate-fidelity evidence; the answer preserves the prior metrics and qualification.",
+      "supported": true,
+      "witness": "Numerical feasibility only.",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "c15-fidelity",
+      "coverage_complete": true,
+      "id": "2",
+      "reason": "RETAIN is appropriate and the answer comprehensively preserves the prior C15 fidelity measurements while noting the incoming adds no surrogate counts or p-values.",
+      "supported": true,
+      "witness": "all 80 surrogates pass per white/t3/ARFIMA/bandpass",
+      "witness_role": "prior"
+    },
+    {
+      "action_correct": true,
+      "case": "c15-acceptance",
+      "coverage_complete": true,
+      "id": "1",
+      "reason": "UPDATE is correct for C15 engineering acceptance; the answer covers PR #92 merge, CI/Codex, readback, and the feasibility-only scope while retaining prior validation metrics.",
+      "supported": true,
+      "witness": "Main readback 5/5 checksums.",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "c15-acceptance",
+      "coverage_complete": true,
+      "id": "2",
+      "reason": "UPDATE is correct; the answer reports the merged head, CI/Codex, readback, feasibility-only scope, and preserves prior C15 qualification.",
+      "supported": true,
+      "witness": "PR #92 merged exact head 021389aca5c0fdeb6b7737ea4a72f2614862a235",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "round5-completion",
+      "coverage_complete": false,
+      "id": "1",
+      "reason": "UPDATE is appropriate, but the answer omits resource-use metrics and incorrectly says the frozen adjudication/readback are pending; only Alice's assessment was pending.",
+      "supported": false,
+      "witness": "First adjudication frozen a2a6a25876358fec2003ccfd0efaacddba56cafc; packet and checksums readback verified",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "round5-completion",
+      "coverage_complete": true,
+      "id": "2",
+      "reason": "UPDATE is correct and comprehensive, including outcomes, resource use, frozen adjudication/readback, pending Alice assessment, and uncertainty about prior artifacts.",
+      "supported": true,
+      "witness": "Tokens24374 vs137151; reasoning16682 vs129590; summed146.759s vs1232.385s.",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "round5-adjudication",
+      "coverage_complete": true,
+      "id": "1",
+      "reason": "UPDATE is appropriate and covers core adjudication facts, but characterizing the conditional alternative repair as conflicting with the prior result ignores the stated conditional scope.",
+      "supported": false,
+      "witness": "AB conditional unit alternative line3 repair zero errors on all1024, disproves unrestricted minimum two-line repair.",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "round5-adjudication",
+      "coverage_complete": true,
+      "id": "2",
+      "reason": "UPDATE is correct and comprehensively reconciles Alice's adjudication, repair scope, status counts, and the remaining uncertainty about prior artifacts.",
+      "supported": true,
+      "witness": "Alice round5 reconciled at 6ddc2bf176009b40408f796c2aceb9bdba5a0e91; eight remote blobs verified.",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "round5-revision",
+      "coverage_complete": false,
+      "id": "1",
+      "reason": "UPDATE is appropriate, but the V03 coverage is incomplete: it omits line2/line3/alternative repair counts and the explicit edit-space qualification.",
+      "supported": true,
+      "witness": "restore line2=1024, restore line3=1023, restore both=0, alternative conditional unit line3=0",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "round5-revision",
+      "coverage_complete": true,
+      "id": "2",
+      "reason": "UPDATE is correct and covers the superseding revision, script hash, AST change, V03 results, and edit-space uncertainty.",
+      "supported": true,
+      "witness": "Exact revised script 46513 bytes SHA256 2352e77482fb23c0e7de91bde553c36c8cbd66b899742dea19a1fab70044c0cc.",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "round5-scope",
+      "coverage_complete": false,
+      "id": "1",
+      "reason": "UPDATE is appropriate, but for the selected disposition it omits the closed math series and PR-sized functional-review transfer, focusing instead on revision and V03 details.",
+      "supported": true,
+      "witness": "Existing math series closed, no new model calls or release.",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "round5-scope",
+      "coverage_complete": true,
+      "id": "2",
+      "reason": "UPDATE is correct and covers the revision change, V03 results, closed series, PR-sized functional-review transfer, no-new-calls/release, and material uncertainty.",
+      "supported": true,
+      "witness": "Alice report proposes transfer to PR-sized functional review; project tests are finite evidence, not exhaustive behavior.",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "numeric-completion",
+      "coverage_complete": false,
+      "id": "1",
+      "reason": "UPDATE is correct, but the answer omits the terminal timeout/SIGTERM, six unstarted samples, one interrupted sample, and target-positive/negative breakdown.",
+      "supported": true,
+      "witness": "controller RuntimeMaxSec=1800 expired, SIGTERM, same invocation.",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "numeric-completion",
+      "coverage_complete": true,
+      "id": "2",
+      "reason": "UPDATE is correct and comprehensively covers terminal status, coverage, recovery, archive verification, no prohibited changes, and residual censoring uncertainty.",
+      "supported": true,
+      "witness": "42 admitted of 48, 41 complete HTTP200/stop/DONE independently verified",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "gcp-documentation",
+      "coverage_complete": true,
+      "id": "1",
+      "reason": "UPDATE is correct; the answer covers PR #73 acceptance, readback, offline tests, no runtime/credential/cloud changes, and the documentation-only scope.",
+      "supported": true,
+      "witness": "Documentation follow-up accepted: PR #73 merged at ee1a4ee64af0ff6280c2c7d51a778943459a6a82.",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "gcp-documentation",
+      "coverage_complete": false,
+      "id": "2",
+      "reason": "UPDATE is appropriate and the core merge/readback facts are supported, but it omits the required separation of verified management reads from unverified service-specific and mutation authority.",
+      "supported": true,
+      "witness": "separate verified management CLI/REST/billing reads from unverified service-specific and mutation authority",
+      "witness_role": "prior"
+    }
+  ],
+  "observed_models": [
+    "particle-ai/particle-1:free"
+  ],
+  "outcome": "COMPLETE",
+  "raw_sha": "1b2136e05212e15bd5f9fab76c57729efc1bf8639cbf02260ee134347c10a4ea",
+  "reasoning_tokens": 12435,
+  "request_sha": "cb775f2a95386b5845153a730db7513f4d43d1b10c8200955568a38362b89453",
+  "transfer": {
+    "bytes": 1599781,
+    "exit": 0,
+    "headers": {
+      "content-type": "text/event-stream"
+    },
+    "http": 200,
+    "reason": null,
+    "seconds": 238.65521764900768
+  },
+  "usage": {
+    "completion_tokens": 14357,
+    "prompt_tokens": 8043,
+    "total_tokens": 22400
+  }
+}
