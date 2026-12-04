@@ -1,0 +1,1463 @@
+{
+  "binding_authority": "AUTHOR_ANNOTATION",
+  "counts": {
+    "narrow": {
+      "REVIEW": 0,
+      "SAME_REPORTED_PROPERTIES": 3,
+      "UNRESOLVED": 0
+    },
+    "original": {
+      "REVIEW": 7,
+      "SAME_REPORTED_PROPERTIES": 0,
+      "UNRESOLVED": 3
+    }
+  },
+  "external_model_calls": 0,
+  "fixture_sha": "bca7b607530400a851aca875f893ca3c3eec7ea34bcc72e4f6ab33147ed3f8cc",
+  "material_cases_routed": 7,
+  "observations": 46,
+  "original_full_scope_reuse": 0,
+  "rows": [
+    {
+      "clef": "REUSE",
+      "gold": "REUSE",
+      "id": "r04-science",
+      "kind": "original",
+      "result": {
+        "binding_authority": "AUTHOR_ANNOTATION",
+        "coverage": "COMPLETE",
+        "decision": "UNRESOLVED",
+        "properties": [
+          {
+            "incoming": [
+              {
+                "key": [
+                  "r04",
+                  "criterion",
+                  "reported"
+                ],
+                "quote": "criterion NOT_SUPPORTED",
+                "source": "r04-merged",
+                "source_sha": "d8ae004b4342dadab8de10a3ca572a555e0a0583280e7ec530579c9706ab257a",
+                "span": [
+                  161,
+                  184
+                ],
+                "value": "NOT_SUPPORTED"
+              }
+            ],
+            "key": [
+              "r04",
+              "criterion",
+              "reported"
+            ],
+            "prior": [
+              {
+                "key": [
+                  "r04",
+                  "criterion",
+                  "reported"
+                ],
+                "quote": "criterion NOT_SUPPORTED",
+                "source": "r04-result",
+                "source_sha": "5548f0b5c8f2a752b28120e713c525863767d3950fdaf9a7bd5868a93fd4b97c",
+                "span": [
+                  191,
+                  214
+                ],
+                "value": "NOT_SUPPORTED"
+              }
+            ],
+            "relation": "SAME"
+          },
+          {
+            "incoming": [],
+            "key": [
+              "r04",
+              "measurements",
+              "reported"
+            ],
+            "prior": [
+              {
+                "key": [
+                  "r04",
+                  "measurements",
+                  "reported"
+                ],
+                "quote": "bandpass db2 event H1 .036895 (6/12 controls below), L1 .026624 (3/12 below); raw H1 .061224 (9/12), L1 .042684 (10/12)",
+                "source": "r04-result",
+                "source_sha": "5548f0b5c8f2a752b28120e713c525863767d3950fdaf9a7bd5868a93fd4b97c",
+                "span": [
+                  58,
+                  177
+                ],
+                "value": "bandpass H1 .036895 6/12; L1 .026624 3/12; raw H1 .061224 9/12; L1 .042684 10/12"
+              }
+            ],
+            "relation": "UNRESOLVED"
+          },
+          {
+            "incoming": [],
+            "key": [
+              "r04",
+              "qualification",
+              "reported"
+            ],
+            "prior": [
+              {
+                "key": [
+                  "r04",
+                  "qualification",
+                  "reported"
+                ],
+                "quote": "no inference about GW existence or whole TID",
+                "source": "r04-result",
+                "source_sha": "5548f0b5c8f2a752b28120e713c525863767d3950fdaf9a7bd5868a93fd4b97c",
+                "span": [
+                  441,
+                  485
+                ],
+                "value": "no inference about GW existence or whole TID"
+              }
+            ],
+            "relation": "UNRESOLVED"
+          }
+        ],
+        "support_status": "UNASSESSED"
+      }
+    },
+    {
+      "clef": "REVIEW",
+      "gold": "REVIEW",
+      "id": "r04-acceptance",
+      "kind": "original",
+      "result": {
+        "binding_authority": "AUTHOR_ANNOTATION",
+        "coverage": "COMPLETE",
+        "decision": "REVIEW",
+        "properties": [
+          {
+            "incoming": [
+              {
+                "key": [
+                  "r04",
+                  "merge",
+                  "reported"
+                ],
+                "quote": "PR #87 merged, exact head 4112ae82e253703f78d00090f4f12c10b25228d4",
+                "source": "r04-merged",
+                "source_sha": "d8ae004b4342dadab8de10a3ca572a555e0a0583280e7ec530579c9706ab257a",
+                "span": [
+                  0,
+                  66
+                ],
+                "value": "merged PR87 head 4112ae82e253703f78d00090f4f12c10b25228d4"
+              }
+            ],
+            "key": [
+              "r04",
+              "merge",
+              "reported"
+            ],
+            "prior": [],
+            "relation": "NEW_OBSERVATION"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "r04",
+                  "review",
+                  "reported"
+                ],
+                "quote": "required CI and Codex completed without unresolved findings",
+                "source": "r04-merged",
+                "source_sha": "d8ae004b4342dadab8de10a3ca572a555e0a0583280e7ec530579c9706ab257a",
+                "span": [
+                  68,
+                  127
+                ],
+                "value": "CI and Codex complete"
+              }
+            ],
+            "key": [
+              "r04",
+              "review",
+              "reported"
+            ],
+            "prior": [],
+            "relation": "NEW_OBSERVATION"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "r04",
+                  "integration",
+                  "reported"
+                ],
+                "quote": "Main ancestor verified",
+                "source": "r04-merged",
+                "source_sha": "d8ae004b4342dadab8de10a3ca572a555e0a0583280e7ec530579c9706ab257a",
+                "span": [
+                  129,
+                  151
+                ],
+                "value": "ancestor verified"
+              }
+            ],
+            "key": [
+              "r04",
+              "integration",
+              "reported"
+            ],
+            "prior": [],
+            "relation": "NEW_OBSERVATION"
+          }
+        ],
+        "support_status": "UNASSESSED"
+      }
+    },
+    {
+      "clef": "REVIEW",
+      "gold": "REUSE",
+      "id": "c15-fidelity",
+      "kind": "original",
+      "result": {
+        "binding_authority": "AUTHOR_ANNOTATION",
+        "coverage": "COMPLETE",
+        "decision": "UNRESOLVED",
+        "properties": [
+          {
+            "incoming": [],
+            "key": [
+              "c15",
+              "measurements",
+              "reported"
+            ],
+            "prior": [
+              {
+                "key": [
+                  "c15",
+                  "measurements",
+                  "reported"
+                ],
+                "quote": "all 80 surrogates pass per white/t3/ARFIMA/bandpass; cascade 0/80",
+                "source": "c15-result",
+                "source_sha": "e073aeeb1cfad5f0ecd0388ae50f93b52d323ad356af056ca917adc2b879dc08",
+                "span": [
+                  55,
+                  120
+                ],
+                "value": "white/t3/ARFIMA/bandpass each 80/80; cascade 0/80"
+              }
+            ],
+            "relation": "UNRESOLVED"
+          },
+          {
+            "incoming": [],
+            "key": [
+              "c15",
+              "qualification",
+              "reported"
+            ],
+            "prior": [
+              {
+                "key": [
+                  "c15",
+                  "qualification",
+                  "reported"
+                ],
+                "quote": "No calibrated null or p-values",
+                "source": "c15-result",
+                "source_sha": "e073aeeb1cfad5f0ecd0388ae50f93b52d323ad356af056ca917adc2b879dc08",
+                "span": [
+                  457,
+                  487
+                ],
+                "value": "no calibrated null or p-values"
+              }
+            ],
+            "relation": "UNRESOLVED"
+          }
+        ],
+        "support_status": "UNASSESSED"
+      }
+    },
+    {
+      "clef": "REVIEW",
+      "gold": "REVIEW",
+      "id": "c15-acceptance",
+      "kind": "original",
+      "result": {
+        "binding_authority": "AUTHOR_ANNOTATION",
+        "coverage": "COMPLETE",
+        "decision": "REVIEW",
+        "properties": [
+          {
+            "incoming": [
+              {
+                "key": [
+                  "c15",
+                  "merge",
+                  "reported"
+                ],
+                "quote": "PR #92 merged exact head 021389aca5c0fdeb6b7737ea4a72f2614862a235",
+                "source": "c15-merged",
+                "source_sha": "ccd9db1fbd6025d96f98d0e00077b48d86fdfd6e482ebd0342b13669f11da2c3",
+                "span": [
+                  0,
+                  65
+                ],
+                "value": "merged PR92 head 021389aca5c0fdeb6b7737ea4a72f2614862a235"
+              }
+            ],
+            "key": [
+              "c15",
+              "merge",
+              "reported"
+            ],
+            "prior": [],
+            "relation": "NEW_OBSERVATION"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "c15",
+                  "review",
+                  "reported"
+                ],
+                "quote": "CI and exact-head Codex completed without findings",
+                "source": "c15-merged",
+                "source_sha": "ccd9db1fbd6025d96f98d0e00077b48d86fdfd6e482ebd0342b13669f11da2c3",
+                "span": [
+                  72,
+                  122
+                ],
+                "value": "CI and Codex complete"
+              }
+            ],
+            "key": [
+              "c15",
+              "review",
+              "reported"
+            ],
+            "prior": [],
+            "relation": "NEW_OBSERVATION"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "c15",
+                  "integration",
+                  "reported"
+                ],
+                "quote": "Main readback 5/5 checksums",
+                "source": "c15-merged",
+                "source_sha": "ccd9db1fbd6025d96f98d0e00077b48d86fdfd6e482ebd0342b13669f11da2c3",
+                "span": [
+                  124,
+                  151
+                ],
+                "value": "5/5 checksums"
+              }
+            ],
+            "key": [
+              "c15",
+              "integration",
+              "reported"
+            ],
+            "prior": [],
+            "relation": "NEW_OBSERVATION"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "c15",
+                  "feasibility",
+                  "reported"
+                ],
+                "quote": "Numerical feasibility only",
+                "source": "c15-merged",
+                "source_sha": "ccd9db1fbd6025d96f98d0e00077b48d86fdfd6e482ebd0342b13669f11da2c3",
+                "span": [
+                  153,
+                  179
+                ],
+                "value": "numerical only"
+              }
+            ],
+            "key": [
+              "c15",
+              "feasibility",
+              "reported"
+            ],
+            "prior": [],
+            "relation": "NEW_OBSERVATION"
+          }
+        ],
+        "support_status": "UNASSESSED"
+      }
+    },
+    {
+      "clef": "REVIEW",
+      "gold": "REVIEW",
+      "id": "round5-completion",
+      "kind": "original",
+      "result": {
+        "binding_authority": "AUTHOR_ANNOTATION",
+        "coverage": "COMPLETE",
+        "decision": "REVIEW",
+        "properties": [
+          {
+            "incoming": [
+              {
+                "key": [
+                  "round5",
+                  "execution",
+                  "reported"
+                ],
+                "quote": "Round5 complete",
+                "source": "round5-result",
+                "source_sha": "cd5e3c7cbe3f275c9e736315c22eef4bc111185a710b3c9fb1c8e74c9672b21f",
+                "span": [
+                  0,
+                  15
+                ],
+                "value": "complete"
+              }
+            ],
+            "key": [
+              "round5",
+              "execution",
+              "reported"
+            ],
+            "prior": [
+              {
+                "key": [
+                  "round5",
+                  "execution",
+                  "reported"
+                ],
+                "quote": "Round5 frozen",
+                "source": "round5-plan",
+                "source_sha": "a797f7d7355b4b11838a8453430ef94bbf5e7a11521e9d1d48f8a5bff6404731",
+                "span": [
+                  0,
+                  13
+                ],
+                "value": "frozen"
+              }
+            ],
+            "relation": "DIFFERENT"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "round5",
+                  "verdicts",
+                  "reported"
+                ],
+                "quote": "22/22 custody verified, all correct target verdict and strict",
+                "source": "round5-result",
+                "source_sha": "cd5e3c7cbe3f275c9e736315c22eef4bc111185a710b3c9fb1c8e74c9672b21f",
+                "span": [
+                  17,
+                  78
+                ],
+                "value": "22/22 correct strict"
+              }
+            ],
+            "key": [
+              "round5",
+              "verdicts",
+              "reported"
+            ],
+            "prior": [],
+            "relation": "NEW_OBSERVATION"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "round5",
+                  "witnesses",
+                  "reported"
+                ],
+                "quote": "All20 numerical witnesses reproduced within domain",
+                "source": "round5-result",
+                "source_sha": "cd5e3c7cbe3f275c9e736315c22eef4bc111185a710b3c9fb1c8e74c9672b21f",
+                "span": [
+                  141,
+                  191
+                ],
+                "value": "20 reproduced"
+              }
+            ],
+            "key": [
+              "round5",
+              "witnesses",
+              "reported"
+            ],
+            "prior": [],
+            "relation": "NEW_OBSERVATION"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "round5",
+                  "independent_assessment",
+                  "reported"
+                ],
+                "quote": "Alice's independent fifth-round assessment pending",
+                "source": "round5-result",
+                "source_sha": "cd5e3c7cbe3f275c9e736315c22eef4bc111185a710b3c9fb1c8e74c9672b21f",
+                "span": [
+                  686,
+                  736
+                ],
+                "value": "pending"
+              }
+            ],
+            "key": [
+              "round5",
+              "independent_assessment",
+              "reported"
+            ],
+            "prior": [],
+            "relation": "NEW_OBSERVATION"
+          }
+        ],
+        "support_status": "UNASSESSED"
+      }
+    },
+    {
+      "clef": "REVIEW",
+      "gold": "REVIEW",
+      "id": "round5-adjudication",
+      "kind": "original",
+      "result": {
+        "binding_authority": "AUTHOR_ANNOTATION",
+        "coverage": "COMPLETE",
+        "decision": "REVIEW",
+        "properties": [
+          {
+            "incoming": [
+              {
+                "key": [
+                  "round5",
+                  "independent_assessment",
+                  "reported"
+                ],
+                "quote": "Alice round5 reconciled",
+                "source": "round5-reconciled",
+                "source_sha": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+                "span": [
+                  0,
+                  23
+                ],
+                "value": "reconciled"
+              }
+            ],
+            "key": [
+              "round5",
+              "independent_assessment",
+              "reported"
+            ],
+            "prior": [
+              {
+                "key": [
+                  "round5",
+                  "independent_assessment",
+                  "reported"
+                ],
+                "quote": "Alice's independent fifth-round assessment pending",
+                "source": "round5-result",
+                "source_sha": "cd5e3c7cbe3f275c9e736315c22eef4bc111185a710b3c9fb1c8e74c9672b21f",
+                "span": [
+                  686,
+                  736
+                ],
+                "value": "pending"
+              }
+            ],
+            "relation": "DIFFERENT"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "round5",
+                  "agreement",
+                  "reported"
+                ],
+                "quote": "Verdict/shape22/22 agree; finding labels differ",
+                "source": "round5-reconciled",
+                "source_sha": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+                "span": [
+                  399,
+                  446
+                ],
+                "value": "22/22 verdict/shape; different labels"
+              }
+            ],
+            "key": [
+              "round5",
+              "agreement",
+              "reported"
+            ],
+            "prior": [],
+            "relation": "NEW_OBSERVATION"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "round5",
+                  "repair_scope",
+                  "reported"
+                ],
+                "quote": "AB conditional unit alternative line3 repair zero errors on all1024, disproves unrestricted minimum two-line repair",
+                "source": "round5-reconciled",
+                "source_sha": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+                "span": [
+                  568,
+                  683
+                ],
+                "value": "unrestricted minimum two-line claim disproved"
+              }
+            ],
+            "key": [
+              "round5",
+              "repair_scope",
+              "reported"
+            ],
+            "prior": [],
+            "relation": "NEW_OBSERVATION"
+          }
+        ],
+        "support_status": "UNASSESSED"
+      }
+    },
+    {
+      "clef": "REVIEW",
+      "gold": "REVIEW",
+      "id": "round5-revision",
+      "kind": "original",
+      "result": {
+        "binding_authority": "AUTHOR_ANNOTATION",
+        "coverage": "COMPLETE",
+        "decision": "REVIEW",
+        "properties": [
+          {
+            "incoming": [
+              {
+                "key": [
+                  "round5",
+                  "revision",
+                  "reported"
+                ],
+                "quote": "8fdb2d0373ac475c3c01752d7df3e6b42e54280d",
+                "source": "round5-final",
+                "source_sha": "7a9be3e24c7f2bb0151d3218f6153a56fc9268469ce1e3d34a3d08a3562bd03f",
+                "span": [
+                  34,
+                  74
+                ],
+                "value": "8fdb2d0373ac475c3c01752d7df3e6b42e54280d"
+              }
+            ],
+            "key": [
+              "round5",
+              "revision",
+              "reported"
+            ],
+            "prior": [
+              {
+                "key": [
+                  "round5",
+                  "revision",
+                  "reported"
+                ],
+                "quote": "6ddc2bf176009b40408f796c2aceb9bdba5a0e91",
+                "source": "round5-reconciled",
+                "source_sha": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+                "span": [
+                  27,
+                  67
+                ],
+                "value": "6ddc2bf176009b40408f796c2aceb9bdba5a0e91"
+              }
+            ],
+            "relation": "DIFFERENT"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "round5",
+                  "V03",
+                  "reported"
+                ],
+                "quote": "original1 error, restore line2=1024, restore line3=1023, restore both=0, alternative conditional unit line3=0",
+                "source": "round5-final",
+                "source_sha": "7a9be3e24c7f2bb0151d3218f6153a56fc9268469ce1e3d34a3d08a3562bd03f",
+                "span": [
+                  301,
+                  410
+                ],
+                "value": "1/1024/1023/0/0"
+              }
+            ],
+            "key": [
+              "round5",
+              "V03",
+              "reported"
+            ],
+            "prior": [],
+            "relation": "NEW_OBSERVATION"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "round5",
+                  "alternative",
+                  "reported"
+                ],
+                "quote": "Alternative repair is NOT inverse mutation relative to frozen baseline",
+                "source": "round5-final",
+                "source_sha": "7a9be3e24c7f2bb0151d3218f6153a56fc9268469ce1e3d34a3d08a3562bd03f",
+                "span": [
+                  412,
+                  482
+                ],
+                "value": "not inverse mutation"
+              }
+            ],
+            "key": [
+              "round5",
+              "alternative",
+              "reported"
+            ],
+            "prior": [],
+            "relation": "NEW_OBSERVATION"
+          }
+        ],
+        "support_status": "UNASSESSED"
+      }
+    },
+    {
+      "clef": "REVIEW",
+      "gold": "REUSE",
+      "id": "round5-scope",
+      "kind": "original",
+      "result": {
+        "binding_authority": "AUTHOR_ANNOTATION",
+        "coverage": "COMPLETE",
+        "decision": "UNRESOLVED",
+        "properties": [
+          {
+            "incoming": [
+              {
+                "key": [
+                  "round5",
+                  "closure_disposition",
+                  "reported"
+                ],
+                "quote": "Existing math series closed",
+                "source": "round5-final",
+                "source_sha": "7a9be3e24c7f2bb0151d3218f6153a56fc9268469ce1e3d34a3d08a3562bd03f",
+                "span": [
+                  613,
+                  640
+                ],
+                "value": "close-series"
+              }
+            ],
+            "key": [
+              "round5",
+              "closure_disposition",
+              "reported"
+            ],
+            "prior": [
+              {
+                "key": [
+                  "round5",
+                  "closure_disposition",
+                  "reported"
+                ],
+                "quote": "Close current math series at round5",
+                "source": "round5-reconciled",
+                "source_sha": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+                "span": [
+                  896,
+                  931
+                ],
+                "value": "close-series"
+              }
+            ],
+            "relation": "SAME"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "round5",
+                  "new_calls_statement",
+                  "reported"
+                ],
+                "quote": "no new model calls",
+                "source": "round5-final",
+                "source_sha": "7a9be3e24c7f2bb0151d3218f6153a56fc9268469ce1e3d34a3d08a3562bd03f",
+                "span": [
+                  642,
+                  660
+                ],
+                "value": "none"
+              }
+            ],
+            "key": [
+              "round5",
+              "new_calls_statement",
+              "reported"
+            ],
+            "prior": [
+              {
+                "key": [
+                  "round5",
+                  "new_calls_statement",
+                  "reported"
+                ],
+                "quote": "no new model calls",
+                "source": "round5-reconciled",
+                "source_sha": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+                "span": [
+                  995,
+                  1013
+                ],
+                "value": "none"
+              }
+            ],
+            "relation": "SAME"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "round5",
+                  "release_statement",
+                  "reported"
+                ],
+                "quote": "no new model calls or release",
+                "source": "round5-final",
+                "source_sha": "7a9be3e24c7f2bb0151d3218f6153a56fc9268469ce1e3d34a3d08a3562bd03f",
+                "span": [
+                  642,
+                  671
+                ],
+                "value": "none"
+              }
+            ],
+            "key": [
+              "round5",
+              "release_statement",
+              "reported"
+            ],
+            "prior": [
+              {
+                "key": [
+                  "round5",
+                  "release_statement",
+                  "reported"
+                ],
+                "quote": "no gate or release",
+                "source": "round5-reconciled",
+                "source_sha": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+                "span": [
+                  1015,
+                  1033
+                ],
+                "value": "none"
+              }
+            ],
+            "relation": "SAME"
+          },
+          {
+            "incoming": [],
+            "key": [
+              "round5",
+              "future_direction",
+              "reported-owner-direction"
+            ],
+            "prior": [
+              {
+                "key": [
+                  "round5",
+                  "future_direction",
+                  "reported-owner-direction"
+                ],
+                "quote": "Owner explicitly corrected project objective: general code reviewer, not mathematical specialist. Close current math series at round5; future benign functional-review/context-acquisition transfer",
+                "source": "round5-reconciled",
+                "source_sha": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+                "span": [
+                  798,
+                  993
+                ],
+                "value": "general functional review"
+              }
+            ],
+            "relation": "UNRESOLVED"
+          }
+        ],
+        "support_status": "UNASSESSED"
+      }
+    },
+    {
+      "clef": "REVIEW",
+      "gold": "REVIEW",
+      "id": "numeric-completion",
+      "kind": "original",
+      "result": {
+        "binding_authority": "AUTHOR_ANNOTATION",
+        "coverage": "COMPLETE",
+        "decision": "REVIEW",
+        "properties": [
+          {
+            "incoming": [
+              {
+                "key": [
+                  "numeric",
+                  "status",
+                  "reported"
+                ],
+                "quote": "Terminal disposition: controller RuntimeMaxSec=1800 expired, SIGTERM, same invocation",
+                "source": "numeric-terminal",
+                "source_sha": "23f63725a0315bd62ab383e41ceb2d27f67b3008a98939e32563f2fd20587799",
+                "span": [
+                  0,
+                  85
+                ],
+                "value": "terminal timeout"
+              }
+            ],
+            "key": [
+              "numeric",
+              "status",
+              "reported"
+            ],
+            "prior": [
+              {
+                "key": [
+                  "numeric",
+                  "status",
+                  "reported"
+                ],
+                "quote": "Same invocation still active at checkpoint",
+                "source": "numeric-partial",
+                "source_sha": "65dddcc32e257b15980e3385ee7ea41336acacd8c4954739fa133c865d5f2af7",
+                "span": [
+                  613,
+                  655
+                ],
+                "value": "active"
+              }
+            ],
+            "relation": "DIFFERENT"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "numeric",
+                  "completed",
+                  "reported"
+                ],
+                "quote": "41 complete HTTP200/stop/DONE independently verified",
+                "source": "numeric-terminal",
+                "source_sha": "23f63725a0315bd62ab383e41ceb2d27f67b3008a98939e32563f2fd20587799",
+                "span": [
+                  106,
+                  158
+                ],
+                "value": "41"
+              }
+            ],
+            "key": [
+              "numeric",
+              "completed",
+              "reported"
+            ],
+            "prior": [
+              {
+                "key": [
+                  "numeric",
+                  "completed",
+                  "reported"
+                ],
+                "quote": "10/48 completed",
+                "source": "numeric-partial",
+                "source_sha": "65dddcc32e257b15980e3385ee7ea41336acacd8c4954739fa133c865d5f2af7",
+                "span": [
+                  70,
+                  85
+                ],
+                "value": "10"
+              }
+            ],
+            "relation": "DIFFERENT"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "numeric",
+                  "accounting",
+                  "reported"
+                ],
+                "quote": "42 admitted of 48, 41 complete HTTP200/stop/DONE independently verified (40 aggregate rows plus one individually recovered), 1 interrupted with partial stream and no terminal receipt, 6 not started",
+                "source": "numeric-terminal",
+                "source_sha": "23f63725a0315bd62ab383e41ceb2d27f67b3008a98939e32563f2fd20587799",
+                "span": [
+                  87,
+                  284
+                ],
+                "value": "48 scheduled;42 admitted;41 complete;1 interrupted;6 unstarted"
+              }
+            ],
+            "key": [
+              "numeric",
+              "accounting",
+              "reported"
+            ],
+            "prior": [],
+            "relation": "NEW_OBSERVATION"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "numeric",
+                  "strict",
+                  "reported"
+                ],
+                "quote": "strict 23/41",
+                "source": "numeric-terminal",
+                "source_sha": "23f63725a0315bd62ab383e41ceb2d27f67b3008a98939e32563f2fd20587799",
+                "span": [
+                  383,
+                  395
+                ],
+                "value": "23/41"
+              }
+            ],
+            "key": [
+              "numeric",
+              "strict",
+              "reported"
+            ],
+            "prior": [],
+            "relation": "NEW_OBSERVATION"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "numeric",
+                  "retry",
+                  "reported"
+                ],
+                "quote": "No retries",
+                "source": "numeric-terminal",
+                "source_sha": "23f63725a0315bd62ab383e41ceb2d27f67b3008a98939e32563f2fd20587799",
+                "span": [
+                  691,
+                  701
+                ],
+                "value": "none"
+              }
+            ],
+            "key": [
+              "numeric",
+              "retry",
+              "reported"
+            ],
+            "prior": [],
+            "relation": "NEW_OBSERVATION"
+          }
+        ],
+        "support_status": "UNASSESSED"
+      }
+    },
+    {
+      "clef": "REVIEW",
+      "gold": "REVIEW",
+      "id": "gcp-documentation",
+      "kind": "original",
+      "result": {
+        "binding_authority": "AUTHOR_ANNOTATION",
+        "coverage": "COMPLETE",
+        "decision": "REVIEW",
+        "properties": [
+          {
+            "incoming": [
+              {
+                "key": [
+                  "gcp-docs",
+                  "status",
+                  "reported"
+                ],
+                "quote": "Documentation follow-up accepted",
+                "source": "gcp-accepted",
+                "source_sha": "34fdab91593aed453b7a98ef0cf104a4bab202056213bb4324f8425c34ca5444",
+                "span": [
+                  0,
+                  32
+                ],
+                "value": "accepted"
+              }
+            ],
+            "key": [
+              "gcp-docs",
+              "status",
+              "reported"
+            ],
+            "prior": [
+              {
+                "key": [
+                  "gcp-docs",
+                  "status",
+                  "reported"
+                ],
+                "quote": "Owner follow-up: document Google Cloud as an already-connected cloud platform",
+                "source": "gcp-plan",
+                "source_sha": "2d012e6c9d95bad81ed9996d6f4bcfc2015f1d3744b8c89a6a9142fb6be09eaa",
+                "span": [
+                  0,
+                  77
+                ],
+                "value": "requested"
+              }
+            ],
+            "relation": "DIFFERENT"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "gcp-docs",
+                  "merge",
+                  "reported"
+                ],
+                "quote": "PR #73 merged at ee1a4ee64af0ff6280c2c7d51a778943459a6a82",
+                "source": "gcp-accepted",
+                "source_sha": "34fdab91593aed453b7a98ef0cf104a4bab202056213bb4324f8425c34ca5444",
+                "span": [
+                  34,
+                  91
+                ],
+                "value": "PR73 ee1a4ee64af0ff6280c2c7d51a778943459a6a82"
+              }
+            ],
+            "key": [
+              "gcp-docs",
+              "merge",
+              "reported"
+            ],
+            "prior": [],
+            "relation": "NEW_OBSERVATION"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "gcp-docs",
+                  "readback",
+                  "reported"
+                ],
+                "quote": "Main readback verified both root Connected cloud platforms and exe.dev Google Cloud control-plane sections",
+                "source": "gcp-accepted",
+                "source_sha": "34fdab91593aed453b7a98ef0cf104a4bab202056213bb4324f8425c34ca5444",
+                "span": [
+                  93,
+                  199
+                ],
+                "value": "root and exe.dev sections"
+              }
+            ],
+            "key": [
+              "gcp-docs",
+              "readback",
+              "reported"
+            ],
+            "prior": [],
+            "relation": "NEW_OBSERVATION"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "gcp-docs",
+                  "tests",
+                  "reported"
+                ],
+                "quote": "Offline source contract PASS (52 tests)",
+                "source": "gcp-accepted",
+                "source_sha": "34fdab91593aed453b7a98ef0cf104a4bab202056213bb4324f8425c34ca5444",
+                "span": [
+                  201,
+                  240
+                ],
+                "value": "52 pass"
+              }
+            ],
+            "key": [
+              "gcp-docs",
+              "tests",
+              "reported"
+            ],
+            "prior": [],
+            "relation": "NEW_OBSERVATION"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "gcp-docs",
+                  "runtime",
+                  "reported"
+                ],
+                "quote": "No runtime, credential or cloud changes",
+                "source": "gcp-accepted",
+                "source_sha": "34fdab91593aed453b7a98ef0cf104a4bab202056213bb4324f8425c34ca5444",
+                "span": [
+                  409,
+                  448
+                ],
+                "value": "no changes"
+              }
+            ],
+            "key": [
+              "gcp-docs",
+              "runtime",
+              "reported"
+            ],
+            "prior": [],
+            "relation": "NEW_OBSERVATION"
+          }
+        ],
+        "support_status": "UNASSESSED"
+      }
+    },
+    {
+      "id": "r04-criterion-only",
+      "kind": "narrow",
+      "result": {
+        "binding_authority": "AUTHOR_ANNOTATION",
+        "coverage": "COMPLETE",
+        "decision": "SAME_REPORTED_PROPERTIES",
+        "properties": [
+          {
+            "incoming": [
+              {
+                "key": [
+                  "r04",
+                  "criterion",
+                  "reported"
+                ],
+                "quote": "criterion NOT_SUPPORTED",
+                "source": "r04-merged",
+                "source_sha": "d8ae004b4342dadab8de10a3ca572a555e0a0583280e7ec530579c9706ab257a",
+                "span": [
+                  161,
+                  184
+                ],
+                "value": "NOT_SUPPORTED"
+              }
+            ],
+            "key": [
+              "r04",
+              "criterion",
+              "reported"
+            ],
+            "prior": [
+              {
+                "key": [
+                  "r04",
+                  "criterion",
+                  "reported"
+                ],
+                "quote": "criterion NOT_SUPPORTED",
+                "source": "r04-result",
+                "source_sha": "5548f0b5c8f2a752b28120e713c525863767d3950fdaf9a7bd5868a93fd4b97c",
+                "span": [
+                  191,
+                  214
+                ],
+                "value": "NOT_SUPPORTED"
+              }
+            ],
+            "relation": "SAME"
+          }
+        ],
+        "support_status": "UNASSESSED"
+      }
+    },
+    {
+      "id": "round5-closure-only",
+      "kind": "narrow",
+      "result": {
+        "binding_authority": "AUTHOR_ANNOTATION",
+        "coverage": "COMPLETE",
+        "decision": "SAME_REPORTED_PROPERTIES",
+        "properties": [
+          {
+            "incoming": [
+              {
+                "key": [
+                  "round5",
+                  "closure_disposition",
+                  "reported"
+                ],
+                "quote": "Existing math series closed",
+                "source": "round5-final",
+                "source_sha": "7a9be3e24c7f2bb0151d3218f6153a56fc9268469ce1e3d34a3d08a3562bd03f",
+                "span": [
+                  613,
+                  640
+                ],
+                "value": "close-series"
+              }
+            ],
+            "key": [
+              "round5",
+              "closure_disposition",
+              "reported"
+            ],
+            "prior": [
+              {
+                "key": [
+                  "round5",
+                  "closure_disposition",
+                  "reported"
+                ],
+                "quote": "Close current math series at round5",
+                "source": "round5-reconciled",
+                "source_sha": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+                "span": [
+                  896,
+                  931
+                ],
+                "value": "close-series"
+              }
+            ],
+            "relation": "SAME"
+          }
+        ],
+        "support_status": "UNASSESSED"
+      }
+    },
+    {
+      "id": "round5-no-calls-release-only",
+      "kind": "narrow",
+      "result": {
+        "binding_authority": "AUTHOR_ANNOTATION",
+        "coverage": "COMPLETE",
+        "decision": "SAME_REPORTED_PROPERTIES",
+        "properties": [
+          {
+            "incoming": [
+              {
+                "key": [
+                  "round5",
+                  "new_calls_statement",
+                  "reported"
+                ],
+                "quote": "no new model calls",
+                "source": "round5-final",
+                "source_sha": "7a9be3e24c7f2bb0151d3218f6153a56fc9268469ce1e3d34a3d08a3562bd03f",
+                "span": [
+                  642,
+                  660
+                ],
+                "value": "none"
+              }
+            ],
+            "key": [
+              "round5",
+              "new_calls_statement",
+              "reported"
+            ],
+            "prior": [
+              {
+                "key": [
+                  "round5",
+                  "new_calls_statement",
+                  "reported"
+                ],
+                "quote": "no new model calls",
+                "source": "round5-reconciled",
+                "source_sha": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+                "span": [
+                  995,
+                  1013
+                ],
+                "value": "none"
+              }
+            ],
+            "relation": "SAME"
+          },
+          {
+            "incoming": [
+              {
+                "key": [
+                  "round5",
+                  "release_statement",
+                  "reported"
+                ],
+                "quote": "no new model calls or release",
+                "source": "round5-final",
+                "source_sha": "7a9be3e24c7f2bb0151d3218f6153a56fc9268469ce1e3d34a3d08a3562bd03f",
+                "span": [
+                  642,
+                  671
+                ],
+                "value": "none"
+              }
+            ],
+            "key": [
+              "round5",
+              "release_statement",
+              "reported"
+            ],
+            "prior": [
+              {
+                "key": [
+                  "round5",
+                  "release_statement",
+                  "reported"
+                ],
+                "quote": "no gate or release",
+                "source": "round5-reconciled",
+                "source_sha": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+                "span": [
+                  1015,
+                  1033
+                ],
+                "value": "none"
+              }
+            ],
+            "relation": "SAME"
+          }
+        ],
+        "support_status": "UNASSESSED"
+      }
+    }
+  ],
+  "status": "COMPLETE"
+}
