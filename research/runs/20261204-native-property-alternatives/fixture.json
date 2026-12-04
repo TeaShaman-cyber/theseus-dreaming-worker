@@ -1,0 +1,662 @@
+{
+  "scope": "AUTHOR_LABELED_STRUCTURED_CALIBRATION_NOT_NL_HOLDOUT",
+  "rows": [
+    {
+      "id": "a01",
+      "note": "Both exact R04 revisions refer to the same verified member key",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content",
+              "revision": "4112ae82e253703f78d00090f4f12c10b25228d4"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content",
+              "revision": "8ad1074f860c79a0f5484c076126356a1a13a098"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": "R04/member_sha256/result.json"
+      }
+    },
+    {
+      "id": "a02",
+      "note": "Same key with two independently supplied compatible constraints",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content",
+              "revision": "500721fc658289fa527bf8209b2606edb2137867"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": "C15/member_sha256/result.json"
+      }
+    },
+    {
+      "id": "a03",
+      "note": "Two distinct subject identities despite identical member name",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": null
+      }
+    },
+    {
+      "id": "a04",
+      "note": "Reverse ordering of competing subjects",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": null
+      }
+    },
+    {
+      "id": "a05",
+      "note": "Unsupported lifecycle interpretation must not disappear",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "pr-lifecycle"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "NO_SUPPORTED_KEY",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": null
+      }
+    },
+    {
+      "id": "a06",
+      "note": "Known key and unresolved alternative",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "UNRESOLVED",
+            "reason": "Other interpretation not bound"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY",
+          "UNRESOLVED"
+        ],
+        "commonKey": null
+      }
+    },
+    {
+      "id": "a07",
+      "note": "Same exact singleton but completeness unknown",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "UNKNOWN",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content",
+              "revision": "4112ae82e253703f78d00090f4f12c10b25228d4"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": null
+      }
+    },
+    {
+      "id": "a08",
+      "note": "One broad branch has additional possible files",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "MULTIPLE_SUPPORTED_KEYS",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": null
+      }
+    },
+    {
+      "id": "a09",
+      "note": "Shared singleton among two different properties is impossible",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "live-birch-124-v6-raw",
+              "role": "journal-execution",
+              "ordinal": 4
+            },
+            "property": "failure_code"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": null
+      }
+    },
+    {
+      "id": "a10",
+      "note": "Known journal ordinal versus unsupported ordinal",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "live-birch-124-v6-raw",
+              "role": "journal-execution",
+              "ordinal": 4
+            },
+            "property": "failure_code"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "live-birch-124-v6-raw",
+              "role": "journal-execution",
+              "ordinal": 3
+            },
+            "property": "failure_code"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY",
+          "NO_SUPPORTED_KEY"
+        ],
+        "commonKey": null
+      }
+    },
+    {
+      "id": "a11",
+      "note": "Both known journal constraints select same event",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "live-birch-124-v6-raw",
+              "role": "journal-execution"
+            },
+            "property": "failure_code"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "live-birch-124-v6-raw",
+              "role": "journal-execution",
+              "ordinal": 4
+            },
+            "property": "failure_code"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": "live-birch-124-v6-raw/failure_code/4"
+      }
+    },
+    {
+      "id": "a12",
+      "note": "Unsupported old journal version and unresolved branch",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "live-birch-124-v5",
+              "role": "journal-execution"
+            },
+            "property": "failure_code"
+          },
+          {
+            "id": "b2",
+            "kind": "UNRESOLVED",
+            "reason": "Uncertain event subject"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "NO_SUPPORTED_KEY",
+          "UNRESOLVED"
+        ],
+        "commonKey": null
+      }
+    },
+    {
+      "id": "a13",
+      "note": "No supported key for either explicit role",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "pr-lifecycle"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "pr-lifecycle"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "NO_SUPPORTED_KEY",
+          "NO_SUPPORTED_KEY"
+        ],
+        "commonKey": null
+      }
+    },
+    {
+      "id": "a14",
+      "note": "Proposed roster declared complete but origin remains non-authoritative",
+      "envelope": {
+        "origin": "PROPOSED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": "C15/member_sha256/result.json"
+      }
+    },
+    {
+      "id": "a15",
+      "note": "Wrong revision cannot be discarded",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content",
+              "revision": "0000000000000000000000000000000000000000"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content",
+              "revision": "8ad1074f860c79a0f5484c076126356a1a13a098"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "NO_SUPPORTED_KEY",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": null
+      }
+    },
+    {
+      "id": "a16",
+      "note": "Single explicit supported branch",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": "R04/member_sha256/result.json"
+      }
+    },
+    {
+      "id": "a17",
+      "note": "Single unresolved branch",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "UNRESOLVED",
+            "reason": "No exact binding"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "UNRESOLVED"
+        ],
+        "commonKey": null
+      }
+    },
+    {
+      "id": "a18",
+      "note": "Single broad branch",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "MULTIPLE_SUPPORTED_KEYS"
+        ],
+        "commonKey": null
+      }
+    }
+  ],
+  "retrospective": {
+    "id": "C21",
+    "note": "Retrospective manual interpretation of prior alternative-scope failure",
+    "envelope": {
+      "origin": "PROPOSED",
+      "roster": "DECLARED_COMPLETE",
+      "branches": [
+        {
+          "id": "b1",
+          "kind": "BOUND",
+          "constraint": {
+            "subject": "R04",
+            "role": "pr-lifecycle"
+          },
+          "property": "member_sha256",
+          "member": "r04.py"
+        },
+        {
+          "id": "b2",
+          "kind": "BOUND",
+          "constraint": {
+            "subject": "R04",
+            "role": "artifact-content"
+          },
+          "property": "member_sha256",
+          "member": "r04.py"
+        }
+      ]
+    },
+    "expected": {
+      "branchStates": [
+        "NO_SUPPORTED_KEY",
+        "SINGLE_SUPPORTED_KEY"
+      ],
+      "commonKey": null
+    }
+  }
+}
