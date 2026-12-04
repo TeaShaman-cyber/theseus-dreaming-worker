@@ -47,3 +47,16 @@ No-op deltas.
 Exact paired request invariant; no answer key in payload; roster and
 strict answer schema; explicit unknown; malformed/incomplete response
 not accepted. Existing research QA and frozen raw capture readback.
+
+## Transport diagnostic correction before further dispatch
+
+Preserve the historical result and both frozen wire hashes. Project a
+separate diagnosis from captured HTTP status, local exit/deadline, selected
+response headers and bounded error JSON. Allowlist known provider metadata
+values; never persist arbitrary error text, cookies or credentials.
+Distinguish provider-reported admission refusal, HTTP error with unknown
+origin, local capture failure, and HTTP200 with terminal state unassessed.
+Provider statements remain reported evidence, not independent proof.
+Historical phase timings unavailable from the capture remain null.
+Test the original 429 and two successful HTTP200 captures offline; no
+new inference in this correction. Free routes remain research-only.

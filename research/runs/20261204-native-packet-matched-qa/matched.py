@@ -10,6 +10,7 @@ HERE=Path(__file__).resolve().parent
 REPO=HERE.parents[2]
 sys.path.insert(0,str(HERE.parent/"20261204-refresh-blind-adjudication"))
 import judge as j
+from refresh_hosted_transport.http_diagnostic import diagnose, header_origin
 
 ARMS=("expanded","compact")
 ROOTS={arm:Path.home()/(".dw190-matched-"+arm+"-20261204") for arm in ARMS}
@@ -121,6 +122,18 @@ def replay(arm):
     return project(arm,j.private_read(root/"provider-response.sse",j.MAX_RESPONSE),
                    json.loads(j.private_read(root/"transfer.json",65536)))
 
+def diagnostic(root):
+    j.private_root(root)
+    raw=j.private_read(root/"provider-response.sse",j.MAX_RESPONSE)
+    transfer=json.loads(j.private_read(root/"transfer.json",65536))
+    try:
+        headers=j.private_read(root/"curl-headers.txt",65536)
+    except FileNotFoundError:
+        headers=b""
+    return dict(raw_sha=j.sha(raw),diagnosis=diagnose(raw,transfer,
+        origin=header_origin(headers,transfer["http"])))
+
+
 def run(arm):
     if subprocess.check_output(["git","-C",str(HERE),"status","--porcelain"],text=True):
         raise ValueError("dirty checkout")
@@ -137,6 +150,7 @@ def run(arm):
     (root/"transfer.json").write_text(json.dumps(meta,sort_keys=True))
     result=replay(arm)
     (root/"result.json").write_text(json.dumps(result,ensure_ascii=False,sort_keys=True,indent=2)+"\n")
+    (root/"diagnostic.json").write_text(json.dumps(diagnostic(root),sort_keys=True,indent=2)+"\n")
     print(json.dumps({k:v for k,v in result.items() if k not in ("answers","final_content")}))
 
 if __name__=="__main__":
@@ -146,9 +160,11 @@ if __name__=="__main__":
     elif len(sys.argv)==3 and sys.argv[2] in ARMS:
         if sys.argv[1]=="run":
             run(sys.argv[2])
+        elif sys.argv[1]=="diagnose":
+            print(json.dumps(diagnostic(ROOTS[sys.argv[2]]),sort_keys=True,indent=2))
         elif sys.argv[1]=="verify":
             print(json.dumps(replay(sys.argv[2]),ensure_ascii=False,sort_keys=True,indent=2))
         else:
             raise SystemExit("unknown action")
     else:
-        raise SystemExit("Usage: matched.py plan | run expanded/compact | verify expanded/compact")
+        raise SystemExit("Usage: matched.py plan | run expanded/compact | verify expanded/compact | diagnose expanded/compact")

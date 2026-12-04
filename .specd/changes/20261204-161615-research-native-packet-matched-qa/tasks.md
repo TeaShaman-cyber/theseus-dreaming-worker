@@ -8,3 +8,7 @@
 - [ ] 1.2 Execute and verify two matched requests and account for omissions.
       research/runs/20261204-native-packet-matched-qa/.
       (Req: Deterministic sufficiency precedes additional model work)
+
+- [x] 1.3 Preserve typed transport diagnostic and historical receipt.
+      research/evidence-workspace/refresh_hosted_transport/http_diagnostic.py, research/evidence-workspace/test_http_diagnostic.py, research/runs/20261204-native-packet-matched-qa/.
+      (Req: Evidence remains separate from interpretation)
