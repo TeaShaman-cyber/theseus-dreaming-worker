@@ -92,8 +92,8 @@ def plan():
         questions_sha=j.sha((HERE/"questions.json").read_bytes()),
         rubric_sha=j.sha((HERE/"rubric.json").read_bytes()))
 
-def project(arm,raw,meta):
-    result=dict(request_sha=j.sha(wire(arm)),raw_sha=j.sha(raw),transfer=meta,outcome="INCOMPLETE")
+def project(arm,raw,meta,*,payload=None,requested_model=j.MODEL,accepted_backend=None):
+    result=dict(request_sha=j.sha(wire(arm) if payload is None else payload),raw_sha=j.sha(raw),transfer=meta,outcome="INCOMPLETE")
     if meta["http"]!=200 or meta["exit"]!=0 or meta["reason"] or len(raw)>j.MAX_RESPONSE:
         return result
     row=dict(finish=None,usage=None,reasoning_tokens=None,tools=[])
@@ -105,7 +105,11 @@ def project(arm,raw,meta):
         ids=sorted({e["model"] for e in events if isinstance(e.get("model"),str)})
         result.update(observed_models=ids,usage=row["usage"],reasoning_tokens=row["reasoning_tokens"],
                       done=stream.done,finish=row["finish"])
-        if ids!=[j.MODEL]:
+        if accepted_backend is not None:
+            result.update(requested_model=requested_model,model_identity=(
+                "EXACT_REPORTED_ID" if ids==[requested_model] else
+                "DIFFERENT_REPORTED_ID" if ids==[accepted_backend] else "UNKNOWN"))
+        if ids!=[requested_model] and not (accepted_backend is not None and ids==[accepted_backend]):
             return dict(result,outcome="MODEL_IDENTITY_UNKNOWN")
         final=j.final_content(events)
         result.update(final_content=final,final_sha=j.sha(final.encode()))

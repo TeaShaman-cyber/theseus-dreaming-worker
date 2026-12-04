@@ -23,3 +23,7 @@
 - [x] 1.6 Qualify separately admitted fixed pair runner and capture both arms or explicit stop.
       research/runs/20261204-native-packet-matched-qa/.
       (Req: Deterministic sufficiency precedes additional model work)
+
+- [ ] 1.7 Freeze and qualify independent NIM matched context diagnostic, execute bounded pair and archive results.
+      research/runs/20261204-native-packet-matched-qa/nim_pair.py, research/evidence-workspace/test_native_packet_nim.py.
+      (Req: Deterministic sufficiency precedes additional model work)

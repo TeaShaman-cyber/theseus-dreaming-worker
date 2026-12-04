@@ -93,3 +93,21 @@ remaining quota for the pair and ceiling before dispatch, and recheck
 before the second call. No automatic retry or fallback; record incomplete
 or unstarted arms. Do not mix the original failed receipt with new
 completed results or infer causal speedup from sequential hosted calls.
+
+## Independent NIM matched route
+
+Owner-approved developer-testing route: exact NIM Super profile previously
+used by hosted refresh. Preserve original messages, question roster and
+rubric. Use native max_tokens 131072, high reasoning, temperature 1,
+top_p .95, streaming with usage; no OpenRouter-specific routing fields.
+Use qualified curl transport and existing strict stream/answer parser.
+Accept a complete diagnostic answer with one reported model ID, either the
+requested ID or the previously observed private backend ID; preserve the
+identity distinction and require identical reported IDs for comparison.
+Other, missing or multiple IDs are incomplete. No assertion about weights.
+Fixed distinct private attempt root, compact first; expanded admitted only
+on verified compact completion. At most two calls, no retry/fallback.
+Catalog recheck before each call; developer entitlement previously
+owner-confirmed, actual debit unknown, no new paid service. Freeze exact
+wire hashes and profile before dispatch. Compare within NIM only; retain
+both historical Particle refusals unchanged. No production admission.
