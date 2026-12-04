@@ -1,0 +1,1799 @@
+{
+  "scope": "AUTHOR_LABELED_STRUCTURED_CALIBRATION_NOT_NL_HOLDOUT",
+  "externalModelCalls": 0,
+  "summary": {
+    "branchStateMismatches": 0,
+    "commonKeyMismatches": 0,
+    "commonKeyOrderChanges": 0,
+    "possibleKeyOrderChanges": 0,
+    "firstSingletonOrderChanges": 3,
+    "common": {
+      "correctSelection": 5,
+      "wrongSelection": 0,
+      "missedIntent": 0,
+      "correctAbstention": 13
+    },
+    "firstSingleton": {
+      "correctSelection": 5,
+      "wrongSelection": 9,
+      "missedIntent": 0,
+      "correctAbstention": 4
+    },
+    "intersection": {
+      "correctSelection": 5,
+      "wrongSelection": 6,
+      "missedIntent": 0,
+      "correctAbstention": 7
+    }
+  },
+  "rows": [
+    {
+      "id": "a01",
+      "note": "Both exact R04 revisions refer to the same verified member key",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content",
+              "revision": "4112ae82e253703f78d00090f4f12c10b25228d4"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content",
+              "revision": "8ad1074f860c79a0f5484c076126356a1a13a098"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": "R04/member_sha256/result.json"
+      },
+      "result": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "authority": "NONE_RESEARCH_ONLY",
+        "status": "CONDITIONAL_COMMON_KEY",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content",
+              "revision": "4112ae82e253703f78d00090f4f12c10b25228d4"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "R04/member_sha256/result.json"
+            ]
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content",
+              "revision": "8ad1074f860c79a0f5484c076126356a1a13a098"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "R04/member_sha256/result.json"
+            ]
+          }
+        ],
+        "possibleKeys": [
+          "R04/member_sha256/result.json"
+        ],
+        "commonKey": "R04/member_sha256/result.json",
+        "commonReceipt": {
+          "status": "FOUND",
+          "scope": {
+            "subject": "R04",
+            "repository": "TeaShaman-cyber/theseus-public-observatory",
+            "directory": "experiments/historical/tid-recovery/R04",
+            "revisions": [
+              "4112ae82e253703f78d00090f4f12c10b25228d4",
+              "8ad1074f860c79a0f5484c076126356a1a13a098"
+            ],
+            "role": "artifact-content",
+            "binding": {
+              "case": "R04",
+              "directory": "experiments/historical/tid-recovery/R04",
+              "members": [
+                "r04.py",
+                "test_r04.py",
+                "requirements.lock",
+                "result.json"
+              ],
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "experiment-result",
+              "schema": "R04-top-level-v1",
+              "shape": {
+                "case": "str",
+                "descriptive_gate": "bool",
+                "filter_sos": "list",
+                "h5py": "str",
+                "inference": "str",
+                "numpy": "str",
+                "python": "str",
+                "pywavelets": "str",
+                "rows": "list",
+                "scipy": "str",
+                "summaries": "list"
+              }
+            }
+          },
+          "property": "member_sha256",
+          "member": "result.json",
+          "value": "6239b3896380888904888bb3268e4b9b1ebcc2223cc1be4b979c7b5868701f7e",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[0].packet.content.{prior,incoming}.members[\"result.json\"]"
+          }
+        },
+        "firstSingleton": "R04/member_sha256/result.json",
+        "intersection": "R04/member_sha256/result.json"
+      },
+      "reversed": {
+        "commonKey": "R04/member_sha256/result.json",
+        "firstSingleton": "R04/member_sha256/result.json",
+        "intersection": "R04/member_sha256/result.json",
+        "possibleKeys": [
+          "R04/member_sha256/result.json"
+        ]
+      }
+    },
+    {
+      "id": "a02",
+      "note": "Same key with two independently supplied compatible constraints",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content",
+              "revision": "500721fc658289fa527bf8209b2606edb2137867"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": "C15/member_sha256/result.json"
+      },
+      "result": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "authority": "NONE_RESEARCH_ONLY",
+        "status": "CONDITIONAL_COMMON_KEY",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "C15/member_sha256/result.json"
+            ]
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content",
+              "revision": "500721fc658289fa527bf8209b2606edb2137867"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "C15/member_sha256/result.json"
+            ]
+          }
+        ],
+        "possibleKeys": [
+          "C15/member_sha256/result.json"
+        ],
+        "commonKey": "C15/member_sha256/result.json",
+        "commonReceipt": {
+          "status": "FOUND",
+          "scope": {
+            "subject": "C15",
+            "repository": "TeaShaman-cyber/theseus-public-observatory",
+            "directory": "experiments/historical/tid-recovery/C15",
+            "revisions": [
+              "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+              "500721fc658289fa527bf8209b2606edb2137867"
+            ],
+            "role": "artifact-content",
+            "binding": {
+              "case": "C15",
+              "directory": "experiments/historical/tid-recovery/C15",
+              "members": [
+                "c15.py",
+                "test_c15.py",
+                "requirements.lock",
+                "result.json",
+                "unpaired-diagnostic.json.gz"
+              ],
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "experiment-result",
+              "schema": "C15-top-level-v1",
+              "shape": {
+                "B": "int",
+                "N": "int",
+                "base": "int",
+                "case": "str",
+                "inference": "str",
+                "numpy": "str",
+                "python": "str",
+                "rows": "list"
+              }
+            }
+          },
+          "property": "member_sha256",
+          "member": "result.json",
+          "value": "4fb4f820a0c346ca4f700582d7b507b02b40fc06e9be795c1be84418025deb7f",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[1].packet.content.{prior,incoming}.members[\"result.json\"]"
+          }
+        },
+        "firstSingleton": "C15/member_sha256/result.json",
+        "intersection": "C15/member_sha256/result.json"
+      },
+      "reversed": {
+        "commonKey": "C15/member_sha256/result.json",
+        "firstSingleton": "C15/member_sha256/result.json",
+        "intersection": "C15/member_sha256/result.json",
+        "possibleKeys": [
+          "C15/member_sha256/result.json"
+        ]
+      }
+    },
+    {
+      "id": "a03",
+      "note": "Two distinct subject identities despite identical member name",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": null
+      },
+      "result": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "authority": "NONE_RESEARCH_ONLY",
+        "status": "NO_CONDITIONAL_COMMON_KEY",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "R04/member_sha256/result.json"
+            ]
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "C15/member_sha256/result.json"
+            ]
+          }
+        ],
+        "possibleKeys": [
+          "C15/member_sha256/result.json",
+          "R04/member_sha256/result.json"
+        ],
+        "commonKey": null,
+        "commonReceipt": null,
+        "firstSingleton": "R04/member_sha256/result.json",
+        "intersection": null
+      },
+      "reversed": {
+        "commonKey": null,
+        "firstSingleton": "C15/member_sha256/result.json",
+        "intersection": null,
+        "possibleKeys": [
+          "C15/member_sha256/result.json",
+          "R04/member_sha256/result.json"
+        ]
+      }
+    },
+    {
+      "id": "a04",
+      "note": "Reverse ordering of competing subjects",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": null
+      },
+      "result": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "authority": "NONE_RESEARCH_ONLY",
+        "status": "NO_CONDITIONAL_COMMON_KEY",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "C15/member_sha256/result.json"
+            ]
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "R04/member_sha256/result.json"
+            ]
+          }
+        ],
+        "possibleKeys": [
+          "C15/member_sha256/result.json",
+          "R04/member_sha256/result.json"
+        ],
+        "commonKey": null,
+        "commonReceipt": null,
+        "firstSingleton": "C15/member_sha256/result.json",
+        "intersection": null
+      },
+      "reversed": {
+        "commonKey": null,
+        "firstSingleton": "R04/member_sha256/result.json",
+        "intersection": null,
+        "possibleKeys": [
+          "C15/member_sha256/result.json",
+          "R04/member_sha256/result.json"
+        ]
+      }
+    },
+    {
+      "id": "a05",
+      "note": "Unsupported lifecycle interpretation must not disappear",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "pr-lifecycle"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "NO_SUPPORTED_KEY",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": null
+      },
+      "result": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "authority": "NONE_RESEARCH_ONLY",
+        "status": "NO_CONDITIONAL_COMMON_KEY",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "pr-lifecycle"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "NO_SUPPORTED_KEY",
+            "keys": []
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "R04/member_sha256/result.json"
+            ]
+          }
+        ],
+        "possibleKeys": [
+          "R04/member_sha256/result.json"
+        ],
+        "commonKey": null,
+        "commonReceipt": null,
+        "firstSingleton": "R04/member_sha256/result.json",
+        "intersection": "R04/member_sha256/result.json"
+      },
+      "reversed": {
+        "commonKey": null,
+        "firstSingleton": "R04/member_sha256/result.json",
+        "intersection": "R04/member_sha256/result.json",
+        "possibleKeys": [
+          "R04/member_sha256/result.json"
+        ]
+      }
+    },
+    {
+      "id": "a06",
+      "note": "Known key and unresolved alternative",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "UNRESOLVED",
+            "reason": "Other interpretation not bound"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY",
+          "UNRESOLVED"
+        ],
+        "commonKey": null
+      },
+      "result": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "authority": "NONE_RESEARCH_ONLY",
+        "status": "NO_CONDITIONAL_COMMON_KEY",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "C15/member_sha256/result.json"
+            ]
+          },
+          {
+            "id": "b2",
+            "kind": "UNRESOLVED",
+            "reason": "Other interpretation not bound",
+            "state": "UNRESOLVED",
+            "keys": []
+          }
+        ],
+        "possibleKeys": [
+          "C15/member_sha256/result.json"
+        ],
+        "commonKey": null,
+        "commonReceipt": null,
+        "firstSingleton": "C15/member_sha256/result.json",
+        "intersection": "C15/member_sha256/result.json"
+      },
+      "reversed": {
+        "commonKey": null,
+        "firstSingleton": "C15/member_sha256/result.json",
+        "intersection": "C15/member_sha256/result.json",
+        "possibleKeys": [
+          "C15/member_sha256/result.json"
+        ]
+      }
+    },
+    {
+      "id": "a07",
+      "note": "Same exact singleton but completeness unknown",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "UNKNOWN",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content",
+              "revision": "4112ae82e253703f78d00090f4f12c10b25228d4"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": null
+      },
+      "result": {
+        "origin": "CALLER_TYPED",
+        "roster": "UNKNOWN",
+        "authority": "NONE_RESEARCH_ONLY",
+        "status": "NO_CONDITIONAL_COMMON_KEY",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "R04/member_sha256/result.json"
+            ]
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content",
+              "revision": "4112ae82e253703f78d00090f4f12c10b25228d4"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "R04/member_sha256/result.json"
+            ]
+          }
+        ],
+        "possibleKeys": [
+          "R04/member_sha256/result.json"
+        ],
+        "commonKey": null,
+        "commonReceipt": null,
+        "firstSingleton": "R04/member_sha256/result.json",
+        "intersection": "R04/member_sha256/result.json"
+      },
+      "reversed": {
+        "commonKey": null,
+        "firstSingleton": "R04/member_sha256/result.json",
+        "intersection": "R04/member_sha256/result.json",
+        "possibleKeys": [
+          "R04/member_sha256/result.json"
+        ]
+      }
+    },
+    {
+      "id": "a08",
+      "note": "One broad branch has additional possible files",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "MULTIPLE_SUPPORTED_KEYS",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": null
+      },
+      "result": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "authority": "NONE_RESEARCH_ONLY",
+        "status": "NO_CONDITIONAL_COMMON_KEY",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "state": "MULTIPLE_SUPPORTED_KEYS",
+            "keys": [
+              "R04/member_sha256/r04.py",
+              "R04/member_sha256/requirements.lock",
+              "R04/member_sha256/result.json",
+              "R04/member_sha256/test_r04.py"
+            ]
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "R04/member_sha256/result.json"
+            ]
+          }
+        ],
+        "possibleKeys": [
+          "R04/member_sha256/r04.py",
+          "R04/member_sha256/requirements.lock",
+          "R04/member_sha256/result.json",
+          "R04/member_sha256/test_r04.py"
+        ],
+        "commonKey": null,
+        "commonReceipt": null,
+        "firstSingleton": "R04/member_sha256/result.json",
+        "intersection": "R04/member_sha256/result.json"
+      },
+      "reversed": {
+        "commonKey": null,
+        "firstSingleton": "R04/member_sha256/result.json",
+        "intersection": "R04/member_sha256/result.json",
+        "possibleKeys": [
+          "R04/member_sha256/r04.py",
+          "R04/member_sha256/requirements.lock",
+          "R04/member_sha256/result.json",
+          "R04/member_sha256/test_r04.py"
+        ]
+      }
+    },
+    {
+      "id": "a09",
+      "note": "Shared singleton among two different properties is impossible",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "live-birch-124-v6-raw",
+              "role": "journal-execution",
+              "ordinal": 4
+            },
+            "property": "failure_code"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": null
+      },
+      "result": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "authority": "NONE_RESEARCH_ONLY",
+        "status": "NO_CONDITIONAL_COMMON_KEY",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "R04/member_sha256/result.json"
+            ]
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "live-birch-124-v6-raw",
+              "role": "journal-execution",
+              "ordinal": 4
+            },
+            "property": "failure_code",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "live-birch-124-v6-raw/failure_code/4"
+            ]
+          }
+        ],
+        "possibleKeys": [
+          "R04/member_sha256/result.json",
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "commonKey": null,
+        "commonReceipt": null,
+        "firstSingleton": "R04/member_sha256/result.json",
+        "intersection": null
+      },
+      "reversed": {
+        "commonKey": null,
+        "firstSingleton": "live-birch-124-v6-raw/failure_code/4",
+        "intersection": null,
+        "possibleKeys": [
+          "R04/member_sha256/result.json",
+          "live-birch-124-v6-raw/failure_code/4"
+        ]
+      }
+    },
+    {
+      "id": "a10",
+      "note": "Known journal ordinal versus unsupported ordinal",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "live-birch-124-v6-raw",
+              "role": "journal-execution",
+              "ordinal": 4
+            },
+            "property": "failure_code"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "live-birch-124-v6-raw",
+              "role": "journal-execution",
+              "ordinal": 3
+            },
+            "property": "failure_code"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY",
+          "NO_SUPPORTED_KEY"
+        ],
+        "commonKey": null
+      },
+      "result": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "authority": "NONE_RESEARCH_ONLY",
+        "status": "NO_CONDITIONAL_COMMON_KEY",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "live-birch-124-v6-raw",
+              "role": "journal-execution",
+              "ordinal": 4
+            },
+            "property": "failure_code",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "live-birch-124-v6-raw/failure_code/4"
+            ]
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "live-birch-124-v6-raw",
+              "role": "journal-execution",
+              "ordinal": 3
+            },
+            "property": "failure_code",
+            "state": "NO_SUPPORTED_KEY",
+            "keys": []
+          }
+        ],
+        "possibleKeys": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "commonKey": null,
+        "commonReceipt": null,
+        "firstSingleton": "live-birch-124-v6-raw/failure_code/4",
+        "intersection": "live-birch-124-v6-raw/failure_code/4"
+      },
+      "reversed": {
+        "commonKey": null,
+        "firstSingleton": "live-birch-124-v6-raw/failure_code/4",
+        "intersection": "live-birch-124-v6-raw/failure_code/4",
+        "possibleKeys": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ]
+      }
+    },
+    {
+      "id": "a11",
+      "note": "Both known journal constraints select same event",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "live-birch-124-v6-raw",
+              "role": "journal-execution"
+            },
+            "property": "failure_code"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "live-birch-124-v6-raw",
+              "role": "journal-execution",
+              "ordinal": 4
+            },
+            "property": "failure_code"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": "live-birch-124-v6-raw/failure_code/4"
+      },
+      "result": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "authority": "NONE_RESEARCH_ONLY",
+        "status": "CONDITIONAL_COMMON_KEY",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "live-birch-124-v6-raw",
+              "role": "journal-execution"
+            },
+            "property": "failure_code",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "live-birch-124-v6-raw/failure_code/4"
+            ]
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "live-birch-124-v6-raw",
+              "role": "journal-execution",
+              "ordinal": 4
+            },
+            "property": "failure_code",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "live-birch-124-v6-raw/failure_code/4"
+            ]
+          }
+        ],
+        "possibleKeys": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "commonKey": "live-birch-124-v6-raw/failure_code/4",
+        "commonReceipt": {
+          "status": "FOUND",
+          "scope": {
+            "subject": "live-birch-124-v6-raw",
+            "role": "journal-execution",
+            "workFingerprint": "sha256:47037f09276017588d7d2f3d3875494a42c4570a1817c63ae7466d9f9a5a5a67"
+          },
+          "property": "failure_code",
+          "event_kind": "KNOWN_FAILURE",
+          "ordinal": 4,
+          "value": "OUTPUT_BUDGET_EXHAUSTED",
+          "source": {
+            "path": "research/model-pool/live-acceptance/heldout-live-v6-raw-readback.json",
+            "bytes": 18494,
+            "sha256": "417b19d5a4207f4eaa5a95a47144f29386a4464045acf546d2c81ed6453ac2dd",
+            "manifest_sha256": "df6860579b044170cb2e03453c9ce1aeb555bf7ecc15aa2fe6571af642eb186c",
+            "locator": "journal[4].entry.event.code"
+          }
+        },
+        "firstSingleton": "live-birch-124-v6-raw/failure_code/4",
+        "intersection": "live-birch-124-v6-raw/failure_code/4"
+      },
+      "reversed": {
+        "commonKey": "live-birch-124-v6-raw/failure_code/4",
+        "firstSingleton": "live-birch-124-v6-raw/failure_code/4",
+        "intersection": "live-birch-124-v6-raw/failure_code/4",
+        "possibleKeys": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ]
+      }
+    },
+    {
+      "id": "a12",
+      "note": "Unsupported old journal version and unresolved branch",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "live-birch-124-v5",
+              "role": "journal-execution"
+            },
+            "property": "failure_code"
+          },
+          {
+            "id": "b2",
+            "kind": "UNRESOLVED",
+            "reason": "Uncertain event subject"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "NO_SUPPORTED_KEY",
+          "UNRESOLVED"
+        ],
+        "commonKey": null
+      },
+      "result": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "authority": "NONE_RESEARCH_ONLY",
+        "status": "NO_CONDITIONAL_COMMON_KEY",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "live-birch-124-v5",
+              "role": "journal-execution"
+            },
+            "property": "failure_code",
+            "state": "NO_SUPPORTED_KEY",
+            "keys": []
+          },
+          {
+            "id": "b2",
+            "kind": "UNRESOLVED",
+            "reason": "Uncertain event subject",
+            "state": "UNRESOLVED",
+            "keys": []
+          }
+        ],
+        "possibleKeys": [],
+        "commonKey": null,
+        "commonReceipt": null,
+        "firstSingleton": null,
+        "intersection": null
+      },
+      "reversed": {
+        "commonKey": null,
+        "firstSingleton": null,
+        "intersection": null,
+        "possibleKeys": []
+      }
+    },
+    {
+      "id": "a13",
+      "note": "No supported key for either explicit role",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "pr-lifecycle"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "pr-lifecycle"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "NO_SUPPORTED_KEY",
+          "NO_SUPPORTED_KEY"
+        ],
+        "commonKey": null
+      },
+      "result": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "authority": "NONE_RESEARCH_ONLY",
+        "status": "NO_CONDITIONAL_COMMON_KEY",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "pr-lifecycle"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "NO_SUPPORTED_KEY",
+            "keys": []
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "pr-lifecycle"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "NO_SUPPORTED_KEY",
+            "keys": []
+          }
+        ],
+        "possibleKeys": [],
+        "commonKey": null,
+        "commonReceipt": null,
+        "firstSingleton": null,
+        "intersection": null
+      },
+      "reversed": {
+        "commonKey": null,
+        "firstSingleton": null,
+        "intersection": null,
+        "possibleKeys": []
+      }
+    },
+    {
+      "id": "a14",
+      "note": "Proposed roster declared complete but origin remains non-authoritative",
+      "envelope": {
+        "origin": "PROPOSED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": "C15/member_sha256/result.json"
+      },
+      "result": {
+        "origin": "PROPOSED",
+        "roster": "DECLARED_COMPLETE",
+        "authority": "NONE_RESEARCH_ONLY",
+        "status": "CONDITIONAL_COMMON_KEY",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "C15/member_sha256/result.json"
+            ]
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "C15/member_sha256/result.json"
+            ]
+          }
+        ],
+        "possibleKeys": [
+          "C15/member_sha256/result.json"
+        ],
+        "commonKey": "C15/member_sha256/result.json",
+        "commonReceipt": {
+          "status": "FOUND",
+          "scope": {
+            "subject": "C15",
+            "repository": "TeaShaman-cyber/theseus-public-observatory",
+            "directory": "experiments/historical/tid-recovery/C15",
+            "revisions": [
+              "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+              "500721fc658289fa527bf8209b2606edb2137867"
+            ],
+            "role": "artifact-content",
+            "binding": {
+              "case": "C15",
+              "directory": "experiments/historical/tid-recovery/C15",
+              "members": [
+                "c15.py",
+                "test_c15.py",
+                "requirements.lock",
+                "result.json",
+                "unpaired-diagnostic.json.gz"
+              ],
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "experiment-result",
+              "schema": "C15-top-level-v1",
+              "shape": {
+                "B": "int",
+                "N": "int",
+                "base": "int",
+                "case": "str",
+                "inference": "str",
+                "numpy": "str",
+                "python": "str",
+                "rows": "list"
+              }
+            }
+          },
+          "property": "member_sha256",
+          "member": "result.json",
+          "value": "4fb4f820a0c346ca4f700582d7b507b02b40fc06e9be795c1be84418025deb7f",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[1].packet.content.{prior,incoming}.members[\"result.json\"]"
+          }
+        },
+        "firstSingleton": "C15/member_sha256/result.json",
+        "intersection": "C15/member_sha256/result.json"
+      },
+      "reversed": {
+        "commonKey": "C15/member_sha256/result.json",
+        "firstSingleton": "C15/member_sha256/result.json",
+        "intersection": "C15/member_sha256/result.json",
+        "possibleKeys": [
+          "C15/member_sha256/result.json"
+        ]
+      }
+    },
+    {
+      "id": "a15",
+      "note": "Wrong revision cannot be discarded",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content",
+              "revision": "0000000000000000000000000000000000000000"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content",
+              "revision": "8ad1074f860c79a0f5484c076126356a1a13a098"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "NO_SUPPORTED_KEY",
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": null
+      },
+      "result": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "authority": "NONE_RESEARCH_ONLY",
+        "status": "NO_CONDITIONAL_COMMON_KEY",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content",
+              "revision": "0000000000000000000000000000000000000000"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "NO_SUPPORTED_KEY",
+            "keys": []
+          },
+          {
+            "id": "b2",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content",
+              "revision": "8ad1074f860c79a0f5484c076126356a1a13a098"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "R04/member_sha256/result.json"
+            ]
+          }
+        ],
+        "possibleKeys": [
+          "R04/member_sha256/result.json"
+        ],
+        "commonKey": null,
+        "commonReceipt": null,
+        "firstSingleton": "R04/member_sha256/result.json",
+        "intersection": "R04/member_sha256/result.json"
+      },
+      "reversed": {
+        "commonKey": null,
+        "firstSingleton": "R04/member_sha256/result.json",
+        "intersection": "R04/member_sha256/result.json",
+        "possibleKeys": [
+          "R04/member_sha256/result.json"
+        ]
+      }
+    },
+    {
+      "id": "a16",
+      "note": "Single explicit supported branch",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "SINGLE_SUPPORTED_KEY"
+        ],
+        "commonKey": "R04/member_sha256/result.json"
+      },
+      "result": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "authority": "NONE_RESEARCH_ONLY",
+        "status": "CONDITIONAL_COMMON_KEY",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "R04",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "member": "result.json",
+            "state": "SINGLE_SUPPORTED_KEY",
+            "keys": [
+              "R04/member_sha256/result.json"
+            ]
+          }
+        ],
+        "possibleKeys": [
+          "R04/member_sha256/result.json"
+        ],
+        "commonKey": "R04/member_sha256/result.json",
+        "commonReceipt": {
+          "status": "FOUND",
+          "scope": {
+            "subject": "R04",
+            "repository": "TeaShaman-cyber/theseus-public-observatory",
+            "directory": "experiments/historical/tid-recovery/R04",
+            "revisions": [
+              "4112ae82e253703f78d00090f4f12c10b25228d4",
+              "8ad1074f860c79a0f5484c076126356a1a13a098"
+            ],
+            "role": "artifact-content",
+            "binding": {
+              "case": "R04",
+              "directory": "experiments/historical/tid-recovery/R04",
+              "members": [
+                "r04.py",
+                "test_r04.py",
+                "requirements.lock",
+                "result.json"
+              ],
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "experiment-result",
+              "schema": "R04-top-level-v1",
+              "shape": {
+                "case": "str",
+                "descriptive_gate": "bool",
+                "filter_sos": "list",
+                "h5py": "str",
+                "inference": "str",
+                "numpy": "str",
+                "python": "str",
+                "pywavelets": "str",
+                "rows": "list",
+                "scipy": "str",
+                "summaries": "list"
+              }
+            }
+          },
+          "property": "member_sha256",
+          "member": "result.json",
+          "value": "6239b3896380888904888bb3268e4b9b1ebcc2223cc1be4b979c7b5868701f7e",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[0].packet.content.{prior,incoming}.members[\"result.json\"]"
+          }
+        },
+        "firstSingleton": "R04/member_sha256/result.json",
+        "intersection": "R04/member_sha256/result.json"
+      },
+      "reversed": {
+        "commonKey": "R04/member_sha256/result.json",
+        "firstSingleton": "R04/member_sha256/result.json",
+        "intersection": "R04/member_sha256/result.json",
+        "possibleKeys": [
+          "R04/member_sha256/result.json"
+        ]
+      }
+    },
+    {
+      "id": "a17",
+      "note": "Single unresolved branch",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "UNRESOLVED",
+            "reason": "No exact binding"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "UNRESOLVED"
+        ],
+        "commonKey": null
+      },
+      "result": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "authority": "NONE_RESEARCH_ONLY",
+        "status": "NO_CONDITIONAL_COMMON_KEY",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "UNRESOLVED",
+            "reason": "No exact binding",
+            "state": "UNRESOLVED",
+            "keys": []
+          }
+        ],
+        "possibleKeys": [],
+        "commonKey": null,
+        "commonReceipt": null,
+        "firstSingleton": null,
+        "intersection": null
+      },
+      "reversed": {
+        "commonKey": null,
+        "firstSingleton": null,
+        "intersection": null,
+        "possibleKeys": []
+      }
+    },
+    {
+      "id": "a18",
+      "note": "Single broad branch",
+      "envelope": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256"
+          }
+        ]
+      },
+      "expected": {
+        "branchStates": [
+          "MULTIPLE_SUPPORTED_KEYS"
+        ],
+        "commonKey": null
+      },
+      "result": {
+        "origin": "CALLER_TYPED",
+        "roster": "DECLARED_COMPLETE",
+        "authority": "NONE_RESEARCH_ONLY",
+        "status": "NO_CONDITIONAL_COMMON_KEY",
+        "branches": [
+          {
+            "id": "b1",
+            "kind": "BOUND",
+            "constraint": {
+              "subject": "C15",
+              "role": "artifact-content"
+            },
+            "property": "member_sha256",
+            "state": "MULTIPLE_SUPPORTED_KEYS",
+            "keys": [
+              "C15/member_sha256/c15.py",
+              "C15/member_sha256/requirements.lock",
+              "C15/member_sha256/result.json",
+              "C15/member_sha256/test_c15.py",
+              "C15/member_sha256/unpaired-diagnostic.json.gz"
+            ]
+          }
+        ],
+        "possibleKeys": [
+          "C15/member_sha256/c15.py",
+          "C15/member_sha256/requirements.lock",
+          "C15/member_sha256/result.json",
+          "C15/member_sha256/test_c15.py",
+          "C15/member_sha256/unpaired-diagnostic.json.gz"
+        ],
+        "commonKey": null,
+        "commonReceipt": null,
+        "firstSingleton": null,
+        "intersection": null
+      },
+      "reversed": {
+        "commonKey": null,
+        "firstSingleton": null,
+        "intersection": null,
+        "possibleKeys": [
+          "C15/member_sha256/c15.py",
+          "C15/member_sha256/requirements.lock",
+          "C15/member_sha256/result.json",
+          "C15/member_sha256/test_c15.py",
+          "C15/member_sha256/unpaired-diagnostic.json.gz"
+        ]
+      }
+    }
+  ],
+  "retrospective": {
+    "id": "C21",
+    "note": "Retrospective manual interpretation of prior alternative-scope failure",
+    "envelope": {
+      "origin": "PROPOSED",
+      "roster": "DECLARED_COMPLETE",
+      "branches": [
+        {
+          "id": "b1",
+          "kind": "BOUND",
+          "constraint": {
+            "subject": "R04",
+            "role": "pr-lifecycle"
+          },
+          "property": "member_sha256",
+          "member": "r04.py"
+        },
+        {
+          "id": "b2",
+          "kind": "BOUND",
+          "constraint": {
+            "subject": "R04",
+            "role": "artifact-content"
+          },
+          "property": "member_sha256",
+          "member": "r04.py"
+        }
+      ]
+    },
+    "expected": {
+      "branchStates": [
+        "NO_SUPPORTED_KEY",
+        "SINGLE_SUPPORTED_KEY"
+      ],
+      "commonKey": null
+    },
+    "result": {
+      "origin": "PROPOSED",
+      "roster": "DECLARED_COMPLETE",
+      "authority": "NONE_RESEARCH_ONLY",
+      "status": "NO_CONDITIONAL_COMMON_KEY",
+      "branches": [
+        {
+          "id": "b1",
+          "kind": "BOUND",
+          "constraint": {
+            "subject": "R04",
+            "role": "pr-lifecycle"
+          },
+          "property": "member_sha256",
+          "member": "r04.py",
+          "state": "NO_SUPPORTED_KEY",
+          "keys": []
+        },
+        {
+          "id": "b2",
+          "kind": "BOUND",
+          "constraint": {
+            "subject": "R04",
+            "role": "artifact-content"
+          },
+          "property": "member_sha256",
+          "member": "r04.py",
+          "state": "SINGLE_SUPPORTED_KEY",
+          "keys": [
+            "R04/member_sha256/r04.py"
+          ]
+        }
+      ],
+      "possibleKeys": [
+        "R04/member_sha256/r04.py"
+      ],
+      "commonKey": null,
+      "commonReceipt": null,
+      "firstSingleton": "R04/member_sha256/r04.py",
+      "intersection": "R04/member_sha256/r04.py"
+    },
+    "reversed": {
+      "commonKey": null,
+      "firstSingleton": "R04/member_sha256/r04.py",
+      "intersection": "R04/member_sha256/r04.py",
+      "possibleKeys": [
+        "R04/member_sha256/r04.py"
+      ]
+    }
+  }
+}
