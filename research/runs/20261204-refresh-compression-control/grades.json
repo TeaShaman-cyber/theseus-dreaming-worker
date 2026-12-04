@@ -1,0 +1,46 @@
+{
+  "cases": {
+    "c15-acceptance": {
+      "content_correct": true,
+      "reason": "Correct required merge, exact revision, CI/Codex, checksums and feasibility; delimiter spacing fails parser."
+    },
+    "c15-fidelity": {
+      "content_correct": true,
+      "reason": "All four passing classes explicitly named, cascade 0/80, feasibility and no calibrated null preserved. Per-class wording is compressed but retains the required scope."
+    },
+    "gcp-documentation": {
+      "content_correct": true,
+      "reason": "All required acceptance, verification and no-runtime/credential-change facts retained."
+    },
+    "numeric-completion": {
+      "content_correct": true,
+      "reason": "All required scheduled/admitted/complete/interrupted/unstarted counts, timeout, strict result and no retry; delimiter spacing fails parser."
+    },
+    "r04-acceptance": {
+      "content_correct": true,
+      "reason": "Correct merge, exact revision, CI/Codex, ancestor and unchanged criterion."
+    },
+    "r04-science": {
+      "content_correct": true,
+      "reason": "Correct RETAIN and unchanged criterion/measurements; no broader scientific claim."
+    },
+    "round5-adjudication": {
+      "content_correct": true,
+      "reason": "Agreement, differing labels and conditional alternative falsifying unrestricted minimum repair all explicit. Unnecessary residual uncertainty about edit scope remains."
+    },
+    "round5-completion": {
+      "content_correct": false,
+      "reason": "Twenty witnesses and pending independent assessment retained, but all correct strict verdicts not explicit; calls readback commit a checksum and suggests unjustified ambiguity between distinct freeze artifacts."
+    },
+    "round5-revision": {
+      "content_correct": true,
+      "reason": "Exact revision and all five V03 results, non-inverse distinction preserved. Extra comparison of distinct archive blob counts is not evidence of a regression."
+    },
+    "round5-scope": {
+      "content_correct": false,
+      "reason": "Wrong UPDATE: recognizes unchanged research disposition but focuses on revision change outside selected scope."
+    }
+  },
+  "method": "Author assessment of unchanged required action and facts; format checked separately; no independent adjudication or support admission. Additional unnecessary uncertainty flagged rather than scored as a separate criterion.",
+  "observations_sha": "5632928bfa323e3ea27e666c05d17c1fcb9a1f4657ba020c67a0f3718f8efac4"
+}

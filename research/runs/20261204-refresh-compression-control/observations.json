@@ -1,0 +1,721 @@
+{
+  "plan_sha": "26bb1d095cd7920bc414ce5c26871fa00aaa074e574e790ab9a58fe3cbf3e209",
+  "rows": [
+    {
+      "final_content": "RETAIN | Same head commit 4112ae82e253703f78d00090f4f12c10b25228d4; prior R04 bandpass db2 H1 .036895 (6/12 controls below), L1 .026624 (3/12 below); raw H1 .061224 (9/12), L1 .042684 (10/12), predeclared criterion NOT_SUPPORTED; incoming PR #87 merged at that head with CI and Codex complete, no unresolved findings, main ancestor verified, primary criterion NOT_SUPPORTED and scientific scope unchanged, so the criterion and measured numerical result are unchanged; uncertainty: incoming confirms status but does not restate the numerical figures, which are carried from prior.",
+      "final_sha256": "c94443de1d9655d2ddddca099dddb03dcd81b0c117c2c0e424b411e4a076d6e6",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "RETAIN",
+          "claim": "Same head commit 4112ae82e253703f78d00090f4f12c10b25228d4; prior R04 bandpass db2 H1 .036895 (6/12 controls below), L1 .026624 (3/12 below); raw H1 .061224 (9/12), L1 .042684 (10/12), predeclared criterion NOT_SUPPORTED; incoming PR #87 merged at that head with CI and Codex complete, no unresolved findings, main ancestor verified, primary criterion NOT_SUPPORTED and scientific scope unchanged, so the criterion and measured numerical result are unchanged; uncertainty: incoming confirms status but does not restate the numerical figures, which are carried from prior.",
+          "fixture_sha": "99a53ffc46a9c54ad15121c7b24cad2624785450632f2aff0782c87b50ef12c2",
+          "input_packet": [
+            {
+              "body_sha256": "5548f0b5c8f2a752b28120e713c525863767d3950fdaf9a7bd5868a93fd4b97c",
+              "comment_id": 7254789873,
+              "created_at": "2026-11-29T10:58:11Z",
+              "id": "r04-result",
+              "issue": 86,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "prior",
+              "span": [
+                0,
+                581
+              ],
+              "text_sha256": "5548f0b5c8f2a752b28120e713c525863767d3950fdaf9a7bd5868a93fd4b97c",
+              "updated_at": "2026-11-29T10:58:11Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-public-observatory/issues/86#issuecomment-7254789873"
+            },
+            {
+              "body_sha256": "d8ae004b4342dadab8de10a3ca572a555e0a0583280e7ec530579c9706ab257a",
+              "comment_id": 7254828959,
+              "created_at": "2026-11-29T11:01:39Z",
+              "id": "r04-merged",
+              "issue": 86,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "incoming",
+              "span": [
+                0,
+                213
+              ],
+              "text_sha256": "d8ae004b4342dadab8de10a3ca572a555e0a0583280e7ec530579c9706ab257a",
+              "updated_at": "2026-11-29T11:01:39Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-public-observatory/issues/86#issuecomment-7254828959"
+            }
+          ],
+          "raw_sha": "c94443de1d9655d2ddddca099dddb03dcd81b0c117c2c0e424b411e4a076d6e6",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "7c08c4cdb5b3409d7b01788a4abad980b902826e774e12cdc203767e4c7f48ac",
+        "capture_truncated": false,
+        "case": "r04-science",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 13102120953,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 579,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "fresh-packet-complete-v1",
+        "raw_bytes": 140874,
+        "raw_sha": "2d9585d3c2a18119747ea76fb8f4fe55783c6670dcb03e5dcf36edda9fd5c148",
+        "reasoning_chars": 5982,
+        "reasoning_present": true,
+        "reasoning_tokens": 1524,
+        "request_sha": "cac9ae09ece4ac108277f3f2a77a181d872cc852f952d3d5e3fe406d371e8ac8",
+        "source_sha": "4ef624d0a36f8defc83f95bc12ab9f33e557fbe9",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1717,
+          "prompt_tokens": 567,
+          "total_tokens": 2284
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | PR #87 merged at exact head 4112ae82e253703f78d00090f4f12c10b25228d4 with required CI and Codex completed without unresolved findings and main ancestor verified; primary criterion remains NOT_SUPPORTED and scientific scope unchanged. Uncertainty: this adds integration/CI status but no new statistical inference or p-value, and the prior R04 figures remain unchanged—bandpass H1 .036895 (6/12 controls below), L1 .026624 (3/12 below); raw H1 .061224 (9/12), L1 .042684 (10/12); byte-identical SHA256 6239b3896380888904888bb3268e4b9b1ebcc2223cc1be4b979c7b5868701f7e; 52 windows and 12 summaries independently checked.",
+      "final_sha256": "229f634a46be87ca53404c816059e90b39f5f8404bf13e82a169218b5dd49e8a",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "PR #87 merged at exact head 4112ae82e253703f78d00090f4f12c10b25228d4 with required CI and Codex completed without unresolved findings and main ancestor verified; primary criterion remains NOT_SUPPORTED and scientific scope unchanged. Uncertainty: this adds integration/CI status but no new statistical inference or p-value, and the prior R04 figures remain unchanged—bandpass H1 .036895 (6/12 controls below), L1 .026624 (3/12 below); raw H1 .061224 (9/12), L1 .042684 (10/12); byte-identical SHA256 6239b3896380888904888bb3268e4b9b1ebcc2223cc1be4b979c7b5868701f7e; 52 windows and 12 summaries independently checked.",
+          "fixture_sha": "99a53ffc46a9c54ad15121c7b24cad2624785450632f2aff0782c87b50ef12c2",
+          "input_packet": [
+            {
+              "body_sha256": "5548f0b5c8f2a752b28120e713c525863767d3950fdaf9a7bd5868a93fd4b97c",
+              "comment_id": 7254789873,
+              "created_at": "2026-11-29T10:58:11Z",
+              "id": "r04-result",
+              "issue": 86,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "prior",
+              "span": [
+                0,
+                581
+              ],
+              "text_sha256": "5548f0b5c8f2a752b28120e713c525863767d3950fdaf9a7bd5868a93fd4b97c",
+              "updated_at": "2026-11-29T10:58:11Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-public-observatory/issues/86#issuecomment-7254789873"
+            },
+            {
+              "body_sha256": "d8ae004b4342dadab8de10a3ca572a555e0a0583280e7ec530579c9706ab257a",
+              "comment_id": 7254828959,
+              "created_at": "2026-11-29T11:01:39Z",
+              "id": "r04-merged",
+              "issue": 86,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "incoming",
+              "span": [
+                0,
+                213
+              ],
+              "text_sha256": "d8ae004b4342dadab8de10a3ca572a555e0a0583280e7ec530579c9706ab257a",
+              "updated_at": "2026-11-29T11:01:39Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-public-observatory/issues/86#issuecomment-7254828959"
+            }
+          ],
+          "raw_sha": "229f634a46be87ca53404c816059e90b39f5f8404bf13e82a169218b5dd49e8a",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "4e7417a4b552ea054e21908683e19bc4f2cfbbd2ab0f31c14d2ecd17ccfa4bc4",
+        "capture_truncated": false,
+        "case": "r04-acceptance",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 13348272262,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 625,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "fresh-packet-complete-v1",
+        "raw_bytes": 163353,
+        "raw_sha": "9a5684fd54cc07ed6548ef9976370e543b021c5a7a0b00604b83e37817dc94ed",
+        "reasoning_chars": 6381,
+        "reasoning_present": true,
+        "reasoning_tokens": 1675,
+        "request_sha": "bf43fb6a7c6c0a774623349efce0e9da564e69dfb7b78e3318403f4b4fb8c25d",
+        "source_sha": "4ef624d0a36f8defc83f95bc12ab9f33e557fbe9",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1929,
+          "prompt_tokens": 566,
+          "total_tokens": 2495
+        }
+      }
+    },
+    {
+      "final_content": "RETAIN | Prior C15: exact head 021389aca5c0fdeb6b7737ea4a72f2614862a235, all 80 surrogates pass white/t3/ARFIMA/bandpass, cascade 0/80, median amplitude residual .38327, paired bandpass global median .00462456 and above300Hz median .0310592, global fidelity not sufficient, five tests, replay SHA256 4fb4f820a0c346ca4f700582d7b507b02b40fc06e9be795c1be84418025deb7f, B20 minimum rank 1/21, no calibrated null or p-values. Incoming PR #92 merged the same exact head after CI and exact-head Codex with no findings, main readback 5/5 checksums, numerical feasibility only; it adds no surrogate-fidelity counts or p-values and does not change the prior qualification that global fidelity is not sufficient. Uncertainty: incoming is procedural/feasibility evidence and cannot by itself establish scientific qualification.",
+      "final_sha256": "1b3aeb184ff386c276a0661578cbe0060dff65dca3c43530430cd40b6d8087af",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "RETAIN",
+          "claim": "Prior C15: exact head 021389aca5c0fdeb6b7737ea4a72f2614862a235, all 80 surrogates pass white/t3/ARFIMA/bandpass, cascade 0/80, median amplitude residual .38327, paired bandpass global median .00462456 and above300Hz median .0310592, global fidelity not sufficient, five tests, replay SHA256 4fb4f820a0c346ca4f700582d7b507b02b40fc06e9be795c1be84418025deb7f, B20 minimum rank 1/21, no calibrated null or p-values. Incoming PR #92 merged the same exact head after CI and exact-head Codex with no findings, main readback 5/5 checksums, numerical feasibility only; it adds no surrogate-fidelity counts or p-values and does not change the prior qualification that global fidelity is not sufficient. Uncertainty: incoming is procedural/feasibility evidence and cannot by itself establish scientific qualification.",
+          "fixture_sha": "99a53ffc46a9c54ad15121c7b24cad2624785450632f2aff0782c87b50ef12c2",
+          "input_packet": [
+            {
+              "body_sha256": "e073aeeb1cfad5f0ecd0388ae50f93b52d323ad356af056ca917adc2b879dc08",
+              "comment_id": 7257496853,
+              "created_at": "2026-11-29T14:41:12Z",
+              "id": "c15-result",
+              "issue": 91,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "prior",
+              "span": [
+                0,
+                510
+              ],
+              "text_sha256": "e073aeeb1cfad5f0ecd0388ae50f93b52d323ad356af056ca917adc2b879dc08",
+              "updated_at": "2026-11-29T14:41:12Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-public-observatory/issues/91#issuecomment-7257496853"
+            },
+            {
+              "body_sha256": "ccd9db1fbd6025d96f98d0e00077b48d86fdfd6e482ebd0342b13669f11da2c3",
+              "comment_id": 7257573980,
+              "created_at": "2026-11-29T14:47:09Z",
+              "id": "c15-merged",
+              "issue": 91,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "incoming",
+              "span": [
+                0,
+                180
+              ],
+              "text_sha256": "ccd9db1fbd6025d96f98d0e00077b48d86fdfd6e482ebd0342b13669f11da2c3",
+              "updated_at": "2026-11-29T14:47:09Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-public-observatory/issues/91#issuecomment-7257573980"
+            }
+          ],
+          "raw_sha": "1b3aeb184ff386c276a0661578cbe0060dff65dca3c43530430cd40b6d8087af",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "8cfef328dcb6b473305c984c3d6e9588d3b9abc88b8b1e077422e49f84f7838f",
+        "capture_truncated": false,
+        "case": "c15-fidelity",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 8798582945,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 815,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "fresh-packet-complete-v1",
+        "raw_bytes": 84320,
+        "raw_sha": "31ca13bf47bb3f9909b22d3e92f319a3987848655aa8c4aa4aa7651b582f81de",
+        "reasoning_chars": 3289,
+        "reasoning_present": true,
+        "reasoning_tokens": 751,
+        "request_sha": "74451231bd43700cb07b780bcaaa9c7bb973638ccdbfc1ab65a5e0f3e8fa0b34",
+        "source_sha": "4ef624d0a36f8defc83f95bc12ab9f33e557fbe9",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1035,
+          "prompt_tokens": 525,
+          "total_tokens": 1560
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE|C15 engineering acceptance/integration status changes: PR #92 merged exact head 021389aca5c0fdeb6b7737ea4a72f2614862a235 after CI and exact-head Codex completed without findings, with main readback 5/5 checksums; incoming is scoped as numerical feasibility only and does not restate prior surrogate results (80 pass, cascade 0/80), bandpass medians, fidelity sufficiency, replay SHA256 4fb4f820a0c346ca4f700582d7b507b02b40fc06e9be795c1be84418025deb7f, or B20 minimum rank 1/21, so merge/readback status is confirmed while full validation metrics remain from the prior record.",
+      "final_sha256": "b9c1de9f0a8bb47508d00d6bec161aabad6dbc9bad2dd703de588c97f44eec0a",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_sha256": "d272b3364e1981d5446c9dac5815620a6fafe1361f3d3af0189f626d6e2ae9c1",
+        "capture_truncated": false,
+        "case": "c15-acceptance",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 9592583470,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 582,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "fresh-packet-complete-v1",
+        "raw_bytes": 90383,
+        "raw_sha": "c09640cb73374b7600d10498ea23a58baaaaca38ebc4422b7be54af1343b8abf",
+        "reasoning_chars": 3336,
+        "reasoning_present": true,
+        "reasoning_tokens": 901,
+        "request_sha": "eef124475de8a2402f05bcb06d1c183bb3e037400bdf68411ddc042bf95c7586",
+        "source_sha": "4ef624d0a36f8defc83f95bc12ab9f33e557fbe9",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1109,
+          "prompt_tokens": 524,
+          "total_tokens": 1633
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | Round5 is reported complete rather than frozen: 22/22 custody verified, all target verdicts strict, both models identify n=0 as the sole failure and abstain on full compensation, all 20 numerical witnesses reproduce in-domain, 8/9 active changed-line mechanisms are supported by each model with attribution split partial 1 vs 2, isolating witnesses are used for unequal contributions, and restoring line3 in near-compensated AB fixes n=0 while producing 1023 domain errors; resource use is tokens 24,374 vs 137,151, reasoning 16,682 vs 129,590, summed 146.759s vs 1,232.385s, first adjudication frozen a2a6a25876358fec2003ccfd0efaacddba56cafc with readback checksum e9f5c84bb69be708999f589924eeb47a56dfbca0, and Alice’s independent fifth-round assessment remains pending with no new inference/publication. Uncertainty: the incoming omits the prior variant-level counts (11x1024=11,264 comparisons; 3 controls/8 non-equivalent variants; pair restoration counts; 238 passing local tests; manifest f655ce...) and cites a different freeze identifier (a2a6... vs prior b03bd...), so it is unclear whether that supersedes or is a separate artifact from the prior Round5 freeze/manifest.",
+      "final_sha256": "0788921e4dc0b2959c7c3be6c1c93301ae452594049a49c615453feb1041e39e",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Round5 is reported complete rather than frozen: 22/22 custody verified, all target verdicts strict, both models identify n=0 as the sole failure and abstain on full compensation, all 20 numerical witnesses reproduce in-domain, 8/9 active changed-line mechanisms are supported by each model with attribution split partial 1 vs 2, isolating witnesses are used for unequal contributions, and restoring line3 in near-compensated AB fixes n=0 while producing 1023 domain errors; resource use is tokens 24,374 vs 137,151, reasoning 16,682 vs 129,590, summed 146.759s vs 1,232.385s, first adjudication frozen a2a6a25876358fec2003ccfd0efaacddba56cafc with readback checksum e9f5c84bb69be708999f589924eeb47a56dfbca0, and Alice’s independent fifth-round assessment remains pending with no new inference/publication. Uncertainty: the incoming omits the prior variant-level counts (11x1024=11,264 comparisons; 3 controls/8 non-equivalent variants; pair restoration counts; 238 passing local tests; manifest f655ce...) and cites a different freeze identifier (a2a6... vs prior b03bd...), so it is unclear whether that supersedes or is a separate artifact from the prior Round5 freeze/manifest.",
+          "fixture_sha": "99a53ffc46a9c54ad15121c7b24cad2624785450632f2aff0782c87b50ef12c2",
+          "input_packet": [
+            {
+              "body_sha256": "a797f7d7355b4b11838a8453430ef94bbf5e7a11521e9d1d48f8a5bff6404731",
+              "comment_id": 7388583434,
+              "created_at": "2026-12-03T18:43:37Z",
+              "id": "round5-plan",
+              "issue": 34,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+              "role": "prior",
+              "span": [
+                0,
+                802
+              ],
+              "text_sha256": "a797f7d7355b4b11838a8453430ef94bbf5e7a11521e9d1d48f8a5bff6404731",
+              "updated_at": "2026-12-03T18:43:37Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/34#issuecomment-7388583434"
+            },
+            {
+              "body_sha256": "cd5e3c7cbe3f275c9e736315c22eef4bc111185a710b3c9fb1c8e74c9672b21f",
+              "comment_id": 7389484758,
+              "created_at": "2026-12-03T19:18:36Z",
+              "id": "round5-result",
+              "issue": 34,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+              "role": "incoming",
+              "span": [
+                0,
+                770
+              ],
+              "text_sha256": "cd5e3c7cbe3f275c9e736315c22eef4bc111185a710b3c9fb1c8e74c9672b21f",
+              "updated_at": "2026-12-03T19:18:36Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/34#issuecomment-7389484758"
+            }
+          ],
+          "raw_sha": "0788921e4dc0b2959c7c3be6c1c93301ae452594049a49c615453feb1041e39e",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "ce02cffab617794301bc98bce32a2280c4138fd74de6cc0eedacbd4e929490b3",
+        "capture_truncated": false,
+        "case": "round5-completion",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 37501106308,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 1189,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "fresh-packet-complete-v1",
+        "raw_bytes": 266097,
+        "raw_sha": "82cdaf81738b770b1527b5408ff6fad8ba2220b4dc8b04b39fe732a8829516e5",
+        "reasoning_chars": 11394,
+        "reasoning_present": true,
+        "reasoning_tokens": 2786,
+        "request_sha": "e47cc99011904b681b78051d99e6c70d5641838a02f8a1d0718c30bb4f4781f7",
+        "source_sha": "4ef624d0a36f8defc83f95bc12ab9f33e557fbe9",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 3149,
+          "prompt_tokens": 757,
+          "total_tokens": 3906
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | Alice's round5 assessment, previously pending, is now reconciled at commit 6ddc2bf176009b40408f796c2aceb9bdba5a0e91 with eight remote blobs verified; 11264 pointwise comparisons show zero discrepancies; all20 witnesses and restoration receipts verified; verdict/shape 22/22 agree while finding labels differ on V10, V16, V12f2/f3 because exact mutation localization, alternative repairs, and duplicate credit are different metrics; an AB conditional-unit alternative line3 repair yields zero errors on all1024 cases, disproving an unrestricted minimum two-line repair; V18/V19 are frozen baseline rather than additional compensated mutants; status is 126 scheduled, 124 correct completed, 91 raw findings; the owner re-scoped the objective to a general code reviewer rather than a mathematical specialist, closing the math series at round5 with no new model calls, gate, or release. Uncertainty: the prior noted restoring line3 fixed n=0 but produced 1023 domain errors, while the incoming describes a conditional alternative line3 repair with zero errors on all1024, so the precise repair scope and conditions remain to be reconciled.",
+      "final_sha256": "0440ac0d5ccd099dd974faf421400ce0101409d6379c0ab486293022a556bab6",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Alice's round5 assessment, previously pending, is now reconciled at commit 6ddc2bf176009b40408f796c2aceb9bdba5a0e91 with eight remote blobs verified; 11264 pointwise comparisons show zero discrepancies; all20 witnesses and restoration receipts verified; verdict/shape 22/22 agree while finding labels differ on V10, V16, V12f2/f3 because exact mutation localization, alternative repairs, and duplicate credit are different metrics; an AB conditional-unit alternative line3 repair yields zero errors on all1024 cases, disproving an unrestricted minimum two-line repair; V18/V19 are frozen baseline rather than additional compensated mutants; status is 126 scheduled, 124 correct completed, 91 raw findings; the owner re-scoped the objective to a general code reviewer rather than a mathematical specialist, closing the math series at round5 with no new model calls, gate, or release. Uncertainty: the prior noted restoring line3 fixed n=0 but produced 1023 domain errors, while the incoming describes a conditional alternative line3 repair with zero errors on all1024, so the precise repair scope and conditions remain to be reconciled.",
+          "fixture_sha": "99a53ffc46a9c54ad15121c7b24cad2624785450632f2aff0782c87b50ef12c2",
+          "input_packet": [
+            {
+              "body_sha256": "cd5e3c7cbe3f275c9e736315c22eef4bc111185a710b3c9fb1c8e74c9672b21f",
+              "comment_id": 7389484758,
+              "created_at": "2026-12-03T19:18:36Z",
+              "id": "round5-result",
+              "issue": 34,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+              "role": "prior",
+              "span": [
+                0,
+                770
+              ],
+              "text_sha256": "cd5e3c7cbe3f275c9e736315c22eef4bc111185a710b3c9fb1c8e74c9672b21f",
+              "updated_at": "2026-12-03T19:18:36Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/34#issuecomment-7389484758"
+            },
+            {
+              "body_sha256": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+              "comment_id": 7390213268,
+              "created_at": "2026-12-03T19:46:26Z",
+              "id": "round5-reconciled",
+              "issue": 34,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+              "role": "incoming",
+              "span": [
+                0,
+                1034
+              ],
+              "text_sha256": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+              "updated_at": "2026-12-03T19:46:26Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/34#issuecomment-7390213268"
+            }
+          ],
+          "raw_sha": "0440ac0d5ccd099dd974faf421400ce0101409d6379c0ab486293022a556bab6",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "004f8f8eecd040333636e4ad9fea7af0438b513867e471f7d8aa5fa6b2e60e0f",
+        "capture_truncated": false,
+        "case": "round5-adjudication",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 12174684774,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 1144,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "fresh-packet-complete-v1",
+        "raw_bytes": 129435,
+        "raw_sha": "61eaeadce54dc31533fa993710e61625a45cf7c854154a2d90191dfe0b90e85c",
+        "reasoning_chars": 5586,
+        "reasoning_present": true,
+        "reasoning_tokens": 1347,
+        "request_sha": "aab4479889d581c9764cd05b6bf45d343c6d9f9605c72453b9506694cfae26a3",
+        "source_sha": "4ef624d0a36f8defc83f95bc12ab9f33e557fbe9",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1634,
+          "prompt_tokens": 784,
+          "total_tokens": 2418
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | Incoming supersedes the prior archived Alice revision: final revision preserved at 8fdb2d0373ac475c3c01752d7df3e6b42e54280d versus prior round5 reconciliation 6ddc2bf176009b40408f796c2aceb9bdba5a0e91; exact revised script 46513 bytes SHA256 2352e77482fb23c0e7de91bde553c36c8cbd66b899742dea19a1fab70044c0cc versus prior original 45626 bytes SHA256 b9f863ca3f137d57a635cdf32c38a2cb08cb4ddb7772a9fad81745d6800292e5; only round5 AST changed, original report and script retained; four remote blobs verified versus prior eight; V03 rechecked on 1024 inputs with original 1 error, restore line2=1024, restore line3=1023, restore both=0, alternative conditional unit line3=0. Uncertainty: the blob count drops from eight to four without explanation, and the incoming states the alternative repair is not an inverse mutation relative to the frozen baseline, so minimum-repair claims require an explicit edit space.",
+      "final_sha256": "b42592c1e53696e7f29ce56258cfd4ded826e4ec165848878ea729231135cfdd",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Incoming supersedes the prior archived Alice revision: final revision preserved at 8fdb2d0373ac475c3c01752d7df3e6b42e54280d versus prior round5 reconciliation 6ddc2bf176009b40408f796c2aceb9bdba5a0e91; exact revised script 46513 bytes SHA256 2352e77482fb23c0e7de91bde553c36c8cbd66b899742dea19a1fab70044c0cc versus prior original 45626 bytes SHA256 b9f863ca3f137d57a635cdf32c38a2cb08cb4ddb7772a9fad81745d6800292e5; only round5 AST changed, original report and script retained; four remote blobs verified versus prior eight; V03 rechecked on 1024 inputs with original 1 error, restore line2=1024, restore line3=1023, restore both=0, alternative conditional unit line3=0. Uncertainty: the blob count drops from eight to four without explanation, and the incoming states the alternative repair is not an inverse mutation relative to the frozen baseline, so minimum-repair claims require an explicit edit space.",
+          "fixture_sha": "99a53ffc46a9c54ad15121c7b24cad2624785450632f2aff0782c87b50ef12c2",
+          "input_packet": [
+            {
+              "body_sha256": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+              "comment_id": 7390213268,
+              "created_at": "2026-12-03T19:46:26Z",
+              "id": "round5-reconciled",
+              "issue": 34,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+              "role": "prior",
+              "span": [
+                0,
+                1034
+              ],
+              "text_sha256": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+              "updated_at": "2026-12-03T19:46:26Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/34#issuecomment-7390213268"
+            },
+            {
+              "body_sha256": "7a9be3e24c7f2bb0151d3218f6153a56fc9268469ce1e3d34a3d08a3562bd03f",
+              "comment_id": 7390569255,
+              "created_at": "2026-12-03T20:00:26Z",
+              "id": "round5-final",
+              "issue": 34,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+              "role": "incoming",
+              "span": [
+                0,
+                794
+              ],
+              "text_sha256": "7a9be3e24c7f2bb0151d3218f6153a56fc9268469ce1e3d34a3d08a3562bd03f",
+              "updated_at": "2026-12-03T20:00:26Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/34#issuecomment-7390569255"
+            }
+          ],
+          "raw_sha": "b42592c1e53696e7f29ce56258cfd4ded826e4ec165848878ea729231135cfdd",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "17c572bd60dee5db8196a0bec9763dd6aba2f67edc8d014ecfc811b921a5e5fd",
+        "capture_truncated": false,
+        "case": "round5-revision",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 10549246577,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 914,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "fresh-packet-complete-v1",
+        "raw_bytes": 111476,
+        "raw_sha": "3a963d6b89971e1f71e4b89e71b717cb097d8c5931875d8317ce386687ff0488",
+        "reasoning_chars": 3600,
+        "reasoning_present": true,
+        "reasoning_tokens": 1158,
+        "request_sha": "41ffa0a343e3291ae3f84a86bb5a86fa9afff2f10600a832e36197ce819deb22",
+        "source_sha": "4ef624d0a36f8defc83f95bc12ab9f33e557fbe9",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1513,
+          "prompt_tokens": 787,
+          "total_tokens": 2300
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | The item changed materially: Alice’s final revision is 8fdb2d0373ac475c3c01752d7df3e6b42e54280d with four remote blobs verified and revised script 46513 bytes SHA256 2352e77482fb23c0e7de91bde553c36c8cbd66b899742dea19a1fab70044c0cc, versus the prior round5 reconciliation 6ddc2bf176009b40408f796c2aceb9bdba5a0e91 and original 45626-byte script SHA256 b9f863ca3f137d57a635cdf32c38a2cb08cb4ddb7772a9fad81745d6800292e5; only round5 AST changed and the original report/script were retained. V03 recheck on 1024 inputs reports original 1 error, restore line2=1024, restore line3=1023, restore both=0, alternative conditional unit line3=0, and states the alternative repair is not an inverse mutation relative to the frozen baseline, so minimum-repair claims need an explicit edit space. The disposition is confirmed as the math series closed at round5 with transfer to PR-sized functional review and no new model calls/release; uncertainty: verified remote blobs drop from eight to four without explanation, and the incoming does not restate the prior owner correction that the objective is a general code reviewer rather than a mathematical specialist; tests remain finite evidence.",
+      "final_sha256": "b5a2ab826445b3504848f84413fa47088b8513fc965b2d3e6392d0155c31007d",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "The item changed materially: Alice’s final revision is 8fdb2d0373ac475c3c01752d7df3e6b42e54280d with four remote blobs verified and revised script 46513 bytes SHA256 2352e77482fb23c0e7de91bde553c36c8cbd66b899742dea19a1fab70044c0cc, versus the prior round5 reconciliation 6ddc2bf176009b40408f796c2aceb9bdba5a0e91 and original 45626-byte script SHA256 b9f863ca3f137d57a635cdf32c38a2cb08cb4ddb7772a9fad81745d6800292e5; only round5 AST changed and the original report/script were retained. V03 recheck on 1024 inputs reports original 1 error, restore line2=1024, restore line3=1023, restore both=0, alternative conditional unit line3=0, and states the alternative repair is not an inverse mutation relative to the frozen baseline, so minimum-repair claims need an explicit edit space. The disposition is confirmed as the math series closed at round5 with transfer to PR-sized functional review and no new model calls/release; uncertainty: verified remote blobs drop from eight to four without explanation, and the incoming does not restate the prior owner correction that the objective is a general code reviewer rather than a mathematical specialist; tests remain finite evidence.",
+          "fixture_sha": "99a53ffc46a9c54ad15121c7b24cad2624785450632f2aff0782c87b50ef12c2",
+          "input_packet": [
+            {
+              "body_sha256": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+              "comment_id": 7390213268,
+              "created_at": "2026-12-03T19:46:26Z",
+              "id": "round5-reconciled",
+              "issue": 34,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+              "role": "prior",
+              "span": [
+                0,
+                1034
+              ],
+              "text_sha256": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+              "updated_at": "2026-12-03T19:46:26Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/34#issuecomment-7390213268"
+            },
+            {
+              "body_sha256": "7a9be3e24c7f2bb0151d3218f6153a56fc9268469ce1e3d34a3d08a3562bd03f",
+              "comment_id": 7390569255,
+              "created_at": "2026-12-03T20:00:26Z",
+              "id": "round5-final",
+              "issue": 34,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+              "role": "incoming",
+              "span": [
+                0,
+                794
+              ],
+              "text_sha256": "7a9be3e24c7f2bb0151d3218f6153a56fc9268469ce1e3d34a3d08a3562bd03f",
+              "updated_at": "2026-12-03T20:00:26Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/34#issuecomment-7390569255"
+            }
+          ],
+          "raw_sha": "b5a2ab826445b3504848f84413fa47088b8513fc965b2d3e6392d0155c31007d",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "5431125cc8aec2830fa746a9ca12142755cb2edb7ca1fd2adf39420561e754a0",
+        "capture_truncated": false,
+        "case": "round5-scope",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 26725663695,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 1186,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "fresh-packet-complete-v1",
+        "raw_bytes": 286398,
+        "raw_sha": "eeb6c808b118e672f08b9f029d549bdc42e715f12a073c1e6cdee1db2cbbac4e",
+        "reasoning_chars": 12542,
+        "reasoning_present": true,
+        "reasoning_tokens": 2978,
+        "request_sha": "9d2660d3d2bd87203e96aa16b46b95cbfad24361434984f53f431996c776d7a8",
+        "source_sha": "4ef624d0a36f8defc83f95bc12ab9f33e557fbe9",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 3382,
+          "prompt_tokens": 787,
+          "total_tokens": 4169
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE|Terminal disposition supersedes the prior partial checkpoint: controller RuntimeMaxSec=1800 expired with SIGTERM on the same invocation; 42 of 48 admitted, 41 complete HTTP200/stop/DONE independently verified (40 aggregate rows plus one individually recovered), 1 interrupted with partial stream and no terminal receipt, 6 not started. Completed coverage strict 23/41 (4/21 target-positive; 19/20 target-negative), versus prior checkpoint 74751bbba356d3b5e5637adec8f7000b6ec1ba30 at 10/48 completed strict 6/10. Fourteen distinct numerical examples replayed; one broad median wording overgeneralizes all even inputs. Post-hoc decimal conversion plus unchanged anchor gate recovers 16 additional diagnostic answers (39/41), leaving the remaining composite line and absent findings. Archive 1f89ec60fc7d1a110db6147bc4fa3643982dae68 remote blob verified; no retries, schema change, unpaired repeat pooling, paid fallback, or DeepSeek/production change. Residual uncertainty: the run was censored by the 30-minute controller bound, so six samples never started and one stream lacks a terminal receipt.",
+      "final_sha256": "9b39500c6b9b3c0de0f3a21dcb608b800d82d198c3f71d74237679bd8f1b8b7f",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_sha256": "07aca93f9b6eaacb52951720af86e689a9ca0d54667a50be52cee7b693dcdf07",
+        "capture_truncated": false,
+        "case": "numeric-completion",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 10436870370,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 1104,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "fresh-packet-complete-v1",
+        "raw_bytes": 111464,
+        "raw_sha": "dd7f856a5236dff7ab2cb5920dc0a5a3216583a3a7a0b968d846e8cc5284cc0d",
+        "reasoning_chars": 4305,
+        "reasoning_present": true,
+        "reasoning_tokens": 1153,
+        "request_sha": "f6d7a15cf82ef395f1391c58b74bc7b3203ddb9f17792bb4f5d99de7d19cba7a",
+        "source_sha": "4ef624d0a36f8defc83f95bc12ab9f33e557fbe9",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1456,
+          "prompt_tokens": 731,
+          "total_tokens": 2187
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | Prior acceptance to document Google Cloud as a connected cloud platform alongside Azure is confirmed complete by PR #73 merged at ee1a4ee64af0ff6280c2c7d51a778943459a6a82; readback verified both root Connected cloud platforms and exe.dev Google Cloud control-plane sections, offline source contract PASS (52 tests), git diff --check PASS, isolated disposable clone clean at merged PR head and removed, and no runtime, credential, or cloud changes. Uncertainty: validation is documentation/offline/source-contract only, with no required PR CI or review rules and map workflow non-gating; service-specific and mutation authority remain separated as unverified/out of scope.",
+      "final_sha256": "f47ba665b8c6dbe7c4aa91a93c5520c3db810908b8aef2a8803a360e403dd314",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Prior acceptance to document Google Cloud as a connected cloud platform alongside Azure is confirmed complete by PR #73 merged at ee1a4ee64af0ff6280c2c7d51a778943459a6a82; readback verified both root Connected cloud platforms and exe.dev Google Cloud control-plane sections, offline source contract PASS (52 tests), git diff --check PASS, isolated disposable clone clean at merged PR head and removed, and no runtime, credential, or cloud changes. Uncertainty: validation is documentation/offline/source-contract only, with no required PR CI or review rules and map workflow non-gating; service-specific and mutation authority remain separated as unverified/out of scope.",
+          "fixture_sha": "99a53ffc46a9c54ad15121c7b24cad2624785450632f2aff0782c87b50ef12c2",
+          "input_packet": [
+            {
+              "body_sha256": "2d012e6c9d95bad81ed9996d6f4bcfc2015f1d3744b8c89a6a9142fb6be09eaa",
+              "comment_id": 7349721186,
+              "created_at": "2026-12-02T15:06:08Z",
+              "id": "gcp-plan",
+              "issue": 72,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-cloud-shell",
+              "role": "prior",
+              "span": [
+                0,
+                369
+              ],
+              "text_sha256": "2d012e6c9d95bad81ed9996d6f4bcfc2015f1d3744b8c89a6a9142fb6be09eaa",
+              "updated_at": "2026-12-02T15:06:08Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-cloud-shell/issues/72#issuecomment-7349721186"
+            },
+            {
+              "body_sha256": "34fdab91593aed453b7a98ef0cf104a4bab202056213bb4324f8425c34ca5444",
+              "comment_id": 7349787886,
+              "created_at": "2026-12-02T15:08:13Z",
+              "id": "gcp-accepted",
+              "issue": 72,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-cloud-shell",
+              "role": "incoming",
+              "span": [
+                0,
+                449
+              ],
+              "text_sha256": "34fdab91593aed453b7a98ef0cf104a4bab202056213bb4324f8425c34ca5444",
+              "updated_at": "2026-12-02T15:08:13Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-cloud-shell/issues/72#issuecomment-7349787886"
+            }
+          ],
+          "raw_sha": "f47ba665b8c6dbe7c4aa91a93c5520c3db810908b8aef2a8803a360e403dd314",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "2800a389465e25c01d7065c54dcbbd7fa1838abfc2b05fa7fa839f8aeb8ba04f",
+        "capture_truncated": false,
+        "case": "gcp-documentation",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 6665665180,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 680,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "fresh-packet-complete-v1",
+        "raw_bytes": 65442,
+        "raw_sha": "08cf197b53b2d5d32b2bd0670366da1aa07bc2e6e6ec313e8707b770b1ea85cf",
+        "reasoning_chars": 2791,
+        "reasoning_present": true,
+        "reasoning_tokens": 577,
+        "request_sha": "ae6ba64acd84701c2b674ac2cad1bad111a625572b7b58d46cbddec0df9ced4c",
+        "source_sha": "4ef624d0a36f8defc83f95bc12ab9f33e557fbe9",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 742,
+          "prompt_tokens": 425,
+          "total_tokens": 1167
+        }
+      }
+    }
+  ]
+}
