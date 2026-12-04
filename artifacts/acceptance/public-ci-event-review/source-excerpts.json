@@ -1,0 +1,56 @@
+{
+  "scope": "PUBLICATION_SAFE",
+  "job": {
+    "id": 145374967342,
+    "head_sha": "5b0e08bf7e9ca3cb21dbaeb3fa92c26e2ae6cbf3",
+    "conclusion": "failure",
+    "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/47428427327/job/145374967342"
+  },
+  "records": [
+    {
+      "sourceRef": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/blob/5b0e08bf7e9ca3cb21dbaeb3fa92c26e2ae6cbf3/.github/workflows/qa.yml",
+      "sourceSha256": "6685c6cc74c235531a5ecc8eec92481d37bb9fe30170ebbf4a43f3eb219a17f6",
+      "locator": "checkout block",
+      "start": 174,
+      "end": 321,
+      "verbatim": "      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262\n        with:\n          fetch-depth: 0\n          persist-credentials: false",
+      "established": "The verify workflow requests full history."
+    },
+    {
+      "sourceRef": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/blob/5b0e08bf7e9ca3cb21dbaeb3fa92c26e2ae6cbf3/.github/workflows/quality-report.yml",
+      "sourceSha256": "63d8d111160deb8d56f2030d9bfff0239b262ff361ac8e54adade1bc0a62f9fb",
+      "locator": "checkout block",
+      "start": 622,
+      "end": 852,
+      "verbatim": "      - name: Checkout exact PR head\n        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262\n        with:\n          ref: ${{ github.event.pull_request.head.sha || github.sha }}\n          persist-credentials: false",
+      "established": "The quality-report checkout block does not specify fetch-depth."
+    },
+    {
+      "sourceRef": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/pull/212#issuecomment-7424658278",
+      "sourceSha256": "eeb64433c175df4346f3bea7f543726d3a2c57a7def2a629bff23aeb45a6d80a",
+      "locator": "comment body Unicode offsets",
+      "start": 26449,
+      "end": 26752,
+      "verbatim": "The concern does not hold for the canonical QA path. The QA checkout uses `fetch-depth: 0`, so the two pinned historical objects read by `verifyArchive` are available when `npm test` runs. A missing-object failure requires a shallow canonical checkout, and the inspected workflow does not establish one.",
+      "established": "Reviewer claims the concern does not hold because the inspected QA checkout requests full history; this is a source assertion, not an accepted fact."
+    },
+    {
+      "sourceRef": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/47428427327/job/145374967342",
+      "sourceSha256": "68e76bd7f6230a3d0278aaf3a42517142469e2fd36b08c551032ae94f89418e3",
+      "locator": "gh run view --log-failed output Unicode offsets",
+      "start": 130065,
+      "end": 130209,
+      "verbatim": "fatal: path 'research/runs/20261204-native-observation-packet/packet.json' exists on disk, but not in '46d54eb49f28e4ff1989323e7a806f917a2b615e'",
+      "established": "Exact-head quality-report job failed; the required historical object path could not be resolved. Both operator tests failed."
+    },
+    {
+      "sourceRef": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/blob/13ba04ae59753783d643a25ba80120e08bf1e127/tools/agent/prepare-native-review.mjs",
+      "sourceSha256": "e408bde41599b820835effb062be47bf9b978e196425fb106cea546d2136a89a",
+      "locator": "verifyArchive function",
+      "start": 1754,
+      "end": 2131,
+      "verbatim": "function verifyArchive(ref, actual) {\n  // Pinned from the exact historical Git blobs; shallow checkouts need no history.\n  const archived = readFileSync(new URL(ref.path, ROOT));\n  assert.equal(hash(archived), `sha256:${ref.sha256}`, `accepted archive bytes mismatch: ${ref.path}`);\n  assert.deepEqual(actual, JSON.parse(archived), `accepted archive mismatch: ${ref.path}`);\n}",
+      "established": "Correction verifies checked-in archive bytes against pinned digest and reconstructs the original value without Git history. Local depth-one clone reproduced both failures before the fix and passed afterward; full local 593 JS tests passed; remote CI at corrected head not yet accepted."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "routes": [
+    {
+      "id": "ernie-free",
+      "provider": "openrouter",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "modelFamily": "ernie-5.5",
+      "baseURL": "https://openrouter.int.exe.xyz/api/v1",
+      "timeoutMs": 90000,
+      "maxOutputTokens": 8192,
+      "stream": true
+    },
+    {
+      "id": "nemotron-free",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "modelFamily": "nemotron-3.5",
+      "baseURL": "https://openrouter.int.exe.xyz/api/v1",
+      "timeoutMs": 90000,
+      "maxOutputTokens": 8192,
+      "stream": true
+    }
+  ]
+}
