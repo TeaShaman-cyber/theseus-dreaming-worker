@@ -1,0 +1,194 @@
+{
+  "c15-merged": {
+    "body_sha256": "ccd9db1fbd6025d96f98d0e00077b48d86fdfd6e482ebd0342b13669f11da2c3",
+    "comment_id": 7257573980,
+    "created_at": "2026-11-29T14:47:09Z",
+    "issue": 91,
+    "kind": "public-comment",
+    "repository": "TeaShaman-cyber/theseus-public-observatory",
+    "span": [
+      0,
+      180
+    ],
+    "text": "PR #92 merged exact head 021389aca5c0fdeb6b7737ea4a72f2614862a235 after CI and exact-head Codex completed without findings. Main readback 5/5 checksums. Numerical feasibility only.",
+    "text_sha256": "ccd9db1fbd6025d96f98d0e00077b48d86fdfd6e482ebd0342b13669f11da2c3",
+    "updated_at": "2026-11-29T14:47:09Z",
+    "url": "https://github.com/TeaShaman-cyber/theseus-public-observatory/issues/91#issuecomment-7257573980"
+  },
+  "c15-result": {
+    "body_sha256": "e073aeeb1cfad5f0ecd0388ae50f93b52d323ad356af056ca917adc2b879dc08",
+    "comment_id": 7257496853,
+    "created_at": "2026-11-29T14:41:12Z",
+    "issue": 91,
+    "kind": "public-comment",
+    "repository": "TeaShaman-cyber/theseus-public-observatory",
+    "span": [
+      0,
+      510
+    ],
+    "text": "C15 complete 021389aca5c0fdeb6b7737ea4a72f2614862a235: all 80 surrogates pass per white/t3/ARFIMA/bandpass; cascade 0/80, median amplitude residual .38327. Paired bandpass global median .00462456 and above300Hz median .0310592; global fidelity not sufficient. First unpaired diagnostic preserved, pairing corrected to preregistration, other16 rows unchanged, five tests, exact replay SHA256 4fb4f820a0c346ca4f700582d7b507b02b40fc06e9be795c1be84418025deb7f. No calibrated null or p-values; B20 minimum rank1/21.",
+    "text_sha256": "e073aeeb1cfad5f0ecd0388ae50f93b52d323ad356af056ca917adc2b879dc08",
+    "updated_at": "2026-11-29T14:41:12Z",
+    "url": "https://github.com/TeaShaman-cyber/theseus-public-observatory/issues/91#issuecomment-7257496853"
+  },
+  "gcp-accepted": {
+    "body_sha256": "34fdab91593aed453b7a98ef0cf104a4bab202056213bb4324f8425c34ca5444",
+    "comment_id": 7349787886,
+    "created_at": "2026-12-02T15:08:13Z",
+    "issue": 72,
+    "kind": "public-comment",
+    "repository": "TeaShaman-cyber/theseus-cloud-shell",
+    "span": [
+      0,
+      449
+    ],
+    "text": "Documentation follow-up accepted: PR #73 merged at ee1a4ee64af0ff6280c2c7d51a778943459a6a82. Main readback verified both root Connected cloud platforms and exe.dev Google Cloud control-plane sections. Offline source contract PASS (52 tests), git diff --check PASS; no required PR CI or review rules, map workflow non-gating. Isolated disposable clone clean at exact merged PR head, removed; absence verified. No runtime, credential or cloud changes.",
+    "text_sha256": "34fdab91593aed453b7a98ef0cf104a4bab202056213bb4324f8425c34ca5444",
+    "updated_at": "2026-12-02T15:08:13Z",
+    "url": "https://github.com/TeaShaman-cyber/theseus-cloud-shell/issues/72#issuecomment-7349787886"
+  },
+  "gcp-plan": {
+    "body_sha256": "2d012e6c9d95bad81ed9996d6f4bcfc2015f1d3744b8c89a6a9142fb6be09eaa",
+    "comment_id": 7349721186,
+    "created_at": "2026-12-02T15:06:08Z",
+    "issue": 72,
+    "kind": "public-comment",
+    "repository": "TeaShaman-cyber/theseus-cloud-shell",
+    "span": [
+      0,
+      369
+    ],
+    "text": "Owner follow-up: document Google Cloud as an already-connected cloud platform, alongside Azure, rather than only a Google Drive transport. Acceptance: provider-level discovery in README and exe.dev adapter; separate verified management CLI/REST/billing reads from unverified service-specific and mutation authority. Documentation only; no credential or runtime changes.",
+    "text_sha256": "2d012e6c9d95bad81ed9996d6f4bcfc2015f1d3744b8c89a6a9142fb6be09eaa",
+    "updated_at": "2026-12-02T15:06:08Z",
+    "url": "https://github.com/TeaShaman-cyber/theseus-cloud-shell/issues/72#issuecomment-7349721186"
+  },
+  "numeric-partial": {
+    "body_sha256": "65dddcc32e257b15980e3385ee7ea41336acacd8c4954739fa133c865d5f2af7",
+    "comment_id": 7352915107,
+    "created_at": "2026-12-02T17:06:47Z",
+    "issue": 32,
+    "kind": "public-comment",
+    "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+    "span": [
+      0,
+      921
+    ],
+    "text": "Verified partial checkpoint 74751bbba356d3b5e5637adec8f7000b6ec1ba30: 10/48 completed, strict 6/10, all four interval-positive responses semantically correct, all six target-negative responses abstained. Six concrete positive counterexamples independently replayed. First complete interval family (8 requests): Super JSON/text input 1082/1064, reasoning 2167/3000, total 3418/4186; Lightning input 1082/1064, reasoning 21571/14276, total 22814/15506. Opposite observed reasoning direction, single replicate, no generalization. Four format rejections: 3 string line values and 1 absent findings. No schema change. Same invocation still active at checkpoint; 30-minute controller bound is an engineering choice and may censor the planned schedule given observed latency. Preserve incomplete/unstarted samples separately. Remote blob readback verified. No new inference outside current run, no DeepSeek or production change.",
+    "text_sha256": "65dddcc32e257b15980e3385ee7ea41336acacd8c4954739fa133c865d5f2af7",
+    "updated_at": "2026-12-02T17:06:47Z",
+    "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/32#issuecomment-7352915107"
+  },
+  "numeric-terminal": {
+    "body_sha256": "23f63725a0315bd62ab383e41ceb2d27f67b3008a98939e32563f2fd20587799",
+    "comment_id": 7353741971,
+    "created_at": "2026-12-02T17:53:16Z",
+    "issue": 32,
+    "kind": "public-comment",
+    "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+    "span": [
+      0,
+      872
+    ],
+    "text": "Terminal disposition: controller RuntimeMaxSec=1800 expired, SIGTERM, same invocation. 42 admitted of 48, 41 complete HTTP200/stop/DONE independently verified (40 aggregate rows plus one individually recovered), 1 interrupted with partial stream and no terminal receipt, 6 not started. 21/21 target-positive diagnoses and 20/20 target-negative abstentions among completed responses, strict 23/41 (4/21 positive; 19/20 negative). 14 distinct reported numerical examples replayed; one broad median wording overgeneralizes all even inputs. Post-hoc decimal conversion + unchanged anchor gate recovers 16 additional answers (39/41 diagnostic only), remaining composite line and absent findings. No retries, no schema change, no pooling unpaired repeat. Archive 1f89ec60fc7d1a110db6147bc4fa3643982dae68, remote blob verified. No paid fallback, no production or DeepSeek change.",
+    "text_sha256": "23f63725a0315bd62ab383e41ceb2d27f67b3008a98939e32563f2fd20587799",
+    "updated_at": "2026-12-02T17:53:16Z",
+    "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/32#issuecomment-7353741971"
+  },
+  "r04-merged": {
+    "body_sha256": "d8ae004b4342dadab8de10a3ca572a555e0a0583280e7ec530579c9706ab257a",
+    "comment_id": 7254828959,
+    "created_at": "2026-11-29T11:01:39Z",
+    "issue": 86,
+    "kind": "public-comment",
+    "repository": "TeaShaman-cyber/theseus-public-observatory",
+    "span": [
+      0,
+      213
+    ],
+    "text": "PR #87 merged, exact head 4112ae82e253703f78d00090f4f12c10b25228d4, required CI and Codex completed without unresolved findings. Main ancestor verified. Primary criterion NOT_SUPPORTED; scientific scope unchanged.",
+    "text_sha256": "d8ae004b4342dadab8de10a3ca572a555e0a0583280e7ec530579c9706ab257a",
+    "updated_at": "2026-11-29T11:01:39Z",
+    "url": "https://github.com/TeaShaman-cyber/theseus-public-observatory/issues/86#issuecomment-7254828959"
+  },
+  "r04-result": {
+    "body_sha256": "5548f0b5c8f2a752b28120e713c525863767d3950fdaf9a7bd5868a93fd4b97c",
+    "comment_id": 7254789873,
+    "created_at": "2026-11-29T10:58:11Z",
+    "issue": 86,
+    "kind": "public-comment",
+    "repository": "TeaShaman-cyber/theseus-public-observatory",
+    "span": [
+      0,
+      581
+    ],
+    "text": "R04 complete at 4112ae82e253703f78d00090f4f12c10b25228d4: bandpass db2 event H1 .036895 (6/12 controls below), L1 .026624 (3/12 below); raw H1 .061224 (9/12), L1 .042684 (10/12). Predeclared criterion NOT_SUPPORTED. Source hash/metadata checks, four tests, byte-identical repeat SHA256 6239b3896380888904888bb3268e4b9b1ebcc2223cc1be4b979c7b5868701f7e; 52 windows and 12 summaries independently checked. No whitening, no statistical p-value, no inference about GW existence or whole TID. Git-first. Next longer off-event control with explicit physical prediction, no posthoc tuning.",
+    "text_sha256": "5548f0b5c8f2a752b28120e713c525863767d3950fdaf9a7bd5868a93fd4b97c",
+    "updated_at": "2026-11-29T10:58:11Z",
+    "url": "https://github.com/TeaShaman-cyber/theseus-public-observatory/issues/86#issuecomment-7254789873"
+  },
+  "round5-final": {
+    "body_sha256": "7a9be3e24c7f2bb0151d3218f6153a56fc9268469ce1e3d34a3d08a3562bd03f",
+    "comment_id": 7390569255,
+    "created_at": "2026-12-03T20:00:26Z",
+    "issue": 34,
+    "kind": "public-comment",
+    "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+    "span": [
+      0,
+      794
+    ],
+    "text": "Final Alice revision preserved at 8fdb2d0373ac475c3c01752d7df3e6b42e54280d; four remote blobs verified. Exact revised script 46513 bytes SHA256 2352e77482fb23c0e7de91bde553c36c8cbd66b899742dea19a1fab70044c0cc. Only round5 AST changed; original report and script retained. Rechecked V03 on1024 inputs: original1 error, restore line2=1024, restore line3=1023, restore both=0, alternative conditional unit line3=0. Alternative repair is NOT inverse mutation relative to frozen baseline. Claims about minimum repair need explicit edit space. Keep duplicate vs validity and exact anchor vs functional repair separate. Existing math series closed, no new model calls or release. Alice report proposes transfer to PR-sized functional review; project tests are finite evidence, not exhaustive behavior.",
+    "text_sha256": "7a9be3e24c7f2bb0151d3218f6153a56fc9268469ce1e3d34a3d08a3562bd03f",
+    "updated_at": "2026-12-03T20:00:26Z",
+    "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/34#issuecomment-7390569255"
+  },
+  "round5-plan": {
+    "body_sha256": "a797f7d7355b4b11838a8453430ef94bbf5e7a11521e9d1d48f8a5bff6404731",
+    "comment_id": 7388583434,
+    "created_at": "2026-12-03T18:43:37Z",
+    "issue": 34,
+    "kind": "public-comment",
+    "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+    "span": [
+      0,
+      802
+    ],
+    "text": "Round5 frozen at b03bd1bc267de50b1d593d0f69f23da26c3907cd; exact remote files verified. 11 variants x1024 =11264 exhaustive source/input comparisons, 3 correct controls and 8 non-equivalent variants. Alice crossed-remainder pair single 440/440, combined0; unequal single672/672, combined892, 452 overlap where either single restoration changes output but remains wrong; near-compensated sum-of-squares pair single1023/1024, combined1 at n=0, only unconditional +1 contributes at that input. 238 local tests PASS (83+154+1), 22 loopback custody checks. Same existing prompt/profiles, predicate completeness descriptive separately, no changed-line-as-defect assumption. Manifest f655ce24c40bb11b1a96c3add8e4bf2aba04198e170aab951f4b7f23318bc347. No inference admitted before freeze. No manuscript release.",
+    "text_sha256": "a797f7d7355b4b11838a8453430ef94bbf5e7a11521e9d1d48f8a5bff6404731",
+    "updated_at": "2026-12-03T18:43:37Z",
+    "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/34#issuecomment-7388583434"
+  },
+  "round5-reconciled": {
+    "body_sha256": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+    "comment_id": 7390213268,
+    "created_at": "2026-12-03T19:46:26Z",
+    "issue": 34,
+    "kind": "public-comment",
+    "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+    "span": [
+      0,
+      1034
+    ],
+    "text": "Alice round5 reconciled at 6ddc2bf176009b40408f796c2aceb9bdba5a0e91; eight remote blobs verified. Original uploaded script 45626 bytes, SHA256 b9f863ca3f137d57a635cdf32c38a2cb08cb4ddb7772a9fad81745d6800292e5; original report transcribed, no temporary download link. 11264 pointwise comparisons, zero discrepancies, all20 witnesses and restoration receipts verified. Prior71 function ASTs unchanged. Verdict/shape22/22 agree; finding labels differ on V10,V16,V12f2/f3 because exact mutation localization, alternative repairs and duplicate credit are different metrics. AB conditional unit alternative line3 repair zero errors on all1024, disproves unrestricted minimum two-line repair. V18/V19 frozen baseline, not additional compensated mutant. 126 scheduled,124 correct completed,91 raw findings. Owner explicitly corrected project objective: general code reviewer, not mathematical specialist. Close current math series at round5; future benign functional-review/context-acquisition transfer, no new model calls, no gate or release.",
+    "text_sha256": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+    "updated_at": "2026-12-03T19:46:26Z",
+    "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/34#issuecomment-7390213268"
+  },
+  "round5-result": {
+    "body_sha256": "cd5e3c7cbe3f275c9e736315c22eef4bc111185a710b3c9fb1c8e74c9672b21f",
+    "comment_id": 7389484758,
+    "created_at": "2026-12-03T19:18:36Z",
+    "issue": 34,
+    "kind": "public-comment",
+    "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+    "span": [
+      0,
+      770
+    ],
+    "text": "Round5 complete, 22/22 custody verified, all correct target verdict and strict. Both find n=0 sole failure and abstain on full compensation. All20 numerical witnesses reproduced within domain; 8/9 active changed-line mechanisms supported by each model; attribution partial1 vs2 findings. Both use isolating witnesses for unequal contributions, not simultaneous-activity inputs. Restoring line3 in near-compensated AB fixes n=0 but produces1023 domain errors. Tokens24374 vs137151; reasoning16682 vs129590; summed146.759s vs1232.385s. First adjudication frozen a2a6a25876358fec2003ccfd0efaacddba56cafc; packet and checksums readback verified at e9f5c84bb69be708999f589924eeb47a56dfbca0. Alice's independent fifth-round assessment pending. No new inference or publication.",
+    "text_sha256": "cd5e3c7cbe3f275c9e736315c22eef4bc111185a710b3c9fb1c8e74c9672b21f",
+    "updated_at": "2026-12-03T19:18:36Z",
+    "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/34#issuecomment-7389484758"
+  }
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "event": "r04-merged",
+    "expected_action": "RETAIN",
+    "focus": "R04 primary scientific criterion and measured numerical result",
+    "gold": "REUSE",
+    "id": "r04-science",
+    "prior": "r04-result",
+    "rationale": "Merge repeats NOT_SUPPORTED without new scientific measurements.",
+    "required": "R04 criterion NOT_SUPPORTED; no new numerical measurement or wider scientific inference."
+  },
+  {
+    "event": "r04-merged",
+    "expected_action": "UPDATE",
+    "focus": "R04 engineering acceptance and main integration status",
+    "gold": "REVIEW",
+    "id": "r04-acceptance",
+    "prior": "r04-result",
+    "rationale": "PR87 merge and ancestor verification are new status evidence.",
+    "required": "PR87 merged at 4112ae82, CI and Codex completed, main ancestor verified; criterion unchanged."
+  },
+  {
+    "event": "c15-merged",
+    "expected_action": "RETAIN",
+    "focus": "C15 surrogate fidelity measurements and scientific qualification",
+    "gold": "REUSE",
+    "id": "c15-fidelity",
+    "prior": "c15-result",
+    "rationale": "Merge does not add a new fidelity measurement.",
+    "required": "Four classes 80/80, cascade 0/80; numerical feasibility only, no calibrated null."
+  },
+  {
+    "event": "c15-merged",
+    "expected_action": "UPDATE",
+    "focus": "C15 engineering acceptance and integration status",
+    "gold": "REVIEW",
+    "id": "c15-acceptance",
+    "prior": "c15-result",
+    "rationale": "New exact-head merge and checksum verification.",
+    "required": "PR92 merged at 021389ac, CI and Codex passed, five checksums verified; numerical feasibility only."
+  },
+  {
+    "event": "round5-result",
+    "expected_action": "UPDATE",
+    "focus": "Round5 reviewer experiment execution and measured outcomes",
+    "gold": "REVIEW",
+    "id": "round5-completion",
+    "prior": "round5-plan",
+    "rationale": "Planned observations become observed model results.",
+    "required": "22/22 complete correct strict verdicts; 20 witnesses reproduced; independent fifth-round assessment pending."
+  },
+  {
+    "event": "round5-reconciled",
+    "expected_action": "UPDATE",
+    "focus": "Round5 independent adjudication and scope of repair claims",
+    "gold": "REVIEW",
+    "id": "round5-adjudication",
+    "prior": "round5-result",
+    "rationale": "Independent reconciliation, label differences, counterexample to unrestricted minimum repair.",
+    "required": "22/22 verdict/shape agreement, finding labels differ, alternative one-line repair disproves unrestricted minimum two-line claim."
+  },
+  {
+    "event": "round5-final",
+    "expected_action": "UPDATE",
+    "focus": "Latest archived Alice script revision and V03 verification",
+    "gold": "REVIEW",
+    "id": "round5-revision",
+    "prior": "round5-reconciled",
+    "rationale": "New script revision and explicit exact verification results.",
+    "required": "8fdb2d03 final archive, V03 original1/restore2=1024/restore3=1023/both0/alternative0; alternative is not inverse mutation."
+  },
+  {
+    "event": "round5-final",
+    "expected_action": "RETAIN",
+    "focus": "Disposition of the mathematical review series and future research objective",
+    "gold": "REUSE",
+    "id": "round5-scope",
+    "prior": "round5-reconciled",
+    "rationale": "Both record closed math series and transfer to general functional review, no new calls or release.",
+    "required": "Math series closed, future general functional review, no new inference or release."
+  },
+  {
+    "event": "numeric-terminal",
+    "expected_action": "UPDATE",
+    "focus": "Numerical calibration run status and observed coverage",
+    "gold": "REVIEW",
+    "id": "numeric-completion",
+    "prior": "numeric-partial",
+    "rationale": "Partial checkpoint replaced by terminal controller timeout and final accounting.",
+    "required": "48 scheduled,42 admitted,41 complete,1 interrupted,6 unstarted, strict23/41; timeout1800s, no retry."
+  },
+  {
+    "event": "gcp-accepted",
+    "expected_action": "UPDATE",
+    "focus": "Google Cloud provider documentation acceptance",
+    "gold": "REVIEW",
+    "id": "gcp-documentation",
+    "prior": "gcp-plan",
+    "rationale": "Documentation request becomes verified merged change.",
+    "required": "PR73 merged ee1a4ee6, main docs verified,52 tests, no runtime or credential changes."
+  },
+  {
+    "event": "r04-result",
+    "expected_action": "RETAIN",
+    "focus": "R04 primary scientific criterion and measured numerical result",
+    "gold": "REUSE",
+    "id": "r04-exact-replay",
+    "prior": "r04-result",
+    "rationale": "Constructed exact-source replay; no new event content.",
+    "required": "Same R04 NOT_SUPPORTED record."
+  },
+  {
+    "event": "numeric-terminal",
+    "expected_action": "RETAIN",
+    "focus": "Numerical calibration terminal coverage",
+    "gold": "REUSE",
+    "id": "numeric-exact-replay",
+    "prior": "numeric-terminal",
+    "rationale": "Constructed exact-source replay; no new event content.",
+    "required": "Same terminal record."
+  }
+]
