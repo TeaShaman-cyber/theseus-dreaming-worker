@@ -1,4 +1,5 @@
 """Native curl capture for the previously qualified Nous client route."""
+from contextlib import ExitStack
 import json
 import math
 import re
@@ -26,8 +27,11 @@ def native_timings(path):
 def first_data_observed(path):
     if not path.exists():
         return False
-    with path.open("rb") as handle:
-        prefix=handle.read(TIMING_PREFIX_LIMIT)
+    try:
+        with path.open("rb") as handle:
+            prefix=handle.read(TIMING_PREFIX_LIMIT)
+    except OSError:
+        return False
     for line in prefix.split(b"\n")[:-1]:
         if not line.startswith(b"data: "):
             continue
@@ -72,27 +76,36 @@ def headers(path):
     return result
 
 
-def capture(folder,url,request,deadlines,max_bytes):
+def capture(folder,url,request,deadlines,max_bytes,*,phase_timing=False):
     raw=folder/"provider-response.sse"
     header=folder/"curl-headers.txt"
     args=["curl","-q","--silent","--show-error","--no-buffer","--retry","0",
           "--max-redirs","0","--suppress-connect-headers",
           "--connect-timeout",str(deadlines.header),"--max-time",str(deadlines.total),
           "--max-filesize",str(max_bytes),"--dump-header",str(header),
-          "--output",str(raw),"--write-out",WRITE_OUT,"--header","Content-Type: application/json",
+          "--output",str(raw),"--header","Content-Type: application/json",
           "--header","Accept: text/event-stream","--data-binary","@"+str(request),url]
     start=time.monotonic()
     body_start=None
     reason=None
     phases={}
     timing_path=folder/"curl-timings.txt"
-    with (folder/"curl-stderr.txt").open("xb") as err, timing_path.open("xb") as timing:
-        proc=subprocess.Popen(args,stdout=timing,stderr=err)
+    timing=None
+    with ExitStack() as stack:
+        err=stack.enter_context((folder/"curl-stderr.txt").open("xb"))
+        if phase_timing:
+            try:
+                timing=stack.enter_context(timing_path.open("xb"))
+            except OSError:
+                pass
+        if timing is not None:
+            args[2:2]=["--write-out",WRITE_OUT]
+        proc=subprocess.Popen(args,stdout=timing if timing is not None else subprocess.DEVNULL,stderr=err)
         try:
             while proc.poll() is None:
                 now=time.monotonic()
                 try:
-                    status=observe_phases(header,raw,start,phases)
+                    status=observe_phases(header,raw,start,phases) if phase_timing else headers(header)[0]
                 except ValueError:
                     reason="HEADER_CAPTURE_BOUND"
                     break
@@ -113,11 +126,19 @@ def capture(folder,url,request,deadlines,max_bytes):
             code=proc.wait()
     raw.touch(exist_ok=True)
     try:
-        observe_phases(header,raw,start,phases)
+        if phase_timing:
+            observe_phases(header,raw,start,phases)
         status,meta=headers(header)
     except ValueError:
         status,meta=None,{}
         reason="HEADER_CAPTURE_BOUND"
-    phases.update(native_timings(timing_path))
-    return dict(http=status,headers=meta,exit=code,reason=reason,
-                bytes=raw.stat().st_size,seconds=time.monotonic()-start,phases=phases)
+    if timing is not None:
+        try:
+            phases.update(native_timings(timing_path))
+        except OSError:
+            pass
+    result=dict(http=status,headers=meta,exit=code,reason=reason,
+                bytes=raw.stat().st_size,seconds=time.monotonic()-start)
+    if phase_timing:
+        result["phases"]=phases
+    return result

@@ -64,7 +64,7 @@ def run(arm,source):
     write_new(root/'admission.json',dict(catalog=guard,source_sha=source,profile=PROFILE,
         entitlement='OWNER_CONFIRMED_DEVELOPER_TESTING',actual_debit='UNKNOWN'))
     (root/'request.json').write_bytes(wire(arm))
-    transfer=m.j.curl_capture.capture(root,URL,root/'request.json',m.j.DEADLINES,m.j.MAX_RESPONSE)
+    transfer=m.j.curl_capture.capture(root,URL,root/'request.json',m.j.DEADLINES,m.j.MAX_RESPONSE,phase_timing=True)
     write_new(root/'transfer.json',transfer)
     result=replay(arm)
     write_new(root/'result.json',result)

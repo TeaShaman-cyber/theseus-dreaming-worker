@@ -3,6 +3,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import patch
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
@@ -12,7 +13,7 @@ from refresh_hosted_transport.network_deadline import NetworkDeadlines
 
 
 class CurlPhaseTest(unittest.TestCase):
-    def exchange(self, status, content_type, chunks, body_deadline=2):
+    def exchange(self, status, content_type, chunks, body_deadline=2, phase_timing=True, block_timing=False):
         class Handler(BaseHTTPRequestHandler):
             def do_POST(self):
                 self.rfile.read(int(self.headers['Content-Length']))
@@ -37,8 +38,10 @@ class CurlPhaseTest(unittest.TestCase):
                 root = Path(d)
                 request = root / 'request.json'
                 request.write_bytes(b'{}')
+                if block_timing:
+                    (root / 'curl-timings.txt').mkdir()
                 transfer = capture(root, f'http://127.0.0.1:{server.server_port}/', request,
-                                   NetworkDeadlines(2, body_deadline, 4), 65536)
+                                   NetworkDeadlines(2, body_deadline, 4), 65536, phase_timing=phase_timing)
                 raw = (root / 'provider-response.sse').read_bytes()
                 return transfer, raw, diagnose(raw, transfer)
             finally:
@@ -71,3 +74,22 @@ class CurlPhaseTest(unittest.TestCase):
         self.assertEqual(raw, b'data: {"choices":')
         self.assertIsNone(row['first_sse_seconds'])
         self.assertEqual(row['classification'], 'LOCAL_CAPTURE_FAILURE')
+
+    def test_existing_call_does_not_require_telemetry_file(self):
+        transfer,raw,_=self.exchange(200,'text/event-stream',[(0,b'data: [DONE]\n\n')],phase_timing=False,block_timing=True)
+        self.assertEqual(transfer['exit'],0)
+        self.assertEqual(raw,b'data: [DONE]\n\n')
+        self.assertNotIn('phases',transfer)
+
+    def test_optional_timing_file_failure_preserves_capture(self):
+        transfer,raw,row=self.exchange(200,'text/event-stream',[(0,b'data: [DONE]\n\n')],block_timing=True)
+        self.assertEqual(transfer['exit'],0)
+        self.assertEqual(raw,b'data: [DONE]\n\n')
+        self.assertIsNone(row['connect_seconds'])
+
+    def test_optional_timing_read_failure_preserves_capture(self):
+        with patch('refresh_hosted_transport.curl_capture.native_timings',side_effect=OSError('synthetic')):
+            transfer,raw,row=self.exchange(200,'text/event-stream',[(0,b'data: [DONE]\n\n')])
+        self.assertEqual(transfer['exit'],0)
+        self.assertEqual(raw,b'data: [DONE]\n\n')
+        self.assertIsNone(row['connect_seconds'])

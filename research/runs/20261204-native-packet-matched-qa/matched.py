@@ -156,7 +156,7 @@ def capture_arm(arm,root,guard,source):
     guard=dict(guard,source_sha=source)
     (root/"admission.json").write_text(json.dumps(guard,sort_keys=True))
     (root/"request.json").write_bytes(wire(arm))
-    meta=j.curl_capture.capture(root,j.BASE+"/chat/completions",root/"request.json",j.DEADLINES,j.MAX_RESPONSE)
+    meta=j.curl_capture.capture(root,j.BASE+"/chat/completions",root/"request.json",j.DEADLINES,j.MAX_RESPONSE,phase_timing=True)
     (root/"transfer.json").write_text(json.dumps(meta,sort_keys=True))
     result=replay_root(arm,root)
     (root/"result.json").write_text(json.dumps(result,ensure_ascii=False,sort_keys=True,indent=2)+"\n")

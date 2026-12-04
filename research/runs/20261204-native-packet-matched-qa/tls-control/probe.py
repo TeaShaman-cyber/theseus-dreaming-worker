@@ -21,7 +21,7 @@ def observe(root, port, name):
     request = folder / 'request.json'
     request.write_bytes(b'{}')
     transfer = capture(folder, f'https://localhost:{port}/{name}', request,
-                       NetworkDeadlines(3, 3, 6), 65536)
+                       NetworkDeadlines(3, 3, 6), 65536, phase_timing=True)
     headers = (folder / 'curl-headers.txt').read_bytes()
     raw = (folder / 'provider-response.sse').read_bytes()
     status_line = headers.splitlines()[0].decode().strip()
@@ -48,7 +48,7 @@ def main():
                         '-days', '1', '-subj', '/CN=localhost', '-addext',
                         'subjectAltName=DNS:localhost', '-keyout', str(key), '-out', str(cert)],
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15)
-        with subprocess.Popen(['node', str(HERE / 'server.cjs'), str(key), str(cert)],
+        with subprocess.Popen(['node', str(HERE / 'server.cjs')], cwd=root,
                               stdout=subprocess.PIPE, text=True) as server:
             try:
                 if not select.select([server.stdout], [], [], 5)[0]:

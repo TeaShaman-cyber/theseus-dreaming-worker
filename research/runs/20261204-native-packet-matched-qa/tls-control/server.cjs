@@ -2,7 +2,7 @@
 const http2 = require('node:http2');
 const fs = require('node:fs');
 const server = http2.createSecureServer({
-  key: fs.readFileSync(process.argv[2]), cert: fs.readFileSync(process.argv[3]),
+  key: fs.readFileSync('key.pem'), cert: fs.readFileSync('cert.pem'),
   allowHTTP1: false,
 });
 server.on('stream', (stream, headers) => {
