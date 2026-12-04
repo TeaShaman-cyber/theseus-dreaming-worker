@@ -18,7 +18,7 @@ export function preparePacket(){
   const artifactPath=artifacts+'observations.json';
   const raw=read(artifactPath);
   assert.equal(sha(raw),'04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920');
-  const verified=execFileSync('python3',['-B',fileURLToPath(new URL('../20261204-native-receipt-projection/verify_archive.py',import.meta.url))],{timeout:15000});
+  const verified=execFileSync('/usr/bin/python3',['-B',fileURLToPath(new URL('../20261204-native-receipt-projection/verify_archive.py',import.meta.url))],{timeout:15000,env:{PATH:'/usr/bin:/bin',LANG:'C.UTF-8'}});
   assert.deepEqual(JSON.parse(verified),JSON.parse(read(artifacts+'comparison.json')));
   const sources={artifact:source(artifactPath,raw)};
   const observations=[];

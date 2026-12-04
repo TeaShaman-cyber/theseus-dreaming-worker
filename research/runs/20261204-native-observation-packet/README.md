@@ -44,3 +44,5 @@ identity, separate scopes, explicit omissions and proposal admission
 status. No network, external model calls, runtime mutations or new
 dependencies. Archive replay checks historical consistency, not live
 external source authenticity.
+
+The Ubuntu research runner uses /usr/bin/python3 with a fixed minimal environment; PATH-selected interpreters are not used. Regression test exercises replay with an empty executable search path.

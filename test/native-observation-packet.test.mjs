@@ -56,3 +56,11 @@ test('packet is reproducible and proposals retain admission status',async()=>{
   assert.equal(select('live-birch-124-v5','journal-execution').value.proposalDisposition,'DERIVED_ONLY_STORED');
   assert.equal(select('live-birch-124-v6-raw','journal-execution').value.proposalDisposition,'VALIDATED_NOT_COMMITTED');
 });
+
+test('offline replay does not depend on PATH-selected Python',async()=>{
+  const {execFileSync}=await import('node:child_process');
+  const {fileURLToPath}=await import('node:url');
+  const script=fileURLToPath(new URL('../research/runs/20261204-native-observation-packet/prepare.mjs',import.meta.url));
+  const output=execFileSync(process.execPath,[script],{env:{...process.env,PATH:'/nonexistent'},encoding:'utf8',timeout:15000});
+  assert.deepEqual(JSON.parse(output.trim().split('\n').at(-1)),packet);
+});
