@@ -44,3 +44,10 @@ No-op deltas.
 Exact one-factor request difference, unchanged historical request hashes,
 same parser/provenance, rejected wrong route/exact replays, full QA and
 archive replay.
+
+## Observed disposition
+
+Ten complete calls, content 4 to 8, format 10 to 8, both 4 to 6.
+Two remaining semantic failures and two delimiter failures. Source spans
+verified, original receipts retained, blind paired review packet and key
+separated. Independent adjudication not yet executed. No production admission.

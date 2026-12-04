@@ -30,3 +30,18 @@ class CompressionTest(unittest.TestCase):
             h.wire("solar",c,protocol=p.FULL_PROTOCOL)
         with self.assertRaises(ValueError):
             h.wire("super",fresh.roster()[-1],protocol=p.FULL_PROTOCOL)
+
+    def test_completed_compression_archive(self):
+        import subprocess
+        import sys
+        from pathlib import Path
+        folder=Path(fresh.__file__).resolve().parents[1]/"runs/20261204-refresh-compression-control"
+        manifest=(folder/"SHA256SUMS").read_bytes()
+        self.assertEqual(fresh.digest(manifest),"0bbb785106c02c98b38f057524c947cc74e0d70ee380a6a54a168bc161c0c614")
+        for line in manifest.decode().splitlines():
+            expected,name=line.split("  ",1)
+            self.assertEqual(fresh.digest((folder/name).read_bytes()),expected)
+        result=json.loads(subprocess.check_output([sys.executable,"-B",str(folder/"compare.py")]))
+        self.assertEqual(result["status"],"COMPLETE")
+        self.assertEqual(result["counts"]["full"]["both"],6)
+        self.assertEqual(result["counts"]["full"]["content"],8)
