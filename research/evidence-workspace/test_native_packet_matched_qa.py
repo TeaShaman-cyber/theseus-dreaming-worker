@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 import sys
+from unittest.mock import patch
+import runpy
 import unittest
 
 folder=Path(__file__).resolve().parents[1]/"runs/20261204-native-packet-matched-qa"
@@ -48,3 +50,9 @@ class MatchedPacketTest(unittest.TestCase):
             result=m.project("compact",raw,dict(http=200,exit=0,reason=None))
             self.assertNotEqual(result["outcome"],"COMPLETE")
             self.assertNotIn("answers",result)
+
+    def test_historical_cli_cannot_dispatch(self):
+        with patch.object(sys,"argv",[str(folder/"matched.py"),"run","compact"]), patch.object(m.j,"preflight",side_effect=AssertionError("unexpected dispatch preflight")):
+            with self.assertRaises(SystemExit) as exc:
+                runpy.run_path(str(folder/"matched.py"),run_name="__main__")
+            self.assertIn("read-only",str(exc.exception))

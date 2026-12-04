@@ -12,3 +12,6 @@ Phase telemetry is optional and requested explicitly only for this study.
 Missing measurements remain unknown, not transport failures or zeroes.
 The earlier Solar and blind-review callers retain their existing capture
 behavior.
+
+The historical matched.py CLI is read-only (plan, verify, diagnose).
+Live capture is only exposed through the separately admitted pair runners.

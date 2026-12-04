@@ -3,7 +3,6 @@ import io
 import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 
 HERE=Path(__file__).resolve().parent
@@ -140,16 +139,6 @@ def diagnostic(root):
         origin=header_origin(headers,transfer["http"])))
 
 
-def run(arm):
-    if subprocess.check_output(["git","-C",str(HERE),"status","--porcelain"],text=True):
-        raise ValueError("dirty checkout")
-    if load(HERE/"plan.json")!=plan():
-        raise ValueError("plan")
-    guard=j.preflight()
-    source=subprocess.check_output(["git","-C",str(HERE),"rev-parse","HEAD"],text=True).strip()
-    result=capture_arm(arm,ROOTS[arm],guard,source)
-    print(json.dumps({k:v for k,v in result.items() if k not in ("answers","final_content")}))
-
 def capture_arm(arm,root,guard,source):
     root.mkdir(mode=0o700)
     j.private_root(root)
@@ -169,7 +158,7 @@ if __name__=="__main__":
         print(json.dumps(plan(),sort_keys=True,indent=2))
     elif len(sys.argv)==3 and sys.argv[2] in ARMS:
         if sys.argv[1]=="run":
-            run(sys.argv[2])
+            raise SystemExit("Historical attempt CLI is read-only; use separately admitted pair protocol")
         elif sys.argv[1]=="diagnose":
             print(json.dumps(diagnostic(ROOTS[sys.argv[2]]),sort_keys=True,indent=2))
         elif sys.argv[1]=="verify":
@@ -177,4 +166,4 @@ if __name__=="__main__":
         else:
             raise SystemExit("unknown action")
     else:
-        raise SystemExit("Usage: matched.py plan | run expanded/compact | verify expanded/compact | diagnose expanded/compact")
+        raise SystemExit("Usage: matched.py plan | verify expanded/compact | diagnose expanded/compact")
