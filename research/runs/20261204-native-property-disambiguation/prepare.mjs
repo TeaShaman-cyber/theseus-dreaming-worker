@@ -51,7 +51,7 @@ export function compare(source,prepared,decisions){
   const answers=new Map();
   if(!Array.isArray(decisions)||decisions.length!==expected.size)throw new Error('decision roster');
   for(const d of decisions){
-    if(!d||Object.keys(d).sort().join(',')!=='id,key,reason'||!expected.has(d.id)||answers.has(d.id))throw new Error('decision roster');
+    if(!d||Object.keys(d).length!==3||!['id','key','reason'].every(field=>Object.hasOwn(d,field))||!expected.has(d.id)||answers.has(d.id))throw new Error('decision roster');
     if(d.key!=='UNKNOWN'&&!expected.get(d.id).candidates.some(c=>c.id===d.key))throw new Error('foreign candidate');
     if(typeof d.reason!=='string'||!d.reason.trim()||d.reason.length>1024)throw new Error('decision reason');
     answers.set(d.id,d);

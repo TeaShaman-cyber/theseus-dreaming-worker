@@ -45,3 +45,12 @@ requires original private capture (never repeats a request). 595/595 JS
 and 284/284 research Python tests, including eight new focused tests,
 passed before dispatch. SpecD structural validation 10/10. No production
 or canonical-memory changes. The model's reasons are untrusted data.
+
+Review maintenance: Sonar findings on batch validation complexity, repeated
+request filename, and default key sorting were addressed without changing
+the frozen payload or result. The original source and manifest remain at
+13bd19a430b7a9a77354b2a168f35bd1a5b41409 (dispatch source frozen at
+f3ab2ceb32fa6f54797d9fa4bca0c63195963cad). Current manifest covers maintained
+replay code. Candidate plan, wire plan, comparison and private terminal
+replay verified identical; no new model call. Full local QA: 600 JS,
+284 research Python tests and SpecD 10/10 PASS.
