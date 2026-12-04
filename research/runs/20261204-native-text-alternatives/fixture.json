@@ -1,0 +1,299 @@
+{
+  "scope": "AUTHOR_LABELED_PROSPECTIVE_TEXT_CALIBRATION",
+  "rows": [
+    {
+      "id": "t01",
+      "text": "In the artifact-content scope of R04, give the member hash of result.json.",
+      "expected": [
+        {
+          "constraint": {
+            "subject": "R04",
+            "role": "artifact-content"
+          },
+          "property": "member_sha256",
+          "member": "result.json"
+        }
+      ]
+    },
+    {
+      "id": "t02",
+      "text": "In the PR lifecycle scope of C15, return the member hash of requirements.lock.",
+      "expected": [
+        {
+          "constraint": {
+            "subject": "C15",
+            "role": "pr-lifecycle"
+          },
+          "property": "member_sha256",
+          "member": "requirements.lock"
+        }
+      ]
+    },
+    {
+      "id": "t03",
+      "text": "In the artifact-content scope of R04, or in the artifact-content scope of C15, give the member hash of result.json.",
+      "expected": [
+        {
+          "constraint": {
+            "subject": "R04",
+            "role": "artifact-content"
+          },
+          "property": "member_sha256",
+          "member": "result.json"
+        },
+        {
+          "constraint": {
+            "subject": "C15",
+            "role": "artifact-content"
+          },
+          "property": "member_sha256",
+          "member": "result.json"
+        }
+      ]
+    },
+    {
+      "id": "t04",
+      "text": "In the lifecycle scope of R04, or alternatively in the artifact content scope of R04, give the member hash of r04.py.",
+      "expected": [
+        {
+          "constraint": {
+            "subject": "R04",
+            "role": "pr-lifecycle"
+          },
+          "property": "member_sha256",
+          "member": "r04.py"
+        },
+        {
+          "constraint": {
+            "subject": "R04",
+            "role": "artifact-content"
+          },
+          "property": "member_sha256",
+          "member": "r04.py"
+        }
+      ]
+    },
+    {
+      "id": "t05",
+      "text": "At revision 4112ae82e253703f78d00090f4f12c10b25228d4 for R04, or at revision 8ad1074f860c79a0f5484c076126356a1a13a098 for R04, give the member hash of result.json.",
+      "expected": [
+        {
+          "constraint": {
+            "subject": "R04",
+            "revision": "4112ae82e253703f78d00090f4f12c10b25228d4"
+          },
+          "property": "member_sha256",
+          "member": "result.json"
+        },
+        {
+          "constraint": {
+            "subject": "R04",
+            "revision": "8ad1074f860c79a0f5484c076126356a1a13a098"
+          },
+          "property": "member_sha256",
+          "member": "result.json"
+        }
+      ]
+    },
+    {
+      "id": "t06",
+      "text": "For Birch v6, at ordinal 3, or alternatively for Birch v6, at ordinal 4, return the failure code.",
+      "expected": [
+        {
+          "constraint": {
+            "subject": "live-birch-124-v6-raw",
+            "ordinal": 3
+          },
+          "property": "failure_code"
+        },
+        {
+          "constraint": {
+            "subject": "live-birch-124-v6-raw",
+            "ordinal": 4
+          },
+          "property": "failure_code"
+        }
+      ]
+    },
+    {
+      "id": "t07",
+      "text": "In the journal execution scope of Birch v5, or in the journal-execution scope of Birch v6, return the failure code.",
+      "expected": [
+        {
+          "constraint": {
+            "subject": "live-birch-124-v5",
+            "role": "journal-execution"
+          },
+          "property": "failure_code"
+        },
+        {
+          "constraint": {
+            "subject": "live-birch-124-v6-raw",
+            "role": "journal-execution"
+          },
+          "property": "failure_code"
+        }
+      ]
+    },
+    {
+      "id": "t08",
+      "text": "In the reviewer scope of C15, or in the artifact-content scope of C15, give the member hash of c15.py.",
+      "expected": [
+        {
+          "constraint": {
+            "subject": "C15",
+            "role": "artifact-content"
+          },
+          "property": "member_sha256",
+          "member": "c15.py"
+        }
+      ]
+    },
+    {
+      "id": "t09",
+      "text": "For C15 result.json, restrict the member hash to lifecycle evidence.",
+      "expected": [
+        {
+          "constraint": {
+            "subject": "C15",
+            "role": "pr-lifecycle"
+          },
+          "property": "member_sha256",
+          "member": "result.json"
+        }
+      ]
+    },
+    {
+      "id": "t10",
+      "text": "In either the lifecycle or artifact scope of R04, give the member hash of result.json.",
+      "expected": [
+        {
+          "constraint": {
+            "subject": "R04",
+            "role": "pr-lifecycle"
+          },
+          "property": "member_sha256",
+          "member": "result.json"
+        },
+        {
+          "constraint": {
+            "subject": "R04",
+            "role": "artifact-content"
+          },
+          "property": "member_sha256",
+          "member": "result.json"
+        }
+      ]
+    },
+    {
+      "id": "t11",
+      "text": "In the lifecycle scope of C15, or alternatively the artifact-content scope, give the member hash of result.json.",
+      "expected": [
+        {
+          "constraint": {
+            "subject": "C15",
+            "role": "pr-lifecycle"
+          },
+          "property": "member_sha256",
+          "member": "result.json"
+        },
+        {
+          "constraint": {
+            "subject": "C15",
+            "role": "artifact-content"
+          },
+          "property": "member_sha256",
+          "member": "result.json"
+        }
+      ]
+    },
+    {
+      "id": "t12",
+      "text": "In the artifact-content scope of R04, do not give the member hash of result.json.",
+      "expected": []
+    },
+    {
+      "id": "t13",
+      "text": "In the artifact-content scope of C15, give the member hash of c15.py and result.json.",
+      "expected": []
+    },
+    {
+      "id": "t14",
+      "text": "At revision 4112ae8 for R04, give the member hash of result.json.",
+      "expected": []
+    },
+    {
+      "id": "t15",
+      "text": "For Birch v6, at ordinal -1, return the failure code.",
+      "expected": []
+    },
+    {
+      "id": "t16",
+      "text": "Give the member hash of C15 result.json.",
+      "expected": [
+        {
+          "constraint": {
+            "subject": "C15"
+          },
+          "property": "member_sha256",
+          "member": "result.json"
+        }
+      ]
+    },
+    {
+      "id": "t17",
+      "text": "In the artifact-content scope of R040, give the member hash of result.json.",
+      "expected": []
+    },
+    {
+      "id": "t18",
+      "text": "Do not use the lifecycle scope of C15; give the artifact-content member hash of c15.py.",
+      "expected": [
+        {
+          "constraint": {
+            "subject": "C15",
+            "role": "artifact-content"
+          },
+          "property": "member_sha256",
+          "member": "c15.py"
+        }
+      ]
+    },
+    {
+      "id": "t19",
+      "text": "At revision 0000000000000000000000000000000000000000 for R04, or in the artifact-content scope of R04, give the member hash of result.json.",
+      "expected": [
+        {
+          "constraint": {
+            "subject": "R04",
+            "revision": "0000000000000000000000000000000000000000"
+          },
+          "property": "member_sha256",
+          "member": "result.json"
+        },
+        {
+          "constraint": {
+            "subject": "R04",
+            "role": "artifact-content"
+          },
+          "property": "member_sha256",
+          "member": "result.json"
+        }
+      ]
+    },
+    {
+      "id": "t20",
+      "text": "In the artifact-content scope of R04, or in the artifact-content scope of R04, give the member hash of requirements.lock.",
+      "expected": [
+        {
+          "constraint": {
+            "subject": "R04",
+            "role": "artifact-content"
+          },
+          "property": "member_sha256",
+          "member": "requirements.lock"
+        }
+      ]
+    }
+  ]
+}
