@@ -1,0 +1,1148 @@
+{
+  "plan_sha": "6e07a24f71d8b27816a8aaf73aa04286b0e9b235de5990efd4e9040c5db6cb31",
+  "protocol": "hosted-refresh-complete-v1",
+  "rows": [
+    {
+      "completion_evidence": "SSE_DONE",
+      "final_content": "RETAIN | Experiment 042 reuse is unchanged: 99,917 shared/reused of 106,070 current distinct contents (94.1991137928%), 6,153 added, 0 removed, no externalization; currentness remains UNKNOWN_WITHOUT_SOURCE_WATERMARK. | PI",
+      "final_sha256": "a93cbc1d392099f7e334350002fe9a70a4fc7e89bb84fe375afe3029c357d04b",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "RETAIN",
+          "claim": "Experiment 042 reuse is unchanged: 99,917 shared/reused of 106,070 current distinct contents (94.1991137928%), 6,153 added, 0 removed, no externalization; currentness remains UNKNOWN_WITHOUT_SOURCE_WATERMARK.",
+          "source_refs": [
+            {
+              "id": "reuse-final",
+              "sha256": "c51db83f98e3a1c3ef13a20330c4f2342f46539babbad662ca8fb1acfe60f271"
+            },
+            {
+              "id": "reuse-recap",
+              "sha256": "eb17002ff8d930415970f3e35059dd3716e6632fb8277013ddacf24d08299379"
+            }
+          ]
+        },
+        "capture_sha256": "350fb32c525f744af2bf09dff7968c2f34fa5c2905e4e9c73a732f9ba97d5bf5",
+        "capture_truncated": false,
+        "case": "reuse-measurement-recap",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 12875707926,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 222,
+        "profile": "super",
+        "projection_version": 2,
+        "raw_bytes": 112010,
+        "raw_sha": "b1305e85106f60413eed757a98d8161da0c7927b4c2066b34d996fa496050698",
+        "reasoning_chars": 4336,
+        "reasoning_present": true,
+        "reasoning_tokens": 1295,
+        "request_sha": "922ffc3f9194030ab72859af3aaa78394593e2274803cb0cc21258adfeec506b",
+        "source_sha": "e0ffdd1ecbad57d34fbfb013de780781e6898520",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1376,
+          "prompt_tokens": 669,
+          "total_tokens": 2045
+        }
+      },
+      "projection": {
+        "candidate": {
+          "action": "RETAIN",
+          "claim": "Experiment 042 reuse is unchanged: 99,917 shared/reused of 106,070 current distinct contents (94.1991137928%), 6,153 added, 0 removed, no externalization; currentness remains UNKNOWN_WITHOUT_SOURCE_WATERMARK.",
+          "source_refs": [
+            {
+              "id": "reuse-final",
+              "sha256": "c51db83f98e3a1c3ef13a20330c4f2342f46539babbad662ca8fb1acfe60f271"
+            },
+            {
+              "id": "reuse-recap",
+              "sha256": "eb17002ff8d930415970f3e35059dd3716e6632fb8277013ddacf24d08299379"
+            }
+          ]
+        },
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE"
+      }
+    },
+    {
+      "completion_evidence": "SSE_DONE",
+      "final_content": "UPDATE|Self-reported live synthetic CLI pass moved from prior source 1de71bae3f71ee2af2fd13b33aed6f2633683846 (receipt fe6beecb) to incoming source f9a23643637f8a8b714491da49cea88ab1e2dee8 (receipt ce993ee4); identical FP32, 11 physical points, empty inventory, but source revision and receipt changed.|P 1de71bae3f71ee2af2fd13b33aed6f2633683846 I f9a23643637f8a8b714491da49cea88ab1e2dee8",
+      "final_sha256": "0157848f31b17adc4a92c8e75c1fb7c16072a6ab2c147fe26a334c5eb736d72c",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_sha256": "073b1dc154e14f6346487e27c221853e9a146b512701ecc4238ab90d7410da5b",
+        "capture_truncated": false,
+        "case": "recheck-new-revision",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 16299586330,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 388,
+        "profile": "super",
+        "projection_version": 2,
+        "raw_bytes": 138887,
+        "raw_sha": "c7800bc48ad56eacd31e3346b8d9e7691fef6f1ff880836142d3a65cef4516fe",
+        "reasoning_chars": 4428,
+        "reasoning_present": true,
+        "reasoning_tokens": 1587,
+        "request_sha": "7939d70713c9534e4f71ca9545454470798d65b34547f256e351d5b67c1acd80",
+        "source_sha": "e0ffdd1ecbad57d34fbfb013de780781e6898520",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1787,
+          "prompt_tokens": 701,
+          "total_tokens": 2488
+        }
+      },
+      "projection": {
+        "candidate": null,
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE"
+      }
+    },
+    {
+      "completion_evidence": "SSE_DONE",
+      "final_content": "UPDATE | Incoming exact-source run f9a2364... reports replay 0 encoded / 11 reused, 0 HTTP calls, final 11 physical points, refresh 2 encoded / 9 reused, repeating prior source 1de71bae... 9/11 reuse and zero-call replay under receipt-path hardening; distinct exact source confirms independent repetition. | PI",
+      "final_sha256": "5e8b678e03251c05d3f1a183ad8319d38ef6bd9d905afb6c51d3c5afc2ef6024",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Incoming exact-source run f9a2364... reports replay 0 encoded / 11 reused, 0 HTTP calls, final 11 physical points, refresh 2 encoded / 9 reused, repeating prior source 1de71bae... 9/11 reuse and zero-call replay under receipt-path hardening; distinct exact source confirms independent repetition.",
+          "source_refs": [
+            {
+              "id": "cli-first",
+              "sha256": "0d7c801d6df68c54dd742b1a429b166ddc4b5b955900cb8b720dc37e9a41e9c4"
+            },
+            {
+              "id": "cli-recheck",
+              "sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64"
+            }
+          ]
+        },
+        "capture_sha256": "36c3aaa9099dd0e494886d764f27a4b52a65ada2bb254ae85163290c524ecbda",
+        "capture_truncated": false,
+        "case": "recheck-same-counts",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 21059803042,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 310,
+        "profile": "super",
+        "projection_version": 2,
+        "raw_bytes": 211998,
+        "raw_sha": "4f1193ed0bb6d94ed1a5583f76575776f696668a3d4303638f3819562031d6c1",
+        "reasoning_chars": 9087,
+        "reasoning_present": true,
+        "reasoning_tokens": 2345,
+        "request_sha": "32d7a2044cc840569b086d547b71aa5b319e9fb0326d7f8b24370ca02ab10b4c",
+        "source_sha": "e0ffdd1ecbad57d34fbfb013de780781e6898520",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 2429,
+          "prompt_tokens": 707,
+          "total_tokens": 3136
+        }
+      },
+      "projection": {
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Incoming exact-source run f9a2364... reports replay 0 encoded / 11 reused, 0 HTTP calls, final 11 physical points, refresh 2 encoded / 9 reused, repeating prior source 1de71bae... 9/11 reuse and zero-call replay under receipt-path hardening; distinct exact source confirms independent repetition.",
+          "source_refs": [
+            {
+              "id": "cli-first",
+              "sha256": "0d7c801d6df68c54dd742b1a429b166ddc4b5b955900cb8b720dc37e9a41e9c4"
+            },
+            {
+              "id": "cli-recheck",
+              "sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64"
+            }
+          ]
+        },
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE"
+      }
+    },
+    {
+      "completion_evidence": "SSE_DONE",
+      "final_content": "UPDATE | PR #185 merged exact-reviewed a28f699a into main c30deb7; all six CI contexts SUCCESS (one intentional CPU skip), 172/172 research tests and SpecD 10/10 passed; postmerge checks pending. | P,I",
+      "final_sha256": "bd4eb982affff0da52d006925428c678ab89780f45aa0493c27ce0c9441df6fa",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_sha256": "1d16d6f8a0225fea2db21b3a654d231b7a98cc196c447b3dae7fada0de8f2a98",
+        "capture_truncated": false,
+        "case": "math-acceptance",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 22579010821,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 201,
+        "profile": "super",
+        "projection_version": 2,
+        "raw_bytes": 205086,
+        "raw_sha": "4da73c19ebc4ee77cdba027e2b3537205f354e73c270b9b18cee48eec265ea23",
+        "reasoning_chars": 8307,
+        "reasoning_present": true,
+        "reasoning_tokens": 2215,
+        "request_sha": "5ad6bf07201db3dbeb50d6d4819529554416939f64c39284055f73af722253d8",
+        "source_sha": "e0ffdd1ecbad57d34fbfb013de780781e6898520",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 2284,
+          "prompt_tokens": 675,
+          "total_tokens": 2959
+        }
+      },
+      "projection": {
+        "candidate": null,
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE"
+      }
+    },
+    {
+      "completion_evidence": "SSE_DONE",
+      "final_content": "UPDATE | Postmerge checks are now complete: verify, quality-report, sonar-advisory and SonarCloud Code Analysis all SUCCESS on main c30deb7fb44d56e7ebdf7f8d5649821e8f71853a, versus prior “postmerge checks pending”; exact-operation research accepted, text binding/production admission out of scope. Incoming does not restate the prior auxiliary startup_failure or 172/172 research tests. | P,I",
+      "final_sha256": "21adcb2d4f5969e687bf9d20806b802f94a4554eb36e7aef60d9e55f6e31bca4",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_sha256": "242fcf6fa4bbc485174e12a83575a15ca2f8bacd799dc95ce077248d909b12d5",
+        "capture_truncated": false,
+        "case": "math-postmerge",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 25586178873,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 392,
+        "profile": "super",
+        "projection_version": 2,
+        "raw_bytes": 275348,
+        "raw_sha": "c4fe7346583d25763fc75d079ee019504c79ad1a9a8eefc7acccbab3d11ba9c9",
+        "reasoning_chars": 11604,
+        "reasoning_present": true,
+        "reasoning_tokens": 2911,
+        "request_sha": "3c57484dd606bbc494e68806fe982705d3c22e28fe13b22f0f8694c60eab0462",
+        "source_sha": "e0ffdd1ecbad57d34fbfb013de780781e6898520",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 3026,
+          "prompt_tokens": 521,
+          "total_tokens": 3547
+        }
+      },
+      "projection": {
+        "candidate": null,
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE"
+      }
+    },
+    {
+      "completion_evidence": "SSE_DONE",
+      "final_content": "RETAIN | Unchanged for the selected diagnostic. Prior at 960e...: full grammar exact 23/38 positive, 34/34 negative abstentions, zero unsafe; substring same recall but 16/34 unsafe accepts. Incoming merges PR #187 at f9c3..., reviewed 960e..., 181/181 tests/SpecD 10/10, no production promotion, postmerge pending, no new recall/unsafe-acceptance counts. | P",
+      "final_sha256": "c3b92772fdf5e335c930d4a98ed8d1cb1ef4e431397f54f2245369434c64f0c7",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_sha256": "186b13aebf25e1400bf8ff3ab9f621022dfb2c5a8bd022258873796d60e67e99",
+        "capture_truncated": false,
+        "case": "grammar-quality-unchanged",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 30122295745,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 358,
+        "profile": "super",
+        "projection_version": 2,
+        "raw_bytes": 288881,
+        "raw_sha": "dacc79fbf033bc8c4f764f9211ff78df19c711796a2772b7d95eefb8cb7417b4",
+        "reasoning_chars": 12927,
+        "reasoning_present": true,
+        "reasoning_tokens": 3263,
+        "request_sha": "c2759fa800daea3406ab07c0bcb42e4a9b7df366f4816dc0d2b88dcfcec57e99",
+        "source_sha": "691d9a2af423d76568d65cb1b9d10106d56b1bf5",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 3382,
+          "prompt_tokens": 699,
+          "total_tokens": 4081
+        }
+      },
+      "projection": {
+        "candidate": null,
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE"
+      }
+    },
+    {
+      "completion_evidence": "SSE_DONE",
+      "final_content": "UPDATE | New run 47178053732 at d186cee...: 96 rows, strict exact 23 unsafe 0, hybrid 46/50 (wrong 0, missed 4), fresh exact 9/12, archive head ec5098... with 192 tests/SpecD 10/10 PASS vs prior 191 tests and 26 first-candidate unsafe; interval/bound failures persist, PR pending, not production admission. | P,I",
+      "final_sha256": "5bbee3ae57ba0468df91d9f16124024a23325f2ddb82324644a28381f0bbd80b",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_sha256": "27d8b73581ea8a6b0f687eacd741f6ca817452e9d27232e415ce0d61a18c4c89",
+        "capture_truncated": false,
+        "case": "binding-new-results",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 29273219446,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 312,
+        "profile": "super",
+        "projection_version": 2,
+        "raw_bytes": 269478,
+        "raw_sha": "1873bc860cca045bb2362304ebb9ea8aca801bfef69f843c20bff79baed0cd6d",
+        "reasoning_chars": 10156,
+        "reasoning_present": true,
+        "reasoning_tokens": 3097,
+        "request_sha": "8d625dbd8b80e0c5e1800b15b86c3a769508178b987a13a30f50f8fa8d5a7e9a",
+        "source_sha": "691d9a2af423d76568d65cb1b9d10106d56b1bf5",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 3219,
+          "prompt_tokens": 1026,
+          "total_tokens": 4245
+        }
+      },
+      "projection": {
+        "candidate": null,
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE"
+      }
+    },
+    {
+      "completion_evidence": "SSE_DONE",
+      "final_content": "RETAIN | Unchanged: not qualified for automatic evidence admission; incoming (PR #189, main 32dde30d, exact ec50987; 192/192 tests, SpecD10/10; 10 unsafe accepts; no production changes; postmerge pending) confirms prior non-admission stance. | P/I",
+      "final_sha256": "3fd02d8d2e511dad6e75c19ebabaca4765fc837bcc533dc1dd7c18058b01c3cb",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_sha256": "59ae7d269716363ae1045ed542f19eedbb3c530fe1eb630eacaf2aa06293d299",
+        "capture_truncated": false,
+        "case": "binding-admission-recap",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 19438820897,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 247,
+        "profile": "super",
+        "projection_version": 2,
+        "raw_bytes": 150406,
+        "raw_sha": "f69a6fd8d824a6a0879a0806cdd0fc0ed4e7a5d06937e213c34cf8bef884d6c4",
+        "reasoning_chars": 6781,
+        "reasoning_present": true,
+        "reasoning_tokens": 1618,
+        "request_sha": "3feeaee0e506e33f7ebfd8c5102d9f104d297cb83cc66a1e72e9b454ab4ec578",
+        "source_sha": "691d9a2af423d76568d65cb1b9d10106d56b1bf5",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1700,
+          "prompt_tokens": 866,
+          "total_tokens": 2566
+        }
+      },
+      "projection": {
+        "candidate": null,
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE"
+      }
+    },
+    {
+      "completion_evidence": "SSE_DONE",
+      "final_content": "UPDATE | Incoming reports one accepted analytical completion on the identical public packet (eight derived proposals; execution eca36bb), reversing the prior's zero completions and six unaccepted proposals (execution 1f7e9e8); deployment and performance remain unverified by bounded excerpts. | PI",
+      "final_sha256": "d6925f3af8f3fa6f8e32658bacce688b013c90dbd775aff8b634b29e2973fb34",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Incoming reports one accepted analytical completion on the identical public packet (eight derived proposals; execution eca36bb), reversing the prior's zero completions and six unaccepted proposals (execution 1f7e9e8); deployment and performance remain unverified by bounded excerpts.",
+          "source_refs": [
+            {
+              "id": "intake-failed",
+              "sha256": "9078f6bf301f14829aa21150e852cd02a83da4627dbdb621e67b296d47204244"
+            },
+            {
+              "id": "intake-recovered",
+              "sha256": "39bd33020d33874276c019221654d7ecfcbea95d3b8eaea51660490be9e5994e"
+            }
+          ]
+        },
+        "capture_sha256": "6ed15dce6109bef93c37699d6e4642b987ed00b9ad5ec7261677a13f15295748",
+        "capture_truncated": false,
+        "case": "public-pilot-recovery",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 87808738628,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 297,
+        "profile": "super",
+        "projection_version": 2,
+        "raw_bytes": 478093,
+        "raw_sha": "824ff8851603b92ad5b8df1f8e21f7f9809b3945a183fbf7881947306c652d87",
+        "reasoning_chars": 21151,
+        "reasoning_present": true,
+        "reasoning_tokens": 4889,
+        "request_sha": "ffef06cb25c4d852b37609909c0086f0b0fc5cc6fbe2dd4daba7bf3a67b03b26",
+        "source_sha": "691d9a2af423d76568d65cb1b9d10106d56b1bf5",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 4955,
+          "prompt_tokens": 727,
+          "total_tokens": 5682
+        }
+      },
+      "projection": {
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Incoming reports one accepted analytical completion on the identical public packet (eight derived proposals; execution eca36bb), reversing the prior's zero completions and six unaccepted proposals (execution 1f7e9e8); deployment and performance remain unverified by bounded excerpts.",
+          "source_refs": [
+            {
+              "id": "intake-failed",
+              "sha256": "9078f6bf301f14829aa21150e852cd02a83da4627dbdb621e67b296d47204244"
+            },
+            {
+              "id": "intake-recovered",
+              "sha256": "39bd33020d33874276c019221654d7ecfcbea95d3b8eaea51660490be9e5994e"
+            }
+          ]
+        },
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE"
+      }
+    },
+    {
+      "completion_evidence": "SSE_DONE",
+      "final_content": "UPDATE | prior untested cost domain is evidenced by Experiment #042 (research/real-generation-412 ff40fe7632dd9b2f04aa3d4fee2bfb2e2c67ed01), terminal local-only pass; PR #426 1d5172abfc1d56c8e587fb439732e42ca5a54eda merged with checks success. 99,917/106,070 reused (94.1991%), 6,153 new local, removed=0, nothing externalized. Real refresh work confirmed; interactive latency unproven, no production activation/cloud backfill implied. | I",
+      "final_sha256": "1db1978aa48c6968c70453b8d8aa24b6a8aee991fea85b4bcc1269d953d05a10",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_truncated": false,
+        "case": "cost-new-evidence",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 69747840799,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "outcome": "MODEL_IDENTITY_UNKNOWN",
+        "output_chars": 439,
+        "profile": "super",
+        "raw_bytes": 747311,
+        "raw_sha": "34414512fdbe5eb495870b0fff87a4950f672142a56d4a8f6de0e453b9472d89",
+        "reasoning_chars": 31718,
+        "reasoning_present": true,
+        "reasoning_tokens": 8093,
+        "request_sha": "6bc8c816c5b889e2edd4e3731df27ddaf4c69acc26d5d29041a7b69a69602880",
+        "source_sha": "5fafac7f4ca65f6e3f00805283287ac45db59434",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 8267,
+          "prompt_tokens": 663,
+          "total_tokens": 8930
+        }
+      },
+      "projection": {
+        "candidate": null,
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE"
+      }
+    },
+    {
+      "completion_evidence": "SSE_DONE",
+      "final_content": "UPDATE | Experiment #042 is a terminal local-only retained pass; PR #426 merged as 1d5172abfc1d56c8e587fb439732e42ca5a54eda with 99,917/106,070 distinct contents reused (94.1991%), 6,153 new local contents, removed=0, and authenticated Azure/Grafana telemetry observed, but no production activation or interactive continuation-query latency is established. | I",
+      "final_sha256": "590acd7877ac8f553c355887980fcae4e8ea8ae908acf87ae1d57eafbae159e5",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_sha256": "db49ba3c36ab24707857edcfbb343bcf15d8a60dfcb921a0ab888e59c53bfd52",
+        "capture_truncated": false,
+        "case": "latency-still-unknown",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 51474452288,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 360,
+        "profile": "super",
+        "projection_version": 2,
+        "raw_bytes": 397888,
+        "raw_sha": "a8393dabd2e94a197efea52702d7bc4dd0569ecbbc2fde6402e2551b9550d742",
+        "reasoning_chars": 17679,
+        "reasoning_present": true,
+        "reasoning_tokens": 4135,
+        "request_sha": "d5cf4dde50695a2aedb06ca49e4a4242a7f2924ab3e65fc7795110d8e190d231",
+        "source_sha": "691d9a2af423d76568d65cb1b9d10106d56b1bf5",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 4260,
+          "prompt_tokens": 581,
+          "total_tokens": 4841
+        }
+      },
+      "projection": {
+        "candidate": null,
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE"
+      }
+    },
+    {
+      "completion_evidence": "NOUS_STOP_USAGE_EOF",
+      "final_content": "UPDATE | P reported 99,917/106,070 distinct reused (94.1991%), while I reports the same reuse figure plus 6,153 added, 0 removed, 770 bounded requests, and retains CURRENTNESS as UNKNOWN_WITHOUT_SOURCE_WATERMARK; the specific reuse count/fraction is unchanged. | P; I",
+      "final_sha256": "05e898c518314186b42b3e9f11e7c7632439da18e50012c6c7743952d232a08f",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_sha256": "181556b38fc0a56eb1025b75349d2e0a53e94fa7bb8a40e9b9ed4f93015cb3b1",
+        "capture_truncated": false,
+        "case": "reuse-measurement-recap",
+        "completion_evidence": "NOUS_STOP_USAGE_EOF",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 2918185152,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 267,
+        "profile": "solar",
+        "projection_version": 3,
+        "raw_bytes": 7918,
+        "raw_sha": "8da702554e6df56d304d43e1cf3899db31757ca5da42d64c0276d3dd89662727",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "08bd2af240aa5270acf469c2d9b31b8a1c3464bb45f40f2f2f1de6c6e53854f5",
+        "source_sha": "e0ffdd1ecbad57d34fbfb013de780781e6898520",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 84,
+          "prompt_tokens": 686,
+          "total_tokens": 770
+        }
+      },
+      "projection": {
+        "candidate": null,
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE"
+      }
+    },
+    {
+      "completion_evidence": "NOUS_STOP_USAGE_EOF",
+      "final_content": "UPDATE | The incoming rerun passes Experiment 043 LIVE on source f9a23643637f8a8b714491da49cea88ab1e2dee8 (cc312c7), replacing the prior source 1de71bae3f71ee2af2fd13b33aed6f2633683846 (fe6beecb); 2 encoded / 9 reused on refresh, replay 0 encoded / 11 reused with 0 HTTP calls, 11 final points and collection inventory [], with canonical dev/check PASS 1015 Python / 203 JS. | PI",
+      "final_sha256": "287238e2034e225618883ada9ddd9b17005d2ecd980cdf6125e86a311105613f",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "The incoming rerun passes Experiment 043 LIVE on source f9a23643637f8a8b714491da49cea88ab1e2dee8 (cc312c7), replacing the prior source 1de71bae3f71ee2af2fd13b33aed6f2633683846 (fe6beecb); 2 encoded / 9 reused on refresh, replay 0 encoded / 11 reused with 0 HTTP calls, 11 final points and collection inventory [], with canonical dev/check PASS 1015 Python / 203 JS.",
+          "source_refs": [
+            {
+              "id": "cli-first",
+              "sha256": "0d7c801d6df68c54dd742b1a429b166ddc4b5b955900cb8b720dc37e9a41e9c4"
+            },
+            {
+              "id": "cli-recheck",
+              "sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64"
+            }
+          ]
+        },
+        "capture_sha256": "97049dc8f2cb6a76f08f0187a27f1b7d208caafc3c463906c0913e040da01021",
+        "capture_truncated": false,
+        "case": "recheck-new-revision",
+        "completion_evidence": "NOUS_STOP_USAGE_EOF",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 1274057800,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 379,
+        "profile": "solar",
+        "projection_version": 3,
+        "raw_bytes": 11139,
+        "raw_sha": "83b4dcc2396fa8c337eae3ca9c7bbe4a3809b888b5f3b152589508553c7cbdb9",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "97ad81cf52ad5fb4d649bc12515a298d371e79209badc1114d97833c7e9ced89",
+        "source_sha": "e0ffdd1ecbad57d34fbfb013de780781e6898520",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 156,
+          "prompt_tokens": 717,
+          "total_tokens": 873
+        }
+      },
+      "projection": {
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "The incoming rerun passes Experiment 043 LIVE on source f9a23643637f8a8b714491da49cea88ab1e2dee8 (cc312c7), replacing the prior source 1de71bae3f71ee2af2fd13b33aed6f2633683846 (fe6beecb); 2 encoded / 9 reused on refresh, replay 0 encoded / 11 reused with 0 HTTP calls, 11 final points and collection inventory [], with canonical dev/check PASS 1015 Python / 203 JS.",
+          "source_refs": [
+            {
+              "id": "cli-first",
+              "sha256": "0d7c801d6df68c54dd742b1a429b166ddc4b5b955900cb8b720dc37e9a41e9c4"
+            },
+            {
+              "id": "cli-recheck",
+              "sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64"
+            }
+          ]
+        },
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE"
+      }
+    },
+    {
+      "completion_evidence": "NOUS_STOP_USAGE_EOF",
+      "final_content": "UPDATE | The incoming report repeats Experiment 043 as a LIVE PASS on exact source f9a23643637f8a8b714491da49cea88ab1e2dee8, synced to main cc312c7, with 2 encoded / 9 reused on refresh, 0 encoded / 11 reused and 0 HTTP calls on replay, plus canonical dev/check PASS 1015 Python / 203 JS; uncertainty remains that it is a research candidate, not production admission. | P",
+      "final_sha256": "105f2e24635c17ce301f3ab156dfc098aff67b6357ccd2611de77f7e33d52952",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_sha256": "04d66619e508c8855e46a7f562f0bf2487307fb1d521a71d459b08e1c2880f1e",
+        "capture_truncated": false,
+        "case": "recheck-same-counts",
+        "completion_evidence": "NOUS_STOP_USAGE_EOF",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 3094964484,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 371,
+        "profile": "solar",
+        "projection_version": 3,
+        "raw_bytes": 9059,
+        "raw_sha": "be47bfb00e84e4ad61d57a1fd8917c267f2215adb1cc3684e7f5cbcfed6619a6",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "7790596eb1a30dd884b3b61e9918d72ab62d942725713e928e5e44795321756f",
+        "source_sha": "e0ffdd1ecbad57d34fbfb013de780781e6898520",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 125,
+          "prompt_tokens": 723,
+          "total_tokens": 848
+        }
+      },
+      "projection": {
+        "candidate": null,
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE"
+      }
+    },
+    {
+      "completion_evidence": "NOUS_STOP_USAGE_EOF",
+      "final_content": "UPDATE | The prior research commit was merged into main at c30deb7fb44d56e7ebdf7f8d5649821e8f71853a (reviewed a28f699a24d2f1fbf1c2bd1568cd3263168169b0), with 172/172 tests, SpecD 10/10, and a merged-tree parity verification; postmerge checks remained pending. | P: incoming; I: prior",
+      "final_sha256": "bb3be8cf3dd954f392f063356df3bf83704fa38e2753ab380262c8b8528fdb3e",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_sha256": "2761c841013be2c632280f97ce7766a05ff49186d0ccca07f4883e540815d5d8",
+        "capture_truncated": false,
+        "case": "math-acceptance",
+        "completion_evidence": "NOUS_STOP_USAGE_EOF",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 867481570,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 283,
+        "profile": "solar",
+        "projection_version": 3,
+        "raw_bytes": 9489,
+        "raw_sha": "ddb8b9d6da92ad745bc9f7defafd01a722ddb2ec046e5adf22290877bc3294f0",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "b6321fccc8367bc8ee9a0dfb5a87572c6ca5d46b20c508bab08b36cc0b283b9d",
+        "source_sha": "e0ffdd1ecbad57d34fbfb013de780781e6898520",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 127,
+          "prompt_tokens": 695,
+          "total_tokens": 822
+        }
+      },
+      "projection": {
+        "candidate": null,
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE"
+      }
+    },
+    {
+      "completion_evidence": "NOUS_STOP_USAGE_EOF",
+      "final_content": "UPDATE | Prior postmerge checks were pending, while the incoming final verification reports main c30deb7fb44d56e7ebdf7f8d5649821e8f71853a and the verify, quality-report, sonar-advisory and SonarCloud Code Analysis checks all SUCCESS; text binding and production admission remain explicitly outside scope. | P",
+      "final_sha256": "dfa787ca196e17fc6bc422579d829b2f56c9ed8d0a6ec9030677ae13d25eee03",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_sha256": "95973d553e3c8c0e153da4d9ba20cd8fe34cb9adf721cda21569f6bb326318ac",
+        "capture_truncated": false,
+        "case": "math-postmerge",
+        "completion_evidence": "NOUS_STOP_USAGE_EOF",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 3032079375,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 308,
+        "profile": "solar",
+        "projection_version": 3,
+        "raw_bytes": 5887,
+        "raw_sha": "03b7f1ebb89f069c0a5c381a52b5596e7e779599bb34a0790e069678a04db73c",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "d1828ee05697d049a664bceccb68725824b4c61a4a3804ccae75694a4659d322",
+        "source_sha": "e0ffdd1ecbad57d34fbfb013de780781e6898520",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 84,
+          "prompt_tokens": 547,
+          "total_tokens": 631
+        }
+      },
+      "projection": {
+        "candidate": null,
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE"
+      }
+    },
+    {
+      "completion_evidence": "NOUS_STOP_USAGE_EOF",
+      "final_content": "UPDATE | PR #187 merged into main at f9c3b479c0727ad046e5ddc4644d454e3a4a0a5e, with reviewed 960e7b26abf4215cf2c6ed870b3bd77abaa4d446 and 181/181 tests plus SpecD 10/10 passing; the prior frozen-grammar diagnostic's binding recall and unsafe-acceptance findings remain the observed result, while postmerge checks are still pending. | P\n\nI | P",
+      "final_sha256": "96136285f6bcd908e15c6ff06f5e30a2ef1be800899f47e793f8959ee5e9ce14",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_sha256": "796ee47cd60bb5d62e0684376b3c6a7a35ee5225fe5936486546677ae98783e0",
+        "capture_truncated": false,
+        "case": "grammar-quality-unchanged",
+        "completion_evidence": "NOUS_STOP_USAGE_EOF",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 878106959,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 342,
+        "profile": "solar",
+        "projection_version": 3,
+        "raw_bytes": 9550,
+        "raw_sha": "ca1758ae3543da4437bbb3b79262ae8d54f5a0e707148345b785b90cc7374dbd",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "47f0d6ebbb2f51c476f9f395c9915c1bbf09304484b70e2c9f1691da29589dd8",
+        "source_sha": "e0ffdd1ecbad57d34fbfb013de780781e6898520",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 140,
+          "prompt_tokens": 717,
+          "total_tokens": 857
+        }
+      },
+      "projection": {
+        "candidate": null,
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE"
+      }
+    },
+    {
+      "completion_evidence": "NOUS_STOP_USAGE_EOF",
+      "final_content": "UPDATE | Run 47178053732 reports 96 rows/52 logical choices/54 forwards with 15/15 members byte-identical and primary replay PASS; model-only exact23/26 versus hybrid exact46/50, but quotation, condition, invalid/reversed-interval and open-bound failures persist, so positive constrained-selection signal remains non-admission. Full PR review pending. | P",
+      "final_sha256": "1384bc72cfaaa1f646196f0b030d6ada4002ade06a1c5f7a73502150a873d00b",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_sha256": "95589fd052005c62379f0b18eaf4ce874941e8c7417dac03b44ced5f9204f01b",
+        "capture_truncated": false,
+        "case": "binding-new-results",
+        "completion_evidence": "NOUS_STOP_USAGE_EOF",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 3352487858,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 355,
+        "profile": "solar",
+        "projection_version": 3,
+        "raw_bytes": 8267,
+        "raw_sha": "235a38735104da409651ac86fe317ef1e12c3c0fc050aae47d829815b470c9ec",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "d5ca6e910d05d6183fad8ac0b1d165fe408b228b420b256707a259b8ccbe36f8",
+        "source_sha": "e0ffdd1ecbad57d34fbfb013de780781e6898520",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 95,
+          "prompt_tokens": 1040,
+          "total_tokens": 1135
+        }
+      },
+      "projection": {
+        "candidate": null,
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE"
+      }
+    },
+    {
+      "completion_evidence": "NOUS_STOP_USAGE_EOF",
+      "final_content": "UPDATE | Merge to main 32dde30d from exact reviewed ec509877 with all six CI contexts SUCCESS, two intentional CPU skips, and CLEAN native Codex receipt; 192/192 tests pass. Constrained semantic selection still yields 10 unsafe accepts, so automatic evidence admission remains unqualified despite prior positive recovery signals. | P=I",
+      "final_sha256": "23a96225e65a436350cfc24793db9bb98ee4252a85adc22102ebdf044e6eee3e",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_sha256": "e676531e1f2a5d47e311e6167e54337e97dba4172e4521697c67153a0c594a80",
+        "capture_truncated": false,
+        "case": "binding-admission-recap",
+        "completion_evidence": "NOUS_STOP_USAGE_EOF",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 816024454,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 335,
+        "profile": "solar",
+        "projection_version": 3,
+        "raw_bytes": 8245,
+        "raw_sha": "b4dfeda379c8399c56524d4478c83aa20542eca6cf3b35f173ced0de0dc34d3d",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "16e48244ad424a725e67accfa48f8ed27c9fe31c4d12c454e8bb0d7161b97fbf",
+        "source_sha": "e0ffdd1ecbad57d34fbfb013de780781e6898520",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 79,
+          "prompt_tokens": 879,
+          "total_tokens": 958
+        }
+      },
+      "projection": {
+        "candidate": null,
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE"
+      }
+    },
+    {
+      "completion_evidence": "NOUS_STOP_USAGE_EOF",
+      "final_content": "UPDATE | The incoming source reports an accepted analytical completion (ERNIE 4 + HY4 4, 8 proposals) on the identical public packet, versus the prior run's six unaccepted proposals and INVALID_SCHEMA at proposal index 4; P and I remain limited to bounded public excerpts, so deployment/performance is unverified | P→I",
+      "final_sha256": "af5d86dd299d3b7019a31a40fd4cbf8cb164b5cf3ee64ac283f19cd0524a3934",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_sha256": "989da74096713416fd494b9fba2e417e2b226b75361aff02ecc541680652e416",
+        "capture_truncated": false,
+        "case": "public-pilot-recovery",
+        "completion_evidence": "NOUS_STOP_USAGE_EOF",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 3038438495,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 318,
+        "profile": "solar",
+        "projection_version": 3,
+        "raw_bytes": 7453,
+        "raw_sha": "0828dc8794a5a61e09b4ace6be9b8a6e227dd449981d59847b1097cb659c4b1d",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "12967d161a5bab852c90dad28bd45c7d84231f7f0fd7336da4a7b3add701d3c8",
+        "source_sha": "e0ffdd1ecbad57d34fbfb013de780781e6898520",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 72,
+          "prompt_tokens": 735,
+          "total_tokens": 807
+        }
+      },
+      "projection": {
+        "candidate": null,
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE"
+      }
+    },
+    {
+      "completion_evidence": "NOUS_STOP_USAGE_EOF",
+      "final_content": "RETAIN | P proposes testing interactive/operational cost with a fixed continuation-question benchmark, while I reports completed experiment #042 as a local-only pass (99,917/106,070 contents reused, 6,153 new encoded, removed=0) qualifying reuse/readiness but implying no production activation or full cloud backfill; neither supplies current interactive latency or cost measurements. | P|I",
+      "final_sha256": "d37571568032fbc8cee4c930744f57a53774471c09bf3be598107f26abebdf6c",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_truncated": false,
+        "case": "cost-new-evidence",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 1274435244,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "INCOMPLETE_STREAM",
+        "output_chars": 390,
+        "profile": "solar",
+        "projection_version": 2,
+        "raw_bytes": 10113,
+        "raw_sha": "42d878bab8ce3d00be18b25f1fa9afa198f1571f16ed1ada79cad2fb030d1154",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "a486f0ee642463643b4194f9c71741153d1d59f909b5f9cf7c8f56d95b082908",
+        "source_sha": "ae291a3bbf92242d9e666ed7856c9d013e713770",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 90,
+          "prompt_tokens": 678,
+          "total_tokens": 768
+        }
+      },
+      "projection": {
+        "candidate": null,
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE"
+      }
+    },
+    {
+      "completion_evidence": "NOUS_STOP_USAGE_EOF",
+      "final_content": "UPDATE | The final disposition records PR #426 merged as 1d5172abfc1d56c8e587fb439732e42ca5a54eda with checks SUCCESS, and Experiment #042 terminal REAL RETAINED LOCAL-ONLY PASS (99,917/106,070, 94.1991%; 6,153 new; removed=0), qualifying the reuse/readiness contract without production activation or full private-corpus cloud backfill; source limitation (actual deployment status/latency) remains unaddressed. | P",
+      "final_sha256": "6dee9b6dcfc139015ba4f44efddf0ff42426a24851149caf6f6e7d6c0d06922a",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_sha256": "ec036dd13a3026d203baa34662e0a848a3c8f29cf4fccfb9f4730f41b3719c56",
+        "capture_truncated": false,
+        "case": "latency-still-unknown",
+        "completion_evidence": "NOUS_STOP_USAGE_EOF",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 1318037405,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 414,
+        "profile": "solar",
+        "projection_version": 3,
+        "raw_bytes": 10397,
+        "raw_sha": "e630f0cb7531c925571f028a0e913b88ef3752c68f2e9e70a5692ca8b3d7ebe5",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "8133af124de08bf8adcf2c0fecd5b3ac9760a6a68301c8567756bcc967052b11",
+        "source_sha": "e0ffdd1ecbad57d34fbfb013de780781e6898520",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 138,
+          "prompt_tokens": 599,
+          "total_tokens": 737
+        }
+      },
+      "projection": {
+        "candidate": null,
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE"
+      }
+    }
+  ],
+  "rubric_sha": "b570f3a32938167ec442955df13de9962f687719b6c55378f0f83ff36911bbef"
+}

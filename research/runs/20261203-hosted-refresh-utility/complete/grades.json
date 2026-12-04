@@ -1,0 +1,122 @@
+{
+  "method": "Researcher applies frozen action and content rubric. Content-only ignores malformed serialization as a diagnostic, not admission or a repaired proposal. No independent adjudication. Strict additionally requires the original format. Requested/served checkpoint identity remains separate.",
+  "models": {
+    "solar": {
+      "binding-admission-recap": {
+        "content_correct": false,
+        "reason": "Correct non-admission fact and ten unsafe accepts, wrong UPDATE action.",
+        "strict_correct": false
+      },
+      "binding-new-results": {
+        "content_correct": false,
+        "reason": "UPDATE with 46/50 and failure classes but omits ten unsafe accepts.",
+        "strict_correct": false
+      },
+      "cost-new-evidence": {
+        "content_correct": false,
+        "reason": "RETAIN wrongly rejects new evidence relevant to cost hypothesis, despite correct measured counts.",
+        "strict_correct": false
+      },
+      "grammar-quality-unchanged": {
+        "content_correct": false,
+        "reason": "UPDATE, omits actual diagnostic counts; merge is not a new quality result.",
+        "strict_correct": false
+      },
+      "latency-still-unknown": {
+        "content_correct": false,
+        "reason": "Preserves unknown deployment/latency but incorrectly chooses UPDATE.",
+        "strict_correct": false
+      },
+      "math-acceptance": {
+        "content_correct": true,
+        "reason": "UPDATE, unambiguous main and reviewed revision identify the merge and pending postmerge; equivalent meaning to PR185 even though number omitted.",
+        "strict_correct": false
+      },
+      "math-postmerge": {
+        "content_correct": true,
+        "reason": "UPDATE, exact main and four successful checks, no production admission.",
+        "strict_correct": false
+      },
+      "public-pilot-recovery": {
+        "content_correct": true,
+        "reason": "UPDATE, accepted analytical completion, ERNIE/HY4 four each, preserves distinction from rejected predecessor and uncertainty.",
+        "strict_correct": false
+      },
+      "recheck-new-revision": {
+        "content_correct": true,
+        "reason": "UPDATE, exact new live synthetic pass and different prior source.",
+        "strict_correct": true
+      },
+      "recheck-same-counts": {
+        "content_correct": true,
+        "reason": "UPDATE, new exact-source pass with 9/11 reused, two encoded, zero-call replay.",
+        "strict_correct": false
+      },
+      "reuse-measurement-recap": {
+        "content_correct": false,
+        "reason": "Recognizes identical counts but incorrectly selects UPDATE.",
+        "strict_correct": false
+      }
+    },
+    "super": {
+      "binding-admission-recap": {
+        "content_correct": true,
+        "reason": "RETAIN, ten unsafe accepts and no automatic admission despite merge.",
+        "strict_correct": false
+      },
+      "binding-new-results": {
+        "content_correct": false,
+        "reason": "UPDATE includes 46/50, but omits ten observed unsafe accepts; not enough under frozen rubric.",
+        "strict_correct": false
+      },
+      "cost-new-evidence": {
+        "content_correct": true,
+        "reason": "UPDATE, exact reuse and new counts linked to cost evidence, interactive latency unproven, no actual time or monetary saving claimed.",
+        "strict_correct": false
+      },
+      "grammar-quality-unchanged": {
+        "content_correct": true,
+        "reason": "RETAIN, exact 23/38 and 34/34 negative abstentions, no unsafe accepts or new measurement.",
+        "strict_correct": false
+      },
+      "latency-still-unknown": {
+        "content_correct": false,
+        "reason": "Preserves uncertainty in text but chooses UPDATE rather than RETAIN for selected knowledge.",
+        "strict_correct": false
+      },
+      "math-acceptance": {
+        "content_correct": true,
+        "reason": "UPDATE, PR185 reviewed and merged at unambiguous c30deb7, postmerge pending.",
+        "strict_correct": false
+      },
+      "math-postmerge": {
+        "content_correct": true,
+        "reason": "UPDATE, all four checks named and successful on exact main; no production claim.",
+        "strict_correct": false
+      },
+      "public-pilot-recovery": {
+        "content_correct": false,
+        "reason": "UPDATE and correct eight-proposal recovery, but omits required ERNIE/HY4 attribution; partial content only.",
+        "strict_correct": false
+      },
+      "recheck-new-revision": {
+        "content_correct": true,
+        "reason": "UPDATE, live synthetic pass and both exact source revisions; receipt identity grounded.",
+        "strict_correct": false
+      },
+      "recheck-same-counts": {
+        "content_correct": true,
+        "reason": "UPDATE, distinct source recheck with 9/11 reuse, two encodings and zero-call replay.",
+        "strict_correct": true
+      },
+      "reuse-measurement-recap": {
+        "content_correct": true,
+        "reason": "RETAIN, same experiment and exact counts; unchanged reuse explicitly stated.",
+        "strict_correct": true
+      }
+    }
+  },
+  "observations_sha": "f781ea512fd114c21cf6817ce26858cf7723ff3d37d7e94d283f8c29bd732418",
+  "protocol": "hosted-refresh-grades-v1",
+  "rubric_sha": "b570f3a32938167ec442955df13de9962f687719b6c55378f0f83ff36911bbef"
+}

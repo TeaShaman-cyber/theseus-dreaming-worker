@@ -329,3 +329,15 @@ class HostedTransportTest(unittest.TestCase):
                 row=self.exchange(prefix+b"\n"+DONE,expected_capture=prefix)
                 self.assertEqual(row["outcome"],"TRANSPORT_INCOMPLETE")
                 self.assertIsNone(row["candidate"])
+
+    def test_complete_hosted_archive_replay(self):
+        import subprocess
+        import sys
+        p=Path(h.__file__).resolve().parents[1]/"runs/20261203-hosted-refresh-utility/complete"
+        manifest=(p/"SHA256SUMS").read_bytes()
+        self.assertEqual(h.digest(manifest),"d8d75a71b59fdd92a2ed5c1869ee5f3653920543ef8b2f63b2c3445636e7f0fe")
+        for line in manifest.decode().splitlines():
+            expected,name=line.split("  ",1)
+            self.assertEqual(h.digest((p/name).read_bytes()),expected)
+        self.assertEqual(subprocess.check_output([sys.executable,"-B",str(p/"compare_hosted.py")]),
+                         (p/"comparison.json").read_bytes())
