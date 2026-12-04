@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import stat
 import sys
 
 HERE=Path(__file__).resolve().parent
@@ -18,6 +19,8 @@ MODEL="particle-ai/particle-1:free"
 BASE="https://openrouter.int.exe.xyz/api/v1"
 BLIND_SHA="535db66821857a0f564934e96110216913da43da4e2cf0a9e308e659d889e984"
 LIMIT=943718
+HISTORICAL_ROOT=Path.home()/'.dw190-blind.20261204-particle-01'
+REPEAT_ROOT=Path.home()/'.dw190-blind.20261204-particle-02'
 
 def sha(b):
     return hashlib.sha256(b).hexdigest()
@@ -84,23 +87,51 @@ def preflight():
         raise ValueError("quota exhausted")
     return dict(model=MODEL,pricing=prices,quota=quota,ceiling=LIMIT)
 
+def private_read(path,limit):
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+    with os.fdopen(fd,"rb") as stream:
+        info=os.fstat(stream.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_uid!=os.getuid() or info.st_mode&0o077:
+            raise ValueError("private regular capture required")
+        data=stream.read(limit+1)
+        if len(data)>limit:
+            raise ValueError("capture bound")
+        return data
+
+def private_root(root):
+    info=root.lstat()
+    if not stat.S_ISDIR(info.st_mode) or info.st_uid!=os.getuid() or info.st_mode&0o077:
+        raise ValueError("private owned directory required")
+
 def replay(root):
-    payload=(root/"request.json").read_bytes()
+    private_root(root)
+    payload=private_read(root/"request.json",1024*1024)
     if payload!=wire():
         raise ValueError("request identity")
-    raw=(root/"provider-response.sse").read_bytes()
-    meta=json.loads((root/"transfer.json").read_bytes())
+    raw=private_read(root/"provider-response.sse",MAX_RESPONSE)
+    meta=json.loads(private_read(root/"transfer.json",65536))
+    return project_capture(payload,raw,meta)
+
+def project_capture(payload,raw,meta):
     row=dict(finish=None,usage=None,reasoning_tokens=None,tools=[])
     ev=StreamEvidence(row)
     result=dict(request_sha=sha(payload),raw_sha=sha(raw),transfer=meta,outcome="INCOMPLETE")
     if meta["http"]!=200 or meta["exit"]!=0 or meta["reason"] or len(raw)>MAX_RESPONSE:
         return result
-    events=[e for _,e in read_sse(io.BytesIO(raw),ev,max_stream=MAX_RESPONSE,max_line=MAX_RESPONSE) if e is not None]
+    try:
+        events=[e for _,e in read_sse(io.BytesIO(raw),ev,max_stream=MAX_RESPONSE,max_line=MAX_RESPONSE) if e is not None]
+    except (ValueError,TypeError,KeyError) as e:
+        result.update(outcome="MALFORMED_STREAM",validation_error=type(e).__name__)
+        return result
     result.update(usage=row["usage"],reasoning_tokens=row["reasoning_tokens"],finish=row["finish"],done=ev.done,
         observed_models=sorted({e["model"] for e in events if isinstance(e.get("model"),str)}))
     if not ev.done or row["finish"]!="stop":
         return result
-    text=final_content(events)
+    try:
+        text=final_content(events)
+    except (ValueError,TypeError,KeyError) as e:
+        result.update(outcome="INVALID_FINAL",validation_error=type(e).__name__)
+        return result
     result.update(outcome="COMPLETE",final_content=text,final_sha=sha(text.encode()))
     try:
         result["judgments"]=parse(text)["judgments"]
@@ -108,16 +139,17 @@ def replay(root):
         result.update(outcome="FORMAT_OR_WITNESS_REJECTED",validation_error=str(e))
     return result
 
-def run(root):
+def run():
+    root=REPEAT_ROOT
     if subprocess.check_output(["git","-C",str(HERE),"status","--porcelain"],text=True):
         raise ValueError("dirty checkout")
-    if root.parent!=Path.home() or not root.name.startswith(".dw190-blind."):
-        raise ValueError("private path required")
     if json.loads((HERE/"plan.json").read_bytes())!=dict(blind_sha=BLIND_SHA,request_sha=sha(wire()),model=MODEL):
         raise ValueError("plan")
     guard=preflight()
     root.mkdir(mode=0o700)
+    private_root(root)
     (root/"request.json").write_bytes(wire())
+    guard["source_sha"]=subprocess.check_output(["git","-C",str(HERE),"rev-parse","HEAD"],text=True).strip()
     (root/"admission.json").write_text(json.dumps(guard,sort_keys=True))
     meta=curl_capture.capture(root,BASE+"/chat/completions",root/"request.json",DEADLINES,MAX_RESPONSE)
     (root/"transfer.json").write_text(json.dumps(meta,sort_keys=True))
@@ -129,9 +161,11 @@ if __name__=="__main__":
     os.umask(0o077)
     if sys.argv[1:]==["plan"]:
         print(json.dumps(dict(blind_sha=BLIND_SHA,request_sha=sha(wire()),model=MODEL),sort_keys=True))
-    elif len(sys.argv)==3 and sys.argv[1]=="run":
-        run(Path(sys.argv[2]))
-    elif len(sys.argv)==3 and sys.argv[1]=="verify":
-        print(json.dumps(replay(Path(sys.argv[2])),ensure_ascii=False,sort_keys=True,indent=2))
+    elif sys.argv[1:]==["run"]:
+        run()
+    elif sys.argv[1:]==["verify-historical"]:
+        print(json.dumps(replay(HISTORICAL_ROOT),ensure_ascii=False,sort_keys=True,indent=2))
+    elif sys.argv[1:]==["verify"]:
+        print(json.dumps(replay(REPEAT_ROOT),ensure_ascii=False,sort_keys=True,indent=2))
     else:
-        raise SystemExit("plan | run private-attempt | verify private-attempt")
+        raise SystemExit("Usage: judge.py plan | run | verify | verify-historical")

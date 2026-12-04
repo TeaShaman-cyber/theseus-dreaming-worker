@@ -12,7 +12,7 @@ class BlindAdjudicationTest(unittest.TestCase):
     def test_archive_and_comparison_replay(self):
         p=fresh.ARCHIVE.parent/"20261204-refresh-blind-adjudication"
         manifest=(p/"SHA256SUMS").read_bytes()
-        self.assertEqual(fresh.digest(manifest),"acf55f72fc29e62f0284da1fa8430958d729eda5c2c3040f574ce13160f63208")
+        self.assertEqual(fresh.digest(manifest),"57f71af2c0984858a9b32fa15feed166cb826322a4b5bb05d05965a84d325bbb")
         for line in manifest.decode().splitlines():
             expected,name=line.split("  ",1)
             self.assertEqual(fresh.digest((p/name).read_bytes()),expected)
@@ -48,5 +48,61 @@ for mutation in ('missing','duplicate','fabricated','wrong_type'):
         pass
     else:
         raise AssertionError(mutation)
+"""
+        subprocess.check_call([sys.executable,"-B","-c",script],cwd=p)
+
+    def test_cli_rejects_caller_selected_paths(self):
+        p=fresh.ARCHIVE.parent/"20261204-refresh-blind-adjudication"
+        result=subprocess.run([sys.executable,"-B",str(p/"judge.py"),"verify",
+                               str(p)],capture_output=True,text=True)
+        self.assertNotEqual(result.returncode,0)
+        self.assertIn("usage:",result.stderr.lower())
+
+    def test_capture_requires_private_regular_files(self):
+        p=fresh.ARCHIVE.parent/"20261204-refresh-blind-adjudication"
+        script="""
+import tempfile,os
+from pathlib import Path
+import judge
+with tempfile.TemporaryDirectory() as d:
+    p=Path(d)/'capture'
+    p.write_bytes(b'valid')
+    p.chmod(0o600)
+    assert judge.private_read(p,16)==b'valid'
+    p.chmod(0o644)
+    try:
+        judge.private_read(p,16)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('public capture accepted')
+    p.chmod(0o600)
+    q=Path(d)/'link'
+    q.symlink_to(p)
+    try:
+        judge.private_read(q,16)
+    except (ValueError,OSError):
+        pass
+    else:
+        raise AssertionError('symlink accepted')
+    try:
+        judge.private_read(p,2)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('oversize capture accepted')
+"""
+        subprocess.check_call([sys.executable,"-B","-c",script],cwd=p)
+
+    def test_incomplete_capture_is_not_a_judgment(self):
+        p=fresh.ARCHIVE.parent/"20261204-refresh-blind-adjudication"
+        script="""
+import judge
+meta=dict(http=200,exit=0,reason=None)
+for raw in (b'data: {broken json}\\n\\n', b'data: {"choices":[]}\\n\\n'):
+    r=judge.project_capture(judge.wire(),raw,meta)
+    assert r['outcome']!='COMPLETE'
+    assert 'judgments' not in r
+    assert r['raw_sha']==judge.sha(raw)
 """
         subprocess.check_call([sys.executable,"-B","-c",script],cwd=p)
