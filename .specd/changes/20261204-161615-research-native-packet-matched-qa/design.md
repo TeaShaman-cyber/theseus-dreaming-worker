@@ -74,3 +74,22 @@ in phase metadata. Never equate first byte with first model token or
 transfer completion with a valid terminal event. Preserve old transfers
 and replay exactly. Local success, refusal, and timeout controls precede
 any new hosted call.
+
+## Phase-qualified matched attempt
+
+Verify the same curl capture against a loopback-only TLS HTTP/2 fixture
+with a temporary trusted certificate (no TLS verification bypass), delayed
+SSE and HTTP 429 JSON. Use native negotiated HTTP status, exact raw bytes
+and numeric phase receipt; no hosted inference in this control. Archive
+reproducible fixture and bounded measurements; do not infer upstream TLS
+or model execution from loopback evidence.
+
+For a separately admitted matched pair, retain both original request
+hashes, rubric, model and generation ceiling. Use distinct fixed private
+attempt roots, compact first to obtain the previously unobserved arm,
+expanded second only if compact completes. This is a new bounded pair,
+not a retry within the historical partial attempt. Check zero pricing,
+remaining quota for the pair and ceiling before dispatch, and recheck
+before the second call. No automatic retry or fallback; record incomplete
+or unstarted arms. Do not mix the original failed receipt with new
+completed results or infer causal speedup from sequential hosted calls.

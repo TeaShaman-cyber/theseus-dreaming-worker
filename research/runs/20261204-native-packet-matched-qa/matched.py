@@ -115,7 +115,9 @@ def project(arm,raw,meta):
         return dict(result,outcome="INVALID_STREAM_OR_ANSWER",error=type(exc).__name__)
 
 def replay(arm):
-    root=ROOTS[arm]
+    return replay_root(arm,ROOTS[arm])
+
+def replay_root(arm,root):
     j.private_root(root)
     if j.private_read(root/"request.json",1024*1024)!=wire(arm):
         raise ValueError("request identity")
@@ -140,18 +142,22 @@ def run(arm):
     if load(HERE/"plan.json")!=plan():
         raise ValueError("plan")
     guard=j.preflight()
-    root=ROOTS[arm]
+    source=subprocess.check_output(["git","-C",str(HERE),"rev-parse","HEAD"],text=True).strip()
+    result=capture_arm(arm,ROOTS[arm],guard,source)
+    print(json.dumps({k:v for k,v in result.items() if k not in ("answers","final_content")}))
+
+def capture_arm(arm,root,guard,source):
     root.mkdir(mode=0o700)
     j.private_root(root)
-    guard["source_sha"]=subprocess.check_output(["git","-C",str(HERE),"rev-parse","HEAD"],text=True).strip()
+    guard=dict(guard,source_sha=source)
     (root/"admission.json").write_text(json.dumps(guard,sort_keys=True))
     (root/"request.json").write_bytes(wire(arm))
     meta=j.curl_capture.capture(root,j.BASE+"/chat/completions",root/"request.json",j.DEADLINES,j.MAX_RESPONSE)
     (root/"transfer.json").write_text(json.dumps(meta,sort_keys=True))
-    result=replay(arm)
+    result=replay_root(arm,root)
     (root/"result.json").write_text(json.dumps(result,ensure_ascii=False,sort_keys=True,indent=2)+"\n")
     (root/"diagnostic.json").write_text(json.dumps(diagnostic(root),sort_keys=True,indent=2)+"\n")
-    print(json.dumps({k:v for k,v in result.items() if k not in ("answers","final_content")}))
+    return result
 
 if __name__=="__main__":
     os.umask(0o077)
