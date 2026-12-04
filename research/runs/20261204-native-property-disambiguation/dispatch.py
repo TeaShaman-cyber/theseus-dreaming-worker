@@ -3,7 +3,6 @@ import io
 import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 
 HERE=Path(__file__).resolve().parent
@@ -12,7 +11,6 @@ sys.path.insert(0,str(HERE.parent/'20261204-refresh-blind-adjudication'))
 from judge import private_read, private_root, sha
 from native_receipts import strict_object, reject_constant
 from public_refresh_hosted import PROFILES, preflight, StreamEvidence, MAX_RESPONSE, DEADLINES
-from refresh_hosted_transport import curl_capture
 from refresh_hosted_transport.stream_evidence import read_sse
 from refresh_hosted_transport.response_journal import final_content
 
@@ -110,29 +108,30 @@ def project(raw,meta):
         return dict(result,outcome='INVALID_STREAM_OR_DECISION',error_class=type(exc).__name__)
 
 
-def write_new(path,row):
-    with path.open('x') as out:json.dump(row,out,ensure_ascii=False,sort_keys=True,indent=2);out.write('\n')
+def verify_frozen_wire(payload):
+    frozen=load((HERE/'wire-plan.json').read_bytes())
+    if frozen!=plan() or len(payload)!=frozen['request_bytes'] or sha(payload)!=frozen['request_sha']:
+        raise ValueError('frozen request identity')
+    return frozen
 
 
 def replay():
     private_root(ROOT)
-    if private_read(ROOT/REQUEST_FILE,32768)!=wire():raise ValueError('request identity')
-    return project(private_read(ROOT/'provider-response.sse',MAX_RESPONSE),load(private_read(ROOT/'transfer.json',65536)))
+    try:
+        payload=private_read(ROOT/REQUEST_FILE,32768)
+        frozen=verify_frozen_wire(payload)
+        admission=load(private_read(ROOT/'admission.json',65536))
+        if admission!=load((HERE/'admission.json').read_bytes()) or admission['plan']!=frozen:
+            raise ValueError('frozen admission identity')
+        raw=private_read(ROOT/'provider-response.sse',MAX_RESPONSE)
+        meta=load(private_read(ROOT/'transfer.json',65536))
+    except FileNotFoundError:
+        return {'outcome':'ATTEMPT_OUTCOME_UNKNOWN','reason':'missing historical capture evidence'}
+    return project(raw,meta)
 
 
 def run():
-    if subprocess.check_output(['git','-C',str(HERE),'status','--porcelain'],text=True):raise ValueError('dirty checkout')
-    if load((HERE/'wire-plan.json').read_bytes())!=plan():raise ValueError('frozen plan mismatch')
-    source=subprocess.check_output(['git','-C',str(HERE),'rev-parse','HEAD'],text=True).strip()
-    ROOT.mkdir(mode=0o700)
-    private_root(ROOT)
-    write_new(ROOT/'admission.json',dict(plan=plan(),source_sha=source,entitlement='OWNER_CONFIRMED_DEVELOPER_TESTING',catalog=preflight('super')))
-    with (ROOT/REQUEST_FILE).open('xb') as f:f.write(wire())
-    transfer=curl_capture.capture(ROOT,'https://'+PROFILE['host']+'/v1/chat/completions',ROOT/REQUEST_FILE,DEADLINES,MAX_RESPONSE)
-    write_new(ROOT/'transfer.json',transfer)
-    result=replay()
-    write_new(ROOT/'result.json',result)
-    return result
+    raise ValueError('historical dispatcher is read-only; a new experiment needs its own admission')
 
 
 if __name__=='__main__':
