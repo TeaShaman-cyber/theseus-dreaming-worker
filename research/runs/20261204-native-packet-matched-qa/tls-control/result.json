@@ -1,0 +1,54 @@
+{
+  "cases": {
+    "refusal": {
+      "diagnosis": {
+        "classification": "PROVIDER_REPORTED_ADMISSION_TIMEOUT",
+        "connect_seconds": 0.000226,
+        "curl_exit": 0,
+        "curl_total_seconds": 0.005127,
+        "first_byte_seconds": 0.005015,
+        "first_header_seconds": 0.05085084302118048,
+        "first_sse_seconds": null,
+        "http": 429,
+        "limit_source": "upstream_provider_shared_pool",
+        "local_reason": null,
+        "phase_observation": "POLL_UPPER_BOUND",
+        "provider_error_code": "admission_queue_timeout",
+        "provider_execution": "UNKNOWN",
+        "reported_origin": "provider",
+        "reported_provider": "Particle AI",
+        "retry_after_seconds": 1,
+        "tls_seconds": 0.003759,
+        "total_seconds": 0.05090988299343735
+      },
+      "raw_bytes": 149,
+      "status_line": "HTTP/2 429"
+    },
+    "success": {
+      "diagnosis": {
+        "classification": "HTTP_SUCCESS_TERMINAL_UNASSESSED",
+        "connect_seconds": 0.002416,
+        "curl_exit": 0,
+        "curl_total_seconds": 0.515116,
+        "first_byte_seconds": 0.012957,
+        "first_header_seconds": 0.05094620696036145,
+        "first_sse_seconds": 0.35303082095924765,
+        "http": 200,
+        "limit_source": null,
+        "local_reason": null,
+        "phase_observation": "POLL_UPPER_BOUND",
+        "provider_error_code": null,
+        "provider_execution": "UNKNOWN",
+        "reported_origin": null,
+        "reported_provider": null,
+        "retry_after_seconds": null,
+        "tls_seconds": 0.007553,
+        "total_seconds": 0.5544552829815075
+      },
+      "raw_bytes": 50,
+      "status_line": "HTTP/2 200"
+    }
+  },
+  "scope": "LOOPBACK_SYNTHETIC",
+  "status": "PASS"
+}

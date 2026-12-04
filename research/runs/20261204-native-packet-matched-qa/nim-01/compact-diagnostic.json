@@ -1,0 +1,23 @@
+{
+  "diagnosis": {
+    "classification": "HTTP_SUCCESS_TERMINAL_UNASSESSED",
+    "connect_seconds": 0.032693,
+    "curl_exit": 0,
+    "curl_total_seconds": 32.0924,
+    "first_byte_seconds": 0.354334,
+    "first_header_seconds": 0.40288576897000894,
+    "first_sse_seconds": 0.604630013986025,
+    "http": 200,
+    "limit_source": null,
+    "local_reason": null,
+    "phase_observation": "POLL_UPPER_BOUND",
+    "provider_error_code": null,
+    "provider_execution": "UNKNOWN",
+    "reported_origin": null,
+    "reported_provider": null,
+    "retry_after_seconds": null,
+    "tls_seconds": 0.050793,
+    "total_seconds": 32.133647377952
+  },
+  "raw_sha": "b46fddfd9f47217cceb0b6e8430d01df0c1ca85b8ca99a6c662cd20a304ed626"
+}

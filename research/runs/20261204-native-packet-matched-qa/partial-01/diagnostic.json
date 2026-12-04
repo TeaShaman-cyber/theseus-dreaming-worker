@@ -1,0 +1,20 @@
+{
+  "diagnosis": {
+    "classification": "PROVIDER_REPORTED_ADMISSION_TIMEOUT",
+    "connect_seconds": null,
+    "curl_exit": 0,
+    "first_header_seconds": null,
+    "first_sse_seconds": null,
+    "http": 429,
+    "limit_source": "upstream_provider_shared_pool",
+    "local_reason": null,
+    "provider_error_code": "admission_queue_timeout",
+    "provider_execution": "UNKNOWN",
+    "reported_origin": "provider",
+    "reported_provider": "Particle AI",
+    "retry_after_seconds": 1,
+    "tls_seconds": null,
+    "total_seconds": 8.466746581019834
+  },
+  "raw_sha": "a214b5f472dbd3ad70a48caff3c73ae47115a0d68bcbbaa946a27debb27e5259"
+}
