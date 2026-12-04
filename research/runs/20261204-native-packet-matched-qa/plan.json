@@ -1,0 +1,15 @@
+{
+  "model": "particle-ai/particle-1:free",
+  "questions_sha": "ddec570699d1216ea1168d2d11330060ed5d56adda25335c28ba2da74faea659",
+  "requests": {
+    "compact": {
+      "bytes": 9226,
+      "sha256": "2d50bcafafd8af24535e36363a32a164be6afa647d377d18d3c329aa3620226c"
+    },
+    "expanded": {
+      "bytes": 105244,
+      "sha256": "1c54fb84c584671006ccb5b11f79890a1068dc166da92fe37eeaa6a48b1e0f8c"
+    }
+  },
+  "rubric_sha": "59bc8be1ebe7e8a8c53bd9bb982e27c20d9378f60097c1b48bd3daedc33d2544"
+}
