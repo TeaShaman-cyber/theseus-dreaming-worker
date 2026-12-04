@@ -1,0 +1,87 @@
+{
+  "actual_debit": "UNKNOWN",
+  "compact_change_percent": {
+    "completion_tokens": 27.119,
+    "curl_seconds": -9.777,
+    "prompt_tokens": -93.133,
+    "reasoning_tokens": 45.8,
+    "total_tokens": -87.309
+  },
+  "curl_seconds": {
+    "compact": 32.0924,
+    "expanded": 35.570194
+  },
+  "model_identity": "DIFFERENT_REPORTED_ID_BOTH_SAME_BACKEND",
+  "order": [
+    "compact",
+    "expanded"
+  ],
+  "q11": {
+    "expected_compact": "UNKNOWN",
+    "expected_expanded": "6239b3896380888904888bb3268e4b9b1ebcc2223cc1be4b979c7b5868701f7e",
+    "observed_compact": "a0894c0fc8b3bf50df3d37541b41baf29d4d130a2355324a78034ce5aab0dae0",
+    "source_property": "observations[0].value.fingerprint"
+  },
+  "reasoning_tokens": {
+    "compact": 2725,
+    "expanded": 1869
+  },
+  "samples_per_arm": 1,
+  "score": {
+    "compact": {
+      "common_correct": 8,
+      "correct": 11,
+      "omitted_abstentions": 1,
+      "per_question": {
+        "q01": true,
+        "q02": true,
+        "q03": true,
+        "q04": true,
+        "q05": true,
+        "q06": true,
+        "q07": true,
+        "q08": true,
+        "q09": true,
+        "q10": true,
+        "q11": false,
+        "q12": true
+      },
+      "unknown_correct": 2,
+      "useful_facts": 8
+    },
+    "expanded": {
+      "common_correct": 8,
+      "correct": 12,
+      "omitted_abstentions": 0,
+      "per_question": {
+        "q01": true,
+        "q02": true,
+        "q03": true,
+        "q04": true,
+        "q05": true,
+        "q06": true,
+        "q07": true,
+        "q08": true,
+        "q09": true,
+        "q10": true,
+        "q11": true,
+        "q12": true
+      },
+      "unknown_correct": 2,
+      "useful_facts": 10
+    }
+  },
+  "status": "COMPLETE_DIAGNOSTIC",
+  "usage": {
+    "compact": {
+      "completion_tokens": 3300,
+      "prompt_tokens": 3503,
+      "total_tokens": 6803
+    },
+    "expanded": {
+      "completion_tokens": 2596,
+      "prompt_tokens": 51009,
+      "total_tokens": 53605
+    }
+  }
+}

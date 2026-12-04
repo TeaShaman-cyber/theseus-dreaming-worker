@@ -1,0 +1,21 @@
+{
+  "actual_debit": "UNKNOWN",
+  "catalog": {
+    "context_length": null,
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pricing": null,
+    "top_provider": null
+  },
+  "entitlement": "OWNER_CONFIRMED_DEVELOPER_TESTING",
+  "profile": {
+    "host": "nvidi-nim.int.exe.xyz",
+    "max_tokens": 131072,
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "options": {
+      "reasoning_effort": "high",
+      "temperature": 1,
+      "top_p": 0.95
+    }
+  },
+  "source_sha": "2d5388099bae8c6d7f4e557a541e39d7587c0d45"
+}
