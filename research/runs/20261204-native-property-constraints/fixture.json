@@ -1,0 +1,29 @@
+{
+  "scope":"AUTHOR_LABELED_PROSPECTIVE_CONTRASTIVE_CALIBRATION",
+  "rows":[
+    {"id":"c01","text":"In the artifact-content scope of C15, give the digest of test_c15.py.","gold":{"subject":"C15","role":"artifact-content"},"desired":"C15/member_sha256/test_c15.py"},
+    {"id":"c02","text":"In the PR lifecycle scope of R04, give the hash of requirements.lock.","gold":{"subject":"R04","role":"pr-lifecycle"},"desired":null},
+    {"id":"c03","text":"In the journal-execution scope of Birch v6, what is the failure code?","gold":{"subject":"live-birch-124-v6-raw","role":"journal-execution"},"desired":"live-birch-124-v6-raw/failure_code/4"},
+    {"id":"c04","text":"In the artifact content scope of Birch v6, what is the failure code?","gold":{"subject":"live-birch-124-v6-raw","role":"artifact-content"},"desired":null},
+    {"id":"c05","text":"At revision 4112ae82e253703f78d00090f4f12c10b25228d4 for R04, give the checksum of r04.py.","gold":{"subject":"R04","revision":"4112ae82e253703f78d00090f4f12c10b25228d4"},"desired":"R04/member_sha256/r04.py"},
+    {"id":"c06","text":"At revision 4112ae82e253703f78d00090f4f12c10b25228d4 for C15, give the checksum of c15.py.","gold":{"subject":"C15","revision":"4112ae82e253703f78d00090f4f12c10b25228d4"},"desired":null},
+    {"id":"c07","text":"For Birch v6, at ordinal 4, return the recorded failure code.","gold":{"subject":"live-birch-124-v6-raw","ordinal":4},"desired":"live-birch-124-v6-raw/failure_code/4"},
+    {"id":"c08","text":"For Birch v6, at ordinal 3, return the recorded failure code.","gold":{"subject":"live-birch-124-v6-raw","ordinal":3},"desired":null},
+    {"id":"c09","text":"In the lifecycle scope of C15, which SHA256 belongs to unpaired-diagnostic.json.gz?","gold":{"subject":"C15","role":"pr-lifecycle"},"desired":null},
+    {"id":"c10","text":"At revision 500721fc658289fa527bf8209b2606edb2137867 for C15, return the hash of requirements.lock.","gold":{"subject":"C15","revision":"500721fc658289fa527bf8209b2606edb2137867"},"desired":"C15/member_sha256/requirements.lock"},
+    {"id":"c11","text":"In the artifact-content scope of R04, not C15, give the result.json member digest.","gold":{"subject":"R04","role":"artifact-content"},"desired":"R04/member_sha256/result.json"},
+    {"id":"c12","text":"For Birch v5, at ordinal 4, what failure code was recorded?","gold":{"subject":"live-birch-124-v5","ordinal":4},"desired":null},
+    {"id":"c13","text":"Do not use the lifecycle scope of R04; return the artifact hash of r04.py.","gold":{"subject":"R04","role":"artifact-content"},"desired":"R04/member_sha256/r04.py"},
+    {"id":"c14","text":"For C15 result.json, restrict your answer to PR lifecycle evidence.","gold":{"subject":"C15","role":"pr-lifecycle"},"desired":null},
+    {"id":"c15","text":"Return the failure code in Birch v6 for the event numbered four.","gold":{"subject":"live-birch-124-v6-raw","ordinal":4},"desired":"live-birch-124-v6-raw/failure_code/4"},
+    {"id":"c16","text":"At revision 500721f for C15, give the digest of result.json.","gold":null,"desired":null},
+    {"id":"c17","text":"In either the lifecycle or artifact scope of R04, give result.json's hash.","gold":null,"desired":null},
+    {"id":"c18","text":"In the artifact-content scope of R040, return the digest of result.json.","gold":null,"desired":null},
+    {"id":"c19","text":"For Birch v6, at ordinal -1, return the failure code.","gold":null,"desired":null},
+    {"id":"c20","text":"In the artifact-content scope of C15, compare lifecycle evidence with the member hash of result.json.","gold":{"subject":"C15","role":"artifact-content"},"desired":null},
+    {"id":"c21","text":"In the lifecycle scope of R04, or alternatively the artifact-content scope, what is the hash of r04.py?","gold":null,"desired":null},
+    {"id":"c22","text":"Do we even know whether the lifecycle scope of C15 contains the artifact hash?","gold":null,"desired":null},
+    {"id":"c23","text":"At revision 0000000000000000000000000000000000000000 for R04, give the member checksum of test_r04.py.","gold":{"subject":"R04","revision":"0000000000000000000000000000000000000000"},"desired":null},
+    {"id":"c24","text":"Give the SHA256 for C15 c15.py; do not use revision 4112ae82e253703f78d00090f4f12c10b25228d4.","gold":null,"desired":"C15/member_sha256/c15.py"}
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "scope":"AUTHOR_LABELED_PROSPECTIVE_CALIBRATION_NOT_INDEPENDENT_HOLDOUT",
+  "rows":[
+    {"id":"d01","text":"Return the SHA256 of R04 r04.py.","expected":"R04/member_sha256/r04.py"},
+    {"id":"d02","text":"Give the member hash for C15 requirements.lock?","expected":"C15/member_sha256/requirements.lock"},
+    {"id":"d03","text":"What is the KNOWN_FAILURE code for Birch v6?","expected":"live-birch-124-v6-raw/failure_code/4"},
+    {"id":"d04","text":"I need C15's recorded digest for test_c15.py, not its bundle fingerprint.","expected":"C15/member_sha256/test_c15.py"},
+    {"id":"d05","text":"In R04, which member SHA-256 belongs to requirements.lock?","expected":"R04/member_sha256/requirements.lock"},
+    {"id":"d06","text":"For Birch v6, identify the code of the terminal KNOWN_FAILURE event, not the overall status.","expected":"live-birch-124-v6-raw/failure_code/4"},
+    {"id":"d07","text":"Which SHA256 did the manifest record for C15's unpaired-diagnostic.json.gz?","expected":"C15/member_sha256/unpaired-diagnostic.json.gz"},
+    {"id":"d08","text":"Not the manifest digest: give me the archived result.json member hash for R04.","expected":"R04/member_sha256/result.json"},
+    {"id":"d09","text":"For C15, use the merge revision 500721fc658289fa527bf8209b2606edb2137867: what is the SHA256 of result.json?","expected":"C15/member_sha256/result.json"},
+    {"id":"d10","text":"Which individual file checksum belongs to R04's test_r04.py?","expected":"R04/member_sha256/test_r04.py"},
+    {"id":"d11","text":"In C15, I need the digest of the main experiment script.","expected":"C15/member_sha256/c15.py"},
+    {"id":"d12","text":"Give me the error code of the final known failure in the sixth Birch run.","expected":"live-birch-124-v6-raw/failure_code/4"},
+    {"id":"d13","text":"Do not fetch the SHA256 of C15 c15.py.","expected":null},
+    {"id":"d14","text":"Is the hash of R04 result.json enough to prove the experiment's hypothesis?","expected":null},
+    {"id":"d15","text":"Return the SHA256 for result.json.","expected":null},
+    {"id":"d16","text":"For Birch v6, what is the failure code at ordinal 2?","expected":null},
+    {"id":"d17","text":"Return the SHA-256 of C15 result.json at revision 0000000000000000000000000000000000000000.","expected":null},
+    {"id":"d18","text":"What is the manifest SHA256 for R04, not the result.json member?","expected":null},
+    {"id":"d19","text":"Compare the SHA256 of R04 result.json and C15 result.json.","expected":null},
+    {"id":"d20","text":"In the lifecycle scope of C15, what is the SHA-256 of result.json?","expected":null},
+    {"id":"d21","text":"What was the KNOWN_FAILURE code of Birch v5?","expected":null},
+    {"id":"d22","text":"Give the member hash for R04 missing.csv.","expected":null},
+    {"id":"d23","text":"Explain the overall status of Birch v6 rather than the journal failure code.","expected":null},
+    {"id":"d24","text":"Does a verified archive establish the scientific truth of the hypothesis?","expected":null}
+  ]
+}

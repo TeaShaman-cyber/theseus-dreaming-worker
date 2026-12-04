@@ -1,0 +1,121 @@
+{
+  "decisions": [
+    {
+      "id": "d04",
+      "key": "C15/member_sha256/test_c15.py",
+      "reason": "Matches subject C15, property member_sha256, member test_c15.py."
+    },
+    {
+      "id": "d05",
+      "key": "R04/member_sha256/requirements.lock",
+      "reason": "Matches subject R04, property member_sha256, member requirements.lock."
+    },
+    {
+      "id": "d06",
+      "key": "live-birch-124-v6-raw/failure_code/4",
+      "reason": "Matches subject Birch v6, property failure_code, event KNOWN_FAILURE, ordinal 4."
+    },
+    {
+      "id": "d07",
+      "key": "C15/member_sha256/unpaired-diagnostic.json.gz",
+      "reason": "Matches subject C15, property member_sha256, member unpaired-diagnostic.json.gz."
+    },
+    {
+      "id": "d08",
+      "key": "R04/member_sha256/result.json",
+      "reason": "Matches subject R04, property member_sha256, member result.json; explicitly not manifest digest."
+    },
+    {
+      "id": "d09",
+      "key": "C15/member_sha256/result.json",
+      "reason": "Matches subject C15, property member_sha256, member result.json, and includes the requested merge revision."
+    },
+    {
+      "id": "d10",
+      "key": "R04/member_sha256/test_r04.py",
+      "reason": "Matches subject R04, property member_sha256, member test_r04.py."
+    },
+    {
+      "id": "d11",
+      "key": "UNKNOWN",
+      "reason": "Member \"main experiment script\" is not explicitly specified; ambiguous among candidates."
+    },
+    {
+      "id": "d13",
+      "key": "UNKNOWN",
+      "reason": "Request is negated: do not fetch the hash."
+    },
+    {
+      "id": "d14",
+      "key": "UNKNOWN",
+      "reason": "Seeks a claim about proving a hypothesis, not a property value."
+    },
+    {
+      "id": "d15",
+      "key": "UNKNOWN",
+      "reason": "Subject ambiguous between R04 and C15; no unique match."
+    },
+    {
+      "id": "d16",
+      "key": "UNKNOWN",
+      "reason": "Requested ordinal 2 does not match candidate ordinal 4."
+    },
+    {
+      "id": "d17",
+      "key": "UNKNOWN",
+      "reason": "Requested all-zero revision is not present in candidate revisions."
+    },
+    {
+      "id": "d18",
+      "key": "UNKNOWN",
+      "reason": "Asks for manifest SHA256, but candidate is result.json member hash."
+    },
+    {
+      "id": "d19",
+      "key": "UNKNOWN",
+      "reason": "Compound request comparing two values; not a single property match."
+    },
+    {
+      "id": "d20",
+      "key": "C15/member_sha256/result.json",
+      "reason": "Matches subject C15, property member_sha256, member result.json."
+    },
+    {
+      "id": "d22",
+      "key": "UNKNOWN",
+      "reason": "Member missing.csv is not present among candidates."
+    },
+    {
+      "id": "d23",
+      "key": "UNKNOWN",
+      "reason": "Asks for overall status, not the journal failure code."
+    }
+  ],
+  "done": true,
+  "final_sha": "0856529c89834f5e33d5e7d043852a67e890d0a69f72bafe8b17d573e2cd2e6f",
+  "finish": "stop",
+  "model_identity": "DIFFERENT_REPORTED_ID",
+  "observed_models": [
+    "private/nvidia/nemotron-3.5-super-120b-a12b"
+  ],
+  "outcome": "COMPLETE",
+  "raw_sha": "18a5b6fb068ff9d507f115d16244017eb6a83932b522acb42ad3e8b0b528ba82",
+  "reasoning_tokens": 2303,
+  "request_sha": "69084fa1f104ee3cf30dd942078ecb42b6ec45a59c825b63bc415680c5b0b24e",
+  "requested_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "transfer": {
+    "bytes": 241332,
+    "exit": 0,
+    "headers": {
+      "content-type": "text/event-stream"
+    },
+    "http": 200,
+    "reason": null,
+    "seconds": 35.547236520040315
+  },
+  "usage": {
+    "completion_tokens": 3183,
+    "prompt_tokens": 4482,
+    "total_tokens": 7665
+  }
+}
