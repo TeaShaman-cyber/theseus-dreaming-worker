@@ -54,3 +54,13 @@ f3ab2ceb32fa6f54797d9fa4bca0c63195963cad). Current manifest covers maintained
 replay code. Candidate plan, wire plan, comparison and private terminal
 replay verified identical; no new model call. Full local QA: 600 JS,
 284 research Python tests and SpecD 10/10 PASS.
+
+CodeRabbit follow-up: the completed historical dispatcher is now read-only.
+The old run entry point rejects before any preflight or dispatch; a new
+experiment needs a separately admitted runner. Replay binds the private
+request length and digest to the frozen plan and checks the admission
+against its archived receipt. Missing historical capture evidence reports
+ATTEMPT_OUTCOME_UNKNOWN, not proof of no delivery or billing. Historical
+source at f3ab2ce and original archive remain unchanged in Git history.
+Three regression tests reproduce the earlier deficiencies and pass after
+maintenance; existing private terminal receipt is unchanged.

@@ -1,5 +1,7 @@
 """Offline contract tests for the one-shot candidate diagnostic."""
 import io
+import tempfile
+from unittest.mock import patch
 import json
 from pathlib import Path
 import sys
@@ -47,3 +49,23 @@ class DisambiguationTest(unittest.TestCase):
         for response in (raw(d.BACKEND,False),raw('other'),raw(d.BACKEND,tool=True)):
             self.assertNotEqual(d.project(response,meta)['outcome'],'COMPLETE')
         self.assertNotEqual(d.project(b'',dict(meta,http=429))['outcome'],'COMPLETE')
+
+    def test_retired_run_never_dispatches(self):
+        with patch.object(d, 'preflight', side_effect=AssertionError('network forbidden')):
+            with self.assertRaisesRegex(ValueError,'read-only'):
+                d.run()
+
+    def test_frozen_request_identity(self):
+        payload=d.wire()
+        d.verify_frozen_wire(payload)
+        with self.assertRaisesRegex(ValueError,'frozen request'):
+            d.verify_frozen_wire(payload+b' ')
+
+    def test_partial_capture_is_explicitly_unknown(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            with patch.object(d,'ROOT',root):
+                self.assertEqual(d.replay()['outcome'],'ATTEMPT_OUTCOME_UNKNOWN')
+                (root/d.REQUEST_FILE).write_bytes(d.wire())
+                (root/d.REQUEST_FILE).chmod(0o600)
+                self.assertEqual(d.replay()['outcome'],'ATTEMPT_OUTCOME_UNKNOWN')
