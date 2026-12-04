@@ -47,3 +47,16 @@ No-op deltas.
 
 Source/hash/chronology identity, replay bypass, scope contrast, unchanged
 question and gold exclusion, validated receipt and full research QA.
+
+## Observed disposition
+
+Fresh Clef arm complete: one additional safe reuse, all seven material
+reviews retained, two unnecessary reviews. Proceeded with the predeclared
+matched Super control because marginal safe reuse was positive. Reused the
+existing packet protocol, model parameters and transport; added an explicit
+frozen-cohort selector only. All ten calls complete with correct format,
+four substantive rubric passes including three material updates. Replay
+retains these three and skips the correct R04 RETAIN, additive request
+time 168.962 to 152.938 seconds. No observed live hybrid time or billing
+savings, no gate admission. Author grading, independent adjudication
+remains outstanding. Source/readback and archive tests verify exact records.

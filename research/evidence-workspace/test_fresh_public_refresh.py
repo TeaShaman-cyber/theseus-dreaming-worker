@@ -69,3 +69,29 @@ class FreshRefreshTest(unittest.TestCase):
         self.assertIsNone(p.parse(c,"RETAIN | Unchanged result.","length",protocol=p.FRESH_PROTOCOL))
         with self.assertRaises(ValueError):
             p.parse(dict(c,event=c["prior"]),"RETAIN | Unchanged result.","stop",protocol=p.FRESH_PROTOCOL)
+
+    def test_receipt_header_requires_execution_identity(self):
+        import json
+        head=dict(plan=f.plan(),source_sha="a"*40,
+                  before=dict(day="2026-12-04",neurons=0,calls=0))
+        data=(json.dumps(head)+"\n").encode()
+        self.assertEqual(f.verify(data)["result"]["status"],"PARTIAL")
+        head["source_sha"]="unknown"
+        with self.assertRaises(ValueError):
+            f.verify((json.dumps(head)+"\n").encode())
+
+    def test_completed_transfer_archive(self):
+        import json
+        import subprocess
+        import sys
+        p=f.ARCHIVE
+        manifest=(p/"SHA256SUMS").read_bytes()
+        self.assertEqual(f.digest(manifest),"2fd3aa01325b34a305846709ec6b3b0004b5747b4bdc30c6f42de76b03f86ffb")
+        for line in manifest.decode().splitlines():
+            expected,name=line.split("  ",1)
+            self.assertEqual(f.digest((p/name).read_bytes()),expected)
+        self.assertEqual(subprocess.check_output([sys.executable,"-B",str(p/"compare_fresh.py")]),
+                         (p/"comparison.json").read_bytes())
+        d=json.loads((p/"comparison.json").read_bytes())
+        self.assertEqual(d["status"],"COMPLETE")
+        self.assertEqual(d["strategies"]["clef"]["useful_updates_lost"],0)

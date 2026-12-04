@@ -2,6 +2,7 @@
 from collections import Counter
 import hashlib
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -79,8 +80,16 @@ def verify(data):
     if not data or len(data)>clef.transport.MAX_RECEIPT:
         raise ValueError("receipt bound")
     head,*rows=[clef.transport.strict_load(line) for line in data.splitlines()]
-    if head["plan"]!=plan():
-        raise ValueError("plan identity")
+    if (type(head) is not dict or set(head)!={"plan","source_sha","before"}
+            or head["plan"]!=plan() or not isinstance(head["source_sha"],str)
+            or not re.fullmatch("[0-9a-f]{40}",head["source_sha"])):
+        raise ValueError("plan or execution identity")
+    before=head["before"]
+    if (type(before) is not dict or set(before)!={"day","neurons","calls"}
+            or not isinstance(before["day"],str)
+            or not re.fullmatch("[0-9]{4}-[0-9]{2}-[0-9]{2}",before["day"])
+            or any(type(before[k]) is not int or before[k]<0 for k in ("neurons","calls"))):
+        raise ValueError("usage identity")
     return dict(header=head,result=summarize(rows))
 
 
