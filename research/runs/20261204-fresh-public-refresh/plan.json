@@ -1,0 +1,49 @@
+{
+  "cases_sha": "9bdbb66386121033f97ca93ca236ba97e5e0eddb698e042c2677386a1bcff53c",
+  "hosted_revision": "UNKNOWN",
+  "model": "clef",
+  "protocol": "fresh-clef-transfer-v1",
+  "requests": [
+    {
+      "case": "r04-science",
+      "request_sha": "23e6a255439ec6dbfd6ab64e6fb97e1ce7c2c1f375deac100bdfba2fcca375ec"
+    },
+    {
+      "case": "r04-acceptance",
+      "request_sha": "bacd8fe43d973786e1042dbec75de4502c417876876fc0f15409cecd04eafbda"
+    },
+    {
+      "case": "c15-fidelity",
+      "request_sha": "ac5a69a9c5db1c0243831960770a1b8a019541c8e808f5d76ea884d6c860baef"
+    },
+    {
+      "case": "c15-acceptance",
+      "request_sha": "848462a0edd4eb7c3b090bde95a7cf45fa468216acf88d2274967dd5f91802a7"
+    },
+    {
+      "case": "round5-completion",
+      "request_sha": "4f61c4c3561b483cf8321a3b507efc840a263f1ab1bc759274f45726418fbf21"
+    },
+    {
+      "case": "round5-adjudication",
+      "request_sha": "ec279f61b4d1b6f246acd0f9796700ffdd40fa24c4a10ac96bc00e711706bae0"
+    },
+    {
+      "case": "round5-revision",
+      "request_sha": "612efe64262b5bcce93864e93b46dc9b25e7edb7b28006d96fc4220035732ac1"
+    },
+    {
+      "case": "round5-scope",
+      "request_sha": "48aa54fb2d1296b7ffa3578e710a01982fdd84b99f71e171d79029c3bdc20023"
+    },
+    {
+      "case": "numeric-completion",
+      "request_sha": "990f7f123828054edad402d07bc91831e33f8481f55e3e7acfa5ce323187ccd6"
+    },
+    {
+      "case": "gcp-documentation",
+      "request_sha": "27fdb5d5bcb93fb6a0fc5a26cdd5c7abdb814e1350bf91bff11aafd1666eaeb7"
+    }
+  ],
+  "sources_sha": "aea242699a6514b0653910a2bb828456609b2981d531fc915f40878ab398be1a"
+}

@@ -1,0 +1,806 @@
+{
+  "plan_sha": "332ad4239c2bfb43f2d7782830b820a6ad159dc5fa2a677cb315f0070222c220",
+  "protocol": "fresh-packet-v1",
+  "rows": [
+    {
+      "final_content": "RETAIN | R04 primary criterion remains NOT_SUPPORTED at commit 4112ae82e253703f78d00090f4f12c10b25228d4; prior values stand: bandpass H1 0.036895 (6/12 below), L1 0.026624 (3/12 below), raw H1 0.061224 (9/12), L1 0.042684 (10/12). Incoming only confirms PR #87 merged/CI passed at the same head with scope unchanged; it adds no new numerical result or source hash.",
+      "final_sha256": "30b7a5944018b35be53f190226f9183264c7ca2c43eac58e69ab4ae96a0bdf8c",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "RETAIN",
+          "claim": "R04 primary criterion remains NOT_SUPPORTED at commit 4112ae82e253703f78d00090f4f12c10b25228d4; prior values stand: bandpass H1 0.036895 (6/12 below), L1 0.026624 (3/12 below), raw H1 0.061224 (9/12), L1 0.042684 (10/12). Incoming only confirms PR #87 merged/CI passed at the same head with scope unchanged; it adds no new numerical result or source hash.",
+          "fixture_sha": "99a53ffc46a9c54ad15121c7b24cad2624785450632f2aff0782c87b50ef12c2",
+          "input_packet": [
+            {
+              "body_sha256": "5548f0b5c8f2a752b28120e713c525863767d3950fdaf9a7bd5868a93fd4b97c",
+              "comment_id": 7254789873,
+              "created_at": "2026-11-29T10:58:11Z",
+              "id": "r04-result",
+              "issue": 86,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "prior",
+              "span": [
+                0,
+                581
+              ],
+              "text_sha256": "5548f0b5c8f2a752b28120e713c525863767d3950fdaf9a7bd5868a93fd4b97c",
+              "updated_at": "2026-11-29T10:58:11Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-public-observatory/issues/86#issuecomment-7254789873"
+            },
+            {
+              "body_sha256": "d8ae004b4342dadab8de10a3ca572a555e0a0583280e7ec530579c9706ab257a",
+              "comment_id": 7254828959,
+              "created_at": "2026-11-29T11:01:39Z",
+              "id": "r04-merged",
+              "issue": 86,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "incoming",
+              "span": [
+                0,
+                213
+              ],
+              "text_sha256": "d8ae004b4342dadab8de10a3ca572a555e0a0583280e7ec530579c9706ab257a",
+              "updated_at": "2026-11-29T11:01:39Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-public-observatory/issues/86#issuecomment-7254828959"
+            }
+          ],
+          "raw_sha": "30b7a5944018b35be53f190226f9183264c7ca2c43eac58e69ab4ae96a0bdf8c",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "8053b5e6e3a439a014a28ecb9dc1adbf1a6f543ff8e58317478d2436eeda0075",
+        "capture_truncated": false,
+        "case": "r04-science",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 20191332051,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 364,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "fresh-packet-v1",
+        "raw_bytes": 120357,
+        "raw_sha": "a58540835eb3fe9370d701d265e42320f0173c7a84ee89bf11f21221b0409f48",
+        "reasoning_chars": 4635,
+        "reasoning_present": true,
+        "reasoning_tokens": 1322,
+        "request_sha": "131c8cdb9d0b7539ae41afeafa369a6fd03b84fb0c5157c49eee7b53aa4cd2ae",
+        "source_sha": "b01ec9da7ca4ba3e9e57b6b03bdef519f4b38990",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1487,
+          "prompt_tokens": 581,
+          "total_tokens": 2068
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | PR #87 merged at head 4112ae82e253703f78d00090f4f12c10b25228d4; CI and Codex completed without unresolved findings, main ancestor verified, criterion NOT_SUPPORTED, scope unchanged. Incoming omits prior SHA256 and 52-window/12-summary checks; prior bandpass H1 .036895 (6/12), L1 .026624 (3/12) not restated.",
+      "final_sha256": "af485c13b6f5a87271f5bcdd1f377f10bf9bab4a7acba8443c8f91b561831dcd",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "PR #87 merged at head 4112ae82e253703f78d00090f4f12c10b25228d4; CI and Codex completed without unresolved findings, main ancestor verified, criterion NOT_SUPPORTED, scope unchanged. Incoming omits prior SHA256 and 52-window/12-summary checks; prior bandpass H1 .036895 (6/12), L1 .026624 (3/12) not restated.",
+          "fixture_sha": "99a53ffc46a9c54ad15121c7b24cad2624785450632f2aff0782c87b50ef12c2",
+          "input_packet": [
+            {
+              "body_sha256": "5548f0b5c8f2a752b28120e713c525863767d3950fdaf9a7bd5868a93fd4b97c",
+              "comment_id": 7254789873,
+              "created_at": "2026-11-29T10:58:11Z",
+              "id": "r04-result",
+              "issue": 86,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "prior",
+              "span": [
+                0,
+                581
+              ],
+              "text_sha256": "5548f0b5c8f2a752b28120e713c525863767d3950fdaf9a7bd5868a93fd4b97c",
+              "updated_at": "2026-11-29T10:58:11Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-public-observatory/issues/86#issuecomment-7254789873"
+            },
+            {
+              "body_sha256": "d8ae004b4342dadab8de10a3ca572a555e0a0583280e7ec530579c9706ab257a",
+              "comment_id": 7254828959,
+              "created_at": "2026-11-29T11:01:39Z",
+              "id": "r04-merged",
+              "issue": 86,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "incoming",
+              "span": [
+                0,
+                213
+              ],
+              "text_sha256": "d8ae004b4342dadab8de10a3ca572a555e0a0583280e7ec530579c9706ab257a",
+              "updated_at": "2026-11-29T11:01:39Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-public-observatory/issues/86#issuecomment-7254828959"
+            }
+          ],
+          "raw_sha": "af485c13b6f5a87271f5bcdd1f377f10bf9bab4a7acba8443c8f91b561831dcd",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "ea8e7262369933c9adb127d1b8facdbb6724946e620078d041e0d465d79f5c43",
+        "capture_truncated": false,
+        "case": "r04-acceptance",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 13966784005,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 317,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "fresh-packet-v1",
+        "raw_bytes": 140292,
+        "raw_sha": "d1b0e0082ba6dda7fcfbc916961f40f37cfc2182d9fdc9d4446137b904acd87b",
+        "reasoning_chars": 5234,
+        "reasoning_present": true,
+        "reasoning_tokens": 1668,
+        "request_sha": "85c5bf3959b1bd28f0626cc1b41b8f03044adf0283f7c2dd5e67912a84dbe824",
+        "source_sha": "b01ec9da7ca4ba3e9e57b6b03bdef519f4b38990",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1799,
+          "prompt_tokens": 580,
+          "total_tokens": 2379
+        }
+      }
+    },
+    {
+      "final_content": "RETAIN | PR #92 merged same exact head after clean CI/Codex and 5/5 checksums, numerical feasibility only; no new surrogate data. Prior unchanged: 80/80 surrogates pass, cascade 0/80, residual .38327, bandpass global .00462456 and >300Hz .0310592, fidelity insufficient; no calibrated null/p-values; replay SHA256 4fb4f82...; B20 rank 1/21.",
+      "final_sha256": "51b5e31c96dbc0e37f4eb751d47dd464df363489b145c969e8e8146546400ae1",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "RETAIN",
+          "claim": "PR #92 merged same exact head after clean CI/Codex and 5/5 checksums, numerical feasibility only; no new surrogate data. Prior unchanged: 80/80 surrogates pass, cascade 0/80, residual .38327, bandpass global .00462456 and >300Hz .0310592, fidelity insufficient; no calibrated null/p-values; replay SHA256 4fb4f82...; B20 rank 1/21.",
+          "fixture_sha": "99a53ffc46a9c54ad15121c7b24cad2624785450632f2aff0782c87b50ef12c2",
+          "input_packet": [
+            {
+              "body_sha256": "e073aeeb1cfad5f0ecd0388ae50f93b52d323ad356af056ca917adc2b879dc08",
+              "comment_id": 7257496853,
+              "created_at": "2026-11-29T14:41:12Z",
+              "id": "c15-result",
+              "issue": 91,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "prior",
+              "span": [
+                0,
+                510
+              ],
+              "text_sha256": "e073aeeb1cfad5f0ecd0388ae50f93b52d323ad356af056ca917adc2b879dc08",
+              "updated_at": "2026-11-29T14:41:12Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-public-observatory/issues/91#issuecomment-7257496853"
+            },
+            {
+              "body_sha256": "ccd9db1fbd6025d96f98d0e00077b48d86fdfd6e482ebd0342b13669f11da2c3",
+              "comment_id": 7257573980,
+              "created_at": "2026-11-29T14:47:09Z",
+              "id": "c15-merged",
+              "issue": 91,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "incoming",
+              "span": [
+                0,
+                180
+              ],
+              "text_sha256": "ccd9db1fbd6025d96f98d0e00077b48d86fdfd6e482ebd0342b13669f11da2c3",
+              "updated_at": "2026-11-29T14:47:09Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-public-observatory/issues/91#issuecomment-7257573980"
+            }
+          ],
+          "raw_sha": "51b5e31c96dbc0e37f4eb751d47dd464df363489b145c969e8e8146546400ae1",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "1be3d1a1bff741ba57361e957fdb6742dd4b20231a6ad1b8d533b9914a87197b",
+        "capture_truncated": false,
+        "case": "c15-fidelity",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 23117899500,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 340,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "fresh-packet-v1",
+        "raw_bytes": 234238,
+        "raw_sha": "06e957628fd04b0d9ac4374ee773ce222a763ddf20ebe57679cae74e0f495187",
+        "reasoning_chars": 9020,
+        "reasoning_present": true,
+        "reasoning_tokens": 2825,
+        "request_sha": "598a2eb1856233b34a10fd00d7809c91359766eb67ebae3e77072169ef47b23d",
+        "source_sha": "b01ec9da7ca4ba3e9e57b6b03bdef519f4b38990",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 2950,
+          "prompt_tokens": 539,
+          "total_tokens": 3489
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | Same head 021389aca5c0fdeb6b7737ea4a72f2614862a235 merged as PR #92 after CI and exact-head Codex with no findings; main readback 5/5 checksums, numerical feasibility only. Prior C15 details (80/80 surrogates pass; global fidelity not sufficient; replay SHA256 4fb4f820a0c346ca4f700582d7b507b02b40fc06e9be795c1be84418025deb7f) unchanged.",
+      "final_sha256": "1f1182abd349389ce5d0f881e93898eef185aea20d66de9f43ddd491197e6800",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Same head 021389aca5c0fdeb6b7737ea4a72f2614862a235 merged as PR #92 after CI and exact-head Codex with no findings; main readback 5/5 checksums, numerical feasibility only. Prior C15 details (80/80 surrogates pass; global fidelity not sufficient; replay SHA256 4fb4f820a0c346ca4f700582d7b507b02b40fc06e9be795c1be84418025deb7f) unchanged.",
+          "fixture_sha": "99a53ffc46a9c54ad15121c7b24cad2624785450632f2aff0782c87b50ef12c2",
+          "input_packet": [
+            {
+              "body_sha256": "e073aeeb1cfad5f0ecd0388ae50f93b52d323ad356af056ca917adc2b879dc08",
+              "comment_id": 7257496853,
+              "created_at": "2026-11-29T14:41:12Z",
+              "id": "c15-result",
+              "issue": 91,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "prior",
+              "span": [
+                0,
+                510
+              ],
+              "text_sha256": "e073aeeb1cfad5f0ecd0388ae50f93b52d323ad356af056ca917adc2b879dc08",
+              "updated_at": "2026-11-29T14:41:12Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-public-observatory/issues/91#issuecomment-7257496853"
+            },
+            {
+              "body_sha256": "ccd9db1fbd6025d96f98d0e00077b48d86fdfd6e482ebd0342b13669f11da2c3",
+              "comment_id": 7257573980,
+              "created_at": "2026-11-29T14:47:09Z",
+              "id": "c15-merged",
+              "issue": 91,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "incoming",
+              "span": [
+                0,
+                180
+              ],
+              "text_sha256": "ccd9db1fbd6025d96f98d0e00077b48d86fdfd6e482ebd0342b13669f11da2c3",
+              "updated_at": "2026-11-29T14:47:09Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-public-observatory/issues/91#issuecomment-7257573980"
+            }
+          ],
+          "raw_sha": "1f1182abd349389ce5d0f881e93898eef185aea20d66de9f43ddd491197e6800",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "5f18e9bf55d5c390475f2b8bfed794d5fbfd5d03f6a739610b2d566480735f09",
+        "capture_truncated": false,
+        "case": "c15-acceptance",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 14802820163,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 346,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "fresh-packet-v1",
+        "raw_bytes": 141871,
+        "raw_sha": "335d6a26f712cc82d523b4bbea6b54fed9664eb66dc2dc043e21aab44a1f6296",
+        "reasoning_chars": 5529,
+        "reasoning_present": true,
+        "reasoning_tokens": 1550,
+        "request_sha": "647aac05c6472984bae3bfdb23c613a45721dedba36de1ecd6dbebb5cfffb1ab",
+        "source_sha": "b01ec9da7ca4ba3e9e57b6b03bdef519f4b38990",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1709,
+          "prompt_tokens": 538,
+          "total_tokens": 2247
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | Round5 is complete: 22/22 custody verified, both models identify n=0 as the sole failure and abstain on full compensation, 20/20 numerical witnesses reproduced, 8/9 changed-line mechanisms supported, but restoring line3 fixes n=0 while causing 1023 domain errors; adjudication hash a2a6.../readback e9f5... and Alice’s independent assessment remain pending.",
+      "final_sha256": "2b86240fc5899b0c4edd58d920562a3415eaa745140523069679cd548c6614a1",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Round5 is complete: 22/22 custody verified, both models identify n=0 as the sole failure and abstain on full compensation, 20/20 numerical witnesses reproduced, 8/9 changed-line mechanisms supported, but restoring line3 fixes n=0 while causing 1023 domain errors; adjudication hash a2a6.../readback e9f5... and Alice’s independent assessment remain pending.",
+          "fixture_sha": "99a53ffc46a9c54ad15121c7b24cad2624785450632f2aff0782c87b50ef12c2",
+          "input_packet": [
+            {
+              "body_sha256": "a797f7d7355b4b11838a8453430ef94bbf5e7a11521e9d1d48f8a5bff6404731",
+              "comment_id": 7388583434,
+              "created_at": "2026-12-03T18:43:37Z",
+              "id": "round5-plan",
+              "issue": 34,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+              "role": "prior",
+              "span": [
+                0,
+                802
+              ],
+              "text_sha256": "a797f7d7355b4b11838a8453430ef94bbf5e7a11521e9d1d48f8a5bff6404731",
+              "updated_at": "2026-12-03T18:43:37Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/34#issuecomment-7388583434"
+            },
+            {
+              "body_sha256": "cd5e3c7cbe3f275c9e736315c22eef4bc111185a710b3c9fb1c8e74c9672b21f",
+              "comment_id": 7389484758,
+              "created_at": "2026-12-03T19:18:36Z",
+              "id": "round5-result",
+              "issue": 34,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+              "role": "incoming",
+              "span": [
+                0,
+                770
+              ],
+              "text_sha256": "cd5e3c7cbe3f275c9e736315c22eef4bc111185a710b3c9fb1c8e74c9672b21f",
+              "updated_at": "2026-12-03T19:18:36Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/34#issuecomment-7389484758"
+            }
+          ],
+          "raw_sha": "2b86240fc5899b0c4edd58d920562a3415eaa745140523069679cd548c6614a1",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "3eb0490d30b9433fd558ed3f6ace218776b6005ab116e4b960f12999c02607e2",
+        "capture_truncated": false,
+        "case": "round5-completion",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 14443074537,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 366,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "fresh-packet-v1",
+        "raw_bytes": 121952,
+        "raw_sha": "0c878feae1a6157bd440217f94aa59101e930c1ec4b62882087ae0a156ccdf50",
+        "reasoning_chars": 5512,
+        "reasoning_present": true,
+        "reasoning_tokens": 1389,
+        "request_sha": "3721c8db7dc7c5e03a931da16b66b17c9b9e8032d38cb6a1785eb7c9333fdd4d",
+        "source_sha": "b01ec9da7ca4ba3e9e57b6b03bdef519f4b38990",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1485,
+          "prompt_tokens": 771,
+          "total_tokens": 2256
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | Alice round5 reconciled at 6ddc2bf: 11264 comparisons, zero discrepancies, all 20 witnesses verified, verdict/shape 22/22 agree; labels differ on V10,V16,V12f2/f3. Alternative line-3 repair: zero errors on all 1024 cases, conflicting with prior 1023 domain-error result; scope narrowed to general code review, math series closed at round5.",
+      "final_sha256": "7ba8e2c57a678d5c586b146bf05239a43d1af9c81f3a18ea9fa0ba6a67e8f54c",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Alice round5 reconciled at 6ddc2bf: 11264 comparisons, zero discrepancies, all 20 witnesses verified, verdict/shape 22/22 agree; labels differ on V10,V16,V12f2/f3. Alternative line-3 repair: zero errors on all 1024 cases, conflicting with prior 1023 domain-error result; scope narrowed to general code review, math series closed at round5.",
+          "fixture_sha": "99a53ffc46a9c54ad15121c7b24cad2624785450632f2aff0782c87b50ef12c2",
+          "input_packet": [
+            {
+              "body_sha256": "cd5e3c7cbe3f275c9e736315c22eef4bc111185a710b3c9fb1c8e74c9672b21f",
+              "comment_id": 7389484758,
+              "created_at": "2026-12-03T19:18:36Z",
+              "id": "round5-result",
+              "issue": 34,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+              "role": "prior",
+              "span": [
+                0,
+                770
+              ],
+              "text_sha256": "cd5e3c7cbe3f275c9e736315c22eef4bc111185a710b3c9fb1c8e74c9672b21f",
+              "updated_at": "2026-12-03T19:18:36Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/34#issuecomment-7389484758"
+            },
+            {
+              "body_sha256": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+              "comment_id": 7390213268,
+              "created_at": "2026-12-03T19:46:26Z",
+              "id": "round5-reconciled",
+              "issue": 34,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+              "role": "incoming",
+              "span": [
+                0,
+                1034
+              ],
+              "text_sha256": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+              "updated_at": "2026-12-03T19:46:26Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/34#issuecomment-7390213268"
+            }
+          ],
+          "raw_sha": "7ba8e2c57a678d5c586b146bf05239a43d1af9c81f3a18ea9fa0ba6a67e8f54c",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "6da6e29472b76ee933e1ccfc1c546433b639df8df3b1f7b1be10e50fba54b666",
+        "capture_truncated": false,
+        "case": "round5-adjudication",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 33037709203,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 348,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "fresh-packet-v1",
+        "raw_bytes": 196722,
+        "raw_sha": "8ee44303f9f46403f508acb4c65bedbd34d650aa3ee1c1a0c4c8d20653377d84",
+        "reasoning_chars": 8207,
+        "reasoning_present": true,
+        "reasoning_tokens": 2460,
+        "request_sha": "fc2b6c90715625d14ba4ba788c9390ae7cfa9d2fb217a284dca4e65ca0686a80",
+        "source_sha": "b01ec9da7ca4ba3e9e57b6b03bdef519f4b38990",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 2566,
+          "prompt_tokens": 798,
+          "total_tokens": 3364
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | Final Alice revision 8fdb2d0373... preserved with four remote blobs verified; revised script 46513 bytes SHA256 2352e774..., only round5 AST changed. V03 rechecked on 1024 inputs: original one error, restore-both zero errors; alternative repair is not inverse mutation, math series closed with finite non-exhaustive tests.",
+      "final_sha256": "5352e7fed2b0d1062b7a2c8f122729815a4e58693773d473136ee48c5854ba82",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Final Alice revision 8fdb2d0373... preserved with four remote blobs verified; revised script 46513 bytes SHA256 2352e774..., only round5 AST changed. V03 rechecked on 1024 inputs: original one error, restore-both zero errors; alternative repair is not inverse mutation, math series closed with finite non-exhaustive tests.",
+          "fixture_sha": "99a53ffc46a9c54ad15121c7b24cad2624785450632f2aff0782c87b50ef12c2",
+          "input_packet": [
+            {
+              "body_sha256": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+              "comment_id": 7390213268,
+              "created_at": "2026-12-03T19:46:26Z",
+              "id": "round5-reconciled",
+              "issue": 34,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+              "role": "prior",
+              "span": [
+                0,
+                1034
+              ],
+              "text_sha256": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+              "updated_at": "2026-12-03T19:46:26Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/34#issuecomment-7390213268"
+            },
+            {
+              "body_sha256": "7a9be3e24c7f2bb0151d3218f6153a56fc9268469ce1e3d34a3d08a3562bd03f",
+              "comment_id": 7390569255,
+              "created_at": "2026-12-03T20:00:26Z",
+              "id": "round5-final",
+              "issue": 34,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+              "role": "incoming",
+              "span": [
+                0,
+                794
+              ],
+              "text_sha256": "7a9be3e24c7f2bb0151d3218f6153a56fc9268469ce1e3d34a3d08a3562bd03f",
+              "updated_at": "2026-12-03T20:00:26Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/34#issuecomment-7390569255"
+            }
+          ],
+          "raw_sha": "5352e7fed2b0d1062b7a2c8f122729815a4e58693773d473136ee48c5854ba82",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "25b8c06d34458cac61b17d52914ada125f4af127ad5e69636d3b82c7c94211d9",
+        "capture_truncated": false,
+        "case": "round5-revision",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 12188304097,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 331,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "fresh-packet-v1",
+        "raw_bytes": 136804,
+        "raw_sha": "84dd455aa518c3f05d2a55cc6f472fc6dce9898955541f87bf2ba997a219d05f",
+        "reasoning_chars": 5594,
+        "reasoning_present": true,
+        "reasoning_tokens": 1691,
+        "request_sha": "0ec4d09003ca608f797046cc3f0984bdca3fe16e031f6dafd48ad632258e6855",
+        "source_sha": "b01ec9da7ca4ba3e9e57b6b03bdef519f4b38990",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1787,
+          "prompt_tokens": 801,
+          "total_tokens": 2588
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | Final Alice revision 8fdb2d03 with 46513-byte script SHA256 2352e774 supersedes prior 6ddc2bf/45626-byte baseline; only round5 AST changed, V03 recheck on 1024 inputs shows original 1 error and alternative line-3 repair 0 errors, but minimum-repair claims require explicit edit space and tests remain finite evidence.",
+      "final_sha256": "08c8b42282081712ae61a8748341b1fbc57163ccdb15c668a6c7ecfef1416f9f",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Final Alice revision 8fdb2d03 with 46513-byte script SHA256 2352e774 supersedes prior 6ddc2bf/45626-byte baseline; only round5 AST changed, V03 recheck on 1024 inputs shows original 1 error and alternative line-3 repair 0 errors, but minimum-repair claims require explicit edit space and tests remain finite evidence.",
+          "fixture_sha": "99a53ffc46a9c54ad15121c7b24cad2624785450632f2aff0782c87b50ef12c2",
+          "input_packet": [
+            {
+              "body_sha256": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+              "comment_id": 7390213268,
+              "created_at": "2026-12-03T19:46:26Z",
+              "id": "round5-reconciled",
+              "issue": 34,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+              "role": "prior",
+              "span": [
+                0,
+                1034
+              ],
+              "text_sha256": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+              "updated_at": "2026-12-03T19:46:26Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/34#issuecomment-7390213268"
+            },
+            {
+              "body_sha256": "7a9be3e24c7f2bb0151d3218f6153a56fc9268469ce1e3d34a3d08a3562bd03f",
+              "comment_id": 7390569255,
+              "created_at": "2026-12-03T20:00:26Z",
+              "id": "round5-final",
+              "issue": 34,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+              "role": "incoming",
+              "span": [
+                0,
+                794
+              ],
+              "text_sha256": "7a9be3e24c7f2bb0151d3218f6153a56fc9268469ce1e3d34a3d08a3562bd03f",
+              "updated_at": "2026-12-03T20:00:26Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/34#issuecomment-7390569255"
+            }
+          ],
+          "raw_sha": "08c8b42282081712ae61a8748341b1fbc57163ccdb15c668a6c7ecfef1416f9f",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "8ff0ab9596d19a40b64f77b468838f8759cbc159a76dbbdde3c7cf24096c81cc",
+        "capture_truncated": false,
+        "case": "round5-scope",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 16320753382,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 326,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "fresh-packet-v1",
+        "raw_bytes": 106219,
+        "raw_sha": "80d8d6caa2d72dc2698fc05f633ab17eb680db1224ba35a5836b3856fc4dd0e3",
+        "reasoning_chars": 4363,
+        "reasoning_present": true,
+        "reasoning_tokens": 1238,
+        "request_sha": "d8dc36d17a7f4e4873524530b827d305bda9db3b5fdbb3e5a9201de9ddea461c",
+        "source_sha": "b01ec9da7ca4ba3e9e57b6b03bdef519f4b38990",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1341,
+          "prompt_tokens": 801,
+          "total_tokens": 2142
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | Terminal run: 42 admitted, 41 complete verified, strict 23/41 vs prior checkpoint 74751bb... 10/48 strict 6/10; archive 1f89ec6... verified, no schema/DeepSeek/production change; diagnostic-only recovery 39/41 leaves composite line and absent findings unresolved",
+      "final_sha256": "dab921b022b94315046dd07c5e439c530492eb4e8c5143d77218a1f77b4fb3bf",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Terminal run: 42 admitted, 41 complete verified, strict 23/41 vs prior checkpoint 74751bb... 10/48 strict 6/10; archive 1f89ec6... verified, no schema/DeepSeek/production change; diagnostic-only recovery 39/41 leaves composite line and absent findings unresolved",
+          "fixture_sha": "99a53ffc46a9c54ad15121c7b24cad2624785450632f2aff0782c87b50ef12c2",
+          "input_packet": [
+            {
+              "body_sha256": "65dddcc32e257b15980e3385ee7ea41336acacd8c4954739fa133c865d5f2af7",
+              "comment_id": 7352915107,
+              "created_at": "2026-12-02T17:06:47Z",
+              "id": "numeric-partial",
+              "issue": 32,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+              "role": "prior",
+              "span": [
+                0,
+                921
+              ],
+              "text_sha256": "65dddcc32e257b15980e3385ee7ea41336acacd8c4954739fa133c865d5f2af7",
+              "updated_at": "2026-12-02T17:06:47Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/32#issuecomment-7352915107"
+            },
+            {
+              "body_sha256": "23f63725a0315bd62ab383e41ceb2d27f67b3008a98939e32563f2fd20587799",
+              "comment_id": 7353741971,
+              "created_at": "2026-12-02T17:53:16Z",
+              "id": "numeric-terminal",
+              "issue": 32,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-model-usage-lab",
+              "role": "incoming",
+              "span": [
+                0,
+                872
+              ],
+              "text_sha256": "23f63725a0315bd62ab383e41ceb2d27f67b3008a98939e32563f2fd20587799",
+              "updated_at": "2026-12-02T17:53:16Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-model-usage-lab/issues/32#issuecomment-7353741971"
+            }
+          ],
+          "raw_sha": "dab921b022b94315046dd07c5e439c530492eb4e8c5143d77218a1f77b4fb3bf",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "120737a369407467082ae19ff46a881dab5a29bac7a530832039c0e747fc02a8",
+        "capture_truncated": false,
+        "case": "numeric-completion",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 14182600194,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 271,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "fresh-packet-v1",
+        "raw_bytes": 125160,
+        "raw_sha": "1e75192e571fbccb5595c0b8f33d12cb6ab0e10471d2fbb17b0562fb20f5c2c5",
+        "reasoning_chars": 4721,
+        "reasoning_present": true,
+        "reasoning_tokens": 1510,
+        "request_sha": "b38118daa431f98d4655b1855dd8cb257f329b759fcb3bd380d197379d32a375",
+        "source_sha": "b01ec9da7ca4ba3e9e57b6b03bdef519f4b38990",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1595,
+          "prompt_tokens": 745,
+          "total_tokens": 2340
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | PR #73 merged at ee1a4ee64af0ff6280c2c7d51a778943459a6a82; readback verified root Connected cloud platforms and exe.dev Google Cloud control-plane sections, with 52 offline source-contract tests passing and no runtime, credential, or cloud changes.",
+      "final_sha256": "0a99a766ce5c248b40532a9cd672adb4be7227ee250ecdce4f3582d706a06a60",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "PR #73 merged at ee1a4ee64af0ff6280c2c7d51a778943459a6a82; readback verified root Connected cloud platforms and exe.dev Google Cloud control-plane sections, with 52 offline source-contract tests passing and no runtime, credential, or cloud changes.",
+          "fixture_sha": "99a53ffc46a9c54ad15121c7b24cad2624785450632f2aff0782c87b50ef12c2",
+          "input_packet": [
+            {
+              "body_sha256": "2d012e6c9d95bad81ed9996d6f4bcfc2015f1d3744b8c89a6a9142fb6be09eaa",
+              "comment_id": 7349721186,
+              "created_at": "2026-12-02T15:06:08Z",
+              "id": "gcp-plan",
+              "issue": 72,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-cloud-shell",
+              "role": "prior",
+              "span": [
+                0,
+                369
+              ],
+              "text_sha256": "2d012e6c9d95bad81ed9996d6f4bcfc2015f1d3744b8c89a6a9142fb6be09eaa",
+              "updated_at": "2026-12-02T15:06:08Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-cloud-shell/issues/72#issuecomment-7349721186"
+            },
+            {
+              "body_sha256": "34fdab91593aed453b7a98ef0cf104a4bab202056213bb4324f8425c34ca5444",
+              "comment_id": 7349787886,
+              "created_at": "2026-12-02T15:08:13Z",
+              "id": "gcp-accepted",
+              "issue": 72,
+              "kind": "public-comment",
+              "repository": "TeaShaman-cyber/theseus-cloud-shell",
+              "role": "incoming",
+              "span": [
+                0,
+                449
+              ],
+              "text_sha256": "34fdab91593aed453b7a98ef0cf104a4bab202056213bb4324f8425c34ca5444",
+              "updated_at": "2026-12-02T15:08:13Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-cloud-shell/issues/72#issuecomment-7349787886"
+            }
+          ],
+          "raw_sha": "0a99a766ce5c248b40532a9cd672adb4be7227ee250ecdce4f3582d706a06a60",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "df1d3158c99c08e1f77a3b1fdb03f9188e7c0f38a94eb42be6970de28f7cbb57",
+        "capture_truncated": false,
+        "case": "gcp-documentation",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 6711120865,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 257,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "fresh-packet-v1",
+        "raw_bytes": 52041,
+        "raw_sha": "e787617f500a688e2d73d271be41890799c084643d19049bea40b11134cc7221",
+        "reasoning_chars": 2217,
+        "reasoning_present": true,
+        "reasoning_tokens": 581,
+        "request_sha": "a8aa69bd2f445394e15d70c1689ee42994e625b26d0c30b0509bbc08bcf5b7ee",
+        "source_sha": "b01ec9da7ca4ba3e9e57b6b03bdef519f4b38990",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 665,
+          "prompt_tokens": 439,
+          "total_tokens": 1104
+        }
+      }
+    }
+  ]
+}
