@@ -1,0 +1,799 @@
+{
+  "models": {
+    "solar": {
+      "evaluations": {
+        "content_correct": {
+          "clef": {
+            "correct_generations": 5,
+            "decision_costs": {
+              "calls": 11,
+              "input_tokens": 8986,
+              "latency_ns": 3660757077,
+              "output_tokens": 0
+            },
+            "downstream_costs": {
+              "calls": 9,
+              "input_tokens": 6613,
+              "latency_ns": 18068006685,
+              "output_tokens": 966
+            },
+            "generated": 9,
+            "incorrect_generations": 4,
+            "missed_material": [],
+            "skipped": 2,
+            "skipped_cases": [
+              "reuse-measurement-recap",
+              "grammar-quality-unchanged"
+            ],
+            "total_costs": {
+              "calls": 20,
+              "input_tokens": 15599,
+              "latency_ns": 21728763762,
+              "output_tokens": 966
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 5
+          },
+          "clef-flash": {
+            "correct_generations": 5,
+            "decision_costs": {
+              "calls": 11,
+              "input_tokens": 8986,
+              "latency_ns": 3486735030,
+              "output_tokens": 0
+            },
+            "downstream_costs": {
+              "calls": 7,
+              "input_tokens": 5056,
+              "latency_ns": 15977546987,
+              "output_tokens": 797
+            },
+            "generated": 7,
+            "incorrect_generations": 2,
+            "missed_material": [
+              "cost-new-evidence"
+            ],
+            "skipped": 4,
+            "skipped_cases": [
+              "reuse-measurement-recap",
+              "grammar-quality-unchanged",
+              "binding-admission-recap",
+              "cost-new-evidence"
+            ],
+            "total_costs": {
+              "calls": 18,
+              "input_tokens": 14042,
+              "latency_ns": 19464282017,
+              "output_tokens": 797
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 5
+          },
+          "exact": {
+            "correct_generations": 5,
+            "decision_costs": {
+              "calls": 0,
+              "input_tokens": 0,
+              "latency_ns": 0,
+              "output_tokens": 0
+            },
+            "downstream_costs": {
+              "calls": 11,
+              "input_tokens": 8016,
+              "latency_ns": 21864298796,
+              "output_tokens": 1190
+            },
+            "generated": 11,
+            "incorrect_generations": 6,
+            "missed_material": [],
+            "skipped": 0,
+            "skipped_cases": [],
+            "total_costs": {
+              "calls": 11,
+              "input_tokens": 8016,
+              "latency_ns": 21864298796,
+              "output_tokens": 1190
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 5
+          },
+          "hindsight": {
+            "correct_generations": 5,
+            "decision_costs": {
+              "calls": 11,
+              "input_tokens": 8303,
+              "latency_ns": 38194901231,
+              "output_tokens": 0
+            },
+            "downstream_costs": {
+              "calls": 11,
+              "input_tokens": 8016,
+              "latency_ns": 21864298796,
+              "output_tokens": 1190
+            },
+            "generated": 11,
+            "incorrect_generations": 6,
+            "missed_material": [],
+            "skipped": 0,
+            "skipped_cases": [],
+            "total_costs": {
+              "calls": 22,
+              "input_tokens": 16319,
+              "latency_ns": 60059200027,
+              "output_tokens": 1190
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 5
+          },
+          "oracle": {
+            "correct_generations": 5,
+            "decision_costs": {
+              "calls": 0,
+              "input_tokens": 0,
+              "latency_ns": 0,
+              "output_tokens": 0
+            },
+            "downstream_costs": {
+              "calls": 7,
+              "input_tokens": 5135,
+              "latency_ns": 15933944826,
+              "output_tokens": 749
+            },
+            "generated": 7,
+            "incorrect_generations": 2,
+            "missed_material": [],
+            "skipped": 4,
+            "skipped_cases": [
+              "reuse-measurement-recap",
+              "grammar-quality-unchanged",
+              "binding-admission-recap",
+              "latency-still-unknown"
+            ],
+            "total_costs": {
+              "calls": 7,
+              "input_tokens": 5135,
+              "latency_ns": 15933944826,
+              "output_tokens": 749
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 5
+          },
+          "tdecision": {
+            "correct_generations": 5,
+            "decision_costs": {
+              "calls": 11,
+              "input_tokens": 8051,
+              "latency_ns": 63898605527,
+              "output_tokens": 11
+            },
+            "downstream_costs": {
+              "calls": 6,
+              "input_tokens": 4457,
+              "latency_ns": 14659509582,
+              "output_tokens": 659
+            },
+            "generated": 6,
+            "incorrect_generations": 1,
+            "missed_material": [
+              "cost-new-evidence"
+            ],
+            "skipped": 5,
+            "skipped_cases": [
+              "reuse-measurement-recap",
+              "grammar-quality-unchanged",
+              "binding-admission-recap",
+              "cost-new-evidence",
+              "latency-still-unknown"
+            ],
+            "total_costs": {
+              "calls": 17,
+              "input_tokens": 12508,
+              "latency_ns": 78558115109,
+              "output_tokens": 670
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 5
+          }
+        },
+        "strict_correct": {
+          "clef": {
+            "correct_generations": 1,
+            "decision_costs": {
+              "calls": 11,
+              "input_tokens": 8986,
+              "latency_ns": 3660757077,
+              "output_tokens": 0
+            },
+            "downstream_costs": {
+              "calls": 9,
+              "input_tokens": 6613,
+              "latency_ns": 18068006685,
+              "output_tokens": 966
+            },
+            "generated": 9,
+            "incorrect_generations": 8,
+            "missed_material": [],
+            "skipped": 2,
+            "skipped_cases": [
+              "reuse-measurement-recap",
+              "grammar-quality-unchanged"
+            ],
+            "total_costs": {
+              "calls": 20,
+              "input_tokens": 15599,
+              "latency_ns": 21728763762,
+              "output_tokens": 966
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 1
+          },
+          "clef-flash": {
+            "correct_generations": 1,
+            "decision_costs": {
+              "calls": 11,
+              "input_tokens": 8986,
+              "latency_ns": 3486735030,
+              "output_tokens": 0
+            },
+            "downstream_costs": {
+              "calls": 7,
+              "input_tokens": 5056,
+              "latency_ns": 15977546987,
+              "output_tokens": 797
+            },
+            "generated": 7,
+            "incorrect_generations": 6,
+            "missed_material": [
+              "cost-new-evidence"
+            ],
+            "skipped": 4,
+            "skipped_cases": [
+              "reuse-measurement-recap",
+              "grammar-quality-unchanged",
+              "binding-admission-recap",
+              "cost-new-evidence"
+            ],
+            "total_costs": {
+              "calls": 18,
+              "input_tokens": 14042,
+              "latency_ns": 19464282017,
+              "output_tokens": 797
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 1
+          },
+          "exact": {
+            "correct_generations": 1,
+            "decision_costs": {
+              "calls": 0,
+              "input_tokens": 0,
+              "latency_ns": 0,
+              "output_tokens": 0
+            },
+            "downstream_costs": {
+              "calls": 11,
+              "input_tokens": 8016,
+              "latency_ns": 21864298796,
+              "output_tokens": 1190
+            },
+            "generated": 11,
+            "incorrect_generations": 10,
+            "missed_material": [],
+            "skipped": 0,
+            "skipped_cases": [],
+            "total_costs": {
+              "calls": 11,
+              "input_tokens": 8016,
+              "latency_ns": 21864298796,
+              "output_tokens": 1190
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 1
+          },
+          "hindsight": {
+            "correct_generations": 1,
+            "decision_costs": {
+              "calls": 11,
+              "input_tokens": 8303,
+              "latency_ns": 38194901231,
+              "output_tokens": 0
+            },
+            "downstream_costs": {
+              "calls": 11,
+              "input_tokens": 8016,
+              "latency_ns": 21864298796,
+              "output_tokens": 1190
+            },
+            "generated": 11,
+            "incorrect_generations": 10,
+            "missed_material": [],
+            "skipped": 0,
+            "skipped_cases": [],
+            "total_costs": {
+              "calls": 22,
+              "input_tokens": 16319,
+              "latency_ns": 60059200027,
+              "output_tokens": 1190
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 1
+          },
+          "oracle": {
+            "correct_generations": 1,
+            "decision_costs": {
+              "calls": 0,
+              "input_tokens": 0,
+              "latency_ns": 0,
+              "output_tokens": 0
+            },
+            "downstream_costs": {
+              "calls": 7,
+              "input_tokens": 5135,
+              "latency_ns": 15933944826,
+              "output_tokens": 749
+            },
+            "generated": 7,
+            "incorrect_generations": 6,
+            "missed_material": [],
+            "skipped": 4,
+            "skipped_cases": [
+              "reuse-measurement-recap",
+              "grammar-quality-unchanged",
+              "binding-admission-recap",
+              "latency-still-unknown"
+            ],
+            "total_costs": {
+              "calls": 7,
+              "input_tokens": 5135,
+              "latency_ns": 15933944826,
+              "output_tokens": 749
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 1
+          },
+          "tdecision": {
+            "correct_generations": 1,
+            "decision_costs": {
+              "calls": 11,
+              "input_tokens": 8051,
+              "latency_ns": 63898605527,
+              "output_tokens": 11
+            },
+            "downstream_costs": {
+              "calls": 6,
+              "input_tokens": 4457,
+              "latency_ns": 14659509582,
+              "output_tokens": 659
+            },
+            "generated": 6,
+            "incorrect_generations": 5,
+            "missed_material": [
+              "cost-new-evidence"
+            ],
+            "skipped": 5,
+            "skipped_cases": [
+              "reuse-measurement-recap",
+              "grammar-quality-unchanged",
+              "binding-admission-recap",
+              "cost-new-evidence",
+              "latency-still-unknown"
+            ],
+            "total_costs": {
+              "calls": 17,
+              "input_tokens": 12508,
+              "latency_ns": 78558115109,
+              "output_tokens": 670
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 1
+          }
+        }
+      },
+      "observed": 11,
+      "observed_model_ids": [
+        "upstage/solar-mini-4-5:free"
+      ],
+      "over_40_seconds": 0,
+      "reasoning_tokens": 0,
+      "strict_format": 1
+    },
+    "super": {
+      "evaluations": {
+        "content_correct": {
+          "clef": {
+            "correct_generations": 6,
+            "decision_costs": {
+              "calls": 11,
+              "input_tokens": 8986,
+              "latency_ns": 3660757077,
+              "output_tokens": 0
+            },
+            "downstream_costs": {
+              "calls": 9,
+              "input_tokens": 6467,
+              "latency_ns": 343267651124,
+              "output_tokens": 31927
+            },
+            "generated": 9,
+            "incorrect_generations": 3,
+            "missed_material": [],
+            "skipped": 2,
+            "skipped_cases": [
+              "reuse-measurement-recap",
+              "grammar-quality-unchanged"
+            ],
+            "total_costs": {
+              "calls": 20,
+              "input_tokens": 15453,
+              "latency_ns": 346928408201,
+              "output_tokens": 31927
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 5
+          },
+          "clef-flash": {
+            "correct_generations": 4,
+            "decision_costs": {
+              "calls": 11,
+              "input_tokens": 8986,
+              "latency_ns": 3486735030,
+              "output_tokens": 0
+            },
+            "downstream_costs": {
+              "calls": 7,
+              "input_tokens": 4938,
+              "latency_ns": 254080989428,
+              "output_tokens": 21960
+            },
+            "generated": 7,
+            "incorrect_generations": 3,
+            "missed_material": [
+              "cost-new-evidence"
+            ],
+            "skipped": 4,
+            "skipped_cases": [
+              "reuse-measurement-recap",
+              "grammar-quality-unchanged",
+              "binding-admission-recap",
+              "cost-new-evidence"
+            ],
+            "total_costs": {
+              "calls": 18,
+              "input_tokens": 13924,
+              "latency_ns": 257567724458,
+              "output_tokens": 21960
+            },
+            "useful_updates_lost": 1,
+            "useful_updates_retained": 4
+          },
+          "exact": {
+            "correct_generations": 8,
+            "decision_costs": {
+              "calls": 0,
+              "input_tokens": 0,
+              "latency_ns": 0,
+              "output_tokens": 0
+            },
+            "downstream_costs": {
+              "calls": 11,
+              "input_tokens": 7835,
+              "latency_ns": 386265654795,
+              "output_tokens": 36685
+            },
+            "generated": 11,
+            "incorrect_generations": 3,
+            "missed_material": [],
+            "skipped": 0,
+            "skipped_cases": [],
+            "total_costs": {
+              "calls": 11,
+              "input_tokens": 7835,
+              "latency_ns": 386265654795,
+              "output_tokens": 36685
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 5
+          },
+          "hindsight": {
+            "correct_generations": 8,
+            "decision_costs": {
+              "calls": 11,
+              "input_tokens": 8303,
+              "latency_ns": 38194901231,
+              "output_tokens": 0
+            },
+            "downstream_costs": {
+              "calls": 11,
+              "input_tokens": 7835,
+              "latency_ns": 386265654795,
+              "output_tokens": 36685
+            },
+            "generated": 11,
+            "incorrect_generations": 3,
+            "missed_material": [],
+            "skipped": 0,
+            "skipped_cases": [],
+            "total_costs": {
+              "calls": 22,
+              "input_tokens": 16138,
+              "latency_ns": 424460556026,
+              "output_tokens": 36685
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 5
+          },
+          "oracle": {
+            "correct_generations": 5,
+            "decision_costs": {
+              "calls": 0,
+              "input_tokens": 0,
+              "latency_ns": 0,
+              "output_tokens": 0
+            },
+            "downstream_costs": {
+              "calls": 7,
+              "input_tokens": 5020,
+              "latency_ns": 272354377939,
+              "output_tokens": 25967
+            },
+            "generated": 7,
+            "incorrect_generations": 2,
+            "missed_material": [],
+            "skipped": 4,
+            "skipped_cases": [
+              "reuse-measurement-recap",
+              "grammar-quality-unchanged",
+              "binding-admission-recap",
+              "latency-still-unknown"
+            ],
+            "total_costs": {
+              "calls": 7,
+              "input_tokens": 5020,
+              "latency_ns": 272354377939,
+              "output_tokens": 25967
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 5
+          },
+          "tdecision": {
+            "correct_generations": 4,
+            "decision_costs": {
+              "calls": 11,
+              "input_tokens": 8051,
+              "latency_ns": 63898605527,
+              "output_tokens": 11
+            },
+            "downstream_costs": {
+              "calls": 6,
+              "input_tokens": 4357,
+              "latency_ns": 202606537140,
+              "output_tokens": 17700
+            },
+            "generated": 6,
+            "incorrect_generations": 2,
+            "missed_material": [
+              "cost-new-evidence"
+            ],
+            "skipped": 5,
+            "skipped_cases": [
+              "reuse-measurement-recap",
+              "grammar-quality-unchanged",
+              "binding-admission-recap",
+              "cost-new-evidence",
+              "latency-still-unknown"
+            ],
+            "total_costs": {
+              "calls": 17,
+              "input_tokens": 12408,
+              "latency_ns": 266505142667,
+              "output_tokens": 17711
+            },
+            "useful_updates_lost": 1,
+            "useful_updates_retained": 4
+          }
+        },
+        "strict_correct": {
+          "clef": {
+            "correct_generations": 1,
+            "decision_costs": {
+              "calls": 11,
+              "input_tokens": 8986,
+              "latency_ns": 3660757077,
+              "output_tokens": 0
+            },
+            "downstream_costs": {
+              "calls": 9,
+              "input_tokens": 6467,
+              "latency_ns": 343267651124,
+              "output_tokens": 31927
+            },
+            "generated": 9,
+            "incorrect_generations": 8,
+            "missed_material": [],
+            "skipped": 2,
+            "skipped_cases": [
+              "reuse-measurement-recap",
+              "grammar-quality-unchanged"
+            ],
+            "total_costs": {
+              "calls": 20,
+              "input_tokens": 15453,
+              "latency_ns": 346928408201,
+              "output_tokens": 31927
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 1
+          },
+          "clef-flash": {
+            "correct_generations": 1,
+            "decision_costs": {
+              "calls": 11,
+              "input_tokens": 8986,
+              "latency_ns": 3486735030,
+              "output_tokens": 0
+            },
+            "downstream_costs": {
+              "calls": 7,
+              "input_tokens": 4938,
+              "latency_ns": 254080989428,
+              "output_tokens": 21960
+            },
+            "generated": 7,
+            "incorrect_generations": 6,
+            "missed_material": [
+              "cost-new-evidence"
+            ],
+            "skipped": 4,
+            "skipped_cases": [
+              "reuse-measurement-recap",
+              "grammar-quality-unchanged",
+              "binding-admission-recap",
+              "cost-new-evidence"
+            ],
+            "total_costs": {
+              "calls": 18,
+              "input_tokens": 13924,
+              "latency_ns": 257567724458,
+              "output_tokens": 21960
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 1
+          },
+          "exact": {
+            "correct_generations": 2,
+            "decision_costs": {
+              "calls": 0,
+              "input_tokens": 0,
+              "latency_ns": 0,
+              "output_tokens": 0
+            },
+            "downstream_costs": {
+              "calls": 11,
+              "input_tokens": 7835,
+              "latency_ns": 386265654795,
+              "output_tokens": 36685
+            },
+            "generated": 11,
+            "incorrect_generations": 9,
+            "missed_material": [],
+            "skipped": 0,
+            "skipped_cases": [],
+            "total_costs": {
+              "calls": 11,
+              "input_tokens": 7835,
+              "latency_ns": 386265654795,
+              "output_tokens": 36685
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 1
+          },
+          "hindsight": {
+            "correct_generations": 2,
+            "decision_costs": {
+              "calls": 11,
+              "input_tokens": 8303,
+              "latency_ns": 38194901231,
+              "output_tokens": 0
+            },
+            "downstream_costs": {
+              "calls": 11,
+              "input_tokens": 7835,
+              "latency_ns": 386265654795,
+              "output_tokens": 36685
+            },
+            "generated": 11,
+            "incorrect_generations": 9,
+            "missed_material": [],
+            "skipped": 0,
+            "skipped_cases": [],
+            "total_costs": {
+              "calls": 22,
+              "input_tokens": 16138,
+              "latency_ns": 424460556026,
+              "output_tokens": 36685
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 1
+          },
+          "oracle": {
+            "correct_generations": 1,
+            "decision_costs": {
+              "calls": 0,
+              "input_tokens": 0,
+              "latency_ns": 0,
+              "output_tokens": 0
+            },
+            "downstream_costs": {
+              "calls": 7,
+              "input_tokens": 5020,
+              "latency_ns": 272354377939,
+              "output_tokens": 25967
+            },
+            "generated": 7,
+            "incorrect_generations": 6,
+            "missed_material": [],
+            "skipped": 4,
+            "skipped_cases": [
+              "reuse-measurement-recap",
+              "grammar-quality-unchanged",
+              "binding-admission-recap",
+              "latency-still-unknown"
+            ],
+            "total_costs": {
+              "calls": 7,
+              "input_tokens": 5020,
+              "latency_ns": 272354377939,
+              "output_tokens": 25967
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 1
+          },
+          "tdecision": {
+            "correct_generations": 1,
+            "decision_costs": {
+              "calls": 11,
+              "input_tokens": 8051,
+              "latency_ns": 63898605527,
+              "output_tokens": 11
+            },
+            "downstream_costs": {
+              "calls": 6,
+              "input_tokens": 4357,
+              "latency_ns": 202606537140,
+              "output_tokens": 17700
+            },
+            "generated": 6,
+            "incorrect_generations": 5,
+            "missed_material": [
+              "cost-new-evidence"
+            ],
+            "skipped": 5,
+            "skipped_cases": [
+              "reuse-measurement-recap",
+              "grammar-quality-unchanged",
+              "binding-admission-recap",
+              "cost-new-evidence",
+              "latency-still-unknown"
+            ],
+            "total_costs": {
+              "calls": 17,
+              "input_tokens": 12408,
+              "latency_ns": 266505142667,
+              "output_tokens": 17711
+            },
+            "useful_updates_lost": 0,
+            "useful_updates_retained": 1
+          }
+        }
+      },
+      "observed": 11,
+      "observed_model_ids": [
+        "private/nvidia/nemotron-3.5-super-120b-a12b"
+      ],
+      "over_40_seconds": 3,
+      "reasoning_tokens": 35448,
+      "strict_format": 3
+    }
+  },
+  "status": "COMPLETE"
+}

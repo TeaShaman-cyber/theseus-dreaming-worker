@@ -45,3 +45,8 @@ plus 50 ms phase polling and the same capture bound. Bounds remain
 explicit, not unlimited; a limit-triggered attempt is incomplete, not
 a semantic failure. No paid route, automatic retries or new credentials.
 Solar reports cost=0; NIM actual billing is unknown.
+
+## Subsequent complete series
+
+See [complete comparison](complete/README.md) for all 22 attempts and frozen
+routing replay. The pilot counts above describe the original checkpoint.
