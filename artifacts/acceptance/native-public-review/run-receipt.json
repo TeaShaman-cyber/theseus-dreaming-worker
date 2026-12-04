@@ -1,0 +1,14 @@
+{
+  "processOutcome": "PROCESS_COMPLETED",
+  "exitCode": 0,
+  "elapsedSeconds": 78.69,
+  "privateResultSha256": "124cc14d74eea166a3f25f2816c3a297034223bd3ed7a1d53b1f95d4311cec68",
+  "privateResultBytes": 10519,
+  "removedFields": [
+    "/result/passes/1/receipt/runId",
+    "/providerEvidence/1/evidence/requestId"
+  ],
+  "rawSseRetained": false,
+  "actualDebit": "UNKNOWN",
+  "retry": false
+}

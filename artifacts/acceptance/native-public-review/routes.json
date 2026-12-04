@@ -1,0 +1,6 @@
+{
+  "routes": [
+    {"id":"gemma-free","provider":"openrouter","model":"google/gemma-4-31b-it:free","modelFamily":"gemma-4","baseURL":"https://openrouter.int.exe.xyz/api/v1","timeoutMs":90000,"maxOutputTokens":32768,"stream":true},
+    {"id":"nemotron-free","provider":"openrouter","model":"nvidia/nemotron-3.5-lightning:free","modelFamily":"nemotron-3.5","baseURL":"https://openrouter.int.exe.xyz/api/v1","timeoutMs":90000,"maxOutputTokens":65536,"stream":true}
+  ]
+}

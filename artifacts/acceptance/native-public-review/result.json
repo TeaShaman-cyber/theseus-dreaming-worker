@@ -1,0 +1,183 @@
+{
+  "schema": "theseus.dreaming-worker.pilot2-e2e.v1",
+  "result": {
+    "outcome": "PARTIAL",
+    "passes": [
+      {
+        "status": "FAILED",
+        "route": {
+          "id": "gemma-free",
+          "provider": "openrouter",
+          "model": "google/gemma-4-31b-it:free",
+          "modelFamily": "gemma-4"
+        },
+        "observed": null,
+        "failure": {
+          "code": "INFERENCE_FAILED",
+          "message": "Provider rate limited the request"
+        },
+        "recovery": null
+      },
+      {
+        "status": "SUCCESS",
+        "route": {
+          "id": "nemotron-free",
+          "provider": "openrouter",
+          "model": "nvidia/nemotron-3.5-lightning:free",
+          "modelFamily": "nemotron-3.5"
+        },
+        "proposalSet": {
+          "schema": "theseus.dreaming-worker.proposals.v1",
+          "proposals": [
+            {
+              "type": "FACT",
+              "claim": "R04 top-level artifact content decision: SAME_BOUND_CONTENT",
+              "source_refs": [
+                {
+                  "source_ref": "git:TeaShaman-cyber/theseus-dreaming-worker@46d54eb49f28e4ff1989323e7a806f917a2b615e:research/runs/20261204-native-observation-packet/packet.json#/observations/0",
+                  "evidence_hash": "sha256:55097630d595ec29b3381da33fee9f2a4d7d9420ce6af3ccc9be33a503d7a700"
+                }
+              ]
+            },
+            {
+              "type": "INFERENCE",
+              "claim": "live-birch-124-v6-raw execution budget exhaustion prevented full validation",
+              "source_refs": [
+                {
+                  "source_ref": "git:TeaShaman-cyber/theseus-dreaming-worker@46d54eb49f28e4ff1989323e7a806f917a2b615e:research/runs/20261204-native-observation-packet/packet.json#/observations/5",
+                  "evidence_hash": "sha256:82fd72300487d7be715151137bed0b19c1291efe4f3896d2acebed6e985961f0"
+                }
+              ],
+              "assumptions": [
+                "Execution attempts were capped at budget limit"
+              ],
+              "uncertainty": "MEDIUM"
+            },
+            {
+              "type": "HYPOTHESIS",
+              "claim": "Output budget exhaustion causes VALIDATED_NOT_COMMITTED disposition",
+              "why_plausible": "Receipt property failure_code OUTPUT_BUDGET_EXHAUSTED observed for live-birch-124-v6-raw aligning with proposalDisposition VALIDATED_NOT_COMMITTED",
+              "source_refs": [
+                {
+                  "source_ref": "git:TeaShaman-cyber/theseus-dreaming-worker@b61d80d072a4cfc55ebe1fd85edbdd7778eb7785:research/runs/20261204-native-property-lookup/report.json#/receipts/0",
+                  "evidence_hash": "sha256:c3343a3cf2aaa2bfa881c8cfb3fd633647255b525fa55133ea167476ddd8bb34"
+                }
+              ],
+              "falsifier": "Execution completes within budget without budget-exceeded events in journal",
+              "required_evidence": [
+                "journal entries showing no budget exhaustion events for completed runs"
+              ],
+              "competing_explanations": [
+                "Resource timeout",
+                "Infinite loop causing budget drain"
+              ],
+              "uncertainty": "HIGH"
+            },
+            {
+              "type": "UNKNOWN",
+              "claim": "live-birch-124-v5 durable completion status not established",
+              "why_unknown": "Archive replay only observation; coverage declares DECLARED_MEMBERS but scientific support unassessed, currentness unknown",
+              "source_refs": [
+                {
+                  "source_ref": "git:TeaShaman-cyber/theseus-dreaming-worker@46d54eb49f28e4ff1989323e7a806f917a2b615e:research/runs/20261204-native-observation-packet/packet.json#/observations/4",
+                  "evidence_hash": "sha256:808ec654a9e3e92b152a94f493f22023c7bc881d877c8d0b5ce1bec8b1cd2378"
+                }
+              ],
+              "required_evidence": [
+                "Independent reproduction with persistent storage verification"
+              ]
+            }
+          ]
+        },
+        "rawModelOutput": "{\n  \"schema\": \"theseus.dreaming-worker.proposals.v1\",\n  \"proposals\": [\n    {\n      \"type\": \"FACT\",\n      \"claim\": \"R04 top-level artifact content decision: SAME_BOUND_CONTENT\",\n      \"source_refs\": [\n        {\n          \"source_ref\": \"git:TeaShaman-cyber/theseus-dreaming-worker@46d54eb49f28e4ff1989323e7a806f917a2b615e:research/runs/20261204-native-observation-packet/packet.json#/observations/0\",\n          \"evidence_hash\": \"sha256:55097630d595ec29b3381da33fee9f2a4d7d9420ce6af3ccc9be33a503d7a700\"\n        }\n      ]\n    },\n    {\n      \"type\": \"INFERENCE\",\n      \"claim\": \"live-birch-124-v6-raw execution budget exhaustion prevented full validation\",\n      \"source_refs\": [\n        {\n          \"source_ref\": \"git:TeaShaman-cyber/theseus-dreaming-worker@46d54eb49f28e4ff1989323e7a806f917a2b615e:research/runs/20261204-native-observation-packet/packet.json#/observations/5\",\n          \"evidence_hash\": \"sha256:82fd72300487d7be715151137bed0b19c1291efe4f3896d2acebed6e985961f0\"\n        }\n      ],\n      \"assumptions\": [\"Execution attempts were capped at budget limit\"],\n      \"uncertainty\": \"MEDIUM\"\n    },\n    {\n      \"type\": \"HYPOTHESIS\",\n      \"claim\": \"Output budget exhaustion causes VALIDATED_NOT_COMMITTED disposition\",\n      \"why_plausible\": \"Receipt property failure_code OUTPUT_BUDGET_EXHAUSTED observed for live-birch-124-v6-raw aligning with proposalDisposition VALIDATED_NOT_COMMITTED\",\n      \"source_refs\": [\n        {\n          \"source_ref\": \"git:TeaShaman-cyber/theseus-dreaming-worker@b61d80d072a4cfc55ebe1fd85edbdd7778eb7785:research/runs/20261204-native-property-lookup/report.json#/receipts/0\",\n          \"evidence_hash\": \"sha256:c3343a3cf2aaa2bfa881c8cfb3fd633647255b525fa55133ea167476ddd8bb34\"\n        }\n      ],\n      \"falsifier\": \"Execution completes within budget without budget-exceeded events in journal\",\n      \"required_evidence\": [\"journal entries showing no budget exhaustion events for completed runs\"],\n      \"competing_explanations\": [\"Resource timeout\", \"Infinite loop causing budget drain\"],\n      \"uncertainty\": \"HIGH\"\n    },\n    {\n      \"type\": \"UNKNOWN\",\n      \"claim\": \"live-birch-124-v5 durable completion status not established\",\n      \"why_unknown\": \"Archive replay only observation; coverage declares DECLARED_MEMBERS but scientific support unassessed, currentness unknown\",\n      \"source_refs\": [\n        {\n          \"source_ref\": \"git:TeaShaman-cyber/theseus-dreaming-worker@46d54eb49f28e4ff1989323e7a806f917a2b615e:research/runs/20261204-native-observation-packet/packet.json#/observations/4\",\n          \"evidence_hash\": \"sha256:808ec654a9e3e92b152a94f493f22023c7bc881d877c8d0b5ce1bec8b1cd2378\"\n        }\n      ],\n      \"required_evidence\": [\"Independent reproduction with persistent storage verification\"]\n    }\n  ]\n}",
+        "receipt": {
+          "schema": "theseus.dreaming-worker.pilot1-receipt.v1",
+          "scope": "PUBLICATION_SAFE",
+          "packetId": "native-public-review-211-v1",
+          "evidenceFingerprint": "sha256:7821cdb149ab6d197ae18513bb120c6fc0be4f52bad1de142ef51961b7e85ff6",
+          "requestFingerprint": "sha256:f53803dbbf26d75fb8bae080c1a562557215269f9c8f4ac93fb01b53745fcb42",
+          "evidenceCount": 8,
+          "toolsUsed": 0,
+          "memoryUsed": false,
+          "canonicalWrites": 0,
+          "externalModelCalls": 1,
+          "runtimeWitness": "CALLER_OBSERVED",
+          "workspaceActionsObserved": null,
+          "provider": "Nvidia",
+          "model": "nvidia/nemotron-3.5-lightning:free",
+          "finishReason": "stop",
+          "usage": {
+            "inputTokens": 6490,
+            "outputTokens": 12527,
+            "totalTokens": 19017,
+            "reasoningTokens": 11482,
+            "cachedInputTokens": 0
+          }
+        }
+      }
+    ],
+    "comparison": null,
+    "terminalFailure": null,
+    "receipt": {
+      "schema": "theseus.dreaming-worker.pilot2-receipt.v1",
+      "scope": "PUBLICATION_SAFE",
+      "packetId": "native-public-review-211-v1",
+      "evidenceFingerprint": "sha256:7821cdb149ab6d197ae18513bb120c6fc0be4f52bad1de142ef51961b7e85ff6",
+      "requestFingerprint": "sha256:f53803dbbf26d75fb8bae080c1a562557215269f9c8f4ac93fb01b53745fcb42",
+      "evidenceCount": 8,
+      "plannedPasses": 2,
+      "canonicalWrites": 0,
+      "memoryUsed": false,
+      "attemptedPasses": 2,
+      "validPasses": 1,
+      "failedPasses": 1,
+      "confirmedExternalModelCalls": 1,
+      "unresolvedExternalCallAttempts": 1,
+      "independence": "CONFIGURED_DISTINCT"
+    }
+  },
+  "providerEvidence": [
+    {
+      "routeId": "gemma-free",
+      "evidence": {
+        "configuredProvider": "openrouter",
+        "configuredModel": "google/gemma-4-31b-it:free",
+        "configuredModelFamily": "gemma-4",
+        "requestFingerprint": "sha256:f53803dbbf26d75fb8bae080c1a562557215269f9c8f4ac93fb01b53745fcb42",
+        "evidenceFingerprint": "sha256:7821cdb149ab6d197ae18513bb120c6fc0be4f52bad1de142ef51961b7e85ff6",
+        "latencyMs": 157,
+        "status": 429,
+        "providerState": "RESPONDED",
+        "usageState": "ABSENT",
+        "outcome": "FAILURE",
+        "usableArtifact": false,
+        "failureCode": "RATE_LIMITED"
+      }
+    },
+    {
+      "routeId": "nemotron-free",
+      "evidence": {
+        "configuredProvider": "openrouter",
+        "configuredModel": "nvidia/nemotron-3.5-lightning:free",
+        "configuredModelFamily": "nemotron-3.5",
+        "requestFingerprint": "sha256:f53803dbbf26d75fb8bae080c1a562557215269f9c8f4ac93fb01b53745fcb42",
+        "evidenceFingerprint": "sha256:7821cdb149ab6d197ae18513bb120c6fc0be4f52bad1de142ef51961b7e85ff6",
+        "latencyMs": 78434,
+        "observedProvider": "Nvidia",
+        "observedModel": "nvidia/nemotron-3.5-lightning:free",
+        "status": 200,
+        "providerState": "RESPONDED",
+        "usageState": "PRESENT",
+        "usage": {
+          "inputTokens": 6490,
+          "outputTokens": 12527,
+          "totalTokens": 19017,
+          "reasoningTokens": 11482,
+          "cachedInputTokens": 0
+        },
+        "outcome": "SUCCESS",
+        "usableArtifact": true
+      }
+    }
+  ]
+}

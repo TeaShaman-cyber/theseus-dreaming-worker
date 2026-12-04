@@ -1,0 +1,42 @@
+{
+  "sourceCommit": "4290aff5fd7f87fb7459fc7c474063e236f311e6",
+  "requestSha256": "ddf186144840bfbcc2d4a6a666fce77bedf7f9e674b5c815c38656befdef2d7d",
+  "routesSha256": "bef22aa0264651767b3bbd73327d695aee79c9e755c7736cc3e62c8ee5e6aab8",
+  "preflightUtc": "2026-12-04T21:22:16.335347+00:00",
+  "quota": {
+    "used": 3,
+    "limit": 1000,
+    "remaining": 997
+  },
+  "catalog": [
+    {
+      "id": "google/gemma-4-31b-it:free",
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      },
+      "context_length": 262144,
+      "top_provider": {
+        "context_length": 262144,
+        "max_completion_tokens": 32768,
+        "is_moderated": false
+      }
+    },
+    {
+      "id": "nvidia/nemotron-3.5-lightning:free",
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      },
+      "context_length": 1000000,
+      "top_provider": {
+        "context_length": 1000000,
+        "max_completion_tokens": 65536,
+        "is_moderated": false
+      }
+    }
+  ],
+  "maxPhysicalCalls": 2,
+  "retry": false,
+  "actualDebit": "UNKNOWN"
+}
