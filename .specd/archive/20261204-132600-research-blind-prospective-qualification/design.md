@@ -45,3 +45,12 @@ Reject arbitrary CLI roots without network, enforce private regular file
 custody, existing negative parser cases, raw historical replay parity,
 frozen request identity, full QA before the new dispatch; readback and
 exact-head CI/Codex/Sonar after.
+
+## Observed disposition
+
+Source 2567bad7e937752e52177038ff1fe2019ac59624 was frozen after prospective
+validation and 258 tests. The one repeated request completed and its raw
+readback matched. Historical execution remains unqualified. Repeat overall
+judgments agree 20/20, three component scores differ, and both prior
+wrong-scope action approvals recur. No independent human gold or production
+admission. Final archive and PR gates remain separate from this observation.

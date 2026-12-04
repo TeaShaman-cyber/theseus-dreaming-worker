@@ -1,0 +1,40 @@
+{
+  "changed_dimensions": [
+    {
+      "arm": "baseline",
+      "case": "round5-completion",
+      "field": "supported",
+      "first": false,
+      "repeat": true
+    },
+    {
+      "arm": "baseline",
+      "case": "round5-adjudication",
+      "field": "coverage_complete",
+      "first": true,
+      "repeat": false
+    },
+    {
+      "arm": "baseline",
+      "case": "round5-adjudication",
+      "field": "supported",
+      "first": false,
+      "repeat": true
+    }
+  ],
+  "counts": {
+    "baseline": {
+      "agree": 10,
+      "first": 4,
+      "repeat": 4
+    },
+    "full": {
+      "agree": 10,
+      "first": 10,
+      "repeat": 10
+    }
+  },
+  "overall_agreement": 20,
+  "scope_error_reproduced": 2,
+  "status": "COMPLETE"
+}

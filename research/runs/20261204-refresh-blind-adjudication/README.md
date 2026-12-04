@@ -49,3 +49,13 @@ checks frozen blind output hash, exact request, final identity, complete
 judgment roster and literal witnesses before joining the separate key.
 Full stream replay requires the private VM capture. Tests are retrospective
 controls; not a claim that the first live dispatch was preceded by TDD.
+
+## Subsequent prospective qualification
+
+The original assessment above is historical and procedurally unqualified.
+PR201's review identified the missing prospective SpecD step and filesystem
+boundary findings. They were addressed in a new lifecycle, without changing
+historical judgments. See [qualified-repeat](qualified-repeat/README.md)
+for the separately recorded repeat. The original source is preserved at
+3be46ccff106974715cf2b146caba374df8752a0. Current judge.py is the corrected
+fixed-root implementation; the manifest describes current archived files.

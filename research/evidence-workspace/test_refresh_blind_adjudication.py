@@ -106,3 +106,14 @@ for raw in (b'data: {broken json}\\n\\n', b'data: {"choices":[]}\\n\\n'):
     assert r['raw_sha']==judge.sha(raw)
 """
         subprocess.check_call([sys.executable,"-B","-c",script],cwd=p)
+
+    def test_prospective_repeat_comparison(self):
+        p=fresh.ARCHIVE.parent/"20261204-refresh-blind-adjudication/qualified-repeat"
+        result=subprocess.check_output([sys.executable,"-B",str(p/"compare_repeat.py")])
+        self.assertEqual(result,(p/"comparison.json").read_bytes())
+        d=json.loads(result)
+        self.assertEqual(d["overall_agreement"],20)
+        self.assertEqual(d["counts"]["baseline"]["repeat"],4)
+        self.assertEqual(d["counts"]["full"]["repeat"],10)
+        self.assertEqual(d["scope_error_reproduced"],2)
+        self.assertEqual(len(d["changed_dimensions"]),3)
