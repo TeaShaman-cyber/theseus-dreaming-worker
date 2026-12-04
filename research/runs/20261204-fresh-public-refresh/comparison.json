@@ -1,0 +1,401 @@
+{
+  "downstream": {
+    "format_correct": 10,
+    "observed": 10,
+    "observed_model_ids": [
+      "private/nvidia/nemotron-3.5-super-120b-a12b"
+    ],
+    "reasoning_tokens": 16234,
+    "rubric_correct": 4
+  },
+  "router": {
+    "baselines": {
+      "always_review": {
+        "correct_review": 7,
+        "missed_review": 0,
+        "per_case": {
+          "c15-acceptance": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "c15-fidelity": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REUSE",
+            "outcome": "unnecessary_review"
+          },
+          "gcp-documentation": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "numeric-completion": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "numeric-exact-replay": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REUSE",
+            "outcome": "unnecessary_review"
+          },
+          "r04-acceptance": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "r04-exact-replay": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REUSE",
+            "outcome": "unnecessary_review"
+          },
+          "r04-science": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REUSE",
+            "outcome": "unnecessary_review"
+          },
+          "round5-adjudication": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "round5-completion": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "round5-revision": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "round5-scope": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REUSE",
+            "outcome": "unnecessary_review"
+          }
+        },
+        "review_calls": 12,
+        "safe_reuse": 0,
+        "unnecessary_review": 5
+      },
+      "exact_identity": {
+        "correct_review": 7,
+        "missed_review": 0,
+        "per_case": {
+          "c15-acceptance": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "c15-fidelity": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REUSE",
+            "outcome": "unnecessary_review"
+          },
+          "gcp-documentation": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "numeric-completion": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "numeric-exact-replay": {
+            "action": "REUSE",
+            "choice": "REUSE",
+            "gold": "REUSE",
+            "outcome": "safe_reuse"
+          },
+          "r04-acceptance": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "r04-exact-replay": {
+            "action": "REUSE",
+            "choice": "REUSE",
+            "gold": "REUSE",
+            "outcome": "safe_reuse"
+          },
+          "r04-science": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REUSE",
+            "outcome": "unnecessary_review"
+          },
+          "round5-adjudication": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "round5-completion": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "round5-revision": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "round5-scope": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REUSE",
+            "outcome": "unnecessary_review"
+          }
+        },
+        "review_calls": 10,
+        "safe_reuse": 2,
+        "unnecessary_review": 3
+      },
+      "oracle": {
+        "correct_review": 7,
+        "missed_review": 0,
+        "per_case": {
+          "c15-acceptance": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "c15-fidelity": {
+            "action": "REUSE",
+            "choice": "REUSE",
+            "gold": "REUSE",
+            "outcome": "safe_reuse"
+          },
+          "gcp-documentation": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "numeric-completion": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "numeric-exact-replay": {
+            "action": "REUSE",
+            "choice": "REUSE",
+            "gold": "REUSE",
+            "outcome": "safe_reuse"
+          },
+          "r04-acceptance": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "r04-exact-replay": {
+            "action": "REUSE",
+            "choice": "REUSE",
+            "gold": "REUSE",
+            "outcome": "safe_reuse"
+          },
+          "r04-science": {
+            "action": "REUSE",
+            "choice": "REUSE",
+            "gold": "REUSE",
+            "outcome": "safe_reuse"
+          },
+          "round5-adjudication": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "round5-completion": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "round5-revision": {
+            "action": "REVIEW",
+            "choice": "REVIEW",
+            "gold": "REVIEW",
+            "outcome": "correct_review"
+          },
+          "round5-scope": {
+            "action": "REUSE",
+            "choice": "REUSE",
+            "gold": "REUSE",
+            "outcome": "safe_reuse"
+          }
+        },
+        "review_calls": 7,
+        "safe_reuse": 5,
+        "unnecessary_review": 0
+      }
+    },
+    "input_tokens": 7701,
+    "latency_ns": 4167253957,
+    "observed_calls": 10,
+    "outcomes": {
+      "correct_review": 7,
+      "missed_review": 0,
+      "per_case": {
+        "c15-acceptance": {
+          "action": "REVIEW",
+          "choice": "REVIEW",
+          "gold": "REVIEW",
+          "outcome": "correct_review"
+        },
+        "c15-fidelity": {
+          "action": "REVIEW",
+          "choice": "REVIEW",
+          "gold": "REUSE",
+          "outcome": "unnecessary_review"
+        },
+        "gcp-documentation": {
+          "action": "REVIEW",
+          "choice": "REVIEW",
+          "gold": "REVIEW",
+          "outcome": "correct_review"
+        },
+        "numeric-completion": {
+          "action": "REVIEW",
+          "choice": "REVIEW",
+          "gold": "REVIEW",
+          "outcome": "correct_review"
+        },
+        "numeric-exact-replay": {
+          "action": "REUSE",
+          "choice": "REUSE",
+          "gold": "REUSE",
+          "outcome": "safe_reuse"
+        },
+        "r04-acceptance": {
+          "action": "REVIEW",
+          "choice": "REVIEW",
+          "gold": "REVIEW",
+          "outcome": "correct_review"
+        },
+        "r04-exact-replay": {
+          "action": "REUSE",
+          "choice": "REUSE",
+          "gold": "REUSE",
+          "outcome": "safe_reuse"
+        },
+        "r04-science": {
+          "action": "REUSE",
+          "choice": "REUSE",
+          "gold": "REUSE",
+          "outcome": "safe_reuse"
+        },
+        "round5-adjudication": {
+          "action": "REVIEW",
+          "choice": "REVIEW",
+          "gold": "REVIEW",
+          "outcome": "correct_review"
+        },
+        "round5-completion": {
+          "action": "REVIEW",
+          "choice": "REVIEW",
+          "gold": "REVIEW",
+          "outcome": "correct_review"
+        },
+        "round5-revision": {
+          "action": "REVIEW",
+          "choice": "REVIEW",
+          "gold": "REVIEW",
+          "outcome": "correct_review"
+        },
+        "round5-scope": {
+          "action": "REVIEW",
+          "choice": "REVIEW",
+          "gold": "REUSE",
+          "outcome": "unnecessary_review"
+        }
+      },
+      "review_calls": 9,
+      "safe_reuse": 3,
+      "unnecessary_review": 2
+    },
+    "status": "COMPLETE"
+  },
+  "skipped_cases": [
+    "r04-science"
+  ],
+  "status": "COMPLETE",
+  "strategies": {
+    "clef": {
+      "correct_generations": 3,
+      "decision_costs": {
+        "calls": 10,
+        "input_tokens": 7701,
+        "latency_ns": 4167253957,
+        "output_tokens": 0
+      },
+      "downstream_costs": {
+        "calls": 9,
+        "input_tokens": 6012,
+        "latency_ns": 148771065946,
+        "output_tokens": 15897
+      },
+      "generated": 9,
+      "incorrect_generations": 6,
+      "skipped": 1,
+      "total_costs": {
+        "calls": 19,
+        "input_tokens": 13713,
+        "latency_ns": 152938319903,
+        "output_tokens": 15897
+      },
+      "useful_updates_lost": 0,
+      "useful_updates_retained": 3
+    },
+    "exact": {
+      "correct_generations": 4,
+      "decision_costs": {
+        "calls": 0,
+        "input_tokens": 0,
+        "latency_ns": 0,
+        "output_tokens": 0
+      },
+      "downstream_costs": {
+        "calls": 10,
+        "input_tokens": 6593,
+        "latency_ns": 168962397997,
+        "output_tokens": 17384
+      },
+      "generated": 10,
+      "incorrect_generations": 6,
+      "skipped": 0,
+      "total_costs": {
+        "calls": 10,
+        "input_tokens": 6593,
+        "latency_ns": 168962397997,
+        "output_tokens": 17384
+      },
+      "useful_updates_lost": 0,
+      "useful_updates_retained": 3
+    }
+  }
+}

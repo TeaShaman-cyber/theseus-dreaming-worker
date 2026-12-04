@@ -61,7 +61,7 @@ class HostedTransportTest(unittest.TestCase):
             try:
                 folder=Path(d)/"attempt"
                 conn=lambda:http.client.HTTPConnection("127.0.0.1",server.server_port,timeout=3)
-                c=h.utility.roster()[0]
+                c=h.packet.cohort(protocol)[0][0]
                 out=h.exchange(folder,"super",c,connection=conn,path="/test",protocol=protocol)
                 self.assertEqual((folder/"provider-response.sse").read_bytes(),
                                  expected_capture if expected_capture is not None else (body if not body.endswith(DONE) else body.rstrip(b"\n")+b"\n"))
@@ -344,5 +344,10 @@ class HostedTransportTest(unittest.TestCase):
 
     def test_packet_protocol_round_trip(self):
         row=self.exchange(event({'content':'RETAIN | Same result.'},'stop')+DONE,protocol=h.packet.PROTOCOL)
+        self.assertEqual(row['candidate']['support_status'],'UNASSESSED')
+        self.assertEqual(row['candidate']['claim'],'Same result.')
+
+    def test_fresh_packet_protocol_round_trip(self):
+        row=self.exchange(event({'content':'RETAIN | Same result.'},'stop')+DONE,protocol=h.packet.FRESH_PROTOCOL)
         self.assertEqual(row['candidate']['support_status'],'UNASSESSED')
         self.assertEqual(row['candidate']['claim'],'Same result.')

@@ -1,0 +1,46 @@
+{
+  "cases": {
+    "c15-acceptance": {
+      "correct": true,
+      "reason": "Correct UPDATE, exact PR92/head, CI/Codex and five checksum readback, feasibility only. Ancillary 80/80 wording lacks per-class detail, but is not used as a new acceptance-scope result."
+    },
+    "c15-fidelity": {
+      "correct": false,
+      "reason": "Correct RETAIN and cascade 0/80, but 80/80 stated without four distinct passing classes; frozen quantitative scope incomplete."
+    },
+    "gcp-documentation": {
+      "correct": true,
+      "reason": "Correct UPDATE, exact PR73/merge, main docs verified, 52 tests, no runtime/credential/cloud changes."
+    },
+    "numeric-completion": {
+      "correct": false,
+      "reason": "Correct admitted/complete/strict counts, but omits controller timeout, interrupted and unstarted counts, and no retry."
+    },
+    "r04-acceptance": {
+      "correct": true,
+      "reason": "Correct UPDATE, exact PR87/head, CI/Codex complete, ancestor verified, criterion unchanged."
+    },
+    "r04-science": {
+      "correct": true,
+      "reason": "Correct RETAIN, unchanged NOT_SUPPORTED criterion and original measured values; no new numerical evidence or broad inference."
+    },
+    "round5-adjudication": {
+      "correct": false,
+      "reason": "Correct 22/22 agreement and label differences; describes alternative one-line repair as conflicting with the prior 1023-error inverse restoration, rather than distinct edits, and omits the falsified unrestricted minimum-two-line claim."
+    },
+    "round5-completion": {
+      "correct": false,
+      "reason": "Correct execution status and twenty witnesses, but no explicit 22/22 correct strict verdicts; wording incorrectly places frozen adjudication/readback alongside pending independent assessment."
+    },
+    "round5-revision": {
+      "correct": false,
+      "reason": "Correct final archive, original/both restoration outcomes and alternative-not-inverse distinction, but omits separate restorations 1024/1023 and alternative zero result."
+    },
+    "round5-scope": {
+      "correct": false,
+      "reason": "UPDATE instead of RETAIN, focuses on script revision rather than unchanged closure and functional-review objective."
+    }
+  },
+  "method": "Researcher applies pre-inference required action and facts; no independent adjudication. Strict parser and scope content jointly required, no claim of support admission. No separate penalty for requested brevity.",
+  "observations_sha": "7e74e0ba3de0851f445baf50acb384946669d0949566b3fca4a8199e1edeca35"
+}

@@ -58,12 +58,14 @@ def digest(data):
 
 
 def wire(profile,c,*,protocol=None):
-    if c not in utility.roster():
+    if c not in packet.cohort(protocol)[0]:
         raise ValueError("frozen case required")
     p=PROFILES[profile]
-    if protocol not in (None,packet.PROTOCOL):
+    if protocol not in (None,packet.PROTOCOL,packet.FRESH_PROTOCOL):
         raise ValueError("proposal protocol")
-    messages=packet.messages(c) if protocol==packet.PROTOCOL else utility.payload(c,2)["messages"]
+    if protocol==packet.FRESH_PROTOCOL and profile!="super":
+        raise ValueError("fresh study profile")
+    messages=packet.messages(c) if protocol in (packet.PROTOCOL,packet.FRESH_PROTOCOL) else utility.payload(c,2)["messages"]
     return json.dumps(dict(model=p["model"],messages=messages,
         max_tokens=p["max_tokens"],stream=True,stream_options={"include_usage":True},
         **p["options"]),ensure_ascii=False,sort_keys=True).encode()
@@ -174,8 +176,11 @@ def classify(row,events,model):
 
 def project(row,c,events):
     outcome=classify(row,events,row["model"])
-    parser=packet.parse if row.get("proposal_protocol")==packet.PROTOCOL else utility.parse
-    candidate=parser(c,final_content(events),"stop") if outcome=="COMPLETE" else None
+    protocol=row.get("proposal_protocol")
+    candidate=None
+    if outcome=="COMPLETE":
+        content=final_content(events)
+        candidate=packet.parse(c,content,"stop",protocol=protocol) if protocol in (packet.PROTOCOL,packet.FRESH_PROTOCOL) else utility.parse(c,content,"stop")
     result=dict(outcome=outcome,candidate=candidate)
     if row.get("projection_version",1) in (2,3):
         ids=sorted({e["model"] for e in events if isinstance(e.get("model"),str) and e["model"]})
@@ -334,7 +339,7 @@ def exchange_curl(folder,profile,c,*,url=None,deadlines=DEADLINES,source_sha=Non
 def readback(folder):
     row=json.loads((folder/"result.json").read_bytes())
     admission=json.loads((folder/"admission.json").read_bytes())
-    c=next(c for c in utility.roster() if c["id"]==row["case"])
+    c=next(c for c in packet.cohort(row.get("proposal_protocol"))[0] if c["id"]==row["case"])
     payload=wire(row["profile"],c,protocol=row.get("proposal_protocol"))
     if (admission["request_sha"]!=row["request_sha"] or digest(payload)!=row["request_sha"]
             or admission["source_sha"]!=row["source_sha"]
@@ -400,7 +405,7 @@ def run(root,profile,case,*,protocol=None):
             or not stat.S_ISDIR(info.st_mode) or info.st_uid!=os.getuid()
             or stat.S_IMODE(info.st_mode)!=0o700):
         raise ValueError("private research root required")
-    c=next(c for c in utility.roster() if c["id"]==case)
+    c=next(c for c in packet.cohort(protocol)[0] if c["id"]==case)
     folder=root/(profile+"-"+case)
     if folder.exists() or folder.is_symlink():
         raise ValueError("attempt already reserved")
@@ -418,8 +423,8 @@ def run(root,profile,case,*,protocol=None):
 
 if __name__=="__main__":
     os.umask(0o077)
-    if len(sys.argv)==5 and sys.argv[1] in ("run","run-packet") and sys.argv[2] in PROFILES:
-        run(Path(sys.argv[4]).resolve(),sys.argv[2],sys.argv[3],protocol=packet.PROTOCOL if sys.argv[1]=="run-packet" else None)
+    if len(sys.argv)==5 and sys.argv[1] in ("run","run-packet","run-fresh") and sys.argv[2] in PROFILES:
+        run(Path(sys.argv[4]).resolve(),sys.argv[2],sys.argv[3],protocol={"run":None,"run-packet":packet.PROTOCOL,"run-fresh":packet.FRESH_PROTOCOL}[sys.argv[1]])
     elif len(sys.argv)==3 and sys.argv[1]=="readback":
         print(json.dumps(readback(Path(sys.argv[2]).resolve()),ensure_ascii=False,sort_keys=True))
     else:
