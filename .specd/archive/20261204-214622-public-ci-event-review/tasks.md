@@ -2,9 +2,9 @@
 
 ## 1. Operator review
 
-- [ ] 1.1 Freeze real event evidence and bounded request.
+- [x] 1.1 Freeze real event evidence and bounded request.
       artifacts/acceptance/public-ci-event-review/.
       (Req: Evidence remains separate from interpretation)
-- [ ] 1.2 Execute existing worker and assess actionable incremental value.
+- [x] 1.2 Execute existing worker and assess actionable incremental value.
       artifacts/acceptance/public-ci-event-review/, docs/native-public-review.md.
       (Req: Deterministic sufficiency precedes additional model work)

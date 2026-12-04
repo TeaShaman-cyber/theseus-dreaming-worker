@@ -1,0 +1,188 @@
+{
+  "schema": "theseus.dreaming-worker.pilot2-e2e.v1",
+  "result": {
+    "outcome": "PARTIAL",
+    "passes": [
+      {
+        "status": "SUCCESS",
+        "route": {
+          "id": "ernie-free",
+          "provider": "openrouter",
+          "model": "baidu/ernie-5.5-flash-preview:free",
+          "modelFamily": "ernie-5.5"
+        },
+        "proposalSet": {
+          "schema": "theseus.dreaming-worker.proposals.v1",
+          "proposals": [
+            {
+              "type": "INFERENCE",
+              "claim": "Reviewer assumption needing qualification: the dismissal rests on \"A missing-object failure requires a shallow canonical checkout\", treating the QA workflow as the only relevant path. Observed: the failure was in the quality-report workflow, a non-canonical path whose checkout omits fetch-depth, so the reviewer's generalization holds only if checkout settings are assumed identical across workflows.",
+              "source_refs": [
+                {
+                  "source_ref": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/blob/5b0e08bf7e9ca3cb21dbaeb3fa92c26e2ae6cbf3/.github/workflows/qa.yml#witness-1",
+                  "evidence_hash": "sha256:5601bd97d6855dc137ecb338a4a27791cb234a2fcccf97bc1c7cfe9d74b9441a"
+                },
+                {
+                  "source_ref": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/blob/5b0e08bf7e9ca3cb21dbaeb3fa92c26e2ae6cbf3/.github/workflows/quality-report.yml#witness-2",
+                  "evidence_hash": "sha256:e9f13ac09d5feb26a7b7982f6d7cd5b0814d07754072bd67b4fe040726b838a2"
+                },
+                {
+                  "source_ref": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/pull/212#issuecomment-7424658278#witness-3",
+                  "evidence_hash": "sha256:f9b7e5a3485a202417b77ffa441a1370dec0f4177a1e71341b27e500e3eec34f"
+                },
+                {
+                  "source_ref": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/47428427327/job/145374967342#witness-4",
+                  "evidence_hash": "sha256:f901f0a3def15d5d63bb3135ee735eb649bca07bdf526a9296fb6ca1155f8b78"
+                }
+              ],
+              "assumptions": [
+                "Omitted fetch-depth in quality-report.yml defaults to a shallow clone; that default behavior is not directly quoted in the evidence.",
+                "The comment's \"canonical QA path\" refers to qa.yml and excludes quality-report.yml."
+              ],
+              "uncertainty": "MEDIUM"
+            },
+            {
+              "type": "HYPOTHESIS",
+              "claim": "A new CI guard would prevent recurrence: a job running the operator/verification suite under actions/checkout with fetch-depth: 1, paired with a lint asserting fetch-depth parity across every workflow that invokes the shared verification tool. This is distinct from the already-merged verifyArchive fix.",
+              "why_plausible": "The verifyArchive correction removed history dependence and a local depth-one clone passed, but remote CI at the corrected head is not yet accepted and coverage is PARTIAL, so a shallow CI job plus a parity lint would test the generalization that no workflow silently relies on full history.",
+              "source_refs": [
+                {
+                  "source_ref": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/blob/5b0e08bf7e9ca3cb21dbaeb3fa92c26e2ae6cbf3/.github/workflows/quality-report.yml#witness-2",
+                  "evidence_hash": "sha256:e9f13ac09d5feb26a7b7982f6d7cd5b0814d07754072bd67b4fe040726b838a2"
+                },
+                {
+                  "source_ref": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/47428427327/job/145374967342#witness-4",
+                  "evidence_hash": "sha256:f901f0a3def15d5d63bb3135ee735eb649bca07bdf526a9296fb6ca1155f8b78"
+                },
+                {
+                  "source_ref": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/blob/13ba04ae59753783d643a25ba80120e08bf1e127/tools/agent/prepare-native-review.mjs#witness-5",
+                  "evidence_hash": "sha256:78253e0fc85395988bb2fd4e91fc49f762192fc4a3c06d888829fed488d482ca"
+                }
+              ],
+              "falsifier": "The depth-one CI job passes at the corrected head and the parity lint reports identical fetch-depth for all workflows calling the verification tool, indicating no residual history dependence or cross-workflow divergence remains.",
+              "required_evidence": [
+                "A CI run at the corrected head executing the operator tests under fetch-depth: 1 that passes.",
+                "Lint or inventory output listing the fetch-depth setting for each workflow that runs the shared verification tool."
+              ],
+              "competing_explanations": [
+                "The defect was fully contained in verifyArchive, so no cross-workflow guard is warranted.",
+                "Per-workflow fetch-depth differences are intentional, making a parity lint prone to false positives."
+              ],
+              "uncertainty": "MEDIUM"
+            }
+          ]
+        },
+        "rawModelOutput": "{\"schema\":\"theseus.dreaming-worker.proposals.v1\",\"proposals\":[{\"type\":\"INFERENCE\",\"claim\":\"Reviewer assumption needing qualification: the dismissal rests on \\\"A missing-object failure requires a shallow canonical checkout\\\", treating the QA workflow as the only relevant path. Observed: the failure was in the quality-report workflow, a non-canonical path whose checkout omits fetch-depth, so the reviewer's generalization holds only if checkout settings are assumed identical across workflows.\",\"source_refs\":[{\"source_ref\":\"https://github.com/TeaShaman-cyber/theseus-dreaming-worker/blob/5b0e08bf7e9ca3cb21dbaeb3fa92c26e2ae6cbf3/.github/workflows/qa.yml#witness-1\",\"evidence_hash\":\"sha256:5601bd97d6855dc137ecb338a4a27791cb234a2fcccf97bc1c7cfe9d74b9441a\"},{\"source_ref\":\"https://github.com/TeaShaman-cyber/theseus-dreaming-worker/blob/5b0e08bf7e9ca3cb21dbaeb3fa92c26e2ae6cbf3/.github/workflows/quality-report.yml#witness-2\",\"evidence_hash\":\"sha256:e9f13ac09d5feb26a7b7982f6d7cd5b0814d07754072bd67b4fe040726b838a2\"},{\"source_ref\":\"https://github.com/TeaShaman-cyber/theseus-dreaming-worker/pull/212#issuecomment-7424658278#witness-3\",\"evidence_hash\":\"sha256:f9b7e5a3485a202417b77ffa441a1370dec0f4177a1e71341b27e500e3eec34f\"},{\"source_ref\":\"https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/47428427327/job/145374967342#witness-4\",\"evidence_hash\":\"sha256:f901f0a3def15d5d63bb3135ee735eb649bca07bdf526a9296fb6ca1155f8b78\"}],\"assumptions\":[\"Omitted fetch-depth in quality-report.yml defaults to a shallow clone; that default behavior is not directly quoted in the evidence.\",\"The comment's \\\"canonical QA path\\\" refers to qa.yml and excludes quality-report.yml.\"],\"uncertainty\":\"MEDIUM\"},{\"type\":\"HYPOTHESIS\",\"claim\":\"A new CI guard would prevent recurrence: a job running the operator/verification suite under actions/checkout with fetch-depth: 1, paired with a lint asserting fetch-depth parity across every workflow that invokes the shared verification tool. This is distinct from the already-merged verifyArchive fix.\",\"why_plausible\":\"The verifyArchive correction removed history dependence and a local depth-one clone passed, but remote CI at the corrected head is not yet accepted and coverage is PARTIAL, so a shallow CI job plus a parity lint would test the generalization that no workflow silently relies on full history.\",\"source_refs\":[{\"source_ref\":\"https://github.com/TeaShaman-cyber/theseus-dreaming-worker/blob/5b0e08bf7e9ca3cb21dbaeb3fa92c26e2ae6cbf3/.github/workflows/quality-report.yml#witness-2\",\"evidence_hash\":\"sha256:e9f13ac09d5feb26a7b7982f6d7cd5b0814d07754072bd67b4fe040726b838a2\"},{\"source_ref\":\"https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/47428427327/job/145374967342#witness-4\",\"evidence_hash\":\"sha256:f901f0a3def15d5d63bb3135ee735eb649bca07bdf526a9296fb6ca1155f8b78\"},{\"source_ref\":\"https://github.com/TeaShaman-cyber/theseus-dreaming-worker/blob/13ba04ae59753783d643a25ba80120e08bf1e127/tools/agent/prepare-native-review.mjs#witness-5\",\"evidence_hash\":\"sha256:78253e0fc85395988bb2fd4e91fc49f762192fc4a3c06d888829fed488d482ca\"}],\"falsifier\":\"The depth-one CI job passes at the corrected head and the parity lint reports identical fetch-depth for all workflows calling the verification tool, indicating no residual history dependence or cross-workflow divergence remains.\",\"required_evidence\":[\"A CI run at the corrected head executing the operator tests under fetch-depth: 1 that passes.\",\"Lint or inventory output listing the fetch-depth setting for each workflow that runs the shared verification tool.\"],\"competing_explanations\":[\"The defect was fully contained in verifyArchive, so no cross-workflow guard is warranted.\",\"Per-workflow fetch-depth differences are intentional, making a parity lint prone to false positives.\"],\"uncertainty\":\"MEDIUM\"}]}",
+        "receipt": {
+          "schema": "theseus.dreaming-worker.pilot1-receipt.v1",
+          "scope": "PUBLICATION_SAFE",
+          "packetId": "public-ci-event-211-v1",
+          "evidenceFingerprint": "sha256:a8bbf11fb82bf32eb8bfa9432e5c34513e1c75af78274819016a93f990328091",
+          "requestFingerprint": "sha256:a3de6794e1569dcbe9210cbf626fcac034a1123f16a31a7b17977a2a628649fe",
+          "evidenceCount": 5,
+          "toolsUsed": 0,
+          "memoryUsed": false,
+          "canonicalWrites": 0,
+          "externalModelCalls": 1,
+          "runtimeWitness": "CALLER_OBSERVED",
+          "workspaceActionsObserved": null,
+          "provider": "Baidu",
+          "model": "baidu/ernie-5.5-flash-preview:free",
+          "finishReason": "stop",
+          "usage": {
+            "inputTokens": 2554,
+            "outputTokens": 4949,
+            "totalTokens": 7503,
+            "reasoningTokens": 3884,
+            "cachedInputTokens": 0
+          }
+        }
+      },
+      {
+        "status": "FAILED",
+        "route": {
+          "id": "nemotron-free",
+          "provider": "openrouter",
+          "model": "nvidia/nemotron-3.5-lightning:free",
+          "modelFamily": "nemotron-3.5"
+        },
+        "observed": null,
+        "failure": {
+          "code": "OUTPUT_BUDGET_EXHAUSTED",
+          "message": "PILOT2_OUTPUT_BUDGET_EXHAUSTED: Provider exhausted the output budget before producing usable final content"
+        },
+        "recovery": null
+      }
+    ],
+    "comparison": null,
+    "terminalFailure": null,
+    "receipt": {
+      "schema": "theseus.dreaming-worker.pilot2-receipt.v1",
+      "scope": "PUBLICATION_SAFE",
+      "packetId": "public-ci-event-211-v1",
+      "evidenceFingerprint": "sha256:a8bbf11fb82bf32eb8bfa9432e5c34513e1c75af78274819016a93f990328091",
+      "requestFingerprint": "sha256:a3de6794e1569dcbe9210cbf626fcac034a1123f16a31a7b17977a2a628649fe",
+      "evidenceCount": 5,
+      "plannedPasses": 2,
+      "canonicalWrites": 0,
+      "memoryUsed": false,
+      "attemptedPasses": 2,
+      "validPasses": 1,
+      "failedPasses": 1,
+      "confirmedExternalModelCalls": 1,
+      "unresolvedExternalCallAttempts": 1,
+      "independence": "CONFIGURED_DISTINCT"
+    }
+  },
+  "providerEvidence": [
+    {
+      "routeId": "ernie-free",
+      "evidence": {
+        "configuredProvider": "openrouter",
+        "configuredModel": "baidu/ernie-5.5-flash-preview:free",
+        "configuredModelFamily": "ernie-5.5",
+        "requestFingerprint": "sha256:a3de6794e1569dcbe9210cbf626fcac034a1123f16a31a7b17977a2a628649fe",
+        "evidenceFingerprint": "sha256:a8bbf11fb82bf32eb8bfa9432e5c34513e1c75af78274819016a93f990328091",
+        "latencyMs": 21846,
+        "observedProvider": "Baidu",
+        "observedModel": "baidu/ernie-5.5-flash-preview:free",
+        "status": 200,
+        "providerState": "RESPONDED",
+        "usageState": "PRESENT",
+        "usage": {
+          "inputTokens": 2554,
+          "outputTokens": 4949,
+          "totalTokens": 7503,
+          "reasoningTokens": 3884,
+          "cachedInputTokens": 0
+        },
+        "outcome": "SUCCESS",
+        "usableArtifact": true
+      }
+    },
+    {
+      "routeId": "nemotron-free",
+      "evidence": {
+        "configuredProvider": "openrouter",
+        "configuredModel": "nvidia/nemotron-3.5-lightning:free",
+        "configuredModelFamily": "nemotron-3.5",
+        "requestFingerprint": "sha256:a3de6794e1569dcbe9210cbf626fcac034a1123f16a31a7b17977a2a628649fe",
+        "evidenceFingerprint": "sha256:a8bbf11fb82bf32eb8bfa9432e5c34513e1c75af78274819016a93f990328091",
+        "latencyMs": 44572,
+        "status": 200,
+        "providerState": "RESPONDED",
+        "usageState": "PRESENT",
+        "usage": {
+          "inputTokens": 3233,
+          "outputTokens": 8192,
+          "totalTokens": 11425,
+          "reasoningTokens": 8192,
+          "cachedInputTokens": 0
+        },
+        "outcome": "FAILURE",
+        "usableArtifact": false,
+        "failureCode": "OUTPUT_BUDGET_EXHAUSTED"
+      }
+    }
+  ]
+}

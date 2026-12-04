@@ -1,0 +1,21 @@
+{
+  "job": {
+    "id": 145386307735,
+    "head_sha": "13ba04ae59753783d643a25ba80120e08bf1e127",
+    "conclusion": "success",
+    "html_url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/actions/runs/47431684007/job/145386307735"
+  },
+  "steps": [
+    {
+      "name": "Checkout exact PR head",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Measure combined native and PostgreSQL coverage",
+      "conclusion": "success",
+      "number": 8
+    }
+  ],
+  "scope": "existing quality-report job at corrected head; not PR merge acceptance"
+}

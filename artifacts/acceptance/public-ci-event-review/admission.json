@@ -1,0 +1,42 @@
+{
+  "sourceCommit": "df7dea3d67c14985b1c0abd52df6337976615f2c",
+  "requestSha256": "8b5e3b8ae7f684454bbf7fe9ba806779ef97802b081f6a2e0ad845ff6bd448e3",
+  "routesSha256": "2583e550227f198d22df616b6e4b549c4520513884ab73fff54df8ea1cefbff2",
+  "preflightUtc": "2026-12-04T21:48:06.102325+00:00",
+  "quota": {
+    "used": 4,
+    "limit": 1000,
+    "remaining": 996
+  },
+  "catalog": [
+    {
+      "id": "baidu/ernie-5.5-flash-preview:free",
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      },
+      "context_length": 1024000,
+      "top_provider": {
+        "context_length": 1024000,
+        "max_completion_tokens": 921600,
+        "is_moderated": false
+      }
+    },
+    {
+      "id": "nvidia/nemotron-3.5-lightning:free",
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      },
+      "context_length": 1000000,
+      "top_provider": {
+        "context_length": 1000000,
+        "max_completion_tokens": 65536,
+        "is_moderated": false
+      }
+    }
+  ],
+  "maxPhysicalCalls": 2,
+  "retry": false,
+  "actualDebit": "UNKNOWN"
+}
