@@ -5,6 +5,7 @@ import re
 import public_refresh_utility as utility
 
 PROTOCOL="packet-v1"
+FRESH_PROTOCOL="fresh-packet-v1"
 OLD_SUFFIX=("Output the chosen action, a pipe separator, the substantive statement, then a pipe separator and PI. "
             "P and I denote the supplied sources.")
 NEW_SUFFIX=("Output the chosen action, a pipe separator, then the substantive statement. "
@@ -20,8 +21,17 @@ def messages(c):
     return result
 
 
-def binding(c):
-    if c not in utility.roster():
+def cohort(protocol):
+    if protocol in (None,PROTOCOL):
+        return utility.roster(),utility.refresh.FIXTURE_SHA
+    if protocol==FRESH_PROTOCOL:
+        import fresh_public_refresh as fresh
+        return fresh.residual(),fresh.FIXTURE_SHA
+    raise ValueError("proposal protocol")
+
+
+def binding(c,*,protocol=PROTOCOL):
+    if c not in cohort(protocol)[0]:
         raise ValueError("frozen case required")
     result=[]
     for role,key in (("prior","prior"),("incoming","event")):
@@ -31,7 +41,7 @@ def binding(c):
     return result
 
 
-def project(c,text,finish,*,legacy=False):
+def project(c,text,finish,*,legacy=False,protocol=PROTOCOL):
     if finish!="stop" or not isinstance(text,str) or len(text)>2000:
         return None
     if legacy:
@@ -41,16 +51,16 @@ def project(c,text,finish,*,legacy=False):
     m=re.fullmatch(pattern,text.strip())
     if not m or not m[2].strip() or (legacy and not m[3].strip()):
         return None
-    result=dict(action=m[1],claim=m[2].strip(),input_packet=binding(c),
-                fixture_sha=utility.refresh.FIXTURE_SHA,support_status="UNASSESSED",
+    result=dict(action=m[1],claim=m[2].strip(),input_packet=binding(c,protocol=protocol),
+                fixture_sha=cohort(protocol)[1],support_status="UNASSESSED",
                 raw_sha=hashlib.sha256(text.encode()).hexdigest())
     if legacy:
         result.update(original_marker=m[3].strip(),diagnostic_only=True)
     return result
 
 
-def parse(c,text,finish):
-    return project(c,text,finish)
+def parse(c,text,finish,*,protocol=PROTOCOL):
+    return project(c,text,finish,protocol=protocol)
 
 
 def legacy_extract(c,text,finish):

@@ -40,3 +40,32 @@ class FreshRefreshTest(unittest.TestCase):
         self.assertEqual(r["observed_calls"],1)
         with self.assertRaises(ValueError):
             f.summarize([dict(row,request_sha="bad")])
+
+    def test_downstream_uses_exact_existing_packet_prompt(self):
+        import json
+        import public_refresh_hosted as h
+        import public_refresh_packet as p
+        c=f.residual()[0]
+        new=json.loads(h.wire("super",c,protocol=p.FRESH_PROTOCOL))
+        previous=json.loads(h.wire("super",p.utility.roster()[0],protocol=p.PROTOCOL))
+        self.assertEqual(new["messages"][0],previous["messages"][0])
+        self.assertEqual({k:v for k,v in new.items() if k!="messages"},
+                         {k:v for k,v in previous.items() if k!="messages"})
+        self.assertEqual(json.loads(new["messages"][1]["content"]),
+                         old.request(c,"hindsight")["state"])
+        with self.assertRaises(ValueError):
+            h.wire("super",c,protocol=p.PROTOCOL)
+        with self.assertRaises(ValueError):
+            h.wire("super",p.utility.roster()[0],protocol=p.FRESH_PROTOCOL)
+
+    def test_fresh_packet_binding_and_fail_closed(self):
+        import public_refresh_packet as p
+        c=f.residual()[0]
+        row=p.parse(c,"RETAIN | Unchanged result.","stop",protocol=p.FRESH_PROTOCOL)
+        self.assertEqual(row["fixture_sha"],f.FIXTURE_SHA)
+        self.assertEqual(row["support_status"],"UNASSESSED")
+        self.assertEqual([x["id"] for x in row["input_packet"]],[c["prior"],c["event"]])
+        self.assertNotIn("source_refs",row)
+        self.assertIsNone(p.parse(c,"RETAIN | Unchanged result.","length",protocol=p.FRESH_PROTOCOL))
+        with self.assertRaises(ValueError):
+            p.parse(dict(c,event=c["prior"]),"RETAIN | Unchanged result.","stop",protocol=p.FRESH_PROTOCOL)

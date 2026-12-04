@@ -13,6 +13,7 @@ import public_knowledge_refresh as old
 ARCHIVE=Path(__file__).resolve().parents[1]/"runs/20261204-fresh-public-refresh"
 SOURCES_SHA="aea242699a6514b0653910a2bb828456609b2981d531fc915f40878ab398be1a"
 CASES_SHA="9bdbb66386121033f97ca93ca236ba97e5e0eddb698e042c2677386a1bcff53c"
+FIXTURE_SHA=hashlib.sha256(("fresh-public-refresh-v1:"+SOURCES_SHA+":"+CASES_SHA).encode()).hexdigest()
 MODEL="clef"
 
 

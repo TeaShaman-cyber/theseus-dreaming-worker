@@ -1,0 +1,50 @@
+{
+  "cases_sha": "9bdbb66386121033f97ca93ca236ba97e5e0eddb698e042c2677386a1bcff53c",
+  "clef_receipt_sha": "f0d98bc12f1eaad3de47467936e54f42027225fd599c589c3829c885f8020403",
+  "fixture_sha": "99a53ffc46a9c54ad15121c7b24cad2624785450632f2aff0782c87b50ef12c2",
+  "profile": "super",
+  "protocol": "fresh-packet-v1",
+  "requests": [
+    {
+      "case": "r04-science",
+      "request_sha": "131c8cdb9d0b7539ae41afeafa369a6fd03b84fb0c5157c49eee7b53aa4cd2ae"
+    },
+    {
+      "case": "r04-acceptance",
+      "request_sha": "85c5bf3959b1bd28f0626cc1b41b8f03044adf0283f7c2dd5e67912a84dbe824"
+    },
+    {
+      "case": "c15-fidelity",
+      "request_sha": "598a2eb1856233b34a10fd00d7809c91359766eb67ebae3e77072169ef47b23d"
+    },
+    {
+      "case": "c15-acceptance",
+      "request_sha": "647aac05c6472984bae3bfdb23c613a45721dedba36de1ecd6dbebb5cfffb1ab"
+    },
+    {
+      "case": "round5-completion",
+      "request_sha": "3721c8db7dc7c5e03a931da16b66b17c9b9e8032d38cb6a1785eb7c9333fdd4d"
+    },
+    {
+      "case": "round5-adjudication",
+      "request_sha": "fc2b6c90715625d14ba4ba788c9390ae7cfa9d2fb217a284dca4e65ca0686a80"
+    },
+    {
+      "case": "round5-revision",
+      "request_sha": "0ec4d09003ca608f797046cc3f0984bdca3fe16e031f6dafd48ad632258e6855"
+    },
+    {
+      "case": "round5-scope",
+      "request_sha": "d8dc36d17a7f4e4873524530b827d305bda9db3b5fdbb3e5a9201de9ddea461c"
+    },
+    {
+      "case": "numeric-completion",
+      "request_sha": "b38118daa431f98d4655b1855dd8cb257f329b759fcb3bd380d197379d32a375"
+    },
+    {
+      "case": "gcp-documentation",
+      "request_sha": "a8aa69bd2f445394e15d70c1689ee42994e625b26d0c30b0509bbc08bcf5b7ee"
+    }
+  ],
+  "sources_sha": "aea242699a6514b0653910a2bb828456609b2981d531fc915f40878ab398be1a"
+}
