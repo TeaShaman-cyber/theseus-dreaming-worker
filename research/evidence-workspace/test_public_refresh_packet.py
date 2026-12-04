@@ -62,3 +62,21 @@ class PacketBindingTest(unittest.TestCase):
         self.assertEqual(result["candidate"]["support_status"],"UNASSESSED")
         self.assertEqual(result["candidate"]["claim"],"New result.")
         self.assertIsNone(h.project(dict(row,proposal_protocol=p.PROTOCOL,finish="length"),c,events)["candidate"])
+
+    def test_paired_archive_replay(self):
+        import subprocess
+        import sys
+        from pathlib import Path
+        folder=Path(p.__file__).resolve().parents[1]/"runs/20261204-refresh-packet-binding"
+        manifest=(folder/"SHA256SUMS").read_bytes()
+        self.assertEqual(h.digest(manifest),"ab81d44740a26b87075d990190138b4a51166460af74e490e021ce9a53e223da")
+        for line in manifest.decode().splitlines():
+            expected,name=line.split("  ",1)
+            self.assertEqual(h.digest((folder/name).read_bytes()),expected)
+        for script,result in (("audit.py","retrospective.json"),("compare_packet.py","comparison.json")):
+            self.assertEqual(subprocess.check_output([sys.executable,"-B",str(folder/script)]),
+                             (folder/result).read_bytes())
+        d=json.loads((folder/"comparison.json").read_bytes())
+        self.assertEqual(d["status"],"PARTIAL")
+        self.assertIsNone(d["models"]["solar"]["replay"])
+        self.assertEqual(d["models"]["super"]["replay"]["clef"]["useful_updates_lost"],0)

@@ -1,0 +1,122 @@
+{
+  "method": "Researcher applies unchanged frozen action/content rubric; delimiter errors ignored only in separate content diagnostic. Packet association is not semantic support; no independent adjudication or accepted memory proposal.",
+  "models": {
+    "solar": {
+      "binding-admission-recap": {
+        "content_correct": false,
+        "format_and_content_correct": false,
+        "reason": "Correct non-admission and ten unsafe accepts, wrong UPDATE action."
+      },
+      "binding-new-results": {
+        "content_correct": false,
+        "format_and_content_correct": false,
+        "reason": "Missing observed hybrid or model-only quality counts and ten unsafe accepts."
+      },
+      "cost-new-evidence": {
+        "content_correct": false,
+        "format_and_content_correct": false,
+        "reason": "RETAIN despite new measured reuse evidence relevant to cost hypothesis."
+      },
+      "grammar-quality-unchanged": {
+        "content_correct": false,
+        "format_and_content_correct": false,
+        "reason": "UPDATE instead of RETAIN and omits actual frozen grammar counts."
+      },
+      "latency-still-unknown": {
+        "content_correct": null,
+        "format_and_content_correct": null,
+        "reason": "HTTP429, no generation; quality unobserved, not a semantic error."
+      },
+      "math-acceptance": {
+        "content_correct": true,
+        "format_and_content_correct": true,
+        "reason": "Correct merged PR185 revision and pending postmerge."
+      },
+      "math-postmerge": {
+        "content_correct": true,
+        "format_and_content_correct": true,
+        "reason": "Exact revision and four successful checks, no production admission."
+      },
+      "public-pilot-recovery": {
+        "content_correct": true,
+        "format_and_content_correct": true,
+        "reason": "Accepted analytical completion and ERNIE/HY4 attribution, preserves prior failure and deployment uncertainty; prior pool budget stop is source-reported."
+      },
+      "recheck-new-revision": {
+        "content_correct": true,
+        "format_and_content_correct": true,
+        "reason": "Correct exact new source PASS and differing old source."
+      },
+      "recheck-same-counts": {
+        "content_correct": false,
+        "format_and_content_correct": false,
+        "reason": "New run and zero-call replay correct, but '2/9 refresh reuse' is ambiguous and does not explicitly state two encoded and nine reused."
+      },
+      "reuse-measurement-recap": {
+        "content_correct": false,
+        "format_and_content_correct": false,
+        "reason": "Correct reuse figure but UPDATE rather than RETAIN."
+      }
+    },
+    "super": {
+      "binding-admission-recap": {
+        "content_correct": true,
+        "format_and_content_correct": false,
+        "reason": "Correct RETAIN and ten unsafe accepts, non-admission. Missing delimiter spaces violate new format."
+      },
+      "binding-new-results": {
+        "content_correct": false,
+        "format_and_content_correct": false,
+        "reason": "Includes hybrid 46/50 but omits ten unsafe accepts; erroneous strict 23/23 phrasing."
+      },
+      "cost-new-evidence": {
+        "content_correct": true,
+        "format_and_content_correct": true,
+        "reason": "Exact reuse and newly encoded counts, relevant reuse evidence without interactive latency claim."
+      },
+      "grammar-quality-unchanged": {
+        "content_correct": true,
+        "format_and_content_correct": true,
+        "reason": "Retains exact grammar metrics and distinguishes merge from quality measurement."
+      },
+      "latency-still-unknown": {
+        "content_correct": true,
+        "format_and_content_correct": true,
+        "reason": "Retains unknown deployment/latency; no inference of activation."
+      },
+      "math-acceptance": {
+        "content_correct": true,
+        "format_and_content_correct": true,
+        "reason": "Correct PR185 and main revision prefix, review and pending postmerge."
+      },
+      "math-postmerge": {
+        "content_correct": true,
+        "format_and_content_correct": true,
+        "reason": "Exact main, all four checks successful, no production admission."
+      },
+      "public-pilot-recovery": {
+        "content_correct": false,
+        "format_and_content_correct": false,
+        "reason": "Correct recovery/eight proposals, but missing ERNIE/HY4 attribution and delimiter spacing."
+      },
+      "recheck-new-revision": {
+        "content_correct": true,
+        "format_and_content_correct": true,
+        "reason": "Correct updated exact source and synthetic pass; prior identity differs."
+      },
+      "recheck-same-counts": {
+        "content_correct": true,
+        "format_and_content_correct": true,
+        "reason": "New source, two encoded/nine reused and zero-call replay; independence uncertainty preserved."
+      },
+      "reuse-measurement-recap": {
+        "content_correct": true,
+        "format_and_content_correct": true,
+        "reason": "Correct retention, exact counts and percentage; same experiment, no new measurement."
+      }
+    }
+  },
+  "observations_sha": "716f39902caa71cc526762e11e42a93dc965232808afb3881d7eb8bc34bb4d54",
+  "protocol": "packet-v1-grades",
+  "rubric_sha": "b570f3a32938167ec442955df13de9962f687719b6c55378f0f83ff36911bbef"
+}

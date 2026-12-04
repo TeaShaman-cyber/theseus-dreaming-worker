@@ -1,0 +1,212 @@
+{
+  "models": {
+    "solar": {
+      "attempt_latency_ns": 11927801682,
+      "attempted": 11,
+      "complete_costs": {
+        "calls": 10,
+        "input_tokens": 7467,
+        "latency_ns": 11518863226,
+        "output_tokens": 1083
+      },
+      "completed": 10,
+      "content_correct": 4,
+      "format_and_content_correct": 4,
+      "format_correct": 10,
+      "old_matched_latency_ns": 20546261391,
+      "old_matched_reasoning_tokens": 0,
+      "reasoning_tokens": 0,
+      "replay": null,
+      "status": "PARTIAL",
+      "useful_updates": 4
+    },
+    "super": {
+      "attempt_latency_ns": 159834875861,
+      "attempted": 11,
+      "complete_costs": {
+        "calls": 11,
+        "input_tokens": 7890,
+        "latency_ns": 159834875861,
+        "output_tokens": 18186
+      },
+      "completed": 11,
+      "content_correct": 9,
+      "format_and_content_correct": 8,
+      "format_correct": 9,
+      "old_matched_latency_ns": 386265654795,
+      "old_matched_reasoning_tokens": 35448,
+      "reasoning_tokens": 16930,
+      "replay": {
+        "clef": {
+          "correct_generations": 6,
+          "decision_costs": {
+            "calls": 11,
+            "input_tokens": 8986,
+            "latency_ns": 3660757077,
+            "output_tokens": 0
+          },
+          "downstream_costs": {
+            "calls": 9,
+            "input_tokens": 6512,
+            "latency_ns": 135760237671,
+            "output_tokens": 15749
+          },
+          "generated": 9,
+          "incorrect_generations": 3,
+          "missed_material": [],
+          "skipped": 2,
+          "total_costs": {
+            "calls": 20,
+            "input_tokens": 15498,
+            "latency_ns": 139420994748,
+            "output_tokens": 15749
+          },
+          "useful_updates_lost": 0,
+          "useful_updates_retained": 5
+        },
+        "clef-flash": {
+          "correct_generations": 5,
+          "decision_costs": {
+            "calls": 11,
+            "input_tokens": 8986,
+            "latency_ns": 3486735030,
+            "output_tokens": 0
+          },
+          "downstream_costs": {
+            "calls": 7,
+            "input_tokens": 4973,
+            "latency_ns": 115751457209,
+            "output_tokens": 13230
+          },
+          "generated": 7,
+          "incorrect_generations": 2,
+          "missed_material": [
+            "cost-new-evidence"
+          ],
+          "skipped": 4,
+          "total_costs": {
+            "calls": 18,
+            "input_tokens": 13959,
+            "latency_ns": 119238192239,
+            "output_tokens": 13230
+          },
+          "useful_updates_lost": 1,
+          "useful_updates_retained": 4
+        },
+        "exact": {
+          "correct_generations": 8,
+          "decision_costs": {
+            "calls": 0,
+            "input_tokens": 0,
+            "latency_ns": 0,
+            "output_tokens": 0
+          },
+          "downstream_costs": {
+            "calls": 11,
+            "input_tokens": 7890,
+            "latency_ns": 159834875861,
+            "output_tokens": 18186
+          },
+          "generated": 11,
+          "incorrect_generations": 3,
+          "missed_material": [],
+          "skipped": 0,
+          "total_costs": {
+            "calls": 11,
+            "input_tokens": 7890,
+            "latency_ns": 159834875861,
+            "output_tokens": 18186
+          },
+          "useful_updates_lost": 0,
+          "useful_updates_retained": 5
+        },
+        "hindsight": {
+          "correct_generations": 8,
+          "decision_costs": {
+            "calls": 11,
+            "input_tokens": 8303,
+            "latency_ns": 38194901231,
+            "output_tokens": 0
+          },
+          "downstream_costs": {
+            "calls": 11,
+            "input_tokens": 7890,
+            "latency_ns": 159834875861,
+            "output_tokens": 18186
+          },
+          "generated": 11,
+          "incorrect_generations": 3,
+          "missed_material": [],
+          "skipped": 0,
+          "total_costs": {
+            "calls": 22,
+            "input_tokens": 16193,
+            "latency_ns": 198029777092,
+            "output_tokens": 18186
+          },
+          "useful_updates_lost": 0,
+          "useful_updates_retained": 5
+        },
+        "oracle": {
+          "correct_generations": 5,
+          "decision_costs": {
+            "calls": 0,
+            "input_tokens": 0,
+            "latency_ns": 0,
+            "output_tokens": 0
+          },
+          "downstream_costs": {
+            "calls": 7,
+            "input_tokens": 5055,
+            "latency_ns": 116728126385,
+            "output_tokens": 13372
+          },
+          "generated": 7,
+          "incorrect_generations": 2,
+          "missed_material": [],
+          "skipped": 4,
+          "total_costs": {
+            "calls": 7,
+            "input_tokens": 5055,
+            "latency_ns": 116728126385,
+            "output_tokens": 13372
+          },
+          "useful_updates_lost": 0,
+          "useful_updates_retained": 5
+        },
+        "tdecision": {
+          "correct_generations": 4,
+          "decision_costs": {
+            "calls": 11,
+            "input_tokens": 8051,
+            "latency_ns": 63898605527,
+            "output_tokens": 11
+          },
+          "downstream_costs": {
+            "calls": 6,
+            "input_tokens": 4387,
+            "latency_ns": 106827030872,
+            "output_tokens": 12117
+          },
+          "generated": 6,
+          "incorrect_generations": 2,
+          "missed_material": [
+            "cost-new-evidence"
+          ],
+          "skipped": 5,
+          "total_costs": {
+            "calls": 17,
+            "input_tokens": 12438,
+            "latency_ns": 170725636399,
+            "output_tokens": 12128
+          },
+          "useful_updates_lost": 1,
+          "useful_updates_retained": 4
+        }
+      },
+      "status": "COMPLETE",
+      "useful_updates": 5
+    }
+  },
+  "status": "PARTIAL"
+}

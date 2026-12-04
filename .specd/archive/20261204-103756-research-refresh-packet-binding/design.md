@@ -16,7 +16,7 @@ production gate, private egress, paid route, or automatic fallback.
 
 First reproject all 22 previously completed outputs, independently verify
 frozen request and final hashes, preserve original raw suffix and action/
-claim spans. Only an unambiguous single line with exactly two separators
+claim field content with original-text hash. Only an unambiguous single line with exactly two separators
 can be retrospectively segmented; ambiguous or truncated outputs remain
 unbound. The result is a diagnostic, never a recovered supported proposal.
 For a prospective paired control, replace only the v2 system prompt's
@@ -52,3 +52,14 @@ No-op deltas.
 Exact input and request identity, lossless field extraction, rejected
 ambiguity/truncation, unchanged old receipts, no support admission, source
 roles, and local transport projection/readback.
+
+## Observed disposition
+
+All 22 planned attempts were dispatched; Solar completed ten and returned
+API-key HTTP429 on the final case. The affected route stopped, with no retry.
+The independently planned Super arm proceeded on its original eleven cases
+after the scope clarification recorded in #190. Overall PARTIAL, Solar quality
+and usage for the refused request unknown. All original raw attempts were
+verified. Packet custody remains unassessed semantic support; the original
+source markers are retained in the historical diagnostics. The combined
+format/content score is not a source-support admission metric.
