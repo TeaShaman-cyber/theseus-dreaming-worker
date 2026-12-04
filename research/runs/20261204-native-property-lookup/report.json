@@ -1,0 +1,76 @@
+{
+  "binding": "AUTHOR_BOUND_KEYS",
+  "externalModelCalls": 0,
+  "recovered": 2,
+  "packetBytes": 5841,
+  "receiptBytes": 1708,
+  "receipts": [
+    {
+      "status": "FOUND",
+      "scope": {
+        "subject": "live-birch-124-v6-raw",
+        "role": "journal-execution",
+        "workFingerprint": "sha256:47037f09276017588d7d2f3d3875494a42c4570a1817c63ae7466d9f9a5a5a67"
+      },
+      "property": "failure_code",
+      "event_kind": "KNOWN_FAILURE",
+      "ordinal": 4,
+      "value": "OUTPUT_BUDGET_EXHAUSTED",
+      "source": {
+        "path": "research/model-pool/live-acceptance/heldout-live-v6-raw-readback.json",
+        "bytes": 18494,
+        "sha256": "417b19d5a4207f4eaa5a95a47144f29386a4464045acf546d2c81ed6453ac2dd",
+        "manifest_sha256": "df6860579b044170cb2e03453c9ce1aeb555bf7ecc15aa2fe6571af642eb186c",
+        "locator": "journal[4].entry.event.code"
+      }
+    },
+    {
+      "status": "FOUND",
+      "scope": {
+        "subject": "R04",
+        "repository": "TeaShaman-cyber/theseus-public-observatory",
+        "directory": "experiments/historical/tid-recovery/R04",
+        "revisions": [
+          "4112ae82e253703f78d00090f4f12c10b25228d4",
+          "8ad1074f860c79a0f5484c076126356a1a13a098"
+        ],
+        "role": "artifact-content",
+        "binding": {
+          "case": "R04",
+          "directory": "experiments/historical/tid-recovery/R04",
+          "members": [
+            "r04.py",
+            "test_r04.py",
+            "requirements.lock",
+            "result.json"
+          ],
+          "repository": "TeaShaman-cyber/theseus-public-observatory",
+          "role": "experiment-result",
+          "schema": "R04-top-level-v1",
+          "shape": {
+            "case": "str",
+            "descriptive_gate": "bool",
+            "filter_sos": "list",
+            "h5py": "str",
+            "inference": "str",
+            "numpy": "str",
+            "python": "str",
+            "pywavelets": "str",
+            "rows": "list",
+            "scipy": "str",
+            "summaries": "list"
+          }
+        }
+      },
+      "property": "member_sha256",
+      "member": "result.json",
+      "value": "6239b3896380888904888bb3268e4b9b1ebcc2223cc1be4b979c7b5868701f7e",
+      "source": {
+        "path": "research/runs/20261204-native-receipt-projection/observations.json",
+        "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+        "bytes": 13595,
+        "locator": "cases[0].packet.content.{prior,incoming}.members[\"result.json\"]"
+      }
+    }
+  ]
+}
