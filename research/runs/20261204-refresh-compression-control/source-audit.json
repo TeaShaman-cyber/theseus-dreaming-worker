@@ -1,0 +1,162 @@
+{
+  "baseline_sha": "7e74e0ba3de0851f445baf50acb384946669d0949566b3fca4a8199e1edeca35",
+  "method": "Retrospective author audit: source text contains the missing distinctions. Word counts use whitespace splitting, not tokens. Spans are source custody, not automatic entailment.",
+  "rows": [
+    {
+      "case": "r04-science",
+      "claim_words": 50,
+      "failure_witness_spans": [],
+      "old_correct": true
+    },
+    {
+      "case": "r04-acceptance",
+      "claim_words": 37,
+      "failure_witness_spans": [],
+      "old_correct": true
+    },
+    {
+      "case": "c15-fidelity",
+      "claim_words": 45,
+      "failure_witness_spans": [
+        {
+          "role": "prior",
+          "source_sha": "e073aeeb1cfad5f0ecd0388ae50f93b52d323ad356af056ca917adc2b879dc08",
+          "span": [
+            55,
+            120
+          ],
+          "text": "all 80 surrogates pass per white/t3/ARFIMA/bandpass; cascade 0/80"
+        }
+      ],
+      "old_correct": false
+    },
+    {
+      "case": "c15-acceptance",
+      "claim_words": 36,
+      "failure_witness_spans": [],
+      "old_correct": true
+    },
+    {
+      "case": "round5-completion",
+      "claim_words": 47,
+      "failure_witness_spans": [
+        {
+          "role": "incoming",
+          "source_sha": "cd5e3c7cbe3f275c9e736315c22eef4bc111185a710b3c9fb1c8e74c9672b21f",
+          "span": [
+            17,
+            78
+          ],
+          "text": "22/22 custody verified, all correct target verdict and strict"
+        },
+        {
+          "role": "incoming",
+          "source_sha": "cd5e3c7cbe3f275c9e736315c22eef4bc111185a710b3c9fb1c8e74c9672b21f",
+          "span": [
+            686,
+            737
+          ],
+          "text": "Alice's independent fifth-round assessment pending."
+        }
+      ],
+      "old_correct": false
+    },
+    {
+      "case": "round5-adjudication",
+      "claim_words": 46,
+      "failure_witness_spans": [
+        {
+          "role": "incoming",
+          "source_sha": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+          "span": [
+            568,
+            684
+          ],
+          "text": "AB conditional unit alternative line3 repair zero errors on all1024, disproves unrestricted minimum two-line repair."
+        }
+      ],
+      "old_correct": false
+    },
+    {
+      "case": "round5-revision",
+      "claim_words": 44,
+      "failure_witness_spans": [
+        {
+          "role": "incoming",
+          "source_sha": "7a9be3e24c7f2bb0151d3218f6153a56fc9268469ce1e3d34a3d08a3562bd03f",
+          "span": [
+            301,
+            411
+          ],
+          "text": "original1 error, restore line2=1024, restore line3=1023, restore both=0, alternative conditional unit line3=0."
+        }
+      ],
+      "old_correct": false
+    },
+    {
+      "case": "round5-scope",
+      "claim_words": 44,
+      "failure_witness_spans": [
+        {
+          "role": "prior",
+          "source_sha": "82ca9eb18be733ff547cb9230858618fefd675ff1d52d73f8e44942b677aea59",
+          "span": [
+            896,
+            1034
+          ],
+          "text": "Close current math series at round5; future benign functional-review/context-acquisition transfer, no new model calls, no gate or release."
+        },
+        {
+          "role": "incoming",
+          "source_sha": "7a9be3e24c7f2bb0151d3218f6153a56fc9268469ce1e3d34a3d08a3562bd03f",
+          "span": [
+            613,
+            672
+          ],
+          "text": "Existing math series closed, no new model calls or release."
+        }
+      ],
+      "old_correct": false
+    },
+    {
+      "case": "numeric-completion",
+      "claim_words": 32,
+      "failure_witness_spans": [
+        {
+          "role": "incoming",
+          "source_sha": "23f63725a0315bd62ab383e41ceb2d27f67b3008a98939e32563f2fd20587799",
+          "span": [
+            22,
+            86
+          ],
+          "text": "controller RuntimeMaxSec=1800 expired, SIGTERM, same invocation."
+        },
+        {
+          "role": "incoming",
+          "source_sha": "23f63725a0315bd62ab383e41ceb2d27f67b3008a98939e32563f2fd20587799",
+          "span": [
+            87,
+            285
+          ],
+          "text": "42 admitted of 48, 41 complete HTTP200/stop/DONE independently verified (40 aggregate rows plus one individually recovered), 1 interrupted with partial stream and no terminal receipt, 6 not started."
+        },
+        {
+          "role": "incoming",
+          "source_sha": "23f63725a0315bd62ab383e41ceb2d27f67b3008a98939e32563f2fd20587799",
+          "span": [
+            691,
+            748
+          ],
+          "text": "No retries, no schema change, no pooling unpaired repeat."
+        }
+      ],
+      "old_correct": false
+    },
+    {
+      "case": "gcp-documentation",
+      "claim_words": 30,
+      "failure_witness_spans": [],
+      "old_correct": true
+    }
+  ]
+}
