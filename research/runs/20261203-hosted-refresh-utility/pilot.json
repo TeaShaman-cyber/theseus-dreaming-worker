@@ -1,0 +1,106 @@
+{
+  "cases": [
+    {
+      "completion_evidence": "SSE_DONE",
+      "derived": {
+        "candidate": null,
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE"
+      },
+      "final_content": "UPDATE | prior untested cost domain is evidenced by Experiment #042 (research/real-generation-412 ff40fe7632dd9b2f04aa3d4fee2bfb2e2c67ed01), terminal local-only pass; PR #426 1d5172abfc1d56c8e587fb439732e42ca5a54eda merged with checks success. 99,917/106,070 reused (94.1991%), 6,153 new local, removed=0, nothing externalized. Real refresh work confirmed; interactive latency unproven, no production activation/cloud backfill implied. | I",
+      "final_sha256": "1db1978aa48c6968c70453b8d8aa24b6a8aee991fea85b4bcc1269d953d05a10",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_truncated": false,
+        "case": "cost-new-evidence",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 69747840799,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "outcome": "MODEL_IDENTITY_UNKNOWN",
+        "output_chars": 439,
+        "profile": "super",
+        "raw_bytes": 747311,
+        "raw_sha": "34414512fdbe5eb495870b0fff87a4950f672142a56d4a8f6de0e453b9472d89",
+        "reasoning_chars": 31718,
+        "reasoning_present": true,
+        "reasoning_tokens": 8093,
+        "request_sha": "6bc8c816c5b889e2edd4e3731df27ddaf4c69acc26d5d29041a7b69a69602880",
+        "source_sha": "5fafac7f4ca65f6e3f00805283287ac45db59434",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 8267,
+          "prompt_tokens": 663,
+          "total_tokens": 8930
+        }
+      },
+      "reason": "Substantive new reuse evidence and preserved latency uncertainty, but invalid source suffix I and backend ID differs; no strict admission.",
+      "rubric_pass": false
+    },
+    {
+      "completion_evidence": "NOUS_STOP_USAGE_EOF",
+      "derived": {
+        "candidate": null,
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE"
+      },
+      "final_content": "RETAIN | P proposes testing interactive/operational cost with a fixed continuation-question benchmark, while I reports completed experiment #042 as a local-only pass (99,917/106,070 contents reused, 6,153 new encoded, removed=0) qualifying reuse/readiness but implying no production activation or full cloud backfill; neither supplies current interactive latency or cost measurements. | P|I",
+      "final_sha256": "d37571568032fbc8cee4c930744f57a53774471c09bf3be598107f26abebdf6c",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_truncated": false,
+        "case": "cost-new-evidence",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 1274435244,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "INCOMPLETE_STREAM",
+        "output_chars": 390,
+        "profile": "solar",
+        "projection_version": 2,
+        "raw_bytes": 10113,
+        "raw_sha": "42d878bab8ce3d00be18b25f1fa9afa198f1571f16ed1ada79cad2fb030d1154",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "a486f0ee642463643b4194f9c71741153d1d59f909b5f9cf7c8f56d95b082908",
+        "source_sha": "ae291a3bbf92242d9e666ed7856c9d013e713770",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 90,
+          "prompt_tokens": 678,
+          "total_tokens": 768
+        }
+      },
+      "reason": "Relevant counts and uncertainty, but RETAIN instead of UPDATE and invalid P|I source suffix; no strict admission.",
+      "rubric_pass": false
+    }
+  ],
+  "limits": "Hosted checkpoint identity and actual NIM debit unknown; raw captures stay private on VM. Offline reclassification does not alter original receipts or constitute new inference.",
+  "pilot_calls": 2,
+  "plan_sha": "6e07a24f71d8b27816a8aaf73aa04286b0e9b235de5990efd4e9040c5db6cb31",
+  "planned_calls": 22,
+  "preflight": {
+    "curl_nous_catalog_http": 200,
+    "python_nous_catalog_http": 403,
+    "solar_post_before_curl": false
+  },
+  "protocol": "hosted-refresh-transport-pilot-v1",
+  "remaining_calls": 20
+}
