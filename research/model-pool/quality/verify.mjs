@@ -6,7 +6,7 @@ import { parseProposalSet } from '../../../src/dreaming/proposal-schema.ts';
 import { runPilot0 } from '../../../src/dreaming/dry-run.ts';
 import { pilot1RequestFingerprint } from '../../../src/dreaming/pilot1-runner.ts';
 // A missing/malformed value is unknown, never evidence of zero spend.
-const isReportedZero=value=>value===0||value==='0';
+import { hasReportedZeroPricing, isReportedZero } from './reported-pricing.mjs';
 for(const value of [null,undefined,false,true,'',' ',[],[0],{},'unknown',1,'1']){
  assert.equal(isReportedZero(value),false);
 }
@@ -23,7 +23,7 @@ for (const route of ['solar','ernie','tencent']){
  assert.equal(rows.length,8);
  assert.equal(rows[0].kind,'catalog');
  assert.ok(rows[0].model.endsWith(':free'));
- assert.ok(Object.values(rows[0].pricing).every(v=>v===0||v==='0'));
+ assert.ok(hasReportedZeroPricing(rows[0].pricing), 'nonempty reported zero pricing required');
  assert.deepEqual(rows.slice(1,-1).map(r=>r.id),cases.map(c=>c.id));
  assert.equal(rows.at(-1).kind,'end');
  assert.equal(rows.at(-1).attempts,6);
