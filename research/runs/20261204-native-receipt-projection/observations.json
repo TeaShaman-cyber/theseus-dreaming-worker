@@ -1,0 +1,349 @@
+{
+  "cases": [
+    {
+      "case": "R04",
+      "incoming_blobs": [
+        {
+          "blob": "f9f76c54b7b7f3bc562ea11fdccfe1252576b37f",
+          "bytes": 313,
+          "name": "SHA256SUMS",
+          "sha256": "d384bdf11b48e3dbd1079cc4c7afdc7e0b22d05a56163801feffba33460e6226"
+        },
+        {
+          "blob": "e2f746dc20702ba088c4e9ef0c1e334ccc61fde0",
+          "bytes": 4063,
+          "name": "r04.py",
+          "sha256": "d1204ff891bc66db77ba51ddc1090137040d86abc599b5e98cea8bad07d37580"
+        },
+        {
+          "blob": "4f4a2309ea77cb9cabffe337e21235be697410be",
+          "bytes": 808,
+          "name": "test_r04.py",
+          "sha256": "a28e63fd701cfc4ad113d9d01b881e6f984efab08d53db23bf8e7b9b71e5ee27"
+        },
+        {
+          "blob": "9632f260dceb6533d08441b93cffed8749d0636d",
+          "bytes": 58,
+          "name": "requirements.lock",
+          "sha256": "02760b9d9cd0844062a90982045f3f71aaee3352cc56c56e94dc671d5b86dbac"
+        },
+        {
+          "blob": "acc49637e7072ae30ebcae30ac3f60d9c8fc332d",
+          "bytes": 36573,
+          "name": "result.json",
+          "sha256": "6239b3896380888904888bb3268e4b9b1ebcc2223cc1be4b979c7b5868701f7e"
+        }
+      ],
+      "packet": {
+        "content": {
+          "decision": "SAME_BOUND_CONTENT",
+          "incoming": {
+            "adapter": "native-bundle-v1",
+            "coverage": "COMPLETE",
+            "fingerprint": "a0894c0fc8b3bf50df3d37541b41baf29d4d130a2355324a78034ce5aab0dae0",
+            "manifest_sha256": "d384bdf11b48e3dbd1079cc4c7afdc7e0b22d05a56163801feffba33460e6226",
+            "members": {
+              "r04.py": "d1204ff891bc66db77ba51ddc1090137040d86abc599b5e98cea8bad07d37580",
+              "requirements.lock": "02760b9d9cd0844062a90982045f3f71aaee3352cc56c56e94dc671d5b86dbac",
+              "result.json": "6239b3896380888904888bb3268e4b9b1ebcc2223cc1be4b979c7b5868701f7e",
+              "test_r04.py": "a28e63fd701cfc4ad113d9d01b881e6f984efab08d53db23bf8e7b9b71e5ee27"
+            },
+            "revision": "8ad1074f860c79a0f5484c076126356a1a13a098",
+            "scope": {
+              "case": "R04",
+              "directory": "experiments/historical/tid-recovery/R04",
+              "members": [
+                "r04.py",
+                "test_r04.py",
+                "requirements.lock",
+                "result.json"
+              ],
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "experiment-result",
+              "schema": "R04-top-level-v1",
+              "shape": {
+                "case": "str",
+                "descriptive_gate": "bool",
+                "filter_sos": "list",
+                "h5py": "str",
+                "inference": "str",
+                "numpy": "str",
+                "python": "str",
+                "pywavelets": "str",
+                "rows": "list",
+                "scipy": "str",
+                "summaries": "list"
+              }
+            },
+            "status": "OBSERVED"
+          },
+          "prior": {
+            "adapter": "native-bundle-v1",
+            "coverage": "COMPLETE",
+            "fingerprint": "a0894c0fc8b3bf50df3d37541b41baf29d4d130a2355324a78034ce5aab0dae0",
+            "manifest_sha256": "d384bdf11b48e3dbd1079cc4c7afdc7e0b22d05a56163801feffba33460e6226",
+            "members": {
+              "r04.py": "d1204ff891bc66db77ba51ddc1090137040d86abc599b5e98cea8bad07d37580",
+              "requirements.lock": "02760b9d9cd0844062a90982045f3f71aaee3352cc56c56e94dc671d5b86dbac",
+              "result.json": "6239b3896380888904888bb3268e4b9b1ebcc2223cc1be4b979c7b5868701f7e",
+              "test_r04.py": "a28e63fd701cfc4ad113d9d01b881e6f984efab08d53db23bf8e7b9b71e5ee27"
+            },
+            "revision": "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "scope": {
+              "case": "R04",
+              "directory": "experiments/historical/tid-recovery/R04",
+              "members": [
+                "r04.py",
+                "test_r04.py",
+                "requirements.lock",
+                "result.json"
+              ],
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "experiment-result",
+              "schema": "R04-top-level-v1",
+              "shape": {
+                "case": "str",
+                "descriptive_gate": "bool",
+                "filter_sos": "list",
+                "h5py": "str",
+                "inference": "str",
+                "numpy": "str",
+                "python": "str",
+                "pywavelets": "str",
+                "rows": "list",
+                "scipy": "str",
+                "summaries": "list"
+              }
+            },
+            "status": "OBSERVED"
+          },
+          "support_status": "NOT_ASSESSED"
+        },
+        "independent_discovery": "REQUIRED_SEPARATELY",
+        "lifecycle": {
+          "decision": "REVIEW",
+          "event": {
+            "head": "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "merge": "8ad1074f860c79a0f5484c076126356a1a13a098",
+            "merged": true,
+            "number": 87,
+            "repository": "TeaShaman-cyber/theseus-public-observatory"
+          },
+          "prior_status": "UNKNOWN",
+          "relation": "NEW_MERGE_OBSERVATION"
+        }
+      },
+      "prior_blobs": [
+        {
+          "blob": "f9f76c54b7b7f3bc562ea11fdccfe1252576b37f",
+          "bytes": 313,
+          "name": "SHA256SUMS",
+          "sha256": "d384bdf11b48e3dbd1079cc4c7afdc7e0b22d05a56163801feffba33460e6226"
+        },
+        {
+          "blob": "e2f746dc20702ba088c4e9ef0c1e334ccc61fde0",
+          "bytes": 4063,
+          "name": "r04.py",
+          "sha256": "d1204ff891bc66db77ba51ddc1090137040d86abc599b5e98cea8bad07d37580"
+        },
+        {
+          "blob": "4f4a2309ea77cb9cabffe337e21235be697410be",
+          "bytes": 808,
+          "name": "test_r04.py",
+          "sha256": "a28e63fd701cfc4ad113d9d01b881e6f984efab08d53db23bf8e7b9b71e5ee27"
+        },
+        {
+          "blob": "9632f260dceb6533d08441b93cffed8749d0636d",
+          "bytes": 58,
+          "name": "requirements.lock",
+          "sha256": "02760b9d9cd0844062a90982045f3f71aaee3352cc56c56e94dc671d5b86dbac"
+        },
+        {
+          "blob": "acc49637e7072ae30ebcae30ac3f60d9c8fc332d",
+          "bytes": 36573,
+          "name": "result.json",
+          "sha256": "6239b3896380888904888bb3268e4b9b1ebcc2223cc1be4b979c7b5868701f7e"
+        }
+      ]
+    },
+    {
+      "case": "C15",
+      "incoming_blobs": [
+        {
+          "blob": "031cc8f857412db38621988e358b47b51cc393d8",
+          "bytes": 407,
+          "name": "SHA256SUMS",
+          "sha256": "38854554f0387dcc474ffb43f99f86a4ecfe70fb781072402ad4450b8dfb2cd0"
+        },
+        {
+          "blob": "cb5ef881ea33cf0811c98bf5619326723b2654c5",
+          "bytes": 2868,
+          "name": "c15.py",
+          "sha256": "f90b01191f4cc07d1478753ba593e33ff84c9d7adedc3aafb3197221fcf17d24"
+        },
+        {
+          "blob": "aae5392a2008615640d3b067a97109a1d9505961",
+          "bytes": 1250,
+          "name": "test_c15.py",
+          "sha256": "eede41d70b4e4eb7117e59d01324fa4fca8a27081fef6f3608f53d5e8b4013c1"
+        },
+        {
+          "blob": "9632f260dceb6533d08441b93cffed8749d0636d",
+          "bytes": 58,
+          "name": "requirements.lock",
+          "sha256": "02760b9d9cd0844062a90982045f3f71aaee3352cc56c56e94dc671d5b86dbac"
+        },
+        {
+          "blob": "34204ced5545cef0a819688883c996adc678e52f",
+          "bytes": 179076,
+          "name": "result.json",
+          "sha256": "4fb4f820a0c346ca4f700582d7b507b02b40fc06e9be795c1be84418025deb7f"
+        },
+        {
+          "blob": "5821c79fe38a71f7fb0a98c64ba4aaf75f062bbc",
+          "bytes": 42157,
+          "name": "unpaired-diagnostic.json.gz",
+          "sha256": "68f52b570f64c50247ccb0cf2432212e0737253057ad3dd992f44ea5158955df"
+        }
+      ],
+      "packet": {
+        "content": {
+          "decision": "SAME_BOUND_CONTENT",
+          "incoming": {
+            "adapter": "native-bundle-v1",
+            "coverage": "COMPLETE",
+            "fingerprint": "7873b197d02a6f781fe8cb371fc66638063c1639c076d8ccaa34b97db0b37039",
+            "manifest_sha256": "38854554f0387dcc474ffb43f99f86a4ecfe70fb781072402ad4450b8dfb2cd0",
+            "members": {
+              "c15.py": "f90b01191f4cc07d1478753ba593e33ff84c9d7adedc3aafb3197221fcf17d24",
+              "requirements.lock": "02760b9d9cd0844062a90982045f3f71aaee3352cc56c56e94dc671d5b86dbac",
+              "result.json": "4fb4f820a0c346ca4f700582d7b507b02b40fc06e9be795c1be84418025deb7f",
+              "test_c15.py": "eede41d70b4e4eb7117e59d01324fa4fca8a27081fef6f3608f53d5e8b4013c1",
+              "unpaired-diagnostic.json.gz": "68f52b570f64c50247ccb0cf2432212e0737253057ad3dd992f44ea5158955df"
+            },
+            "revision": "500721fc658289fa527bf8209b2606edb2137867",
+            "scope": {
+              "case": "C15",
+              "directory": "experiments/historical/tid-recovery/C15",
+              "members": [
+                "c15.py",
+                "test_c15.py",
+                "requirements.lock",
+                "result.json",
+                "unpaired-diagnostic.json.gz"
+              ],
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "experiment-result",
+              "schema": "C15-top-level-v1",
+              "shape": {
+                "B": "int",
+                "N": "int",
+                "base": "int",
+                "case": "str",
+                "inference": "str",
+                "numpy": "str",
+                "python": "str",
+                "rows": "list"
+              }
+            },
+            "status": "OBSERVED"
+          },
+          "prior": {
+            "adapter": "native-bundle-v1",
+            "coverage": "COMPLETE",
+            "fingerprint": "7873b197d02a6f781fe8cb371fc66638063c1639c076d8ccaa34b97db0b37039",
+            "manifest_sha256": "38854554f0387dcc474ffb43f99f86a4ecfe70fb781072402ad4450b8dfb2cd0",
+            "members": {
+              "c15.py": "f90b01191f4cc07d1478753ba593e33ff84c9d7adedc3aafb3197221fcf17d24",
+              "requirements.lock": "02760b9d9cd0844062a90982045f3f71aaee3352cc56c56e94dc671d5b86dbac",
+              "result.json": "4fb4f820a0c346ca4f700582d7b507b02b40fc06e9be795c1be84418025deb7f",
+              "test_c15.py": "eede41d70b4e4eb7117e59d01324fa4fca8a27081fef6f3608f53d5e8b4013c1",
+              "unpaired-diagnostic.json.gz": "68f52b570f64c50247ccb0cf2432212e0737253057ad3dd992f44ea5158955df"
+            },
+            "revision": "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "scope": {
+              "case": "C15",
+              "directory": "experiments/historical/tid-recovery/C15",
+              "members": [
+                "c15.py",
+                "test_c15.py",
+                "requirements.lock",
+                "result.json",
+                "unpaired-diagnostic.json.gz"
+              ],
+              "repository": "TeaShaman-cyber/theseus-public-observatory",
+              "role": "experiment-result",
+              "schema": "C15-top-level-v1",
+              "shape": {
+                "B": "int",
+                "N": "int",
+                "base": "int",
+                "case": "str",
+                "inference": "str",
+                "numpy": "str",
+                "python": "str",
+                "rows": "list"
+              }
+            },
+            "status": "OBSERVED"
+          },
+          "support_status": "NOT_ASSESSED"
+        },
+        "independent_discovery": "REQUIRED_SEPARATELY",
+        "lifecycle": {
+          "decision": "REVIEW",
+          "event": {
+            "head": "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "merge": "500721fc658289fa527bf8209b2606edb2137867",
+            "merged": true,
+            "number": 92,
+            "repository": "TeaShaman-cyber/theseus-public-observatory"
+          },
+          "prior_status": "UNKNOWN",
+          "relation": "NEW_MERGE_OBSERVATION"
+        }
+      },
+      "prior_blobs": [
+        {
+          "blob": "031cc8f857412db38621988e358b47b51cc393d8",
+          "bytes": 407,
+          "name": "SHA256SUMS",
+          "sha256": "38854554f0387dcc474ffb43f99f86a4ecfe70fb781072402ad4450b8dfb2cd0"
+        },
+        {
+          "blob": "cb5ef881ea33cf0811c98bf5619326723b2654c5",
+          "bytes": 2868,
+          "name": "c15.py",
+          "sha256": "f90b01191f4cc07d1478753ba593e33ff84c9d7adedc3aafb3197221fcf17d24"
+        },
+        {
+          "blob": "aae5392a2008615640d3b067a97109a1d9505961",
+          "bytes": 1250,
+          "name": "test_c15.py",
+          "sha256": "eede41d70b4e4eb7117e59d01324fa4fca8a27081fef6f3608f53d5e8b4013c1"
+        },
+        {
+          "blob": "9632f260dceb6533d08441b93cffed8749d0636d",
+          "bytes": 58,
+          "name": "requirements.lock",
+          "sha256": "02760b9d9cd0844062a90982045f3f71aaee3352cc56c56e94dc671d5b86dbac"
+        },
+        {
+          "blob": "34204ced5545cef0a819688883c996adc678e52f",
+          "bytes": 179076,
+          "name": "result.json",
+          "sha256": "4fb4f820a0c346ca4f700582d7b507b02b40fc06e9be795c1be84418025deb7f"
+        },
+        {
+          "blob": "5821c79fe38a71f7fb0a98c64ba4aaf75f062bbc",
+          "bytes": 42157,
+          "name": "unpaired-diagnostic.json.gz",
+          "sha256": "68f52b570f64c50247ccb0cf2432212e0737253057ad3dd992f44ea5158955df"
+        }
+      ]
+    }
+  ],
+  "external_model_calls": 0,
+  "source": "GITHUB_EXACT_REVISION_READBACK",
+  "status": "COMPLETE"
+}

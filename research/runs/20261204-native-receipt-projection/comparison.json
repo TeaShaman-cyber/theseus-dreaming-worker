@@ -1,0 +1,21 @@
+{
+  "external_model_calls": 0,
+  "rows": [
+    {
+      "case": "R04",
+      "content": "SAME_BOUND_CONTENT",
+      "lifecycle": "REVIEW",
+      "manifest_sha256": "d384bdf11b48e3dbd1079cc4c7afdc7e0b22d05a56163801feffba33460e6226",
+      "members": 4
+    },
+    {
+      "case": "C15",
+      "content": "SAME_BOUND_CONTENT",
+      "lifecycle": "REVIEW",
+      "manifest_sha256": "38854554f0387dcc474ffb43f99f86a4ecfe70fb781072402ad4450b8dfb2cd0",
+      "members": 5
+    }
+  ],
+  "scope": "explicit manifest-bound content only",
+  "status": "COMPLETE"
+}
