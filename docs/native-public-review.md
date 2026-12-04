@@ -11,7 +11,7 @@ node tools/agent/prepare-native-review.mjs | tail -n +3 > /tmp/native-review-req
 cmp /tmp/native-review-request.json artifacts/acceptance/native-public-review/request.json
 ```
 
-The two initial lines are existing archive verifier diagnostics. The bridge verifies the exact accepted Git archive identities and preserves separate scope, coverage, omissions, source locators, and hashes. The request has eight evidence items; `PARTIAL/UNKNOWN` coverage is intentional. It is an operator-prepared historical input, not authorization to consume new source data, execute automatically or persist a checkpoint. Do not pipe arbitrary private input to this CLI.
+The two initial lines are existing archive verifier diagnostics. The bridge verifies checked-in archive bytes against SHA-256 digests pinned from the exact accepted Git blobs (works without Git history) and preserves separate scope, coverage, omissions, source locators, and hashes. The request has eight evidence items; `PARTIAL/UNKNOWN` coverage is intentional. It is an operator-prepared historical input, not authorization to consume new source data, execute automatically or persist a checkpoint. Do not pipe arbitrary private input to this CLI.
 
 ## Read the actual review
 
