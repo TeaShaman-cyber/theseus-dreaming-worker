@@ -66,7 +66,7 @@ def diagnose(raw,transfer,*,origin=None):
     else:
         state="HTTP_ERROR_ORIGIN_UNKNOWN"
     total=transfer.get("seconds")
-    return dict(classification=state,http=http if type(http) is int else None,
+    row=dict(classification=state,http=http if type(http) is int else None,
         curl_exit=exit_code if type(exit_code) is int else None,
         local_reason=allowed(reason,LOCAL_REASONS),reported_origin=origin,
         reported_provider=provider,provider_error_code=code,limit_source=source,
@@ -74,6 +74,14 @@ def diagnose(raw,transfer,*,origin=None):
         and math.isfinite(total) and total>=0 else None,
         connect_seconds=None,tls_seconds=None,first_header_seconds=None,
         first_sse_seconds=None,provider_execution="UNKNOWN")
+    phases=transfer.get("phases")
+    if type(phases) is dict:
+        for key in ("connect_seconds","tls_seconds","first_byte_seconds",
+                    "first_header_seconds","first_sse_seconds","curl_total_seconds"):
+            value=phases.get(key)
+            row[key]=value if type(value) in (float,int) and math.isfinite(value) and value>0 else None
+        row["phase_observation"]="POLL_UPPER_BOUND"
+    return row
 
 
 def header_origin(raw,expected_http):

@@ -12,3 +12,7 @@
 - [x] 1.3 Preserve typed transport diagnostic and historical receipt.
       research/evidence-workspace/refresh_hosted_transport/http_diagnostic.py, research/evidence-workspace/test_http_diagnostic.py, research/runs/20261204-native-packet-matched-qa/.
       (Req: Evidence remains separate from interpretation)
+
+- [x] 1.4 Qualify live phase measurements on controlled local responses.
+      research/evidence-workspace/refresh_hosted_transport/curl_capture.py, research/evidence-workspace/refresh_hosted_transport/http_diagnostic.py, research/evidence-workspace/test_curl_phase_timing.py.
+      (Req: Evidence remains separate from interpretation)

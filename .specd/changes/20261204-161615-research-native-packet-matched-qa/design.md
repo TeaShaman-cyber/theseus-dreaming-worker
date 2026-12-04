@@ -60,3 +60,17 @@ Provider statements remain reported evidence, not independent proof.
 Historical phase timings unavailable from the capture remain null.
 Test the original 429 and two successful HTTP200 captures offline; no
 new inference in this correction. Free routes remain research-only.
+
+## Live phase observation qualification
+
+Use native curl write-out numeric timings (TCP, TLS, first response byte,
+transfer total); zero or unavailable handshake measurements remain null.
+Observe final complete headers and first valid non-error SSE data line
+using the existing 50 ms poll, including a final observation after exit.
+Observation timestamps are upper bounds, not wire arrival timestamps.
+Scan only the first 64 KiB of SSE for timing, independent of raw custody;
+absence within that prefix remains unknown. No traces or response content
+in phase metadata. Never equate first byte with first model token or
+transfer completion with a valid terminal event. Preserve old transfers
+and replay exactly. Local success, refusal, and timeout controls precede
+any new hosted call.
