@@ -321,3 +321,11 @@ class HostedTransportTest(unittest.TestCase):
             self.assertEqual(row["derived"]["outcome"],"COMPLETE")
             self.assertFalse(row["rubric_pass"])
             self.assertIsNone(row["derived"]["candidate"])
+
+    def test_malformed_choice_is_durable_failure(self):
+        for choices in ([None], [{"delta": [1]}], None, [{"delta": {}, "finish_reason": []}]):
+            with self.subTest(choices=choices):
+                prefix=b"data: "+json.dumps({"choices":choices}).encode()+b"\n"
+                row=self.exchange(prefix+b"\n"+DONE,expected_capture=prefix)
+                self.assertEqual(row["outcome"],"TRANSPORT_INCOMPLETE")
+                self.assertIsNone(row["candidate"])

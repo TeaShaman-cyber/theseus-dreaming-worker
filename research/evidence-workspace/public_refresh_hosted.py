@@ -16,7 +16,7 @@ from refresh_hosted_transport.network_deadline import (
     DeadlineExpired, DeadlineReader, NetworkDeadlines, ResponseWindow,
 )
 from refresh_hosted_transport.response_journal import ResponseJournal, final_content
-from refresh_hosted_transport.stream_evidence import StreamEvidence, read_sse
+from refresh_hosted_transport.stream_evidence import StreamEvidence as DonorStreamEvidence, read_sse
 from refresh_hosted_transport.wire_debug import WireDebug, MAX_RESPONSE
 from refresh_hosted_transport import curl_capture
 
@@ -29,6 +29,27 @@ PROFILES = {
 DEADLINES=NetworkDeadlines(120,3600,3720)
 SOCKET_TIMEOUT=120
 PATH="/v1/chat/completions"
+
+
+class StreamEvidence(DonorStreamEvidence):
+    """Validate hosted no-tool event shapes before invoking the pinned donor."""
+
+    def observe(self,event):
+        choices=event.get("choices",[])
+        if not isinstance(choices,list):
+            raise ValueError("invalid choices")
+        for choice in choices:
+            if not isinstance(choice,dict):
+                raise ValueError("invalid choice")
+            delta=choice.get("delta")
+            finish=choice.get("finish_reason")
+            if delta is not None and not isinstance(delta,dict):
+                raise ValueError("invalid delta")
+            if finish is not None and not isinstance(finish,str):
+                raise ValueError("invalid finish reason")
+            if delta and (delta.get("tool_calls") or delta.get("function_call")):
+                raise ValueError("unexpected tool call")
+        super().observe(event)
 
 
 def digest(data):
