@@ -10,7 +10,8 @@ import {verifyCapturedPerspective} from './raw-custody.mjs';
 const base=new URL('./',import.meta.url);
 const read=n=>readFileSync(new URL(n,base));
 const json=n=>JSON.parse(read(n));
-const manifest=json('heldout-live-v6-raw-manifest.json');
+const manifestBytes=read('heldout-live-v6-raw-manifest.json');
+const manifest=JSON.parse(manifestBytes);
 assert.equal(manifest.schema,'theseus.dw-heldout-raw-custody.v1');
 assert.equal(manifest.status,'PARTIAL_RAW_TO_JOURNAL');
 assert.deepEqual(Object.keys(manifest.files).sort(compareCodeUnits),['heldout-source.json','raw-custody.mjs','run-heldout-raw.mjs','heldout-live-v6-raw-observations.jsonl','heldout-live-v6-raw-readback.json'].sort(compareCodeUnits));
@@ -67,3 +68,13 @@ assert.equal(result.physicalCalls,2);assert.equal(result.attemptedPasses,2);asse
 assert.equal(result.receiptFingerprint,null);
 assert.equal(result.tipFingerprint,root.checkpoint_fingerprint);
 console.log('HELDOUT_RAW_PARTIAL_PASS validated=1 proposals=3 completion=0 checkpoint_unchanged=true');
+
+export const verifiedObservation={
+ analysisVersion,workFingerprint:prepared[0].workFingerprint,
+ journalTip:state.tip,executionStatus:result.status,attempts:state.attempts.length,
+ validated:state.validated.length,knownFailures:state.failures.length,
+ unresolved:state.unresolved,completionStored:false,proposalDisposition:'VALIDATED_NOT_COMMITTED',proposalCount:v.result.proposalSet.proposals.length,
+ sourceReceiptFingerprint:result.receiptFingerprint,checkpointAdvanced:false,replayCalls:null,
+};
+
+export const verifiedManifest=Object.freeze({sha256:createHash('sha256').update(manifestBytes).digest('hex'),bytes:manifestBytes.length});
