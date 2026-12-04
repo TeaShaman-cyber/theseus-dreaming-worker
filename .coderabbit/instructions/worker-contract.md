@@ -8,6 +8,7 @@ paths:
   - "contracts/**"
   - "scripts/**"
   - "tools/**"
+  - "qa/**"
 ---
 Follow AGENTS.md, contracts/dreaming-worker.yaml and docs/qa.md. Concentrate on changed behavior and verifiable consequences, not duplicate Biome or typecheck findings.
 

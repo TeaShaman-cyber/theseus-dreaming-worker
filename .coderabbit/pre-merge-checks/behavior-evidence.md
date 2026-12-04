@@ -8,6 +8,7 @@ paths:
   - "contracts/**"
   - "scripts/**"
   - "tools/**"
+  - "qa/**"
 ---
 Using repository-visible changes and tests, identify material changes to the invariants in contracts/dreaming-worker.yaml, including provenance, evidence admission, partial coverage, independent model analysis and bounded calls. Inspect the relevant existing or changed test assertions. Existing tests may suffice.
 
