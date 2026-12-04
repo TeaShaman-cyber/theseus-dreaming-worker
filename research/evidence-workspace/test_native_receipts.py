@@ -104,7 +104,7 @@ class NativeReceiptTest(unittest.TestCase):
         folder=Path(__file__).resolve().parents[1]/"runs/20261204-native-receipt-projection"
         manifest=(folder/"SHA256SUMS").read_bytes()
         self.assertEqual(hashlib.sha256(manifest).hexdigest(),
-                         "6a110a821375076242480c5e37e53a75ca7d4514468da9239a464f0d8d59ccb5")
+                         "f60ea69cf363796193c288a7a8b515b15a8bc06b3e15d0e63a33a1524e27bef2")
         for line in manifest.decode().splitlines():
             expected,name=line.split("  ",1)
             self.assertEqual(hashlib.sha256((folder/name).read_bytes()).hexdigest(),expected)
@@ -114,3 +114,15 @@ class NativeReceiptTest(unittest.TestCase):
         self.assertEqual(len(d["rows"]),2)
         self.assertTrue(all(r["content"]=="SAME_BOUND_CONTENT" and r["lifecycle"]=="REVIEW"
                             for r in d["rows"]))
+
+    def test_native_git_object_identity(self):
+        from pathlib import Path
+        import subprocess
+        import sys
+        folder=Path(__file__).resolve().parents[1]/"runs/20261204-native-receipt-projection"
+        script="""
+import readback
+assert readback.git_blob_id(b'hello\\n')=='ce013625030ba8dba906f756967f9e9ca394464a'
+assert readback.git_blob_id(b'')=='e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
+"""
+        subprocess.check_call([sys.executable,"-B","-c",script],cwd=folder)

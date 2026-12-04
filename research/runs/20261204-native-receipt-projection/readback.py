@@ -1,6 +1,5 @@
 """Fixed public source readback; no mutation or model calls."""
 import base64
-import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -30,12 +29,20 @@ def api(path):
     return json.loads(subprocess.check_output(["gh", "api", path], timeout=30))
 
 
+def git_blob_id(data):
+    # Git object identity, not a cryptographic trust boundary.
+    # SHA-256 manifest verification remains separate.
+    return subprocess.check_output(
+        ["git", "-C", str(HERE), "hash-object", "--no-filters", "--stdin"],
+        input=data, timeout=15).decode("ascii").strip()
+
+
 def blob(directory, name, revision):
     r = api(f"repos/{REPO}/contents/{directory}/{name}?ref={revision}")
     if r["type"] != "file" or not 0 <= r["size"] <= 1_000_000 or r["encoding"] != "base64":
         raise ValueError("file type/size")
     data = base64.b64decode(r["content"])
-    if len(data) != r["size"] or hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest() != r["sha"]:
+    if len(data) != r["size"] or git_blob_id(data) != r["sha"]:
         raise ValueError("Git blob identity")
     return data, dict(name=name, blob=r["sha"], bytes=len(data), sha256=n.sha(data))
 

@@ -43,3 +43,7 @@ source authenticity. Raw files remain at the canonical source commits, not
 duplicated in this repository. A self-consistent digest is not a signature.
 The receipt's admission depends on actual trusted readback. Source paths and
 schema declarations are fixed in the research adapter, not model-controlled.
+
+## Native Git object identity
+
+Use Git itself to compute its object identifier rather than implement Git hashing in Python. SHA-256 manifest verification is unchanged. The source readback reproduced the original observation archive byte-for-byte; no security finding was dismissed.
