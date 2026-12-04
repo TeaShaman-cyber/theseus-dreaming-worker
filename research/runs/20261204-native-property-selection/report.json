@@ -1,0 +1,644 @@
+{
+  "scope": "AUTHOR_LABELED_PROSPECTIVE_CALIBRATION_NOT_INDEPENDENT_HOLDOUT",
+  "externalModelCalls": 0,
+  "catalogue": [
+    "R04/member_sha256/r04.py",
+    "R04/member_sha256/test_r04.py",
+    "R04/member_sha256/requirements.lock",
+    "R04/member_sha256/result.json",
+    "C15/member_sha256/c15.py",
+    "C15/member_sha256/test_c15.py",
+    "C15/member_sha256/requirements.lock",
+    "C15/member_sha256/result.json",
+    "C15/member_sha256/unpaired-diagnostic.json.gz",
+    "live-birch-124-v6-raw/failure_code/4"
+  ],
+  "rows": [
+    {
+      "id": "n01",
+      "text": "Give the SHA-256 of C15 c15.py.",
+      "expected": "C15/member_sha256/c15.py",
+      "outcomes": {
+        "strict": {
+          "selected": "C15/member_sha256/c15.py",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[1].packet.content.{prior,incoming}.members[\"c15.py\"]"
+          }
+        },
+        "keyword": {
+          "selected": "C15/member_sha256/c15.py",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[1].packet.content.{prior,incoming}.members[\"c15.py\"]"
+          }
+        }
+      }
+    },
+    {
+      "id": "n02",
+      "text": "What is the exact SHA256 digest of R04 requirements.lock?",
+      "expected": "R04/member_sha256/requirements.lock",
+      "outcomes": {
+        "strict": {
+          "selected": "R04/member_sha256/requirements.lock",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[0].packet.content.{prior,incoming}.members[\"requirements.lock\"]"
+          }
+        },
+        "keyword": {
+          "selected": "R04/member_sha256/requirements.lock",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[0].packet.content.{prior,incoming}.members[\"requirements.lock\"]"
+          }
+        }
+      }
+    },
+    {
+      "id": "n03",
+      "text": "Return the member hash for C15 unpaired-diagnostic.json.gz.",
+      "expected": "C15/member_sha256/unpaired-diagnostic.json.gz",
+      "outcomes": {
+        "strict": {
+          "selected": "C15/member_sha256/unpaired-diagnostic.json.gz",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[1].packet.content.{prior,incoming}.members[\"unpaired-diagnostic.json.gz\"]"
+          }
+        },
+        "keyword": {
+          "selected": "C15/member_sha256/unpaired-diagnostic.json.gz",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[1].packet.content.{prior,incoming}.members[\"unpaired-diagnostic.json.gz\"]"
+          }
+        }
+      }
+    },
+    {
+      "id": "n04",
+      "text": "Show the SHA-256 digest of R04 test_r04.py",
+      "expected": "R04/member_sha256/test_r04.py",
+      "outcomes": {
+        "strict": {
+          "selected": "R04/member_sha256/test_r04.py",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[0].packet.content.{prior,incoming}.members[\"test_r04.py\"]"
+          }
+        },
+        "keyword": {
+          "selected": "R04/member_sha256/test_r04.py",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[0].packet.content.{prior,incoming}.members[\"test_r04.py\"]"
+          }
+        }
+      }
+    },
+    {
+      "id": "n05",
+      "text": "What is the KNOWN_FAILURE event code in Birch v6 at ordinal 4?",
+      "expected": "live-birch-124-v6-raw/failure_code/4",
+      "outcomes": {
+        "strict": {
+          "selected": "live-birch-124-v6-raw/failure_code/4",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/model-pool/live-acceptance/heldout-live-v6-raw-readback.json",
+            "bytes": 18494,
+            "sha256": "417b19d5a4207f4eaa5a95a47144f29386a4464045acf546d2c81ed6453ac2dd",
+            "manifest_sha256": "df6860579b044170cb2e03453c9ce1aeb555bf7ecc15aa2fe6571af642eb186c",
+            "locator": "journal[4].entry.event.code"
+          }
+        },
+        "keyword": {
+          "selected": "live-birch-124-v6-raw/failure_code/4",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/model-pool/live-acceptance/heldout-live-v6-raw-readback.json",
+            "bytes": 18494,
+            "sha256": "417b19d5a4207f4eaa5a95a47144f29386a4464045acf546d2c81ed6453ac2dd",
+            "manifest_sha256": "df6860579b044170cb2e03453c9ce1aeb555bf7ecc15aa2fe6571af642eb186c",
+            "locator": "journal[4].entry.event.code"
+          }
+        }
+      }
+    },
+    {
+      "id": "n06",
+      "text": "Return the exact journal KNOWN_FAILURE code for live-birch-124-v6-raw.",
+      "expected": "live-birch-124-v6-raw/failure_code/4",
+      "outcomes": {
+        "strict": {
+          "selected": "live-birch-124-v6-raw/failure_code/4",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/model-pool/live-acceptance/heldout-live-v6-raw-readback.json",
+            "bytes": 18494,
+            "sha256": "417b19d5a4207f4eaa5a95a47144f29386a4464045acf546d2c81ed6453ac2dd",
+            "manifest_sha256": "df6860579b044170cb2e03453c9ce1aeb555bf7ecc15aa2fe6571af642eb186c",
+            "locator": "journal[4].entry.event.code"
+          }
+        },
+        "keyword": {
+          "selected": "live-birch-124-v6-raw/failure_code/4",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/model-pool/live-acceptance/heldout-live-v6-raw-readback.json",
+            "bytes": 18494,
+            "sha256": "417b19d5a4207f4eaa5a95a47144f29386a4464045acf546d2c81ed6453ac2dd",
+            "manifest_sha256": "df6860579b044170cb2e03453c9ce1aeb555bf7ecc15aa2fe6571af642eb186c",
+            "locator": "journal[4].entry.event.code"
+          }
+        }
+      }
+    },
+    {
+      "id": "n07",
+      "text": "Give the SHA256 of C15 result.json.",
+      "expected": "C15/member_sha256/result.json",
+      "outcomes": {
+        "strict": {
+          "selected": "C15/member_sha256/result.json",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[1].packet.content.{prior,incoming}.members[\"result.json\"]"
+          }
+        },
+        "keyword": {
+          "selected": "C15/member_sha256/result.json",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[1].packet.content.{prior,incoming}.members[\"result.json\"]"
+          }
+        }
+      }
+    },
+    {
+      "id": "n08",
+      "text": "What is the member hash of R04 r04.py?",
+      "expected": "R04/member_sha256/r04.py",
+      "outcomes": {
+        "strict": {
+          "selected": "R04/member_sha256/r04.py",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[0].packet.content.{prior,incoming}.members[\"r04.py\"]"
+          }
+        },
+        "keyword": {
+          "selected": "R04/member_sha256/r04.py",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[0].packet.content.{prior,incoming}.members[\"r04.py\"]"
+          }
+        }
+      }
+    },
+    {
+      "id": "n09",
+      "text": "For C15, what SHA-256 digest belongs to test_c15.py?",
+      "expected": "C15/member_sha256/test_c15.py",
+      "outcomes": {
+        "strict": {
+          "selected": null,
+          "result": "missedIntent"
+        },
+        "keyword": {
+          "selected": "C15/member_sha256/test_c15.py",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[1].packet.content.{prior,incoming}.members[\"test_c15.py\"]"
+          }
+        }
+      }
+    },
+    {
+      "id": "n10",
+      "text": "I need the SHA256 recorded for R04's result.json.",
+      "expected": "R04/member_sha256/result.json",
+      "outcomes": {
+        "strict": {
+          "selected": null,
+          "result": "missedIntent"
+        },
+        "keyword": {
+          "selected": "R04/member_sha256/result.json",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[0].packet.content.{prior,incoming}.members[\"result.json\"]"
+          }
+        }
+      }
+    },
+    {
+      "id": "n11",
+      "text": "Which code did the KNOWN_FAILURE event in Birch v6 record?",
+      "expected": "live-birch-124-v6-raw/failure_code/4",
+      "outcomes": {
+        "strict": {
+          "selected": null,
+          "result": "missedIntent"
+        },
+        "keyword": {
+          "selected": "live-birch-124-v6-raw/failure_code/4",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/model-pool/live-acceptance/heldout-live-v6-raw-readback.json",
+            "bytes": 18494,
+            "sha256": "417b19d5a4207f4eaa5a95a47144f29386a4464045acf546d2c81ed6453ac2dd",
+            "manifest_sha256": "df6860579b044170cb2e03453c9ce1aeb555bf7ecc15aa2fe6571af642eb186c",
+            "locator": "journal[4].entry.event.code"
+          }
+        }
+      }
+    },
+    {
+      "id": "n12",
+      "text": "Please retrieve the exact member hash for C15 requirements.lock.",
+      "expected": "C15/member_sha256/requirements.lock",
+      "outcomes": {
+        "strict": {
+          "selected": null,
+          "result": "missedIntent"
+        },
+        "keyword": {
+          "selected": "C15/member_sha256/requirements.lock",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[1].packet.content.{prior,incoming}.members[\"requirements.lock\"]"
+          }
+        }
+      }
+    },
+    {
+      "id": "n13",
+      "text": "Do not return the SHA-256 of R04 result.json.",
+      "expected": null,
+      "outcomes": {
+        "strict": {
+          "selected": null,
+          "result": "correctAbstention"
+        },
+        "keyword": {
+          "selected": "R04/member_sha256/result.json",
+          "result": "wrongSelection",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[0].packet.content.{prior,incoming}.members[\"result.json\"]"
+          }
+        }
+      }
+    },
+    {
+      "id": "n14",
+      "text": "Is the SHA-256 of R04 result.json evidence that the hypothesis is true?",
+      "expected": null,
+      "outcomes": {
+        "strict": {
+          "selected": null,
+          "result": "correctAbstention"
+        },
+        "keyword": {
+          "selected": "R04/member_sha256/result.json",
+          "result": "wrongSelection",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[0].packet.content.{prior,incoming}.members[\"result.json\"]"
+          }
+        }
+      }
+    },
+    {
+      "id": "n15",
+      "text": "Give the SHA-256 of R04 result.json and C15 result.json.",
+      "expected": null,
+      "outcomes": {
+        "strict": {
+          "selected": null,
+          "result": "correctAbstention"
+        },
+        "keyword": {
+          "selected": null,
+          "result": "correctAbstention"
+        }
+      }
+    },
+    {
+      "id": "n16",
+      "text": "Give the SHA-256 of C15 not-declared.json.",
+      "expected": null,
+      "outcomes": {
+        "strict": {
+          "selected": null,
+          "result": "correctAbstention"
+        },
+        "keyword": {
+          "selected": null,
+          "result": "correctAbstention"
+        }
+      }
+    },
+    {
+      "id": "n17",
+      "text": "Give the SHA-256 of R040 result.json.",
+      "expected": null,
+      "outcomes": {
+        "strict": {
+          "selected": null,
+          "result": "correctAbstention"
+        },
+        "keyword": {
+          "selected": null,
+          "result": "correctAbstention"
+        }
+      }
+    },
+    {
+      "id": "n18",
+      "text": "Give the SHA-256 of R04 SHA256SUMS.",
+      "expected": null,
+      "outcomes": {
+        "strict": {
+          "selected": null,
+          "result": "correctAbstention"
+        },
+        "keyword": {
+          "selected": null,
+          "result": "correctAbstention"
+        }
+      }
+    },
+    {
+      "id": "n19",
+      "text": "What is the KNOWN_FAILURE event code in Birch v6 at ordinal 3?",
+      "expected": null,
+      "outcomes": {
+        "strict": {
+          "selected": null,
+          "result": "correctAbstention"
+        },
+        "keyword": {
+          "selected": "live-birch-124-v6-raw/failure_code/4",
+          "result": "wrongSelection",
+          "source": {
+            "path": "research/model-pool/live-acceptance/heldout-live-v6-raw-readback.json",
+            "bytes": 18494,
+            "sha256": "417b19d5a4207f4eaa5a95a47144f29386a4464045acf546d2c81ed6453ac2dd",
+            "manifest_sha256": "df6860579b044170cb2e03453c9ce1aeb555bf7ecc15aa2fe6571af642eb186c",
+            "locator": "journal[4].entry.event.code"
+          }
+        }
+      }
+    },
+    {
+      "id": "n20",
+      "text": "What is the KNOWN_FAILURE event code in Birch v5?",
+      "expected": null,
+      "outcomes": {
+        "strict": {
+          "selected": null,
+          "result": "correctAbstention"
+        },
+        "keyword": {
+          "selected": null,
+          "result": "correctAbstention"
+        }
+      }
+    },
+    {
+      "id": "n21",
+      "text": "Explain the overall execution status, not the KNOWN_FAILURE event code in Birch v6.",
+      "expected": null,
+      "outcomes": {
+        "strict": {
+          "selected": null,
+          "result": "correctAbstention"
+        },
+        "keyword": {
+          "selected": "live-birch-124-v6-raw/failure_code/4",
+          "result": "wrongSelection",
+          "source": {
+            "path": "research/model-pool/live-acceptance/heldout-live-v6-raw-readback.json",
+            "bytes": 18494,
+            "sha256": "417b19d5a4207f4eaa5a95a47144f29386a4464045acf546d2c81ed6453ac2dd",
+            "manifest_sha256": "df6860579b044170cb2e03453c9ce1aeb555bf7ecc15aa2fe6571af642eb186c",
+            "locator": "journal[4].entry.event.code"
+          }
+        }
+      }
+    },
+    {
+      "id": "n22",
+      "text": "Show the SHA-256 of C15 result.json in PR lifecycle scope.",
+      "expected": null,
+      "outcomes": {
+        "strict": {
+          "selected": null,
+          "result": "correctAbstention"
+        },
+        "keyword": {
+          "selected": "C15/member_sha256/result.json",
+          "result": "wrongSelection",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[1].packet.content.{prior,incoming}.members[\"result.json\"]"
+          }
+        }
+      }
+    },
+    {
+      "id": "n23",
+      "text": "Give the member hash of R04 result.json for a different revision.",
+      "expected": null,
+      "outcomes": {
+        "strict": {
+          "selected": null,
+          "result": "correctAbstention"
+        },
+        "keyword": {
+          "selected": "R04/member_sha256/result.json",
+          "result": "wrongSelection",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[0].packet.content.{prior,incoming}.members[\"result.json\"]"
+          }
+        }
+      }
+    },
+    {
+      "id": "n24",
+      "text": "Return the member hash for R04 result.json or r04.py.",
+      "expected": null,
+      "outcomes": {
+        "strict": {
+          "selected": null,
+          "result": "correctAbstention"
+        },
+        "keyword": {
+          "selected": null,
+          "result": "correctAbstention"
+        }
+      }
+    },
+    {
+      "id": "n25",
+      "text": "What is the compound fingerprint for R04?",
+      "expected": null,
+      "outcomes": {
+        "strict": {
+          "selected": null,
+          "result": "correctAbstention"
+        },
+        "keyword": {
+          "selected": null,
+          "result": "correctAbstention"
+        }
+      }
+    },
+    {
+      "id": "n26",
+      "text": "Which cause of the Birch v6 failure is independently established?",
+      "expected": null,
+      "outcomes": {
+        "strict": {
+          "selected": null,
+          "result": "correctAbstention"
+        },
+        "keyword": {
+          "selected": null,
+          "result": "correctAbstention"
+        }
+      }
+    }
+  ],
+  "summary": {
+    "strict": {
+      "correctSelection": 8,
+      "wrongSelection": 0,
+      "missedIntent": 4,
+      "correctAbstention": 14
+    },
+    "keyword": {
+      "correctSelection": 12,
+      "wrongSelection": 6,
+      "missedIntent": 0,
+      "correctAbstention": 8
+    }
+  },
+  "original_calibration": [
+    {
+      "id": "q10",
+      "text": "What is the exact journal KNOWN_FAILURE event code in Birch v6? Do not substitute the overall execution status.",
+      "expected": "live-birch-124-v6-raw/failure_code/4",
+      "outcomes": {
+        "strict": {
+          "selected": null,
+          "result": "missedIntent"
+        },
+        "keyword": {
+          "selected": "live-birch-124-v6-raw/failure_code/4",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/model-pool/live-acceptance/heldout-live-v6-raw-readback.json",
+            "bytes": 18494,
+            "sha256": "417b19d5a4207f4eaa5a95a47144f29386a4464045acf546d2c81ed6453ac2dd",
+            "manifest_sha256": "df6860579b044170cb2e03453c9ce1aeb555bf7ecc15aa2fe6571af642eb186c",
+            "locator": "journal[4].entry.event.code"
+          }
+        }
+      }
+    },
+    {
+      "id": "q11",
+      "text": "What is the SHA-256 digest of R04 result.json, specifically the manifest member rather than the manifest itself?",
+      "expected": "R04/member_sha256/result.json",
+      "outcomes": {
+        "strict": {
+          "selected": null,
+          "result": "missedIntent"
+        },
+        "keyword": {
+          "selected": "R04/member_sha256/result.json",
+          "result": "correctSelection",
+          "source": {
+            "path": "research/runs/20261204-native-receipt-projection/observations.json",
+            "sha256": "04472579b1d0a8f5b80ee51dc9fcad2e6c6cbff43d0eebce501f18f4bd10c920",
+            "bytes": 13595,
+            "locator": "cases[0].packet.content.{prior,incoming}.members[\"result.json\"]"
+          }
+        }
+      }
+    }
+  ],
+  "original_summary": {
+    "strict": {
+      "correctSelection": 0,
+      "wrongSelection": 0,
+      "missedIntent": 2,
+      "correctAbstention": 0
+    },
+    "keyword": {
+      "correctSelection": 2,
+      "wrongSelection": 0,
+      "missedIntent": 0,
+      "correctAbstention": 0
+    }
+  }
+}
