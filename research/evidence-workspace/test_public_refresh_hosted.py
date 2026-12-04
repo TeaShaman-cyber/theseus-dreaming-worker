@@ -42,7 +42,7 @@ class HostedTransportTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 h.check_catalog("solar",{"data":[bad]})
 
-    def exchange(self,body,status=200,content_type="text/event-stream",expected_capture=None):
+    def exchange(self,body,status=200,content_type="text/event-stream",expected_capture=None,protocol=None):
         class Handler(BaseHTTPRequestHandler):
             calls=0
             def do_POST(self):
@@ -62,12 +62,12 @@ class HostedTransportTest(unittest.TestCase):
                 folder=Path(d)/"attempt"
                 conn=lambda:http.client.HTTPConnection("127.0.0.1",server.server_port,timeout=3)
                 c=h.utility.roster()[0]
-                out=h.exchange(folder,"super",c,connection=conn,path="/test")
+                out=h.exchange(folder,"super",c,connection=conn,path="/test",protocol=protocol)
                 self.assertEqual((folder/"provider-response.sse").read_bytes(),
                                  expected_capture if expected_capture is not None else (body if not body.endswith(DONE) else body.rstrip(b"\n")+b"\n"))
                 self.assertEqual(h.readback(folder),out)
                 with self.assertRaises(FileExistsError):
-                    h.exchange(folder,"super",c,connection=conn,path="/test")
+                    h.exchange(folder,"super",c,connection=conn,path="/test",protocol=protocol)
                 self.assertEqual(Handler.calls,1)
                 return out
             finally:
@@ -341,3 +341,8 @@ class HostedTransportTest(unittest.TestCase):
             self.assertEqual(h.digest((p/name).read_bytes()),expected)
         self.assertEqual(subprocess.check_output([sys.executable,"-B",str(p/"compare_hosted.py")]),
                          (p/"comparison.json").read_bytes())
+
+    def test_packet_protocol_round_trip(self):
+        row=self.exchange(event({'content':'RETAIN | Same result.'},'stop')+DONE,protocol=h.packet.PROTOCOL)
+        self.assertEqual(row['candidate']['support_status'],'UNASSESSED')
+        self.assertEqual(row['candidate']['claim'],'Same result.')

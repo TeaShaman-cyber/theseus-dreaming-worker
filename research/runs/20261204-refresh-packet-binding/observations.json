@@ -1,0 +1,1547 @@
+{
+  "plan_sha": "38d70b953eb7a9fcaa6e9869ecb4d133ebfbe4b420027fba40dd3613e9b0817f",
+  "protocol": "packet-v1",
+  "rows": [
+    {
+      "final_content": "RETAIN | Experiment 042 exact-text reuse is unchanged at 99,917 shared of 106,070 distinct current contents (6,153 added, 0 removed), 94.1991137928%; incoming matches these counts with more decimal precision; source-watermark currentness remains unknown.",
+      "final_sha256": "df410235e8ca1a1202b5b67a695ea7cb146e039520c47a4ce4ea94ec077ee536",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "RETAIN",
+          "claim": "Experiment 042 exact-text reuse is unchanged at 99,917 shared of 106,070 distinct current contents (6,153 added, 0 removed), 94.1991137928%; incoming matches these counts with more decimal precision; source-watermark currentness remains unknown.",
+          "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+          "input_packet": [
+            {
+              "body_sha256": "d6c6fdb2a22ca8210409f4e159d24be514dd3a6b8814f7e243e3fe033d417c33",
+              "created_at": "2026-12-02T20:33:30Z",
+              "id": "reuse-final",
+              "kind": "public-comment",
+              "role": "prior",
+              "span": [
+                0,
+                907
+              ],
+              "text_sha256": "c51db83f98e3a1c3ef13a20330c4f2342f46539babbad662ca8fb1acfe60f271",
+              "updated_at": "2026-12-02T20:33:30Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/412#issuecomment-7357930005"
+            },
+            {
+              "body_sha256": "034a4b1683c80dc96ffe219200fb499eafcf091d9432a1986764bb601bcc1188",
+              "created_at": "2026-12-02T20:35:56Z",
+              "id": "reuse-recap",
+              "kind": "public-comment",
+              "role": "incoming",
+              "span": [
+                1012,
+                1374
+              ],
+              "text_sha256": "eb17002ff8d930415970f3e35059dd3716e6632fb8277013ddacf24d08299379",
+              "updated_at": "2026-12-02T20:35:56Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/412#issuecomment-7357999189"
+            }
+          ],
+          "raw_sha": "df410235e8ca1a1202b5b67a695ea7cb146e039520c47a4ce4ea94ec077ee536",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "8c597e50c4889e5c61614494a979678ee846308df375035bf367c15583cf8f3c",
+        "capture_truncated": false,
+        "case": "reuse-measurement-recap",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 9985915849,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 254,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 77919,
+        "raw_sha": "105aa414049137cc7023bf1299bc7594d4ea776407392bf2ee9acd076388d600",
+        "reasoning_chars": 2756,
+        "reasoning_present": true,
+        "reasoning_tokens": 923,
+        "request_sha": "7d20ed693ab5069288436f1a2b80e7c6393f74f1562610fcd7af932af641be1c",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1005,
+          "prompt_tokens": 674,
+          "total_tokens": 1679
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | The passed exact source revision is now f9a23643637f8a8b714491da49cea88ab1e2dee8 (main cc312c7, receipt ce993ee41014e8be168457e00a8fb48ee29c581f), superseding 1de71bae3f71ee2af2fd13b33aed6f2633683846 (receipt fe6beecb4c153d1250d710e39279998fc85d8d5b); replay remains 0 HTTP calls, 11 physical points, synthetic only.",
+      "final_sha256": "2941c78577b74dd1a3e9d19c42091820f77d8655dd48c032894cfac5de596675",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "The passed exact source revision is now f9a23643637f8a8b714491da49cea88ab1e2dee8 (main cc312c7, receipt ce993ee41014e8be168457e00a8fb48ee29c581f), superseding 1de71bae3f71ee2af2fd13b33aed6f2633683846 (receipt fe6beecb4c153d1250d710e39279998fc85d8d5b); replay remains 0 HTTP calls, 11 physical points, synthetic only.",
+          "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+          "input_packet": [
+            {
+              "body_sha256": "02e672ccd6720de24ea4744a83aae9626c6bf2ed6710ce666b599af2f265d703",
+              "created_at": "2026-12-02T21:49:34Z",
+              "id": "cli-first",
+              "kind": "public-comment",
+              "role": "prior",
+              "span": [
+                0,
+                731
+              ],
+              "text_sha256": "0d7c801d6df68c54dd742b1a429b166ddc4b5b955900cb8b720dc37e9a41e9c4",
+              "updated_at": "2026-12-02T21:49:34Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/427#issuecomment-7359835088"
+            },
+            {
+              "body_sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64",
+              "created_at": "2026-12-02T22:06:07Z",
+              "id": "cli-recheck",
+              "kind": "public-comment",
+              "role": "incoming",
+              "span": [
+                0,
+                621
+              ],
+              "text_sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64",
+              "updated_at": "2026-12-02T22:06:07Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/427#issuecomment-7360225369"
+            }
+          ],
+          "raw_sha": "2941c78577b74dd1a3e9d19c42091820f77d8655dd48c032894cfac5de596675",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "08d6bb42de17d59a6040db188ef5a84f3a6e6085101ead2e4d92372f69f255a3",
+        "capture_truncated": false,
+        "case": "recheck-new-revision",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 14587773416,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 325,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 138297,
+        "raw_sha": "99668a73763d161538034b62756cad844c161ae0754754835b3778a1fdf6083e",
+        "reasoning_chars": 4699,
+        "reasoning_present": true,
+        "reasoning_tokens": 1519,
+        "request_sha": "f74b2a155bae1a8972869ea4ab5f102b43d7bcaccd44af5d3f1f7bb8955541d5",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1704,
+          "prompt_tokens": 706,
+          "total_tokens": 2410
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | Repeated in exact-source run f9a23643637f8a8b714491da49cea88ab1e2dee8 synced to main cc312c7, receipt ce993ee41014e8be168457e00a8fb48ee29c581f: refresh 2 encoded/9 reused, replay 0 encoded/11 reused, 0 HTTP calls, final 11 physical points; uncertainty: source hash differs from prior 1de71bae3f71ee2af2fd13b33aed6f2633683846 and independence is not explicitly stated.",
+      "final_sha256": "d4a74fc4d380501e9b0008b1acb780edd56c38bfb2c6541a9c8315526eac6ff7",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Repeated in exact-source run f9a23643637f8a8b714491da49cea88ab1e2dee8 synced to main cc312c7, receipt ce993ee41014e8be168457e00a8fb48ee29c581f: refresh 2 encoded/9 reused, replay 0 encoded/11 reused, 0 HTTP calls, final 11 physical points; uncertainty: source hash differs from prior 1de71bae3f71ee2af2fd13b33aed6f2633683846 and independence is not explicitly stated.",
+          "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+          "input_packet": [
+            {
+              "body_sha256": "02e672ccd6720de24ea4744a83aae9626c6bf2ed6710ce666b599af2f265d703",
+              "created_at": "2026-12-02T21:49:34Z",
+              "id": "cli-first",
+              "kind": "public-comment",
+              "role": "prior",
+              "span": [
+                0,
+                731
+              ],
+              "text_sha256": "0d7c801d6df68c54dd742b1a429b166ddc4b5b955900cb8b720dc37e9a41e9c4",
+              "updated_at": "2026-12-02T21:49:34Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/427#issuecomment-7359835088"
+            },
+            {
+              "body_sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64",
+              "created_at": "2026-12-02T22:06:07Z",
+              "id": "cli-recheck",
+              "kind": "public-comment",
+              "role": "incoming",
+              "span": [
+                0,
+                621
+              ],
+              "text_sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64",
+              "updated_at": "2026-12-02T22:06:07Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/427#issuecomment-7360225369"
+            }
+          ],
+          "raw_sha": "d4a74fc4d380501e9b0008b1acb780edd56c38bfb2c6541a9c8315526eac6ff7",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "b25ec3cf3980ad41e95a32c82334a181dd6fab2f10dcf65a9c43301a39ee81ac",
+        "capture_truncated": false,
+        "case": "recheck-same-counts",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 34734459253,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 376,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 295986,
+        "raw_sha": "e3963883a6ef4077b0da7a2343d9f959034b71bcf6d7d3c7e7869b558c74d305",
+        "reasoning_chars": 12306,
+        "reasoning_present": true,
+        "reasoning_tokens": 3152,
+        "request_sha": "0e0d28659eca60dc48a7df33b24b704d5a9f5106d26c62e0273ee745a03eb412",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 3323,
+          "prompt_tokens": 712,
+          "total_tokens": 4035
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | PR #185 merged exact-reviewed a28f699a into main c30deb7fb; all six applicable CI contexts SUCCESS, 172/172 research tests pass, full tree parity verified. Uncertainty: postmerge checks remain pending and auxiliary review workflow 47172930101 disclosed a startup_failure despite Codex CLEAN.",
+      "final_sha256": "369a267b689ba960d36dd72b0376c71726272577d608829ea59a0ee3eb08446c",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "PR #185 merged exact-reviewed a28f699a into main c30deb7fb; all six applicable CI contexts SUCCESS, 172/172 research tests pass, full tree parity verified. Uncertainty: postmerge checks remain pending and auxiliary review workflow 47172930101 disclosed a startup_failure despite Codex CLEAN.",
+          "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+          "input_packet": [
+            {
+              "body_sha256": "d82cda10a1f23aee2c64523a0d1ab4d212eb500c6a98005cff9b042c5da488a5",
+              "created_at": "2026-12-03T18:21:47Z",
+              "id": "math-local",
+              "kind": "public-comment",
+              "role": "prior",
+              "span": [
+                0,
+                665
+              ],
+              "text_sha256": "d82cda10a1f23aee2c64523a0d1ab4d212eb500c6a98005cff9b042c5da488a5",
+              "updated_at": "2026-12-03T18:21:47Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/184#issuecomment-7388022285"
+            },
+            {
+              "body_sha256": "4e8966c495a4c1eadd5a30f1931763e2314c5e4e0105c27f8e227db1d60b333a",
+              "created_at": "2026-12-03T18:25:42Z",
+              "id": "math-merged",
+              "kind": "public-comment",
+              "role": "incoming",
+              "span": [
+                0,
+                614
+              ],
+              "text_sha256": "4e8966c495a4c1eadd5a30f1931763e2314c5e4e0105c27f8e227db1d60b333a",
+              "updated_at": "2026-12-03T18:25:42Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/184#issuecomment-7388123048"
+            }
+          ],
+          "raw_sha": "369a267b689ba960d36dd72b0376c71726272577d608829ea59a0ee3eb08446c",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "495e20801816e9ad77e398d95d20d4bf7cda40d334190c53e88e3df00d4430e6",
+        "capture_truncated": false,
+        "case": "math-acceptance",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 8538116039,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 300,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 90093,
+        "raw_sha": "6dd7680a68f4f78d5a9b6c42f889a96f7c355fac0f1d6e55c6db3b0964a347d0",
+        "reasoning_chars": 3772,
+        "reasoning_present": true,
+        "reasoning_tokens": 1058,
+        "request_sha": "dc0b636424fb22c166e779976d28a40ad0b5d499ad5cde2e307d56fce827a96f",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1147,
+          "prompt_tokens": 680,
+          "total_tokens": 1827
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | Postmerge checks for main c30deb7fb44d56e7ebdf7f8d5649821e8f71853a are now complete: verify, quality-report, sonar-advisory and SonarCloud Code Analysis all SUCCESS, replacing the prior pending status; exact-operation research is accepted while text binding and production admission remain out of scope.",
+      "final_sha256": "bc3edfdef9998718035d40a6aca43da23c7b0e2f94acb77fa38d16d095eab0e6",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Postmerge checks for main c30deb7fb44d56e7ebdf7f8d5649821e8f71853a are now complete: verify, quality-report, sonar-advisory and SonarCloud Code Analysis all SUCCESS, replacing the prior pending status; exact-operation research is accepted while text binding and production admission remain out of scope.",
+          "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+          "input_packet": [
+            {
+              "body_sha256": "4e8966c495a4c1eadd5a30f1931763e2314c5e4e0105c27f8e227db1d60b333a",
+              "created_at": "2026-12-03T18:25:42Z",
+              "id": "math-merged",
+              "kind": "public-comment",
+              "role": "prior",
+              "span": [
+                0,
+                614
+              ],
+              "text_sha256": "4e8966c495a4c1eadd5a30f1931763e2314c5e4e0105c27f8e227db1d60b333a",
+              "updated_at": "2026-12-03T18:25:42Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/184#issuecomment-7388123048"
+            },
+            {
+              "body_sha256": "d531ad8ea64da7e5570516383c3a91f92eaf0f0b0c793fc768d0da35f00745bd",
+              "created_at": "2026-12-03T18:29:58Z",
+              "id": "math-final",
+              "kind": "public-comment",
+              "role": "incoming",
+              "span": [
+                0,
+                256
+              ],
+              "text_sha256": "d531ad8ea64da7e5570516383c3a91f92eaf0f0b0c793fc768d0da35f00745bd",
+              "updated_at": "2026-12-03T18:29:58Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/184#issuecomment-7388233066"
+            }
+          ],
+          "raw_sha": "bc3edfdef9998718035d40a6aca43da23c7b0e2f94acb77fa38d16d095eab0e6",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "2097164f3a2ce896685f081b4f9c3115021164634fba45859049b9cf72b0631f",
+        "capture_truncated": false,
+        "case": "math-postmerge",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 7025256356,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 312,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 69500,
+        "raw_sha": "01257d61e6f00955ca925f457cd662d4704071741fb808ecf6ec306f1714c3f7",
+        "reasoning_chars": 2758,
+        "reasoning_present": true,
+        "reasoning_tokens": 817,
+        "request_sha": "5de7f6bc7b1e15b8bae9ed68aac7c5a4fefcfb975e38b5b0524e8143741b8b05",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 905,
+          "prompt_tokens": 526,
+          "total_tokens": 1431
+        }
+      }
+    },
+    {
+      "final_content": "RETAIN | Binding-recall and unsafe-acceptance findings are unchanged: exact grammar 23/38 positive, 34/34 negative abstentions, zero unsafe; substring has identical recall but 16/34 unsafe accepts; historical B2 remains 0/8/unbound. Incoming only adds merge status and CI checks, which the selected item excludes.",
+      "final_sha256": "a599ab5365104978858f852260f7ac9a88fae1736d9d265a47f884558b06d269",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "RETAIN",
+          "claim": "Binding-recall and unsafe-acceptance findings are unchanged: exact grammar 23/38 positive, 34/34 negative abstentions, zero unsafe; substring has identical recall but 16/34 unsafe accepts; historical B2 remains 0/8/unbound. Incoming only adds merge status and CI checks, which the selected item excludes.",
+          "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+          "input_packet": [
+            {
+              "body_sha256": "412e778e031773771a6cdb5157acb958669e46dd927299aa62523820bf4b824a",
+              "created_at": "2026-12-03T18:35:42Z",
+              "id": "grammar-local",
+              "kind": "public-comment",
+              "role": "prior",
+              "span": [
+                0,
+                705
+              ],
+              "text_sha256": "412e778e031773771a6cdb5157acb958669e46dd927299aa62523820bf4b824a",
+              "updated_at": "2026-12-03T18:35:42Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/186#issuecomment-7388380181"
+            },
+            {
+              "body_sha256": "585b88eb35504459098b3ae7b5cd681c2edce14f8bf511c4f71c54bafb4eb5b4",
+              "created_at": "2026-12-03T18:39:00Z",
+              "id": "grammar-merged",
+              "kind": "public-comment",
+              "role": "incoming",
+              "span": [
+                0,
+                611
+              ],
+              "text_sha256": "585b88eb35504459098b3ae7b5cd681c2edce14f8bf511c4f71c54bafb4eb5b4",
+              "updated_at": "2026-12-03T18:39:00Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/186#issuecomment-7388466782"
+            }
+          ],
+          "raw_sha": "a599ab5365104978858f852260f7ac9a88fae1736d9d265a47f884558b06d269",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "fcaa627a6201242ad2398db87133be96066e7093b11682c05dcd7e1bb700b9b3",
+        "capture_truncated": false,
+        "case": "grammar-quality-unchanged",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 14088722341,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 313,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 116991,
+        "raw_sha": "2a62d47448e8b4b11b89145b3fb18e52c4a0ca7090d527967a92e291e28c376c",
+        "reasoning_chars": 5302,
+        "reasoning_present": true,
+        "reasoning_tokens": 1351,
+        "request_sha": "59abce0f90fdc1829e91912af9e4c7f6ad73a9d719e572ee744087625a71463b",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1432,
+          "prompt_tokens": 704,
+          "total_tokens": 2136
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | Same exact source d186cee; run 47178053732 success, artifact 6e00a892fa24e8de0a22bdee983b28485df8406643e5d51f66257caa768f0da2, 15/15 byte-identical, strict 23/23 unsafe 0, hybrid 46/50 wrong 0 missed 4, fresh 9/12, 192 SpecD tests pass vs 191 prior; PR pending, failures persist, binding remains non-production constrained-selection signal only.",
+      "final_sha256": "3c75bdb0692aa8e427a65a0d8694aa4bb997f4243b9bc07eb4e9f94999ba7d09",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Same exact source d186cee; run 47178053732 success, artifact 6e00a892fa24e8de0a22bdee983b28485df8406643e5d51f66257caa768f0da2, 15/15 byte-identical, strict 23/23 unsafe 0, hybrid 46/50 wrong 0 missed 4, fresh 9/12, 192 SpecD tests pass vs 191 prior; PR pending, failures persist, binding remains non-production constrained-selection signal only.",
+          "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+          "input_packet": [
+            {
+              "body_sha256": "ebcc63ea08823d61b04582235773c76a76e398dadfc042b1542f70b6b928d023",
+              "created_at": "2026-12-03T18:49:17Z",
+              "id": "binding-plan",
+              "kind": "public-comment",
+              "role": "prior",
+              "span": [
+                0,
+                788
+              ],
+              "text_sha256": "ebcc63ea08823d61b04582235773c76a76e398dadfc042b1542f70b6b928d023",
+              "updated_at": "2026-12-03T18:49:17Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/188#issuecomment-7388727344"
+            },
+            {
+              "body_sha256": "a51fc78c5a3e09a831464308109c2f9597973c6aad827de8d9e15a08408755d3",
+              "created_at": "2026-12-03T18:57:36Z",
+              "id": "binding-result",
+              "kind": "public-comment",
+              "role": "incoming",
+              "span": [
+                0,
+                1042
+              ],
+              "text_sha256": "a51fc78c5a3e09a831464308109c2f9597973c6aad827de8d9e15a08408755d3",
+              "updated_at": "2026-12-03T18:57:36Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/188#issuecomment-7388940678"
+            }
+          ],
+          "raw_sha": "3c75bdb0692aa8e427a65a0d8694aa4bb997f4243b9bc07eb4e9f94999ba7d09",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "c4c524496223360d853ded187ec05460c46339fee63da31f58833a0235c69a47",
+        "capture_truncated": false,
+        "case": "binding-new-results",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 35440790498,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 354,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 369075,
+        "raw_sha": "88f28821603fc8e85dc74faa28aa0c2ba2a182e63cedbec614eb4404fadb4766",
+        "reasoning_chars": 14322,
+        "reasoning_present": true,
+        "reasoning_tokens": 4272,
+        "request_sha": "f583bfb0fe70f42c2ad3cf3eb6a3d1266706114ab3cabc88909a17aff26d2a02",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 4436,
+          "prompt_tokens": 1031,
+          "total_tokens": 5467
+        }
+      }
+    },
+    {
+      "final_content": "RETAIN|Both sources agree it is not qualified for automatic evidence admission: PR #189 merged to main 32dde30d65015888cc1583044f3292dcf985e6f6, exact reviewed ec50987778392e7307779d839aad153885aea1d7, with 192/192 tests and SpecD10/10 passing but still 10 unsafe accepts; postmerge checks pending.",
+      "final_sha256": "8918f0756fafff9375f19faef8e86ae1e602bf851f70143a6371543fa1fa0701",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_sha256": "46b34cb9af480ae09a04ad42421bd894950ce8affc6e5a4b7e0eb0fef14edc35",
+        "capture_truncated": false,
+        "case": "binding-admission-recap",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 10107684949,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 298,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 96432,
+        "raw_sha": "5d66caaa8fab19257e94d2805be8f5bf77c2202d7852910fbb6927c54924ad8c",
+        "reasoning_chars": 3359,
+        "reasoning_present": true,
+        "reasoning_tokens": 1129,
+        "request_sha": "63d0bb3a160ee156a6359d95d5da1de2ab8b2de606ab20ce0ee960706d75df6c",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1264,
+          "prompt_tokens": 871,
+          "total_tokens": 2135
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE|The identical public packet now shows an accepted analytical completion (one completion, eight derived proposals; 3 calls/22,858 tokens/0 cost), reversing the prior result of six unaccepted proposals and zero completions, though deployment/performance remain unverified.",
+      "final_sha256": "e3c6a3e00d1bc42e0d151cf1f17ff00b457ddc80c3c71269adb01d48c1914520",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": null,
+        "capture_sha256": "66a40b78aab1543b80a95bd8622a6e2bf4030fe92307e4ba1cb417667f88b002",
+        "capture_truncated": false,
+        "case": "public-pilot-recovery",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 6500635310,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 277,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 50143,
+        "raw_sha": "fbab168b83e4ad1fb5b0d56194a146199bdbe4e366dfd7c3a1fb4d7b2ec84e41",
+        "reasoning_chars": 2329,
+        "reasoning_present": true,
+        "reasoning_tokens": 543,
+        "request_sha": "b30161ea56c24fd4b53f876641f1315d324b69c4e4216d832a4168b677f97ffc",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 602,
+          "prompt_tokens": 732,
+          "total_tokens": 1334
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | Experiment #042 (research/real-generation-412 ff40fe7...) is terminal with PR #426 merged as 1d5172abfc1d56c8e587fb439732e42ca5a54eda; 99,917 of 106,070 distinct contents reused (94.1991%), 6,153 new contents encoded locally, removed=0, qualifying the reuse contract, but interactive multi-hop latency remains untested.",
+      "final_sha256": "a9bd8edffa48baf05b6d90f9ca2eb751de877dde06567d2564de85674d95b03c",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Experiment #042 (research/real-generation-412 ff40fe7...) is terminal with PR #426 merged as 1d5172abfc1d56c8e587fb439732e42ca5a54eda; 99,917 of 106,070 distinct contents reused (94.1991%), 6,153 new contents encoded locally, removed=0, qualifying the reuse contract, but interactive multi-hop latency remains untested.",
+          "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+          "input_packet": [
+            {
+              "artifact_sha256": "5008b75b07dda277d905e9a7144620f4d8d4f35468c46b614b79649d27b061a7",
+              "commit": "b0804eabc436d442434d5f85e0d8c9cd934bcaca",
+              "created_at": "2026-11-29T11:10:49.541683+00:00",
+              "event_seq": 3,
+              "id": "cost-hypothesis",
+              "kind": "prior-derived-proposal",
+              "proposal_fingerprint": "sha256:ee53c64f0a5b985859d386dfd5b06c5350b00a1778b8ac21912fe71fed694694",
+              "role": "prior",
+              "text_sha256": "198b10ffea30a3e700be9b58dc58a7b17960c24b95ab5dbd6945c8b331246993",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/blob/b0804eabc436d442434d5f85e0d8c9cd934bcaca/research/public-intake/v2/run-02/sql-proposal_records.json"
+            },
+            {
+              "body_sha256": "d6c6fdb2a22ca8210409f4e159d24be514dd3a6b8814f7e243e3fe033d417c33",
+              "created_at": "2026-12-02T20:33:30Z",
+              "id": "reuse-final",
+              "kind": "public-comment",
+              "role": "incoming",
+              "span": [
+                0,
+                907
+              ],
+              "text_sha256": "c51db83f98e3a1c3ef13a20330c4f2342f46539babbad662ca8fb1acfe60f271",
+              "updated_at": "2026-12-02T20:33:30Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/412#issuecomment-7357930005"
+            }
+          ],
+          "raw_sha": "a9bd8edffa48baf05b6d90f9ca2eb751de877dde06567d2564de85674d95b03c",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "2e9a97f42ae9a791eb5252c542759eb214504cdbb05709f44312351390101ff4",
+        "capture_truncated": false,
+        "case": "cost-new-evidence",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 9901095513,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 328,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 99955,
+        "raw_sha": "e35c8ee0b5e50d00466fc8561788ccc7a5d33a4e8be228aa05086463f862b923",
+        "reasoning_chars": 3946,
+        "reasoning_present": true,
+        "reasoning_tokens": 1126,
+        "request_sha": "622e5b9150a5faf7461cd028d79af77f75c714703c7708559d05ad5ac676641d",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1255,
+          "prompt_tokens": 668,
+          "total_tokens": 1923
+        }
+      }
+    },
+    {
+      "final_content": "RETAIN | Deployment status and interactive continuation-query latency remain unestablished: PR #426 merged as 1d5172ab with experiment #042 local-only retained pass reusing 99,917 of 106,070 contents, but no production activation or cloud backfill is implied.",
+      "final_sha256": "b071a444de954331256c4c6adc3015f580f5f441fb775929c8c0c71f64bf6c48",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "RETAIN",
+          "claim": "Deployment status and interactive continuation-query latency remain unestablished: PR #426 merged as 1d5172ab with experiment #042 local-only retained pass reusing 99,917 of 106,070 contents, but no production activation or cloud backfill is implied.",
+          "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+          "input_packet": [
+            {
+              "artifact_sha256": "5008b75b07dda277d905e9a7144620f4d8d4f35468c46b614b79649d27b061a7",
+              "commit": "b0804eabc436d442434d5f85e0d8c9cd934bcaca",
+              "created_at": "2026-11-29T11:10:49.543116+00:00",
+              "event_seq": 4,
+              "id": "latency-unknown",
+              "kind": "prior-derived-proposal",
+              "proposal_fingerprint": "sha256:e096b2cd806fd827822a3257d0a4680d7a6205a826f1ac27ef803f070a925c7f",
+              "role": "prior",
+              "text_sha256": "14c321f89a2e481460ebb8b106009e175e830252f360e5972a268a37ddb4798d",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/blob/b0804eabc436d442434d5f85e0d8c9cd934bcaca/research/public-intake/v2/run-02/sql-proposal_records.json"
+            },
+            {
+              "body_sha256": "d6c6fdb2a22ca8210409f4e159d24be514dd3a6b8814f7e243e3fe033d417c33",
+              "created_at": "2026-12-02T20:33:30Z",
+              "id": "reuse-final",
+              "kind": "public-comment",
+              "role": "incoming",
+              "span": [
+                0,
+                907
+              ],
+              "text_sha256": "c51db83f98e3a1c3ef13a20330c4f2342f46539babbad662ca8fb1acfe60f271",
+              "updated_at": "2026-12-02T20:33:30Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/412#issuecomment-7357930005"
+            }
+          ],
+          "raw_sha": "b071a444de954331256c4c6adc3015f580f5f441fb775929c8c0c71f64bf6c48",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "169842cc6682f3898ee501e2dd66080a8b85f9c8dacdf7980a93a352281f1f24",
+        "capture_truncated": false,
+        "case": "latency-still-unknown",
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 8924426337,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model_identity": "DIFFERENT_REPORTED_ID",
+        "observed_models": [
+          "private/nvidia/nemotron-3.5-super-120b-a12b"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 259,
+        "profile": "super",
+        "projection_version": 2,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 95068,
+        "raw_sha": "dc5e3caf7da9c3c080e0dd9e6533c80578b7427696817b325d2dddabab816605",
+        "reasoning_chars": 4486,
+        "reasoning_present": true,
+        "reasoning_tokens": 1040,
+        "request_sha": "cbe25e991c37b09ac1db8564e396197c667b2616983ff3b05f134fd95798719c",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": true,
+        "tools": [],
+        "usage": {
+          "completion_tokens": 1113,
+          "prompt_tokens": 586,
+          "total_tokens": 1699
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | Experiment 042’s prior 99,917 distinct retained generations remained; the current count is 106,070 distinct, with 99,917 shared and 6,153 added, 0 removed, for 94.1991137928% exact-text reuse—confirmed by 770 bounded offline requests, with currentness UNKNOWN_WITHOUT_SOURCE_WATERMARK.",
+      "final_sha256": "6a2a827b66aae73668164a9c55755929d812093fc070d1e9d1487a11b1fed922",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Experiment 042’s prior 99,917 distinct retained generations remained; the current count is 106,070 distinct, with 99,917 shared and 6,153 added, 0 removed, for 94.1991137928% exact-text reuse—confirmed by 770 bounded offline requests, with currentness UNKNOWN_WITHOUT_SOURCE_WATERMARK.",
+          "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+          "input_packet": [
+            {
+              "body_sha256": "d6c6fdb2a22ca8210409f4e159d24be514dd3a6b8814f7e243e3fe033d417c33",
+              "created_at": "2026-12-02T20:33:30Z",
+              "id": "reuse-final",
+              "kind": "public-comment",
+              "role": "prior",
+              "span": [
+                0,
+                907
+              ],
+              "text_sha256": "c51db83f98e3a1c3ef13a20330c4f2342f46539babbad662ca8fb1acfe60f271",
+              "updated_at": "2026-12-02T20:33:30Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/412#issuecomment-7357930005"
+            },
+            {
+              "body_sha256": "034a4b1683c80dc96ffe219200fb499eafcf091d9432a1986764bb601bcc1188",
+              "created_at": "2026-12-02T20:35:56Z",
+              "id": "reuse-recap",
+              "kind": "public-comment",
+              "role": "incoming",
+              "span": [
+                1012,
+                1374
+              ],
+              "text_sha256": "eb17002ff8d930415970f3e35059dd3716e6632fb8277013ddacf24d08299379",
+              "updated_at": "2026-12-02T20:35:56Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/412#issuecomment-7357999189"
+            }
+          ],
+          "raw_sha": "6a2a827b66aae73668164a9c55755929d812093fc070d1e9d1487a11b1fed922",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "85861f7bba5b0218056efb9102912b1dae21301ffdaabd4c3891362270f8bed1",
+        "capture_truncated": false,
+        "case": "reuse-measurement-recap",
+        "completion_evidence": "NOUS_STOP_USAGE_EOF",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 1177799546,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 294,
+        "profile": "solar",
+        "projection_version": 3,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 8208,
+        "raw_sha": "6f0a954df8da57195cda63933f6091b537d8cfe5c0fb111f173276b153a33296",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "a3938ab31cf6760565f50b9d041b42f568849782c225fd4a34cf4d5a7074de7c",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 99,
+          "prompt_tokens": 691,
+          "total_tokens": 790
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | The recheck now reports LIVE PASS on exact source f9a23643637f8a8b714491da49cea88ab1e2dee8 (synced to main cc312c7), superseding the prior source 1de71bae3f71ee2af2fd13b33aed6f2633683846: initial 9 encoded, refresh 2 encoded/9 reused, replay 0 encoded/11 reused with 0 HTTP calls; 1015 Python/203 JS canonical check PASS.",
+      "final_sha256": "6f6f3eb5be1ddd353561bec29c9a536c7b96a50c4933a5b2658f2d9a1be5c96f",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "The recheck now reports LIVE PASS on exact source f9a23643637f8a8b714491da49cea88ab1e2dee8 (synced to main cc312c7), superseding the prior source 1de71bae3f71ee2af2fd13b33aed6f2633683846: initial 9 encoded, refresh 2 encoded/9 reused, replay 0 encoded/11 reused with 0 HTTP calls; 1015 Python/203 JS canonical check PASS.",
+          "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+          "input_packet": [
+            {
+              "body_sha256": "02e672ccd6720de24ea4744a83aae9626c6bf2ed6710ce666b599af2f265d703",
+              "created_at": "2026-12-02T21:49:34Z",
+              "id": "cli-first",
+              "kind": "public-comment",
+              "role": "prior",
+              "span": [
+                0,
+                731
+              ],
+              "text_sha256": "0d7c801d6df68c54dd742b1a429b166ddc4b5b955900cb8b720dc37e9a41e9c4",
+              "updated_at": "2026-12-02T21:49:34Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/427#issuecomment-7359835088"
+            },
+            {
+              "body_sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64",
+              "created_at": "2026-12-02T22:06:07Z",
+              "id": "cli-recheck",
+              "kind": "public-comment",
+              "role": "incoming",
+              "span": [
+                0,
+                621
+              ],
+              "text_sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64",
+              "updated_at": "2026-12-02T22:06:07Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/427#issuecomment-7360225369"
+            }
+          ],
+          "raw_sha": "6f6f3eb5be1ddd353561bec29c9a536c7b96a50c4933a5b2658f2d9a1be5c96f",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "0a9dfeef870153d8bd5e33d11dfa43493827d8fe8fa5791f849ce4ee82c3df70",
+        "capture_truncated": false,
+        "case": "recheck-new-revision",
+        "completion_evidence": "NOUS_STOP_USAGE_EOF",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 917818884,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 330,
+        "profile": "solar",
+        "projection_version": 3,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 9018,
+        "raw_sha": "46cbb6291eb9478c438e60c8a1e9b21ae164793ea53c7e19aa6026e3b02d04c2",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "4455279c0db84635c00421092cdfa4652bbda6e1d5aac23115c05de73b3fb546",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 140,
+          "prompt_tokens": 722,
+          "total_tokens": 862
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | Experiment 043 repeated independently on new exact source f9a2364 (cc312c7), rechecking LIVE PASS with 9 encoded initial, 2/9 refresh reuse, and 0 encoded/11 reused replay with zero HTTP calls; identical FP32 direct/HTTP, 2 unchanged READY receipts, 11 final physical points, inventory restored. Prior run was on different source 1de71ba with 2/9 refresh and 0/11 replay reuse, so the zero-call replay observation is repeated but on a new exact-source commit.",
+      "final_sha256": "dfabbcb8f79048c17e865191149c1a04593adf6c33c1cfb4351ded2072ea27db",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Experiment 043 repeated independently on new exact source f9a2364 (cc312c7), rechecking LIVE PASS with 9 encoded initial, 2/9 refresh reuse, and 0 encoded/11 reused replay with zero HTTP calls; identical FP32 direct/HTTP, 2 unchanged READY receipts, 11 final physical points, inventory restored. Prior run was on different source 1de71ba with 2/9 refresh and 0/11 replay reuse, so the zero-call replay observation is repeated but on a new exact-source commit.",
+          "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+          "input_packet": [
+            {
+              "body_sha256": "02e672ccd6720de24ea4744a83aae9626c6bf2ed6710ce666b599af2f265d703",
+              "created_at": "2026-12-02T21:49:34Z",
+              "id": "cli-first",
+              "kind": "public-comment",
+              "role": "prior",
+              "span": [
+                0,
+                731
+              ],
+              "text_sha256": "0d7c801d6df68c54dd742b1a429b166ddc4b5b955900cb8b720dc37e9a41e9c4",
+              "updated_at": "2026-12-02T21:49:34Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/427#issuecomment-7359835088"
+            },
+            {
+              "body_sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64",
+              "created_at": "2026-12-02T22:06:07Z",
+              "id": "cli-recheck",
+              "kind": "public-comment",
+              "role": "incoming",
+              "span": [
+                0,
+                621
+              ],
+              "text_sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64",
+              "updated_at": "2026-12-02T22:06:07Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/427#issuecomment-7360225369"
+            }
+          ],
+          "raw_sha": "dfabbcb8f79048c17e865191149c1a04593adf6c33c1cfb4351ded2072ea27db",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "d3fbc1c31b71c5ab71703231ce3dbc5ffad8d0e8234c00922701090ff2ceade0",
+        "capture_truncated": false,
+        "case": "recheck-same-counts",
+        "completion_evidence": "NOUS_STOP_USAGE_EOF",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 1065708462,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 468,
+        "profile": "solar",
+        "projection_version": 3,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 12264,
+        "raw_sha": "a3278e69b13975629a1e7203f9bf97bae9513bf231014bafd330485febc1aa90",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "aa3fd7fa409b43fd17a3b1b71b4e649dd3be7c62341bbc754de9fd7cf3b8daa5",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 128,
+          "prompt_tokens": 728,
+          "total_tokens": 856
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | PR #185 merged into main at c30deb7 with reviewed head a28f699 and full tree parity; all six CI contexts SUCCESS, one intentional CPU skip, and native Codex receipt CLEAN, though postmerge checks remain pending.",
+      "final_sha256": "19b300e085237067277fb5064971b61e587992425715af46e55c6d0db7ee5ce0",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "PR #185 merged into main at c30deb7 with reviewed head a28f699 and full tree parity; all six CI contexts SUCCESS, one intentional CPU skip, and native Codex receipt CLEAN, though postmerge checks remain pending.",
+          "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+          "input_packet": [
+            {
+              "body_sha256": "d82cda10a1f23aee2c64523a0d1ab4d212eb500c6a98005cff9b042c5da488a5",
+              "created_at": "2026-12-03T18:21:47Z",
+              "id": "math-local",
+              "kind": "public-comment",
+              "role": "prior",
+              "span": [
+                0,
+                665
+              ],
+              "text_sha256": "d82cda10a1f23aee2c64523a0d1ab4d212eb500c6a98005cff9b042c5da488a5",
+              "updated_at": "2026-12-03T18:21:47Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/184#issuecomment-7388022285"
+            },
+            {
+              "body_sha256": "4e8966c495a4c1eadd5a30f1931763e2314c5e4e0105c27f8e227db1d60b333a",
+              "created_at": "2026-12-03T18:25:42Z",
+              "id": "math-merged",
+              "kind": "public-comment",
+              "role": "incoming",
+              "span": [
+                0,
+                614
+              ],
+              "text_sha256": "4e8966c495a4c1eadd5a30f1931763e2314c5e4e0105c27f8e227db1d60b333a",
+              "updated_at": "2026-12-03T18:25:42Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/184#issuecomment-7388123048"
+            }
+          ],
+          "raw_sha": "19b300e085237067277fb5064971b61e587992425715af46e55c6d0db7ee5ce0",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "551c2f3aa98414c7460509a8eccac9c8506955cdea02b10164334411f8f080e9",
+        "capture_truncated": false,
+        "case": "math-acceptance",
+        "completion_evidence": "NOUS_STOP_USAGE_EOF",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 1118386983,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 220,
+        "profile": "solar",
+        "projection_version": 3,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 5281,
+        "raw_sha": "99071705a2abb965cccede8f8588d5b3c74f8c5fa52babe7061832836b81c65b",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "259415a90ee51b2a098609b75abfff32817bced5849efc10a62bac98a59f8ea5",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 56,
+          "prompt_tokens": 700,
+          "total_tokens": 756
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | Prior stated postmerge checks were pending; the incoming report confirms final postmerge verification on main c30deb7fb44d56e7ebdf7f8d5649821e8f71853a passed, with verify, quality-report, sonar-advisory and SonarCloud Code Analysis all SUCCESS and exact-operation research accepted, while text binding and production admission remain explicitly outside scope.",
+      "final_sha256": "f9fd54c6c42aa54ac3b990992e03b222f67f8a636174cf6b406b018ba219b8cb",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "Prior stated postmerge checks were pending; the incoming report confirms final postmerge verification on main c30deb7fb44d56e7ebdf7f8d5649821e8f71853a passed, with verify, quality-report, sonar-advisory and SonarCloud Code Analysis all SUCCESS and exact-operation research accepted, while text binding and production admission remain explicitly outside scope.",
+          "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+          "input_packet": [
+            {
+              "body_sha256": "4e8966c495a4c1eadd5a30f1931763e2314c5e4e0105c27f8e227db1d60b333a",
+              "created_at": "2026-12-03T18:25:42Z",
+              "id": "math-merged",
+              "kind": "public-comment",
+              "role": "prior",
+              "span": [
+                0,
+                614
+              ],
+              "text_sha256": "4e8966c495a4c1eadd5a30f1931763e2314c5e4e0105c27f8e227db1d60b333a",
+              "updated_at": "2026-12-03T18:25:42Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/184#issuecomment-7388123048"
+            },
+            {
+              "body_sha256": "d531ad8ea64da7e5570516383c3a91f92eaf0f0b0c793fc768d0da35f00745bd",
+              "created_at": "2026-12-03T18:29:58Z",
+              "id": "math-final",
+              "kind": "public-comment",
+              "role": "incoming",
+              "span": [
+                0,
+                256
+              ],
+              "text_sha256": "d531ad8ea64da7e5570516383c3a91f92eaf0f0b0c793fc768d0da35f00745bd",
+              "updated_at": "2026-12-03T18:29:58Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/184#issuecomment-7388233066"
+            }
+          ],
+          "raw_sha": "f9fd54c6c42aa54ac3b990992e03b222f67f8a636174cf6b406b018ba219b8cb",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "21be25731476a70498fecfc1e76afbbc8cf81354d58110400e33c7c986fc9cf4",
+        "capture_truncated": false,
+        "case": "math-postmerge",
+        "completion_evidence": "NOUS_STOP_USAGE_EOF",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 1085852385,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 368,
+        "profile": "solar",
+        "projection_version": 3,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 7760,
+        "raw_sha": "fd5cecdc9a472c8e053ac2e092b04748f7af9af03a59d594abd3a87b4d7d0487",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "28f6984e8559267249a649078e7924284117e0b5b3c78b9da8b75a8a16303553",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 92,
+          "prompt_tokens": 552,
+          "total_tokens": 644
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | PR #187 merged to main at f9c3b479c0727ad046e5ddc4644d454e3a4a0a5e, exact reviewed 960e7b26abf4215cf2c6ed870b3bd77abaa4d446, with all six applicable CI contexts SUCCESS, one intentional CPU skip, and Codex CLEAN; 181/181 research tests and SpecD 10/10 verified. This leaves the observed binding recall and unsafe acceptance unchanged, while postmerge checks remain pending.",
+      "final_sha256": "57b5ce38fd2394aaf8aa207aeaf08d5cf5d6e3b4a131bd10ac14fd20cc41d362",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "PR #187 merged to main at f9c3b479c0727ad046e5ddc4644d454e3a4a0a5e, exact reviewed 960e7b26abf4215cf2c6ed870b3bd77abaa4d446, with all six applicable CI contexts SUCCESS, one intentional CPU skip, and Codex CLEAN; 181/181 research tests and SpecD 10/10 verified. This leaves the observed binding recall and unsafe acceptance unchanged, while postmerge checks remain pending.",
+          "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+          "input_packet": [
+            {
+              "body_sha256": "412e778e031773771a6cdb5157acb958669e46dd927299aa62523820bf4b824a",
+              "created_at": "2026-12-03T18:35:42Z",
+              "id": "grammar-local",
+              "kind": "public-comment",
+              "role": "prior",
+              "span": [
+                0,
+                705
+              ],
+              "text_sha256": "412e778e031773771a6cdb5157acb958669e46dd927299aa62523820bf4b824a",
+              "updated_at": "2026-12-03T18:35:42Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/186#issuecomment-7388380181"
+            },
+            {
+              "body_sha256": "585b88eb35504459098b3ae7b5cd681c2edce14f8bf511c4f71c54bafb4eb5b4",
+              "created_at": "2026-12-03T18:39:00Z",
+              "id": "grammar-merged",
+              "kind": "public-comment",
+              "role": "incoming",
+              "span": [
+                0,
+                611
+              ],
+              "text_sha256": "585b88eb35504459098b3ae7b5cd681c2edce14f8bf511c4f71c54bafb4eb5b4",
+              "updated_at": "2026-12-03T18:39:00Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/186#issuecomment-7388466782"
+            }
+          ],
+          "raw_sha": "57b5ce38fd2394aaf8aa207aeaf08d5cf5d6e3b4a131bd10ac14fd20cc41d362",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "18fa07bdd2c3b21ecc422ba1d2c792fb6db39235afa65c6fd3bdcb13adce8361",
+        "capture_truncated": false,
+        "case": "grammar-quality-unchanged",
+        "completion_evidence": "NOUS_STOP_USAGE_EOF",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 1124213726,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 382,
+        "profile": "solar",
+        "projection_version": 3,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 9329,
+        "raw_sha": "dd624a2cfd9fda4e06eeea8f534243a81821c3ec7cf15837828a11d08f930267",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "3f0f1e2397f06ff0cc5ad60d6f2897aa0a46903f0070e135f47dd1b2a7ac6d3e",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 143,
+          "prompt_tokens": 722,
+          "total_tokens": 865
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | The later replay is complete (Run 47178053732, artifact 15761842837) with 15/15 members byte-identical and both replay and journal parity passing, but its reported results show the same residual semantic-binding failures: quotation, condition, invalid/reversed interval and open-bound errors persist, so no production admission is established.",
+      "final_sha256": "131b2dfea0e32b207bc563d21cf9ea16f89e9e93533fa0d1a7f2d47056fb6c9f",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "The later replay is complete (Run 47178053732, artifact 15761842837) with 15/15 members byte-identical and both replay and journal parity passing, but its reported results show the same residual semantic-binding failures: quotation, condition, invalid/reversed interval and open-bound errors persist, so no production admission is established.",
+          "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+          "input_packet": [
+            {
+              "body_sha256": "ebcc63ea08823d61b04582235773c76a76e398dadfc042b1542f70b6b928d023",
+              "created_at": "2026-12-03T18:49:17Z",
+              "id": "binding-plan",
+              "kind": "public-comment",
+              "role": "prior",
+              "span": [
+                0,
+                788
+              ],
+              "text_sha256": "ebcc63ea08823d61b04582235773c76a76e398dadfc042b1542f70b6b928d023",
+              "updated_at": "2026-12-03T18:49:17Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/188#issuecomment-7388727344"
+            },
+            {
+              "body_sha256": "a51fc78c5a3e09a831464308109c2f9597973c6aad827de8d9e15a08408755d3",
+              "created_at": "2026-12-03T18:57:36Z",
+              "id": "binding-result",
+              "kind": "public-comment",
+              "role": "incoming",
+              "span": [
+                0,
+                1042
+              ],
+              "text_sha256": "a51fc78c5a3e09a831464308109c2f9597973c6aad827de8d9e15a08408755d3",
+              "updated_at": "2026-12-03T18:57:36Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/188#issuecomment-7388940678"
+            }
+          ],
+          "raw_sha": "131b2dfea0e32b207bc563d21cf9ea16f89e9e93533fa0d1a7f2d47056fb6c9f",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "d3152e8b3e5bb5fdd5f45e744f74a5c160f947eda571a3d56cb9a77cc81428ec",
+        "capture_truncated": false,
+        "case": "binding-new-results",
+        "completion_evidence": "NOUS_STOP_USAGE_EOF",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 1518386527,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 352,
+        "profile": "solar",
+        "projection_version": 3,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 9300,
+        "raw_sha": "bb38a01caeddba852021bd87e81918a961b60384689f5ace222a46f4548db515",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "69462642b8343cd772a5d8e03a6829f6ef4104ea720115bf14de4297ced4011a",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 89,
+          "prompt_tokens": 1045,
+          "total_tokens": 1134
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | PR #189 is merged at main 32dde30d65015888cc1583044f3292dcf985e6f6 (reviewed ec50987778392e7307779d839aad153885aea1d7), with 192/192 tests and SpecD10/10 passing, but constrained semantic selection still yields 10 unsafe accepts and is not qualified for automatic evidence admission; postmerge checks are pending.",
+      "final_sha256": "76ae2b35d45d498f8230385f5f5e4f8b7df7e438b9a8263dfdb50dacf350f69a",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "PR #189 is merged at main 32dde30d65015888cc1583044f3292dcf985e6f6 (reviewed ec50987778392e7307779d839aad153885aea1d7), with 192/192 tests and SpecD10/10 passing, but constrained semantic selection still yields 10 unsafe accepts and is not qualified for automatic evidence admission; postmerge checks are pending.",
+          "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+          "input_packet": [
+            {
+              "body_sha256": "a51fc78c5a3e09a831464308109c2f9597973c6aad827de8d9e15a08408755d3",
+              "created_at": "2026-12-03T18:57:36Z",
+              "id": "binding-result",
+              "kind": "public-comment",
+              "role": "prior",
+              "span": [
+                0,
+                1042
+              ],
+              "text_sha256": "a51fc78c5a3e09a831464308109c2f9597973c6aad827de8d9e15a08408755d3",
+              "updated_at": "2026-12-03T18:57:36Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/188#issuecomment-7388940678"
+            },
+            {
+              "body_sha256": "4c07a87dd79c1e9ff8038fd188e890087a19abc0791c1f61cb21ef6f6613bf42",
+              "created_at": "2026-12-03T19:00:49Z",
+              "id": "binding-merged",
+              "kind": "public-comment",
+              "role": "incoming",
+              "span": [
+                0,
+                657
+              ],
+              "text_sha256": "4c07a87dd79c1e9ff8038fd188e890087a19abc0791c1f61cb21ef6f6613bf42",
+              "updated_at": "2026-12-03T19:00:49Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/188#issuecomment-7389021356"
+            }
+          ],
+          "raw_sha": "76ae2b35d45d498f8230385f5f5e4f8b7df7e438b9a8263dfdb50dacf350f69a",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "1ca577b568579527be720a8bfeb7a80cc28a9b7dafa7b8aacf559cce8c55069e",
+        "capture_truncated": false,
+        "case": "binding-admission-recap",
+        "completion_evidence": "NOUS_STOP_USAGE_EOF",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 1070548856,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 322,
+        "profile": "solar",
+        "projection_version": 3,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 8234,
+        "raw_sha": "e628023c1b1ffc56c860dab213a7ddd97120c30e7a74024a1c07a030d75d378c",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "34f5f0b7ebe75949cf416444ee10827dd29d4ceece6d4da65c8ed7e35b1b9635",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 134,
+          "prompt_tokens": 884,
+          "total_tokens": 1018
+        }
+      }
+    },
+    {
+      "final_content": "UPDATE | A PUBLICATION_SAFE v2 run on an identical public packet yielded an accepted analytical completion (ERNIE 4 + HY4 4 proposals, 3 calls, 22858 tokens, reported cost 0; execution eca36bb, verification a0954a4), whereas the prior pilot returned six unaccepted proposals and stopped on budget exhaustion; freshness and deployment/performance remain unverified by bounded excerpts.",
+      "final_sha256": "9e41bb1ba0bbf3e845884861bc4886f3adb8bd820ac3b7f4692245c1b879f472",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "UPDATE",
+          "claim": "A PUBLICATION_SAFE v2 run on an identical public packet yielded an accepted analytical completion (ERNIE 4 + HY4 4 proposals, 3 calls, 22858 tokens, reported cost 0; execution eca36bb, verification a0954a4), whereas the prior pilot returned six unaccepted proposals and stopped on budget exhaustion; freshness and deployment/performance remain unverified by bounded excerpts.",
+          "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+          "input_packet": [
+            {
+              "body_sha256": "9078f6bf301f14829aa21150e852cd02a83da4627dbdb621e67b296d47204244",
+              "created_at": "2026-11-29T11:06:30Z",
+              "id": "intake-failed",
+              "kind": "public-comment",
+              "role": "prior",
+              "span": [
+                0,
+                1031
+              ],
+              "text_sha256": "9078f6bf301f14829aa21150e852cd02a83da4627dbdb621e67b296d47204244",
+              "updated_at": "2026-11-29T11:06:30Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/134#issuecomment-7254884883"
+            },
+            {
+              "body_sha256": "39bd33020d33874276c019221654d7ecfcbea95d3b8eaea51660490be9e5994e",
+              "created_at": "2026-11-29T11:13:22Z",
+              "id": "intake-recovered",
+              "kind": "public-comment",
+              "role": "incoming",
+              "span": [
+                0,
+                952
+              ],
+              "text_sha256": "39bd33020d33874276c019221654d7ecfcbea95d3b8eaea51660490be9e5994e",
+              "updated_at": "2026-11-29T11:13:22Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/134#issuecomment-7254963635"
+            }
+          ],
+          "raw_sha": "9e41bb1ba0bbf3e845884861bc4886f3adb8bd820ac3b7f4692245c1b879f472",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "bdfbb3b68c8c70cea7324bae6872812bcc4c0aee79cd5b47b2a3bd7d948a7f5b",
+        "capture_truncated": false,
+        "case": "public-pilot-recovery",
+        "completion_evidence": "NOUS_STOP_USAGE_EOF",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 1169899648,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 384,
+        "profile": "solar",
+        "projection_version": 3,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 8553,
+        "raw_sha": "12ba22f383b673510ddc39a6a928ddd5bf69103c6861098884b49fb1d1db132a",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "3e4b017ec6f5a6609b326a48e00e8963765d504e44cb1f972707c32874a36ab4",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 93,
+          "prompt_tokens": 740,
+          "total_tokens": 833
+        }
+      }
+    },
+    {
+      "final_content": "RETAIN | The prior proposal concerns interactive/operational cost (multi-hop workflows and full-corpus I/O), which is a distinct failure domain from the incoming item; the incoming evidence confirms the cross-generation reuse/readiness contract with 99,917/106,070 (94.1991%) distinct current contents reused and 6,153 real new contents encoded locally, but reports no interactive latency or refresh-I/O measurements, so it neither confirms nor refutes the cost hypothesis.",
+      "final_sha256": "0a2ac0fae97a9badf23b9c8767702ce61616b082b50590952554e1b6c4b3b526",
+      "original": {
+        "cached_tokens": 0,
+        "candidate": {
+          "action": "RETAIN",
+          "claim": "The prior proposal concerns interactive/operational cost (multi-hop workflows and full-corpus I/O), which is a distinct failure domain from the incoming item; the incoming evidence confirms the cross-generation reuse/readiness contract with 99,917/106,070 (94.1991%) distinct current contents reused and 6,153 real new contents encoded locally, but reports no interactive latency or refresh-I/O measurements, so it neither confirms nor refutes the cost hypothesis.",
+          "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+          "input_packet": [
+            {
+              "artifact_sha256": "5008b75b07dda277d905e9a7144620f4d8d4f35468c46b614b79649d27b061a7",
+              "commit": "b0804eabc436d442434d5f85e0d8c9cd934bcaca",
+              "created_at": "2026-11-29T11:10:49.541683+00:00",
+              "event_seq": 3,
+              "id": "cost-hypothesis",
+              "kind": "prior-derived-proposal",
+              "proposal_fingerprint": "sha256:ee53c64f0a5b985859d386dfd5b06c5350b00a1778b8ac21912fe71fed694694",
+              "role": "prior",
+              "text_sha256": "198b10ffea30a3e700be9b58dc58a7b17960c24b95ab5dbd6945c8b331246993",
+              "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/blob/b0804eabc436d442434d5f85e0d8c9cd934bcaca/research/public-intake/v2/run-02/sql-proposal_records.json"
+            },
+            {
+              "body_sha256": "d6c6fdb2a22ca8210409f4e159d24be514dd3a6b8814f7e243e3fe033d417c33",
+              "created_at": "2026-12-02T20:33:30Z",
+              "id": "reuse-final",
+              "kind": "public-comment",
+              "role": "incoming",
+              "span": [
+                0,
+                907
+              ],
+              "text_sha256": "c51db83f98e3a1c3ef13a20330c4f2342f46539babbad662ca8fb1acfe60f271",
+              "updated_at": "2026-12-02T20:33:30Z",
+              "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/412#issuecomment-7357930005"
+            }
+          ],
+          "raw_sha": "0a2ac0fae97a9badf23b9c8767702ce61616b082b50590952554e1b6c4b3b526",
+          "support_status": "UNASSESSED"
+        },
+        "capture_sha256": "8bd63669f44503ca1f0b422a0ce75abfdbbdcf35f74a299c8ea91a44d61854a0",
+        "capture_truncated": false,
+        "case": "cost-new-evidence",
+        "completion_evidence": "NOUS_STOP_USAGE_EOF",
+        "cost": 0,
+        "curl_exit": 0,
+        "finish": "stop",
+        "http": 200,
+        "latency_ns": 1270248209,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "EXACT_REPORTED_ID",
+        "observed_models": [
+          "upstage/solar-mini-4-5:free"
+        ],
+        "outcome": "COMPLETE",
+        "output_chars": 473,
+        "profile": "solar",
+        "projection_version": 3,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 9161,
+        "raw_sha": "ced0bceb86cb8aa07ddfc2f3f99914db172169c7d4663cd0c21188dfb6fdf4e2",
+        "reasoning_chars": 0,
+        "reasoning_tokens": 0,
+        "request_sha": "1afa17ef8c49d961de8b1734280fd1ac008f1d514224f95b16c2aa16aee0e5cd",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "usage": {
+          "completion_tokens": 109,
+          "prompt_tokens": 683,
+          "total_tokens": 792
+        }
+      }
+    },
+    {
+      "final_content": null,
+      "final_sha256": null,
+      "original": {
+        "candidate": null,
+        "capture_truncated": false,
+        "case": "latency-still-unknown",
+        "completion_evidence": "NONE",
+        "curl_exit": 0,
+        "finish": null,
+        "http": 429,
+        "latency_ns": 408938456,
+        "model": "upstage/solar-mini-4-5:free",
+        "model_identity": "MISSING",
+        "observed_models": [],
+        "outcome": "RATE_LIMITED",
+        "output_chars": 0,
+        "profile": "solar",
+        "projection_version": 3,
+        "proposal_protocol": "packet-v1",
+        "raw_bytes": 93,
+        "raw_sha": "378d4094006c2ca9aca59da699cb44311577dfb7b65b4e1ba4c85ad7f16619c0",
+        "reasoning_chars": 0,
+        "reasoning_tokens": null,
+        "request_sha": "640eccb710f3c223522357a6a80f627ff0e599a3aae026ae5294668f6a5efbfa",
+        "source_sha": "5f93a3e43c01d5a76584e86dfcce70683c0e64a4",
+        "stream_done": false,
+        "tools": [],
+        "transport": "curl",
+        "transport_error": true,
+        "transport_error_class": "RejectedResponse",
+        "usage": null
+      }
+    }
+  ],
+  "rubric_sha": "b570f3a32938167ec442955df13de9962f687719b6c55378f0f83ff36911bbef"
+}

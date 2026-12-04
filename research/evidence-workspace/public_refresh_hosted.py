@@ -12,6 +12,7 @@ import sys
 import time
 
 import public_refresh_utility as utility
+import public_refresh_packet as packet
 from refresh_hosted_transport.network_deadline import (
     DeadlineExpired, DeadlineReader, NetworkDeadlines, ResponseWindow,
 )
@@ -56,11 +57,14 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def wire(profile,c):
+def wire(profile,c,*,protocol=None):
     if c not in utility.roster():
         raise ValueError("frozen case required")
     p=PROFILES[profile]
-    return json.dumps(dict(model=p["model"],messages=utility.payload(c,2)["messages"],
+    if protocol not in (None,packet.PROTOCOL):
+        raise ValueError("proposal protocol")
+    messages=packet.messages(c) if protocol==packet.PROTOCOL else utility.payload(c,2)["messages"]
+    return json.dumps(dict(model=p["model"],messages=messages,
         max_tokens=p["max_tokens"],stream=True,stream_options={"include_usage":True},
         **p["options"]),ensure_ascii=False,sort_keys=True).encode()
 
@@ -170,7 +174,8 @@ def classify(row,events,model):
 
 def project(row,c,events):
     outcome=classify(row,events,row["model"])
-    candidate=utility.parse(c,final_content(events),"stop") if outcome=="COMPLETE" else None
+    parser=packet.parse if row.get("proposal_protocol")==packet.PROTOCOL else utility.parse
+    candidate=parser(c,final_content(events),"stop") if outcome=="COMPLETE" else None
     result=dict(outcome=outcome,candidate=candidate)
     if row.get("projection_version",1) in (2,3):
         ids=sorted({e["model"] for e in events if isinstance(e.get("model"),str) and e["model"]})
@@ -182,14 +187,16 @@ def project(row,c,events):
 
 
 def exchange(folder,profile,c,*,connection=None,path=PATH,deadlines=DEADLINES,
-             source_sha=None,catalog=None):
+             source_sha=None,catalog=None,protocol=None):
     """One explicit, non-retryable attempt; local connection injection for QA."""
-    payload=wire(profile,c)
+    payload=wire(profile,c,protocol=protocol)
     p=PROFILES[profile]
     folder.mkdir(mode=0o700)
     row=dict(projection_version=2,profile=profile,case=c["id"],model=p["model"],source_sha=source_sha,
              request_sha=digest(payload),http=None,finish=None,usage=None,
              reasoning_tokens=None,tools=[])
+    if protocol is not None:
+        row['proposal_protocol']=protocol
     evidence=StreamEvidence(row)
     events=[]
     start=time.monotonic_ns()
@@ -247,15 +254,17 @@ def exchange(folder,profile,c,*,connection=None,path=PATH,deadlines=DEADLINES,
     return row
 
 
-def exchange_curl(folder,profile,c,*,url=None,deadlines=DEADLINES,source_sha=None,catalog=None):
+def exchange_curl(folder,profile,c,*,url=None,deadlines=DEADLINES,source_sha=None,catalog=None,protocol=None):
     if profile!="solar":
         raise ValueError("curl profile is Solar only")
-    payload=wire(profile,c)
+    payload=wire(profile,c,protocol=protocol)
     p=PROFILES[profile]
     folder.mkdir(mode=0o700)
     row=dict(projection_version=3,profile=profile,case=c["id"],model=p["model"],
              source_sha=source_sha,request_sha=digest(payload),http=None,finish=None,
              usage=None,reasoning_tokens=None,tools=[],transport="curl")
+    if protocol is not None:
+        row['proposal_protocol']=protocol
     evidence=StreamEvidence(row)
     events=[]
     start=time.monotonic_ns()
@@ -326,7 +335,7 @@ def readback(folder):
     row=json.loads((folder/"result.json").read_bytes())
     admission=json.loads((folder/"admission.json").read_bytes())
     c=next(c for c in utility.roster() if c["id"]==row["case"])
-    payload=wire(row["profile"],c)
+    payload=wire(row["profile"],c,protocol=row.get("proposal_protocol"))
     if (admission["request_sha"]!=row["request_sha"] or digest(payload)!=row["request_sha"]
             or admission["source_sha"]!=row["source_sha"]
             or admission["case"]!=row["case"] or admission["profile"]!=row["profile"]
@@ -352,6 +361,8 @@ def readback(folder):
         replay=dict(model=row["model"],http=200,finish=None,usage=None,reasoning_tokens=None,tools=[])
         if "projection_version" in row:
             replay["projection_version"]=row["projection_version"]
+        if "proposal_protocol" in row:
+            replay["proposal_protocol"]=row["proposal_protocol"]
         evidence=StreamEvidence(replay)
         events=[e for _,e in read_sse(io.BytesIO(raw),evidence,
                     max_stream=MAX_RESPONSE,max_line=MAX_RESPONSE) if e is not None]
@@ -383,7 +394,7 @@ def readback(folder):
     return row
 
 
-def run(root,profile,case):
+def run(root,profile,case,*,protocol=None):
     info=root.stat()
     if (root.parent!=Path.home().resolve() or not root.name.startswith(".dw190-hosted.")
             or not stat.S_ISDIR(info.st_mode) or info.st_uid!=os.getuid()
@@ -399,7 +410,7 @@ def run(root,profile,case):
     source=subprocess.check_output(["git","-C",str(repo),"rev-parse","HEAD"],text=True).strip()
     catalog=preflight(profile)
     invoke=exchange_curl if profile=="solar" else exchange
-    result=invoke(folder,profile,c,source_sha=source,catalog=catalog)
+    result=invoke(folder,profile,c,source_sha=source,catalog=catalog,protocol=protocol)
     if readback(folder)!=result:
         raise ValueError("readback")
     print(json.dumps(result,ensure_ascii=False,sort_keys=True),flush=True)
@@ -407,8 +418,8 @@ def run(root,profile,case):
 
 if __name__=="__main__":
     os.umask(0o077)
-    if len(sys.argv)==5 and sys.argv[1]=="run" and sys.argv[2] in PROFILES:
-        run(Path(sys.argv[4]).resolve(),sys.argv[2],sys.argv[3])
+    if len(sys.argv)==5 and sys.argv[1] in ("run","run-packet") and sys.argv[2] in PROFILES:
+        run(Path(sys.argv[4]).resolve(),sys.argv[2],sys.argv[3],protocol=packet.PROTOCOL if sys.argv[1]=="run-packet" else None)
     elif len(sys.argv)==3 and sys.argv[1]=="readback":
         print(json.dumps(readback(Path(sys.argv[2]).resolve()),ensure_ascii=False,sort_keys=True))
     else:
