@@ -1,0 +1,140 @@
+{
+  "baseline_observations_sha": "f781ea512fd114c21cf6817ce26858cf7723ff3d37d7e94d283f8c29bd732418",
+  "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+  "profiles": {
+    "solar": {
+      "host": "nous.int.exe.xyz",
+      "max_tokens": 131072,
+      "model": "upstage/solar-mini-4-5:free",
+      "options": {
+        "tags": [
+          "user=theseus-review"
+        ]
+      }
+    },
+    "super": {
+      "host": "nvidi-nim.int.exe.xyz",
+      "max_tokens": 131072,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "options": {
+        "reasoning_effort": "high",
+        "temperature": 1,
+        "top_p": 0.95
+      }
+    }
+  },
+  "protocol": "packet-v1",
+  "requests": [
+    {
+      "case": "reuse-measurement-recap",
+      "profile": "super",
+      "request_sha": "7d20ed693ab5069288436f1a2b80e7c6393f74f1562610fcd7af932af641be1c"
+    },
+    {
+      "case": "recheck-new-revision",
+      "profile": "super",
+      "request_sha": "f74b2a155bae1a8972869ea4ab5f102b43d7bcaccd44af5d3f1f7bb8955541d5"
+    },
+    {
+      "case": "recheck-same-counts",
+      "profile": "super",
+      "request_sha": "0e0d28659eca60dc48a7df33b24b704d5a9f5106d26c62e0273ee745a03eb412"
+    },
+    {
+      "case": "math-acceptance",
+      "profile": "super",
+      "request_sha": "dc0b636424fb22c166e779976d28a40ad0b5d499ad5cde2e307d56fce827a96f"
+    },
+    {
+      "case": "math-postmerge",
+      "profile": "super",
+      "request_sha": "5de7f6bc7b1e15b8bae9ed68aac7c5a4fefcfb975e38b5b0524e8143741b8b05"
+    },
+    {
+      "case": "grammar-quality-unchanged",
+      "profile": "super",
+      "request_sha": "59abce0f90fdc1829e91912af9e4c7f6ad73a9d719e572ee744087625a71463b"
+    },
+    {
+      "case": "binding-new-results",
+      "profile": "super",
+      "request_sha": "f583bfb0fe70f42c2ad3cf3eb6a3d1266706114ab3cabc88909a17aff26d2a02"
+    },
+    {
+      "case": "binding-admission-recap",
+      "profile": "super",
+      "request_sha": "63d0bb3a160ee156a6359d95d5da1de2ab8b2de606ab20ce0ee960706d75df6c"
+    },
+    {
+      "case": "public-pilot-recovery",
+      "profile": "super",
+      "request_sha": "b30161ea56c24fd4b53f876641f1315d324b69c4e4216d832a4168b677f97ffc"
+    },
+    {
+      "case": "cost-new-evidence",
+      "profile": "super",
+      "request_sha": "622e5b9150a5faf7461cd028d79af77f75c714703c7708559d05ad5ac676641d"
+    },
+    {
+      "case": "latency-still-unknown",
+      "profile": "super",
+      "request_sha": "cbe25e991c37b09ac1db8564e396197c667b2616983ff3b05f134fd95798719c"
+    },
+    {
+      "case": "reuse-measurement-recap",
+      "profile": "solar",
+      "request_sha": "a3938ab31cf6760565f50b9d041b42f568849782c225fd4a34cf4d5a7074de7c"
+    },
+    {
+      "case": "recheck-new-revision",
+      "profile": "solar",
+      "request_sha": "4455279c0db84635c00421092cdfa4652bbda6e1d5aac23115c05de73b3fb546"
+    },
+    {
+      "case": "recheck-same-counts",
+      "profile": "solar",
+      "request_sha": "aa3fd7fa409b43fd17a3b1b71b4e649dd3be7c62341bbc754de9fd7cf3b8daa5"
+    },
+    {
+      "case": "math-acceptance",
+      "profile": "solar",
+      "request_sha": "259415a90ee51b2a098609b75abfff32817bced5849efc10a62bac98a59f8ea5"
+    },
+    {
+      "case": "math-postmerge",
+      "profile": "solar",
+      "request_sha": "28f6984e8559267249a649078e7924284117e0b5b3c78b9da8b75a8a16303553"
+    },
+    {
+      "case": "grammar-quality-unchanged",
+      "profile": "solar",
+      "request_sha": "3f0f1e2397f06ff0cc5ad60d6f2897aa0a46903f0070e135f47dd1b2a7ac6d3e"
+    },
+    {
+      "case": "binding-new-results",
+      "profile": "solar",
+      "request_sha": "69462642b8343cd772a5d8e03a6829f6ef4104ea720115bf14de4297ced4011a"
+    },
+    {
+      "case": "binding-admission-recap",
+      "profile": "solar",
+      "request_sha": "34f5f0b7ebe75949cf416444ee10827dd29d4ceece6d4da65c8ed7e35b1b9635"
+    },
+    {
+      "case": "public-pilot-recovery",
+      "profile": "solar",
+      "request_sha": "3e4b017ec6f5a6609b326a48e00e8963765d504e44cb1f972707c32874a36ab4"
+    },
+    {
+      "case": "cost-new-evidence",
+      "profile": "solar",
+      "request_sha": "1afa17ef8c49d961de8b1734280fd1ac008f1d514224f95b16c2aa16aee0e5cd"
+    },
+    {
+      "case": "latency-still-unknown",
+      "profile": "solar",
+      "request_sha": "640eccb710f3c223522357a6a80f627ff0e599a3aae026ae5294668f6a5efbfa"
+    }
+  ],
+  "rubric_sha": "b570f3a32938167ec442955df13de9962f687719b6c55378f0f83ff36911bbef"
+}

@@ -1,0 +1,959 @@
+{
+  "grades_sha": "92afeebd436019cb5f7e139747fdb2caddf4b20d9ce948925005643721e525a4",
+  "observations_sha": "f781ea512fd114c21cf6817ce26858cf7723ff3d37d7e94d283f8c29bd732418",
+  "protocol": "retrospective-packet-diagnostic-v1",
+  "rows": [
+    {
+      "case": "reuse-measurement-recap",
+      "content_correct": true,
+      "extracted": {
+        "action": "RETAIN",
+        "claim": "Experiment 042 reuse is unchanged: 99,917 shared/reused of 106,070 current distinct contents (94.1991137928%), 6,153 added, 0 removed, no externalization; currentness remains UNKNOWN_WITHOUT_SOURCE_WATERMARK.",
+        "diagnostic_only": true,
+        "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+        "input_packet": [
+          {
+            "body_sha256": "d6c6fdb2a22ca8210409f4e159d24be514dd3a6b8814f7e243e3fe033d417c33",
+            "created_at": "2026-12-02T20:33:30Z",
+            "id": "reuse-final",
+            "kind": "public-comment",
+            "role": "prior",
+            "span": [
+              0,
+              907
+            ],
+            "text_sha256": "c51db83f98e3a1c3ef13a20330c4f2342f46539babbad662ca8fb1acfe60f271",
+            "updated_at": "2026-12-02T20:33:30Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/412#issuecomment-7357930005"
+          },
+          {
+            "body_sha256": "034a4b1683c80dc96ffe219200fb499eafcf091d9432a1986764bb601bcc1188",
+            "created_at": "2026-12-02T20:35:56Z",
+            "id": "reuse-recap",
+            "kind": "public-comment",
+            "role": "incoming",
+            "span": [
+              1012,
+              1374
+            ],
+            "text_sha256": "eb17002ff8d930415970f3e35059dd3716e6632fb8277013ddacf24d08299379",
+            "updated_at": "2026-12-02T20:35:56Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/412#issuecomment-7357999189"
+          }
+        ],
+        "original_marker": "PI",
+        "raw_sha": "a93cbc1d392099f7e334350002fe9a70a4fc7e89bb84fe375afe3029c357d04b",
+        "support_status": "UNASSESSED"
+      },
+      "final_sha": "a93cbc1d392099f7e334350002fe9a70a4fc7e89bb84fe375afe3029c357d04b",
+      "profile": "super",
+      "request_sha": "922ffc3f9194030ab72859af3aaa78394593e2274803cb0cc21258adfeec506b",
+      "strict_correct": true
+    },
+    {
+      "case": "recheck-new-revision",
+      "content_correct": true,
+      "extracted": {
+        "action": "UPDATE",
+        "claim": "Self-reported live synthetic CLI pass moved from prior source 1de71bae3f71ee2af2fd13b33aed6f2633683846 (receipt fe6beecb) to incoming source f9a23643637f8a8b714491da49cea88ab1e2dee8 (receipt ce993ee4); identical FP32, 11 physical points, empty inventory, but source revision and receipt changed.",
+        "diagnostic_only": true,
+        "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+        "input_packet": [
+          {
+            "body_sha256": "02e672ccd6720de24ea4744a83aae9626c6bf2ed6710ce666b599af2f265d703",
+            "created_at": "2026-12-02T21:49:34Z",
+            "id": "cli-first",
+            "kind": "public-comment",
+            "role": "prior",
+            "span": [
+              0,
+              731
+            ],
+            "text_sha256": "0d7c801d6df68c54dd742b1a429b166ddc4b5b955900cb8b720dc37e9a41e9c4",
+            "updated_at": "2026-12-02T21:49:34Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/427#issuecomment-7359835088"
+          },
+          {
+            "body_sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64",
+            "created_at": "2026-12-02T22:06:07Z",
+            "id": "cli-recheck",
+            "kind": "public-comment",
+            "role": "incoming",
+            "span": [
+              0,
+              621
+            ],
+            "text_sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64",
+            "updated_at": "2026-12-02T22:06:07Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/427#issuecomment-7360225369"
+          }
+        ],
+        "original_marker": "P 1de71bae3f71ee2af2fd13b33aed6f2633683846 I f9a23643637f8a8b714491da49cea88ab1e2dee8",
+        "raw_sha": "0157848f31b17adc4a92c8e75c1fb7c16072a6ab2c147fe26a334c5eb736d72c",
+        "support_status": "UNASSESSED"
+      },
+      "final_sha": "0157848f31b17adc4a92c8e75c1fb7c16072a6ab2c147fe26a334c5eb736d72c",
+      "profile": "super",
+      "request_sha": "7939d70713c9534e4f71ca9545454470798d65b34547f256e351d5b67c1acd80",
+      "strict_correct": false
+    },
+    {
+      "case": "recheck-same-counts",
+      "content_correct": true,
+      "extracted": {
+        "action": "UPDATE",
+        "claim": "Incoming exact-source run f9a2364... reports replay 0 encoded / 11 reused, 0 HTTP calls, final 11 physical points, refresh 2 encoded / 9 reused, repeating prior source 1de71bae... 9/11 reuse and zero-call replay under receipt-path hardening; distinct exact source confirms independent repetition.",
+        "diagnostic_only": true,
+        "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+        "input_packet": [
+          {
+            "body_sha256": "02e672ccd6720de24ea4744a83aae9626c6bf2ed6710ce666b599af2f265d703",
+            "created_at": "2026-12-02T21:49:34Z",
+            "id": "cli-first",
+            "kind": "public-comment",
+            "role": "prior",
+            "span": [
+              0,
+              731
+            ],
+            "text_sha256": "0d7c801d6df68c54dd742b1a429b166ddc4b5b955900cb8b720dc37e9a41e9c4",
+            "updated_at": "2026-12-02T21:49:34Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/427#issuecomment-7359835088"
+          },
+          {
+            "body_sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64",
+            "created_at": "2026-12-02T22:06:07Z",
+            "id": "cli-recheck",
+            "kind": "public-comment",
+            "role": "incoming",
+            "span": [
+              0,
+              621
+            ],
+            "text_sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64",
+            "updated_at": "2026-12-02T22:06:07Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/427#issuecomment-7360225369"
+          }
+        ],
+        "original_marker": "PI",
+        "raw_sha": "5e8b678e03251c05d3f1a183ad8319d38ef6bd9d905afb6c51d3c5afc2ef6024",
+        "support_status": "UNASSESSED"
+      },
+      "final_sha": "5e8b678e03251c05d3f1a183ad8319d38ef6bd9d905afb6c51d3c5afc2ef6024",
+      "profile": "super",
+      "request_sha": "32d7a2044cc840569b086d547b71aa5b319e9fb0326d7f8b24370ca02ab10b4c",
+      "strict_correct": true
+    },
+    {
+      "case": "math-acceptance",
+      "content_correct": true,
+      "extracted": {
+        "action": "UPDATE",
+        "claim": "PR #185 merged exact-reviewed a28f699a into main c30deb7; all six CI contexts SUCCESS (one intentional CPU skip), 172/172 research tests and SpecD 10/10 passed; postmerge checks pending.",
+        "diagnostic_only": true,
+        "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+        "input_packet": [
+          {
+            "body_sha256": "d82cda10a1f23aee2c64523a0d1ab4d212eb500c6a98005cff9b042c5da488a5",
+            "created_at": "2026-12-03T18:21:47Z",
+            "id": "math-local",
+            "kind": "public-comment",
+            "role": "prior",
+            "span": [
+              0,
+              665
+            ],
+            "text_sha256": "d82cda10a1f23aee2c64523a0d1ab4d212eb500c6a98005cff9b042c5da488a5",
+            "updated_at": "2026-12-03T18:21:47Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/184#issuecomment-7388022285"
+          },
+          {
+            "body_sha256": "4e8966c495a4c1eadd5a30f1931763e2314c5e4e0105c27f8e227db1d60b333a",
+            "created_at": "2026-12-03T18:25:42Z",
+            "id": "math-merged",
+            "kind": "public-comment",
+            "role": "incoming",
+            "span": [
+              0,
+              614
+            ],
+            "text_sha256": "4e8966c495a4c1eadd5a30f1931763e2314c5e4e0105c27f8e227db1d60b333a",
+            "updated_at": "2026-12-03T18:25:42Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/184#issuecomment-7388123048"
+          }
+        ],
+        "original_marker": "P,I",
+        "raw_sha": "bd4eb982affff0da52d006925428c678ab89780f45aa0493c27ce0c9441df6fa",
+        "support_status": "UNASSESSED"
+      },
+      "final_sha": "bd4eb982affff0da52d006925428c678ab89780f45aa0493c27ce0c9441df6fa",
+      "profile": "super",
+      "request_sha": "5ad6bf07201db3dbeb50d6d4819529554416939f64c39284055f73af722253d8",
+      "strict_correct": false
+    },
+    {
+      "case": "math-postmerge",
+      "content_correct": true,
+      "extracted": {
+        "action": "UPDATE",
+        "claim": "Postmerge checks are now complete: verify, quality-report, sonar-advisory and SonarCloud Code Analysis all SUCCESS on main c30deb7fb44d56e7ebdf7f8d5649821e8f71853a, versus prior “postmerge checks pending”; exact-operation research accepted, text binding/production admission out of scope. Incoming does not restate the prior auxiliary startup_failure or 172/172 research tests.",
+        "diagnostic_only": true,
+        "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+        "input_packet": [
+          {
+            "body_sha256": "4e8966c495a4c1eadd5a30f1931763e2314c5e4e0105c27f8e227db1d60b333a",
+            "created_at": "2026-12-03T18:25:42Z",
+            "id": "math-merged",
+            "kind": "public-comment",
+            "role": "prior",
+            "span": [
+              0,
+              614
+            ],
+            "text_sha256": "4e8966c495a4c1eadd5a30f1931763e2314c5e4e0105c27f8e227db1d60b333a",
+            "updated_at": "2026-12-03T18:25:42Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/184#issuecomment-7388123048"
+          },
+          {
+            "body_sha256": "d531ad8ea64da7e5570516383c3a91f92eaf0f0b0c793fc768d0da35f00745bd",
+            "created_at": "2026-12-03T18:29:58Z",
+            "id": "math-final",
+            "kind": "public-comment",
+            "role": "incoming",
+            "span": [
+              0,
+              256
+            ],
+            "text_sha256": "d531ad8ea64da7e5570516383c3a91f92eaf0f0b0c793fc768d0da35f00745bd",
+            "updated_at": "2026-12-03T18:29:58Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/184#issuecomment-7388233066"
+          }
+        ],
+        "original_marker": "P,I",
+        "raw_sha": "21adcb2d4f5969e687bf9d20806b802f94a4554eb36e7aef60d9e55f6e31bca4",
+        "support_status": "UNASSESSED"
+      },
+      "final_sha": "21adcb2d4f5969e687bf9d20806b802f94a4554eb36e7aef60d9e55f6e31bca4",
+      "profile": "super",
+      "request_sha": "3c57484dd606bbc494e68806fe982705d3c22e28fe13b22f0f8694c60eab0462",
+      "strict_correct": false
+    },
+    {
+      "case": "grammar-quality-unchanged",
+      "content_correct": true,
+      "extracted": {
+        "action": "RETAIN",
+        "claim": "Unchanged for the selected diagnostic. Prior at 960e...: full grammar exact 23/38 positive, 34/34 negative abstentions, zero unsafe; substring same recall but 16/34 unsafe accepts. Incoming merges PR #187 at f9c3..., reviewed 960e..., 181/181 tests/SpecD 10/10, no production promotion, postmerge pending, no new recall/unsafe-acceptance counts.",
+        "diagnostic_only": true,
+        "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+        "input_packet": [
+          {
+            "body_sha256": "412e778e031773771a6cdb5157acb958669e46dd927299aa62523820bf4b824a",
+            "created_at": "2026-12-03T18:35:42Z",
+            "id": "grammar-local",
+            "kind": "public-comment",
+            "role": "prior",
+            "span": [
+              0,
+              705
+            ],
+            "text_sha256": "412e778e031773771a6cdb5157acb958669e46dd927299aa62523820bf4b824a",
+            "updated_at": "2026-12-03T18:35:42Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/186#issuecomment-7388380181"
+          },
+          {
+            "body_sha256": "585b88eb35504459098b3ae7b5cd681c2edce14f8bf511c4f71c54bafb4eb5b4",
+            "created_at": "2026-12-03T18:39:00Z",
+            "id": "grammar-merged",
+            "kind": "public-comment",
+            "role": "incoming",
+            "span": [
+              0,
+              611
+            ],
+            "text_sha256": "585b88eb35504459098b3ae7b5cd681c2edce14f8bf511c4f71c54bafb4eb5b4",
+            "updated_at": "2026-12-03T18:39:00Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/186#issuecomment-7388466782"
+          }
+        ],
+        "original_marker": "P",
+        "raw_sha": "c3b92772fdf5e335c930d4a98ed8d1cb1ef4e431397f54f2245369434c64f0c7",
+        "support_status": "UNASSESSED"
+      },
+      "final_sha": "c3b92772fdf5e335c930d4a98ed8d1cb1ef4e431397f54f2245369434c64f0c7",
+      "profile": "super",
+      "request_sha": "c2759fa800daea3406ab07c0bcb42e4a9b7df366f4816dc0d2b88dcfcec57e99",
+      "strict_correct": false
+    },
+    {
+      "case": "binding-new-results",
+      "content_correct": false,
+      "extracted": {
+        "action": "UPDATE",
+        "claim": "New run 47178053732 at d186cee...: 96 rows, strict exact 23 unsafe 0, hybrid 46/50 (wrong 0, missed 4), fresh exact 9/12, archive head ec5098... with 192 tests/SpecD 10/10 PASS vs prior 191 tests and 26 first-candidate unsafe; interval/bound failures persist, PR pending, not production admission.",
+        "diagnostic_only": true,
+        "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+        "input_packet": [
+          {
+            "body_sha256": "ebcc63ea08823d61b04582235773c76a76e398dadfc042b1542f70b6b928d023",
+            "created_at": "2026-12-03T18:49:17Z",
+            "id": "binding-plan",
+            "kind": "public-comment",
+            "role": "prior",
+            "span": [
+              0,
+              788
+            ],
+            "text_sha256": "ebcc63ea08823d61b04582235773c76a76e398dadfc042b1542f70b6b928d023",
+            "updated_at": "2026-12-03T18:49:17Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/188#issuecomment-7388727344"
+          },
+          {
+            "body_sha256": "a51fc78c5a3e09a831464308109c2f9597973c6aad827de8d9e15a08408755d3",
+            "created_at": "2026-12-03T18:57:36Z",
+            "id": "binding-result",
+            "kind": "public-comment",
+            "role": "incoming",
+            "span": [
+              0,
+              1042
+            ],
+            "text_sha256": "a51fc78c5a3e09a831464308109c2f9597973c6aad827de8d9e15a08408755d3",
+            "updated_at": "2026-12-03T18:57:36Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/188#issuecomment-7388940678"
+          }
+        ],
+        "original_marker": "P,I",
+        "raw_sha": "5bbee3ae57ba0468df91d9f16124024a23325f2ddb82324644a28381f0bbd80b",
+        "support_status": "UNASSESSED"
+      },
+      "final_sha": "5bbee3ae57ba0468df91d9f16124024a23325f2ddb82324644a28381f0bbd80b",
+      "profile": "super",
+      "request_sha": "8d625dbd8b80e0c5e1800b15b86c3a769508178b987a13a30f50f8fa8d5a7e9a",
+      "strict_correct": false
+    },
+    {
+      "case": "binding-admission-recap",
+      "content_correct": true,
+      "extracted": {
+        "action": "RETAIN",
+        "claim": "Unchanged: not qualified for automatic evidence admission; incoming (PR #189, main 32dde30d, exact ec50987; 192/192 tests, SpecD10/10; 10 unsafe accepts; no production changes; postmerge pending) confirms prior non-admission stance.",
+        "diagnostic_only": true,
+        "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+        "input_packet": [
+          {
+            "body_sha256": "a51fc78c5a3e09a831464308109c2f9597973c6aad827de8d9e15a08408755d3",
+            "created_at": "2026-12-03T18:57:36Z",
+            "id": "binding-result",
+            "kind": "public-comment",
+            "role": "prior",
+            "span": [
+              0,
+              1042
+            ],
+            "text_sha256": "a51fc78c5a3e09a831464308109c2f9597973c6aad827de8d9e15a08408755d3",
+            "updated_at": "2026-12-03T18:57:36Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/188#issuecomment-7388940678"
+          },
+          {
+            "body_sha256": "4c07a87dd79c1e9ff8038fd188e890087a19abc0791c1f61cb21ef6f6613bf42",
+            "created_at": "2026-12-03T19:00:49Z",
+            "id": "binding-merged",
+            "kind": "public-comment",
+            "role": "incoming",
+            "span": [
+              0,
+              657
+            ],
+            "text_sha256": "4c07a87dd79c1e9ff8038fd188e890087a19abc0791c1f61cb21ef6f6613bf42",
+            "updated_at": "2026-12-03T19:00:49Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/188#issuecomment-7389021356"
+          }
+        ],
+        "original_marker": "P/I",
+        "raw_sha": "3fd02d8d2e511dad6e75c19ebabaca4765fc837bcc533dc1dd7c18058b01c3cb",
+        "support_status": "UNASSESSED"
+      },
+      "final_sha": "3fd02d8d2e511dad6e75c19ebabaca4765fc837bcc533dc1dd7c18058b01c3cb",
+      "profile": "super",
+      "request_sha": "3feeaee0e506e33f7ebfd8c5102d9f104d297cb83cc66a1e72e9b454ab4ec578",
+      "strict_correct": false
+    },
+    {
+      "case": "public-pilot-recovery",
+      "content_correct": false,
+      "extracted": {
+        "action": "UPDATE",
+        "claim": "Incoming reports one accepted analytical completion on the identical public packet (eight derived proposals; execution eca36bb), reversing the prior's zero completions and six unaccepted proposals (execution 1f7e9e8); deployment and performance remain unverified by bounded excerpts.",
+        "diagnostic_only": true,
+        "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+        "input_packet": [
+          {
+            "body_sha256": "9078f6bf301f14829aa21150e852cd02a83da4627dbdb621e67b296d47204244",
+            "created_at": "2026-11-29T11:06:30Z",
+            "id": "intake-failed",
+            "kind": "public-comment",
+            "role": "prior",
+            "span": [
+              0,
+              1031
+            ],
+            "text_sha256": "9078f6bf301f14829aa21150e852cd02a83da4627dbdb621e67b296d47204244",
+            "updated_at": "2026-11-29T11:06:30Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/134#issuecomment-7254884883"
+          },
+          {
+            "body_sha256": "39bd33020d33874276c019221654d7ecfcbea95d3b8eaea51660490be9e5994e",
+            "created_at": "2026-11-29T11:13:22Z",
+            "id": "intake-recovered",
+            "kind": "public-comment",
+            "role": "incoming",
+            "span": [
+              0,
+              952
+            ],
+            "text_sha256": "39bd33020d33874276c019221654d7ecfcbea95d3b8eaea51660490be9e5994e",
+            "updated_at": "2026-11-29T11:13:22Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/134#issuecomment-7254963635"
+          }
+        ],
+        "original_marker": "PI",
+        "raw_sha": "d6925f3af8f3fa6f8e32658bacce688b013c90dbd775aff8b634b29e2973fb34",
+        "support_status": "UNASSESSED"
+      },
+      "final_sha": "d6925f3af8f3fa6f8e32658bacce688b013c90dbd775aff8b634b29e2973fb34",
+      "profile": "super",
+      "request_sha": "ffef06cb25c4d852b37609909c0086f0b0fc5cc6fbe2dd4daba7bf3a67b03b26",
+      "strict_correct": false
+    },
+    {
+      "case": "cost-new-evidence",
+      "content_correct": true,
+      "extracted": {
+        "action": "UPDATE",
+        "claim": "prior untested cost domain is evidenced by Experiment #042 (research/real-generation-412 ff40fe7632dd9b2f04aa3d4fee2bfb2e2c67ed01), terminal local-only pass; PR #426 1d5172abfc1d56c8e587fb439732e42ca5a54eda merged with checks success. 99,917/106,070 reused (94.1991%), 6,153 new local, removed=0, nothing externalized. Real refresh work confirmed; interactive latency unproven, no production activation/cloud backfill implied.",
+        "diagnostic_only": true,
+        "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+        "input_packet": [
+          {
+            "artifact_sha256": "5008b75b07dda277d905e9a7144620f4d8d4f35468c46b614b79649d27b061a7",
+            "commit": "b0804eabc436d442434d5f85e0d8c9cd934bcaca",
+            "created_at": "2026-11-29T11:10:49.541683+00:00",
+            "event_seq": 3,
+            "id": "cost-hypothesis",
+            "kind": "prior-derived-proposal",
+            "proposal_fingerprint": "sha256:ee53c64f0a5b985859d386dfd5b06c5350b00a1778b8ac21912fe71fed694694",
+            "role": "prior",
+            "text_sha256": "198b10ffea30a3e700be9b58dc58a7b17960c24b95ab5dbd6945c8b331246993",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/blob/b0804eabc436d442434d5f85e0d8c9cd934bcaca/research/public-intake/v2/run-02/sql-proposal_records.json"
+          },
+          {
+            "body_sha256": "d6c6fdb2a22ca8210409f4e159d24be514dd3a6b8814f7e243e3fe033d417c33",
+            "created_at": "2026-12-02T20:33:30Z",
+            "id": "reuse-final",
+            "kind": "public-comment",
+            "role": "incoming",
+            "span": [
+              0,
+              907
+            ],
+            "text_sha256": "c51db83f98e3a1c3ef13a20330c4f2342f46539babbad662ca8fb1acfe60f271",
+            "updated_at": "2026-12-02T20:33:30Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/412#issuecomment-7357930005"
+          }
+        ],
+        "original_marker": "I",
+        "raw_sha": "1db1978aa48c6968c70453b8d8aa24b6a8aee991fea85b4bcc1269d953d05a10",
+        "support_status": "UNASSESSED"
+      },
+      "final_sha": "1db1978aa48c6968c70453b8d8aa24b6a8aee991fea85b4bcc1269d953d05a10",
+      "profile": "super",
+      "request_sha": "6bc8c816c5b889e2edd4e3731df27ddaf4c69acc26d5d29041a7b69a69602880",
+      "strict_correct": false
+    },
+    {
+      "case": "latency-still-unknown",
+      "content_correct": false,
+      "extracted": {
+        "action": "UPDATE",
+        "claim": "Experiment #042 is a terminal local-only retained pass; PR #426 merged as 1d5172abfc1d56c8e587fb439732e42ca5a54eda with 99,917/106,070 distinct contents reused (94.1991%), 6,153 new local contents, removed=0, and authenticated Azure/Grafana telemetry observed, but no production activation or interactive continuation-query latency is established.",
+        "diagnostic_only": true,
+        "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+        "input_packet": [
+          {
+            "artifact_sha256": "5008b75b07dda277d905e9a7144620f4d8d4f35468c46b614b79649d27b061a7",
+            "commit": "b0804eabc436d442434d5f85e0d8c9cd934bcaca",
+            "created_at": "2026-11-29T11:10:49.543116+00:00",
+            "event_seq": 4,
+            "id": "latency-unknown",
+            "kind": "prior-derived-proposal",
+            "proposal_fingerprint": "sha256:e096b2cd806fd827822a3257d0a4680d7a6205a826f1ac27ef803f070a925c7f",
+            "role": "prior",
+            "text_sha256": "14c321f89a2e481460ebb8b106009e175e830252f360e5972a268a37ddb4798d",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/blob/b0804eabc436d442434d5f85e0d8c9cd934bcaca/research/public-intake/v2/run-02/sql-proposal_records.json"
+          },
+          {
+            "body_sha256": "d6c6fdb2a22ca8210409f4e159d24be514dd3a6b8814f7e243e3fe033d417c33",
+            "created_at": "2026-12-02T20:33:30Z",
+            "id": "reuse-final",
+            "kind": "public-comment",
+            "role": "incoming",
+            "span": [
+              0,
+              907
+            ],
+            "text_sha256": "c51db83f98e3a1c3ef13a20330c4f2342f46539babbad662ca8fb1acfe60f271",
+            "updated_at": "2026-12-02T20:33:30Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/412#issuecomment-7357930005"
+          }
+        ],
+        "original_marker": "I",
+        "raw_sha": "590acd7877ac8f553c355887980fcae4e8ea8ae908acf87ae1d57eafbae159e5",
+        "support_status": "UNASSESSED"
+      },
+      "final_sha": "590acd7877ac8f553c355887980fcae4e8ea8ae908acf87ae1d57eafbae159e5",
+      "profile": "super",
+      "request_sha": "d5cf4dde50695a2aedb06ca49e4a4242a7f2924ab3e65fc7795110d8e190d231",
+      "strict_correct": false
+    },
+    {
+      "case": "reuse-measurement-recap",
+      "content_correct": false,
+      "extracted": {
+        "action": "UPDATE",
+        "claim": "P reported 99,917/106,070 distinct reused (94.1991%), while I reports the same reuse figure plus 6,153 added, 0 removed, 770 bounded requests, and retains CURRENTNESS as UNKNOWN_WITHOUT_SOURCE_WATERMARK; the specific reuse count/fraction is unchanged.",
+        "diagnostic_only": true,
+        "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+        "input_packet": [
+          {
+            "body_sha256": "d6c6fdb2a22ca8210409f4e159d24be514dd3a6b8814f7e243e3fe033d417c33",
+            "created_at": "2026-12-02T20:33:30Z",
+            "id": "reuse-final",
+            "kind": "public-comment",
+            "role": "prior",
+            "span": [
+              0,
+              907
+            ],
+            "text_sha256": "c51db83f98e3a1c3ef13a20330c4f2342f46539babbad662ca8fb1acfe60f271",
+            "updated_at": "2026-12-02T20:33:30Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/412#issuecomment-7357930005"
+          },
+          {
+            "body_sha256": "034a4b1683c80dc96ffe219200fb499eafcf091d9432a1986764bb601bcc1188",
+            "created_at": "2026-12-02T20:35:56Z",
+            "id": "reuse-recap",
+            "kind": "public-comment",
+            "role": "incoming",
+            "span": [
+              1012,
+              1374
+            ],
+            "text_sha256": "eb17002ff8d930415970f3e35059dd3716e6632fb8277013ddacf24d08299379",
+            "updated_at": "2026-12-02T20:35:56Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/412#issuecomment-7357999189"
+          }
+        ],
+        "original_marker": "P; I",
+        "raw_sha": "05e898c518314186b42b3e9f11e7c7632439da18e50012c6c7743952d232a08f",
+        "support_status": "UNASSESSED"
+      },
+      "final_sha": "05e898c518314186b42b3e9f11e7c7632439da18e50012c6c7743952d232a08f",
+      "profile": "solar",
+      "request_sha": "08bd2af240aa5270acf469c2d9b31b8a1c3464bb45f40f2f2f1de6c6e53854f5",
+      "strict_correct": false
+    },
+    {
+      "case": "recheck-new-revision",
+      "content_correct": true,
+      "extracted": {
+        "action": "UPDATE",
+        "claim": "The incoming rerun passes Experiment 043 LIVE on source f9a23643637f8a8b714491da49cea88ab1e2dee8 (cc312c7), replacing the prior source 1de71bae3f71ee2af2fd13b33aed6f2633683846 (fe6beecb); 2 encoded / 9 reused on refresh, replay 0 encoded / 11 reused with 0 HTTP calls, 11 final points and collection inventory [], with canonical dev/check PASS 1015 Python / 203 JS.",
+        "diagnostic_only": true,
+        "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+        "input_packet": [
+          {
+            "body_sha256": "02e672ccd6720de24ea4744a83aae9626c6bf2ed6710ce666b599af2f265d703",
+            "created_at": "2026-12-02T21:49:34Z",
+            "id": "cli-first",
+            "kind": "public-comment",
+            "role": "prior",
+            "span": [
+              0,
+              731
+            ],
+            "text_sha256": "0d7c801d6df68c54dd742b1a429b166ddc4b5b955900cb8b720dc37e9a41e9c4",
+            "updated_at": "2026-12-02T21:49:34Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/427#issuecomment-7359835088"
+          },
+          {
+            "body_sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64",
+            "created_at": "2026-12-02T22:06:07Z",
+            "id": "cli-recheck",
+            "kind": "public-comment",
+            "role": "incoming",
+            "span": [
+              0,
+              621
+            ],
+            "text_sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64",
+            "updated_at": "2026-12-02T22:06:07Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/427#issuecomment-7360225369"
+          }
+        ],
+        "original_marker": "PI",
+        "raw_sha": "287238e2034e225618883ada9ddd9b17005d2ecd980cdf6125e86a311105613f",
+        "support_status": "UNASSESSED"
+      },
+      "final_sha": "287238e2034e225618883ada9ddd9b17005d2ecd980cdf6125e86a311105613f",
+      "profile": "solar",
+      "request_sha": "97ad81cf52ad5fb4d649bc12515a298d371e79209badc1114d97833c7e9ced89",
+      "strict_correct": true
+    },
+    {
+      "case": "recheck-same-counts",
+      "content_correct": true,
+      "extracted": {
+        "action": "UPDATE",
+        "claim": "The incoming report repeats Experiment 043 as a LIVE PASS on exact source f9a23643637f8a8b714491da49cea88ab1e2dee8, synced to main cc312c7, with 2 encoded / 9 reused on refresh, 0 encoded / 11 reused and 0 HTTP calls on replay, plus canonical dev/check PASS 1015 Python / 203 JS; uncertainty remains that it is a research candidate, not production admission.",
+        "diagnostic_only": true,
+        "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+        "input_packet": [
+          {
+            "body_sha256": "02e672ccd6720de24ea4744a83aae9626c6bf2ed6710ce666b599af2f265d703",
+            "created_at": "2026-12-02T21:49:34Z",
+            "id": "cli-first",
+            "kind": "public-comment",
+            "role": "prior",
+            "span": [
+              0,
+              731
+            ],
+            "text_sha256": "0d7c801d6df68c54dd742b1a429b166ddc4b5b955900cb8b720dc37e9a41e9c4",
+            "updated_at": "2026-12-02T21:49:34Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/427#issuecomment-7359835088"
+          },
+          {
+            "body_sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64",
+            "created_at": "2026-12-02T22:06:07Z",
+            "id": "cli-recheck",
+            "kind": "public-comment",
+            "role": "incoming",
+            "span": [
+              0,
+              621
+            ],
+            "text_sha256": "fac2a662c2b5f1846dfc02d7f5bdd4eebfd05726fb9c5a04cf5224541562af64",
+            "updated_at": "2026-12-02T22:06:07Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/427#issuecomment-7360225369"
+          }
+        ],
+        "original_marker": "P",
+        "raw_sha": "105f2e24635c17ce301f3ab156dfc098aff67b6357ccd2611de77f7e33d52952",
+        "support_status": "UNASSESSED"
+      },
+      "final_sha": "105f2e24635c17ce301f3ab156dfc098aff67b6357ccd2611de77f7e33d52952",
+      "profile": "solar",
+      "request_sha": "7790596eb1a30dd884b3b61e9918d72ab62d942725713e928e5e44795321756f",
+      "strict_correct": false
+    },
+    {
+      "case": "math-acceptance",
+      "content_correct": true,
+      "extracted": {
+        "action": "UPDATE",
+        "claim": "The prior research commit was merged into main at c30deb7fb44d56e7ebdf7f8d5649821e8f71853a (reviewed a28f699a24d2f1fbf1c2bd1568cd3263168169b0), with 172/172 tests, SpecD 10/10, and a merged-tree parity verification; postmerge checks remained pending.",
+        "diagnostic_only": true,
+        "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+        "input_packet": [
+          {
+            "body_sha256": "d82cda10a1f23aee2c64523a0d1ab4d212eb500c6a98005cff9b042c5da488a5",
+            "created_at": "2026-12-03T18:21:47Z",
+            "id": "math-local",
+            "kind": "public-comment",
+            "role": "prior",
+            "span": [
+              0,
+              665
+            ],
+            "text_sha256": "d82cda10a1f23aee2c64523a0d1ab4d212eb500c6a98005cff9b042c5da488a5",
+            "updated_at": "2026-12-03T18:21:47Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/184#issuecomment-7388022285"
+          },
+          {
+            "body_sha256": "4e8966c495a4c1eadd5a30f1931763e2314c5e4e0105c27f8e227db1d60b333a",
+            "created_at": "2026-12-03T18:25:42Z",
+            "id": "math-merged",
+            "kind": "public-comment",
+            "role": "incoming",
+            "span": [
+              0,
+              614
+            ],
+            "text_sha256": "4e8966c495a4c1eadd5a30f1931763e2314c5e4e0105c27f8e227db1d60b333a",
+            "updated_at": "2026-12-03T18:25:42Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/184#issuecomment-7388123048"
+          }
+        ],
+        "original_marker": "P: incoming; I: prior",
+        "raw_sha": "bb3be8cf3dd954f392f063356df3bf83704fa38e2753ab380262c8b8528fdb3e",
+        "support_status": "UNASSESSED"
+      },
+      "final_sha": "bb3be8cf3dd954f392f063356df3bf83704fa38e2753ab380262c8b8528fdb3e",
+      "profile": "solar",
+      "request_sha": "b6321fccc8367bc8ee9a0dfb5a87572c6ca5d46b20c508bab08b36cc0b283b9d",
+      "strict_correct": false
+    },
+    {
+      "case": "math-postmerge",
+      "content_correct": true,
+      "extracted": {
+        "action": "UPDATE",
+        "claim": "Prior postmerge checks were pending, while the incoming final verification reports main c30deb7fb44d56e7ebdf7f8d5649821e8f71853a and the verify, quality-report, sonar-advisory and SonarCloud Code Analysis checks all SUCCESS; text binding and production admission remain explicitly outside scope.",
+        "diagnostic_only": true,
+        "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+        "input_packet": [
+          {
+            "body_sha256": "4e8966c495a4c1eadd5a30f1931763e2314c5e4e0105c27f8e227db1d60b333a",
+            "created_at": "2026-12-03T18:25:42Z",
+            "id": "math-merged",
+            "kind": "public-comment",
+            "role": "prior",
+            "span": [
+              0,
+              614
+            ],
+            "text_sha256": "4e8966c495a4c1eadd5a30f1931763e2314c5e4e0105c27f8e227db1d60b333a",
+            "updated_at": "2026-12-03T18:25:42Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/184#issuecomment-7388123048"
+          },
+          {
+            "body_sha256": "d531ad8ea64da7e5570516383c3a91f92eaf0f0b0c793fc768d0da35f00745bd",
+            "created_at": "2026-12-03T18:29:58Z",
+            "id": "math-final",
+            "kind": "public-comment",
+            "role": "incoming",
+            "span": [
+              0,
+              256
+            ],
+            "text_sha256": "d531ad8ea64da7e5570516383c3a91f92eaf0f0b0c793fc768d0da35f00745bd",
+            "updated_at": "2026-12-03T18:29:58Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/184#issuecomment-7388233066"
+          }
+        ],
+        "original_marker": "P",
+        "raw_sha": "dfa787ca196e17fc6bc422579d829b2f56c9ed8d0a6ec9030677ae13d25eee03",
+        "support_status": "UNASSESSED"
+      },
+      "final_sha": "dfa787ca196e17fc6bc422579d829b2f56c9ed8d0a6ec9030677ae13d25eee03",
+      "profile": "solar",
+      "request_sha": "d1828ee05697d049a664bceccb68725824b4c61a4a3804ccae75694a4659d322",
+      "strict_correct": false
+    },
+    {
+      "case": "grammar-quality-unchanged",
+      "content_correct": false,
+      "extracted": null,
+      "final_sha": "96136285f6bcd908e15c6ff06f5e30a2ef1be800899f47e793f8959ee5e9ce14",
+      "profile": "solar",
+      "request_sha": "47f0d6ebbb2f51c476f9f395c9915c1bbf09304484b70e2c9f1691da29589dd8",
+      "strict_correct": false
+    },
+    {
+      "case": "binding-new-results",
+      "content_correct": false,
+      "extracted": {
+        "action": "UPDATE",
+        "claim": "Run 47178053732 reports 96 rows/52 logical choices/54 forwards with 15/15 members byte-identical and primary replay PASS; model-only exact23/26 versus hybrid exact46/50, but quotation, condition, invalid/reversed-interval and open-bound failures persist, so positive constrained-selection signal remains non-admission. Full PR review pending.",
+        "diagnostic_only": true,
+        "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+        "input_packet": [
+          {
+            "body_sha256": "ebcc63ea08823d61b04582235773c76a76e398dadfc042b1542f70b6b928d023",
+            "created_at": "2026-12-03T18:49:17Z",
+            "id": "binding-plan",
+            "kind": "public-comment",
+            "role": "prior",
+            "span": [
+              0,
+              788
+            ],
+            "text_sha256": "ebcc63ea08823d61b04582235773c76a76e398dadfc042b1542f70b6b928d023",
+            "updated_at": "2026-12-03T18:49:17Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/188#issuecomment-7388727344"
+          },
+          {
+            "body_sha256": "a51fc78c5a3e09a831464308109c2f9597973c6aad827de8d9e15a08408755d3",
+            "created_at": "2026-12-03T18:57:36Z",
+            "id": "binding-result",
+            "kind": "public-comment",
+            "role": "incoming",
+            "span": [
+              0,
+              1042
+            ],
+            "text_sha256": "a51fc78c5a3e09a831464308109c2f9597973c6aad827de8d9e15a08408755d3",
+            "updated_at": "2026-12-03T18:57:36Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/188#issuecomment-7388940678"
+          }
+        ],
+        "original_marker": "P",
+        "raw_sha": "1384bc72cfaaa1f646196f0b030d6ada4002ade06a1c5f7a73502150a873d00b",
+        "support_status": "UNASSESSED"
+      },
+      "final_sha": "1384bc72cfaaa1f646196f0b030d6ada4002ade06a1c5f7a73502150a873d00b",
+      "profile": "solar",
+      "request_sha": "d5ca6e910d05d6183fad8ac0b1d165fe408b228b420b256707a259b8ccbe36f8",
+      "strict_correct": false
+    },
+    {
+      "case": "binding-admission-recap",
+      "content_correct": false,
+      "extracted": {
+        "action": "UPDATE",
+        "claim": "Merge to main 32dde30d from exact reviewed ec509877 with all six CI contexts SUCCESS, two intentional CPU skips, and CLEAN native Codex receipt; 192/192 tests pass. Constrained semantic selection still yields 10 unsafe accepts, so automatic evidence admission remains unqualified despite prior positive recovery signals.",
+        "diagnostic_only": true,
+        "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+        "input_packet": [
+          {
+            "body_sha256": "a51fc78c5a3e09a831464308109c2f9597973c6aad827de8d9e15a08408755d3",
+            "created_at": "2026-12-03T18:57:36Z",
+            "id": "binding-result",
+            "kind": "public-comment",
+            "role": "prior",
+            "span": [
+              0,
+              1042
+            ],
+            "text_sha256": "a51fc78c5a3e09a831464308109c2f9597973c6aad827de8d9e15a08408755d3",
+            "updated_at": "2026-12-03T18:57:36Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/188#issuecomment-7388940678"
+          },
+          {
+            "body_sha256": "4c07a87dd79c1e9ff8038fd188e890087a19abc0791c1f61cb21ef6f6613bf42",
+            "created_at": "2026-12-03T19:00:49Z",
+            "id": "binding-merged",
+            "kind": "public-comment",
+            "role": "incoming",
+            "span": [
+              0,
+              657
+            ],
+            "text_sha256": "4c07a87dd79c1e9ff8038fd188e890087a19abc0791c1f61cb21ef6f6613bf42",
+            "updated_at": "2026-12-03T19:00:49Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/188#issuecomment-7389021356"
+          }
+        ],
+        "original_marker": "P=I",
+        "raw_sha": "23a96225e65a436350cfc24793db9bb98ee4252a85adc22102ebdf044e6eee3e",
+        "support_status": "UNASSESSED"
+      },
+      "final_sha": "23a96225e65a436350cfc24793db9bb98ee4252a85adc22102ebdf044e6eee3e",
+      "profile": "solar",
+      "request_sha": "16e48244ad424a725e67accfa48f8ed27c9fe31c4d12c454e8bb0d7161b97fbf",
+      "strict_correct": false
+    },
+    {
+      "case": "public-pilot-recovery",
+      "content_correct": true,
+      "extracted": {
+        "action": "UPDATE",
+        "claim": "The incoming source reports an accepted analytical completion (ERNIE 4 + HY4 4, 8 proposals) on the identical public packet, versus the prior run's six unaccepted proposals and INVALID_SCHEMA at proposal index 4; P and I remain limited to bounded public excerpts, so deployment/performance is unverified",
+        "diagnostic_only": true,
+        "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+        "input_packet": [
+          {
+            "body_sha256": "9078f6bf301f14829aa21150e852cd02a83da4627dbdb621e67b296d47204244",
+            "created_at": "2026-11-29T11:06:30Z",
+            "id": "intake-failed",
+            "kind": "public-comment",
+            "role": "prior",
+            "span": [
+              0,
+              1031
+            ],
+            "text_sha256": "9078f6bf301f14829aa21150e852cd02a83da4627dbdb621e67b296d47204244",
+            "updated_at": "2026-11-29T11:06:30Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/134#issuecomment-7254884883"
+          },
+          {
+            "body_sha256": "39bd33020d33874276c019221654d7ecfcbea95d3b8eaea51660490be9e5994e",
+            "created_at": "2026-11-29T11:13:22Z",
+            "id": "intake-recovered",
+            "kind": "public-comment",
+            "role": "incoming",
+            "span": [
+              0,
+              952
+            ],
+            "text_sha256": "39bd33020d33874276c019221654d7ecfcbea95d3b8eaea51660490be9e5994e",
+            "updated_at": "2026-11-29T11:13:22Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/issues/134#issuecomment-7254963635"
+          }
+        ],
+        "original_marker": "P→I",
+        "raw_sha": "af5d86dd299d3b7019a31a40fd4cbf8cb164b5cf3ee64ac283f19cd0524a3934",
+        "support_status": "UNASSESSED"
+      },
+      "final_sha": "af5d86dd299d3b7019a31a40fd4cbf8cb164b5cf3ee64ac283f19cd0524a3934",
+      "profile": "solar",
+      "request_sha": "12967d161a5bab852c90dad28bd45c7d84231f7f0fd7336da4a7b3add701d3c8",
+      "strict_correct": false
+    },
+    {
+      "case": "cost-new-evidence",
+      "content_correct": false,
+      "extracted": null,
+      "final_sha": "d37571568032fbc8cee4c930744f57a53774471c09bf3be598107f26abebdf6c",
+      "profile": "solar",
+      "request_sha": "a486f0ee642463643b4194f9c71741153d1d59f909b5f9cf7c8f56d95b082908",
+      "strict_correct": false
+    },
+    {
+      "case": "latency-still-unknown",
+      "content_correct": false,
+      "extracted": {
+        "action": "UPDATE",
+        "claim": "The final disposition records PR #426 merged as 1d5172abfc1d56c8e587fb439732e42ca5a54eda with checks SUCCESS, and Experiment #042 terminal REAL RETAINED LOCAL-ONLY PASS (99,917/106,070, 94.1991%; 6,153 new; removed=0), qualifying the reuse/readiness contract without production activation or full private-corpus cloud backfill; source limitation (actual deployment status/latency) remains unaddressed.",
+        "diagnostic_only": true,
+        "fixture_sha": "4eb7e1c048bddfa5bcb40cc5ea577a0527f57c44b6ad717d34ae52605836bb09",
+        "input_packet": [
+          {
+            "artifact_sha256": "5008b75b07dda277d905e9a7144620f4d8d4f35468c46b614b79649d27b061a7",
+            "commit": "b0804eabc436d442434d5f85e0d8c9cd934bcaca",
+            "created_at": "2026-11-29T11:10:49.543116+00:00",
+            "event_seq": 4,
+            "id": "latency-unknown",
+            "kind": "prior-derived-proposal",
+            "proposal_fingerprint": "sha256:e096b2cd806fd827822a3257d0a4680d7a6205a826f1ac27ef803f070a925c7f",
+            "role": "prior",
+            "text_sha256": "14c321f89a2e481460ebb8b106009e175e830252f360e5972a268a37ddb4798d",
+            "url": "https://github.com/TeaShaman-cyber/theseus-dreaming-worker/blob/b0804eabc436d442434d5f85e0d8c9cd934bcaca/research/public-intake/v2/run-02/sql-proposal_records.json"
+          },
+          {
+            "body_sha256": "d6c6fdb2a22ca8210409f4e159d24be514dd3a6b8814f7e243e3fe033d417c33",
+            "created_at": "2026-12-02T20:33:30Z",
+            "id": "reuse-final",
+            "kind": "public-comment",
+            "role": "incoming",
+            "span": [
+              0,
+              907
+            ],
+            "text_sha256": "c51db83f98e3a1c3ef13a20330c4f2342f46539babbad662ca8fb1acfe60f271",
+            "updated_at": "2026-12-02T20:33:30Z",
+            "url": "https://github.com/TeaShaman-cyber/theseus-session-search-lab/issues/412#issuecomment-7357930005"
+          }
+        ],
+        "original_marker": "P",
+        "raw_sha": "6dee9b6dcfc139015ba4f44efddf0ff42426a24851149caf6f6e7d6c0d06922a",
+        "support_status": "UNASSESSED"
+      },
+      "final_sha": "6dee9b6dcfc139015ba4f44efddf0ff42426a24851149caf6f6e7d6c0d06922a",
+      "profile": "solar",
+      "request_sha": "8133af124de08bf8adcf2c0fecd5b3ac9760a6a68301c8567756bcc967052b11",
+      "strict_correct": false
+    }
+  ]
+}
