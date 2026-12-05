@@ -239,3 +239,11 @@ Retry-After is unchanged (shared cooldown propagation only applies to
 source-bound journals). Source-aware scheduling, persistent diagnostic
 projection and OTel/Undici phase instrumentation are separate follow-ups;
 do not infer them from this patch. No new dependency or cloud resource.
+
+Review correction: an error code inside a response body is diagnostic
+only. A body-level 429 in an HTTP 200 envelope is a failed response
+(`MALFORMED_RESPONSE`), not an HTTP rate-limit signal. Preserve the
+previous cooldown authority: only an actual HTTP 429 supplies the
+adapter's operational Retry-After hint. Non-429 response diagnostics do
+not create new retry authority. This deliberately does not implement a
+new source-aware cooldown policy.

@@ -1496,10 +1496,29 @@ test('explicit SSE error preserves rate-limit evidence without accepting partial
     res.end('data: '+JSON.stringify({error:{code:429,message:'private',metadata:{limit_source:'openrouter_free_tier_per_minute'}}})+'\n\n');
   },async baseURL=>{
     await assert.rejects(inference(baseURL,{stream:true})(request,correlation),e=>{
-      assert.equal(e.code,'RATE_LIMITED');assert.equal(e.status,200);
+      assert.equal(e.code,'MALFORMED_RESPONSE');assert.equal(e.status,200);
+      assert.equal(e.retryAfterMs,undefined);
       assert.equal(e.diagnostics.providerErrorCode,429);
       assert.equal(e.diagnostics.limitSource,'openrouter_free_tier_per_minute');
       return true;
     });
   });
+});
+
+
+test('body error code and non-429 Retry-After do not widen cooldown authority',async()=>{
+  for (const status of [200,400,503]) {
+    await withServer((_req,res)=>{
+      res.writeHead(status,{'content-type':'application/json','retry-after':'90'});
+      res.end(JSON.stringify({error:{code:429,metadata:{limit_source:'upstream_provider_shared_pool'}}}));
+    },async baseURL=>{
+      await assert.rejects(inference(baseURL)(request,correlation),e=>{
+        assert.equal(e.code,status===200?'MALFORMED_RESPONSE':'HTTP_ERROR');
+        assert.equal(e.status,status);
+        assert.equal(e.retryAfterMs,undefined);
+        assert.equal(e.diagnostics.providerErrorCode,429);
+        return true;
+      });
+    });
+  }
 });

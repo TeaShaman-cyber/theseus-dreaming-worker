@@ -245,12 +245,15 @@ async function boundedFailureBody(response: Response): Promise<unknown> {
 
 function providerFailure(response: Response, payload: unknown, usage?: Pilot1InferenceResult['usage']) {
   const diagnostics = failureDiagnostics(response.headers, payload);
-  const code = response.status === 429 || diagnostics?.providerErrorCode === 429
-    ? 'RATE_LIMITED' : 'HTTP_ERROR';
+  // The HTTP status controls the existing retry/cooldown policy.
+  // Body metadata explains the failure, but cannot grant retry authority.
+  const code = response.status === 429 ? 'RATE_LIMITED'
+    : response.ok ? 'MALFORMED_RESPONSE' : 'HTTP_ERROR';
   return new ProviderAdapterError(code, code === 'RATE_LIMITED'
-    ? 'Provider rate limited the request' : 'Provider returned HTTP ' + response.status, {
+    ? 'Provider rate limited the request' : response.ok
+      ? 'Provider returned an error envelope' : 'Provider returned HTTP ' + response.status, {
     status: response.status, providerState: 'RESPONDED', usage, diagnostics,
-    retryAfterMs: retryAfterMs(response.headers.get('retry-after')),
+    retryAfterMs: response.status === 429 ? retryAfterMs(response.headers.get('retry-after')) : undefined,
   });
 }
 
