@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Readable } from 'node:stream';
 import { runPublicBaseline } from '../src/dreaming/pooled-durable-pilot2.ts';
+import { runPublicBaselineForDiscussion } from '../src/dreaming/public-packet.ts';
+import { runCloudflarePublicBaseline } from '../src/runtime/cloudflare-public-baseline.ts';
 import { spawnSync } from 'node:child_process';
 import { sha256Fingerprint } from '../src/dreaming/proposal-schema.ts';
 import { preparePublicAdmission, runPublicAdmission, freeCatalogContains, readPublicHypotheses, readPublicEnvelope, guardCatalogDeadline } from '../tools/agent/run-history-public-packet.mjs';
@@ -191,4 +193,37 @@ test('optional independent continuation reuses the first baseline perspective',a
   assert.equal(result.decision,'COMMITTED');assert.deepEqual(calls,['valid','second']);
   const report=await readPublicHypotheses(input,storage);
   assert.equal(report.status,'COMPLETE');assert.deepEqual(report.candidates[0],first);
+});
+
+test('cloud composition resumes admitted but never-started work and reads back after one call',async()=>{
+  const input=preparePublicAdmission(bytes,digest), storage=stores(), calls=[];
+  await storage.journal.admit(input,4,'owner');
+  let routeReads=0;
+  const getRoute=async()=>{routeReads++;return baselineRoute(calls);};
+  const first=await runPublicBaselineForDiscussion(input,storage,getRoute,()=>100);
+  assert.equal(first.decision,'BASELINE_VALIDATED');
+  assert.equal(first.attemptedPasses,1);
+  assert.equal(first.report.candidates.length,1);
+  const again=await runPublicBaselineForDiscussion(input,storage,getRoute,()=>100);
+  assert.equal(again.decision,'READBACK');
+  assert.deepEqual(again.report,first.report);
+  assert.equal(again.attemptedPasses,0);
+  assert.equal(routeReads,1);
+  assert.deepEqual(calls,['valid']);
+});
+test('cloud composition skips absent entitlement and empty evidence without touching inference',async()=>{
+  const input=preparePublicAdmission(bytes,digest),storage=stores();
+  const blocked=await runPublicBaselineForDiscussion(input,storage,async()=>null,()=>100);
+  assert.equal(blocked.decision,'INSUFFICIENT_ELIGIBILITY');
+  assert.equal(blocked.report.status,'NOT_RUN');
+  const noRoute=await runPublicBaselineForDiscussion(input,storage);
+  assert.equal(noRoute.decision,'READBACK');
+  const empty=structuredClone(request);empty.packet.evidence=[];
+  const raw=JSON.stringify(empty);
+  const result=await runCloudflarePublicBaseline(raw,sha256Fingerprint(raw),{
+    hyperdrive:{connectionString:'postgres://invalid.invalid/no-connection-expected'},
+    getRoute:async()=>{throw Error('empty evidence cannot dispatch');},
+  });
+  assert.equal(result.report.status,'INTAKE_UNKNOWN');
+  assert.equal(result.attemptedPasses,0);
 });

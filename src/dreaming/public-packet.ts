@@ -3,7 +3,7 @@ import { fingerprintProposal, sha256Fingerprint } from './proposal-schema.ts';
 import { readVerifiedCompletion, type DurablePilot2Input } from './durable-pilot2.ts';
 import { preparePoolJournal, replayPoolJournal } from './pool-attempt-journal.ts';
 import { buildPoolCompletion } from './pool-completion.ts';
-import type { runPooledDurablePilot2 } from './pooled-durable-pilot2.ts';
+import { runPublicBaseline, type runPooledDurablePilot2 } from './pooled-durable-pilot2.ts';
 import type { Pilot1Inference } from './pilot1-runner.ts';
 
 export type PublicStores = {
@@ -88,4 +88,27 @@ export async function readPublicHypotheses(input: DurablePilot2Input,{journal,wo
     journalTip:state.tip,remainingAttempts:state.remainingAttempts,
     attempts:state.attempts.length,validatedPerspectives:state.validated.length,
     completionFingerprint:completion?.projectionFingerprint??null,candidates,failures};
+}
+
+export type PublicBaselineRoute = Parameters<typeof runPublicBaseline>[1]['routes'][number];
+
+/** Readback first, then at most one dispatch on never-started work. */
+export async function runPublicBaselineForDiscussion(
+  input: DurablePilot2Input, storage: PublicStores,
+  getRoute?: () => Promise<PublicBaselineRoute | null>, clock=Date.now,
+) {
+  const report = await readPublicHypotheses(input, storage);
+  const neverStarted = report.status === 'NOT_RUN'
+    || (report.status === 'PARTIAL' && 'attempts' in report && report.attempts === 0);
+  if (!getRoute || !neverStarted)
+    return { decision: 'READBACK', attemptedPasses: 0, report };
+  const route = await getRoute();
+  if (!route) return { decision: 'INSUFFICIENT_ELIGIBILITY', attemptedPasses: 0, report };
+  const run = await runPublicBaseline(input, {
+    routes: [{ ...route, infer: guardCatalogDeadline(route.infer, route.catalogValidUntilMs, clock) }],
+    taskClass: 'analysis', maxAttempts: 4, maxInvocations: 1,
+    rotation: 0, cooldowns: [], clock,
+  }, storage.journal, storage.workStore);
+  return { decision: run.decision, attemptedPasses: run.attemptedPasses,
+    report: await readPublicHypotheses(input, storage) };
 }
