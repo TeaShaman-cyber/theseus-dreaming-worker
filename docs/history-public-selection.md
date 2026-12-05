@@ -286,3 +286,48 @@ The actual earlier public run (work e89d3fd1..., branch live-public-134-v1)
 retains its original identity: the complete read-only discussion report
 after this change is byte-identical to the previous report. Zero model
 calls, zero canonical writes.
+
+## Cloud-native public discovery preview (#134)
+
+`discoverPublicPacket` in `src/dreaming/public-source-discovery.ts`
+is the portable Node-side read-only selection stage, not a model call.
+By default it examines the existing seven allowed project repositories;
+a trusted caller may narrow the set. It verifies public repository
+identity and visibility via anonymous GET, considers at most 20 recently
+updated issue-list entries per repository, excludes PRs and non-research
+titles and previously supplied issue roots, then chooses at most one
+issue per repository with deterministic update-time/issue-number ordering.
+The issue body and optional last comment are separately hashed and clipped
+using the existing excerpt limits. At least two repositories must be
+represented. List coverage is intentionally PARTIAL/UNKNOWN, not a
+complete source or Session Search delta.
+
+The fixed researcher prompt is shared by the existing Python preparer
+and Node discovery through `config/public-research-task.json` without a
+prompt change. Discovery returns the exact unaccepted candidate bytes,
+digest and source manifest; the existing explicit admission and journal
+remain separate. A candidate does not itself dispatch a model.
+
+Bounds: at most three anonymous GETs per configured repository, 1 MB
+per response, 12 s per GET and 90 s total network deadline. No
+credentials, arbitrary URL input, redirect or automatic retry. A failed
+acquisition returns a typed failure without a candidate; insufficient
+cross-repository coverage does not authorize inference. A caller-supplied
+prior-root exclusion set is not persistent autonomous source custody.
+
+This is the selection component of a future cloud cycle. No new public
+endpoint, private Session Search reader, unattended admission, schedule,
+production deployment or canonical promotion is established by this change.
+The operator still controls explicit admission of the exact candidate.
+
+Read-only real-data witness (2026-12-05): the Node selector considered all
+seven allowed repositories, excluded 44 previously supplied public issue
+roots, and made 16 anonymous GETs. Four excerpts from two previously
+unselected issue roots (Model Usage Lab #25 and Theseus Research #154).
+Candidate sha256:b1792bb8d044067a74c07f55e97af5a2bafb2127354dd84c22bfe2f9e7b24d81;
+prospective work sha256:3294bf62d50abd9eecce2cb0fcad795e92cfbf64e639e2add1035b42b7a08988.
+Exact evidence hashes and admission compatibility checked locally; no
+model call or journal write. This is a development-shell witness, not
+yet a Vercel runtime witness. Only two repositories contributed in the
+bounded list window; wider history coverage and scientific value are
+not established.

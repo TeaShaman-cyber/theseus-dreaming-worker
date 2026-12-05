@@ -12,11 +12,12 @@ export type PublicStores = {
 };
 
 const VERSION = 'history-public-dreaming-v1';
-const REPOS = new Set([
+export const PUBLIC_REPOSITORIES = Object.freeze([
   'theseus-research', 'theseus-model-usage-lab', 'theseus-session-search-lab',
   'theseus-public-observatory', 'theseus-dreaming-worker',
   'theseus-repo-search-lab', 'theseus-math-research-lab',
 ]);
+const REPOS = new Set(PUBLIC_REPOSITORIES);
 const REF = /^https:\/\/github\.com\/TeaShaman-cyber\/([a-z0-9-]+)\/issues\/[1-9][0-9]{0,5}(?:#issuecomment-[0-9]+)?$/;
 
 export function preparePublicAdmission(bytes: string, expectedDigest: string): DurablePilot2Input {
