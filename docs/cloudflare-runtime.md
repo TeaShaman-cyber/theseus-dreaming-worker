@@ -247,3 +247,22 @@ previous cooldown authority: only an actual HTTP 429 supplies the
 adapter's operational Retry-After hint. Non-429 response diagnostics do
 not create new retry authority. This deliberately does not implement a
 new source-aware cooldown policy.
+
+### Substantive Vercel research budget (#134)
+
+The accepted transport succeeded on a new eight-excerpt, four-repository
+packet: ERNIE free / Baidu HTTP200, 42.4s, 3635 input tokens, 8192
+output tokens including 7136 reasoning. The research baseline failed
+OUTPUT_BUDGET_EXHAUSTED; no validated hypothesis, independent readback
+identical, no second dispatch. Transport response is not a validated
+artifact. The failure is not evidence of a network outage.
+
+The catalog advertises reasoning and reasoning_effort for this model.
+Expose an opt-in reasoningEffort hint on the existing adapter, serialized
+as reasoning.effort per OpenRouter API documentation
+(https://openrouter.ai/docs/api/api-reference/chat/send-chat-completion-request).
+This is not an independent hard token limit and provider behavior is
+unverified until a live accepted test. Keep max_tokens and default
+requests unchanged. Next experiment should qualify current model support
+and evaluate the effective reasoning/output split on independent research
+work. Do not reset prior admitted work or enable paid fallback.
