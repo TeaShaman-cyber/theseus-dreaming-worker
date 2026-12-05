@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { Readable } from 'node:stream';
+import { spawnSync } from 'node:child_process';
 import { sha256Fingerprint } from '../src/dreaming/proposal-schema.ts';
-import { preparePublicAdmission, runPublicAdmission, freeCatalogContains } from '../tools/agent/run-history-public-packet.mjs';
+import { preparePublicAdmission, runPublicAdmission, freeCatalogContains, readPublicHypotheses, readPublicEnvelope } from '../tools/agent/run-history-public-packet.mjs';
 import { makePoolJournalEntry, poolJournalAdmission, preparePoolJournal, replayPoolJournal } from '../src/dreaming/pool-attempt-journal.ts';
 
 const evidence = {sourceRef:'https://github.com/TeaShaman-cyber/theseus-research/issues/1',
@@ -61,4 +63,48 @@ test('zero invocation budget never reads catalog or calls a provider',async()=>{
   const input=preparePublicAdmission(bytes,digest);
   const result=await runPublicAdmission(input,stores(),()=>{throw Error('catalog must not run');},0,()=>100);
   assert.equal(result.decision,'BUDGET_EXHAUSTED');assert.equal(result.attemptedPasses,0);
+});
+
+test('stdin envelope retains exact candidate and rejects path arguments or oversized input',async()=>{
+  const text=JSON.stringify({candidate:bytes,routes:{routes:[]}});
+  const envelope=await readPublicEnvelope(Readable.from([Buffer.from(text)]));
+  assert.equal(envelope.candidate,bytes);
+  await assert.rejects(readPublicEnvelope(Readable.from([Buffer.from('{"candidate":"x","path":"/etc/passwd"}')])),/PUBLIC_ENVELOPE/);
+  await assert.rejects(readPublicEnvelope(Readable.from([Buffer.alloc(1000001)])),/PUBLIC_ENVELOPE_BOUND/);
+});
+
+test('readback delivers one preserved partial candidate without invoking or mutating',async()=>{
+  const input=preparePublicAdmission(bytes,digest);
+  const storage=stores();
+  let calls=0;
+  const routes=['a','b'].map(id=>({id,provider:'p-'+id,model:'m-'+id,modelFamily:id,admission:'FREE_RESEARCH',qualifiedTasks:['analysis'],catalog:'PRESENT',catalogValidUntilMs:10000,
+    async infer(){calls++;return {provider:'p-'+id,model:'m-'+id,finishReason:'stop',text:JSON.stringify({schema:'theseus.dreaming-worker.proposals.v1',proposals:[{type:'UNKNOWN',claim:'Not established',why_unknown:'Insufficient evidence',source_refs:[{source_ref:evidence.sourceRef,evidence_hash:evidence.evidenceHash}],required_evidence:['A matched experiment']}]})};}}));
+  await runPublicAdmission(input,storage,async()=>routes,2,()=>100);
+  const complete=await readPublicHypotheses(input,storage);
+  assert.equal(complete.status,'COMPLETE');
+  assert.equal(complete.candidates.length,2);
+  assert.equal(calls,2);
+  const original=await storage.journal.read(input);
+  const prefix=original.state.entries.slice(0,3);
+  const partial={journal:{read:async()=>({status:'JOURNAL',completionExists:false,state:replayPoolJournal(preparePoolJournal(input),prefix)})},
+    workStore:{readCompletion:async()=>null}};
+  const report=await readPublicHypotheses(input,partial);
+  assert.equal(report.status,'PARTIAL');
+  assert.equal(report.candidates.length,1);
+  assert.equal(report.candidates[0].proposal.claim,'Not established');
+  assert.equal(report.externalModelCalls,0);
+  assert.equal(report.completionFingerprint,null);
+  assert.equal(calls,2);
+  assert.ok(!JSON.stringify(report).includes('ownerToken'));
+  await assert.rejects(readPublicHypotheses(input,{...partial,workStore:storage.workStore}),/PUBLIC_READBACK_CONFLICT/);
+});
+
+test('CLI rejects path arguments and readback with positive budget before opening stdin',()=>{
+  const entry=new URL('../tools/agent/run-history-public-packet.mjs',import.meta.url);
+  for (const flags of [['--candidate','/etc/passwd'],['--readback','--max-invocations','1','--accept-sha256',digest]]) {
+    const run=spawnSync(process.execPath,[entry.pathname,...flags],{input:'',encoding:'utf8',timeout:5000});
+    assert.equal(run.status,2);
+    assert.match(run.stderr,/PUBLIC_ADMISSION_FAILED/);
+    assert.equal(run.stdout,'');
+  }
 });

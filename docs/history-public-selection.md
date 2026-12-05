@@ -105,15 +105,19 @@ not infer on that candidate. Empty selection is not evidence of absence.
 An authorized operator reviews the public candidate and supplies its exact
 SHA-256 explicitly. Use an existing, authorized laboratory ledger connection
 through the runtime's governed ephemeral credential route; do not put it in
-a file or command argument. The route file contains only id, provider
-(openrouter or nous), model, modelFamily and maxOutputTokens for each of two
-to four explicitly selected free routes.
+a file or command argument. The caller supplies an envelope on standard input, with `candidate`
+containing the exact UTF-8 candidate file bytes as a string, and optional
+`routes` containing the route configuration object. The latter contains
+only id, provider (openrouter or nous), model, modelFamily and
+maxOutputTokens for each of two to four explicitly selected free routes.
+The CLI does not open arbitrary paths supplied in arguments.
 
 ```sh
+jq -n --rawfile candidate /private/new-packet/request.json \
+  --slurpfile route_config /private/free-routes.json \
+  '{candidate:$candidate,routes:$route_config[0]}' | \
 node tools/agent/run-history-public-packet.mjs \
-  --candidate /private/new-packet/request.json \
   --accept-sha256 sha256:REVIEWED_CANDIDATE_DIGEST \
-  --routes /private/free-routes.json \
   --max-invocations 3
 ```
 
@@ -125,7 +129,8 @@ inference; a partial result can resume only through remaining distinct
 eligible attempts. Total work budget is four attempts. Fresh exact free
 catalog membership/pricing is required before dispatch; no paid fallback.
 The CLI does not create databases or provision credentials. Use
-`--max-invocations 0` for zero-inference read/recovery. Budget exhaustion
+`--max-invocations 0` for zero-inference recovery. Use the strictly
+read-only projection below when recovery must not write. Budget exhaustion
 or unknown execution state must not be bypassed with a new work identity.
 The result is a derived proposal, not accepted knowledge. Exact work
 identity protects replay of an identical packet; overlapping sources in
@@ -216,3 +221,36 @@ journal is retained in the named lab branch; exact captured local
 artifacts occupy about 152 KB, without a new corpus copy. Four dispatches
 used catalog-listed zero-price routes; actual billing was not independently
 reconciled. No further inference is permitted on this exhausted work.
+
+### Discussion readback
+
+A partial pass can be worth discussing even when a second independent
+model is unavailable. The operator can obtain the validated proposals
+directly from the existing pool journal without executing inference or
+attempting completion recovery:
+
+```sh
+jq -n --rawfile candidate /private/new-packet/request.json \
+  '{candidate:$candidate}' | \
+node tools/agent/run-history-public-packet.mjs \
+  --accept-sha256 sha256:REVIEWED_CANDIDATE_DIGEST \
+  --max-invocations 0 --readback
+```
+
+The report contains exact proposal fingerprints, source references,
+model identity, typed failures and remaining attempt budget. The journal
+hash chain and provenance are replayed; a complete result must agree
+with independently read durable completion. Partial or unknown execution
+is not a committed completion. The report excludes reservation owner
+tokens and raw input evidence bodies. It is not a novelty or truth
+assessment and does not publish or promote proposals.
+
+Real readback, 2026-12-05, branch live-public-134-v1: work
+sha256:e89d3fd1c20efa8038db94ec5d47284bc5e606843699e33bf6d7f62882a7ddba,
+journal tip sha256:9057ca7c90c572e4152df7c8cea9af8355985660ad032e151c1d66d833b74c61.
+PARTIAL, four attempts, one validated perspective, three failures, zero
+remaining attempts, no completion. Exact ERNIE candidate and receipt
+matched the earlier independent journal witness; proposal fingerprint
+sha256:758a3c38a388a07984353535b65770dd66c9829921cad853117bc9add5101002.
+Zero model calls, zero canonical writes. The report occupies only a few
+kilobytes. No new corpus copy or cloud branch.
