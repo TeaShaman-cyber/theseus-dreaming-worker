@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Readable } from 'node:stream';
+import { runPublicBaseline } from '../src/dreaming/pooled-durable-pilot2.ts';
 import { spawnSync } from 'node:child_process';
 import { sha256Fingerprint } from '../src/dreaming/proposal-schema.ts';
 import { preparePublicAdmission, runPublicAdmission, freeCatalogContains, readPublicHypotheses, readPublicEnvelope, guardCatalogDeadline } from '../tools/agent/run-history-public-packet.mjs';
@@ -126,4 +127,68 @@ test('catalog deadline is enforced at actual dispatch without calling adapter',a
   now=100;
   await assert.rejects(infer(),/PUBLIC_CATALOG_EXPIRED/);
   assert.equal(calls,1);
+});
+
+function baselineRoute(calls,behavior='valid'){
+  return {id:'baseline',provider:'public-provider',model:'public-model',modelFamily:'public-family',
+    admission:'FREE_RESEARCH',qualifiedTasks:['analysis'],catalog:'PRESENT',catalogValidUntilMs:10000,
+    async infer(){
+      calls.push(behavior);
+      if(behavior==='unknown')throw Error('transport uncertain');
+      return {provider:'public-provider',model:'public-model',finishReason:'stop',
+        text:behavior==='invalid'?'not JSON':JSON.stringify({schema:'theseus.dreaming-worker.proposals.v1',proposals:[{
+          type:'HYPOTHESIS',claim:'A possible explanation',why_plausible:'Public observation',
+          falsifier:'Conflicting matched observation',required_evidence:['Matched observation'],
+          competing_explanations:['Alternative mechanism'],uncertainty:'HIGH',
+          source_refs:[{source_ref:evidence.sourceRef,evidence_hash:evidence.evidenceHash}]
+        }]})};
+    }};
+}
+const baselinePolicy=routes=>({routes,taskClass:'analysis',maxAttempts:4,maxInvocations:1,rotation:0,cooldowns:[],clock:()=>100});
+test('one eligible public model suffices; baseline never dispatches again or commits a pair',async()=>{
+  const input=preparePublicAdmission(bytes,digest), storage=stores(), calls=[];
+  const route=baselineRoute(calls);
+  const first=await runPublicBaseline(input,baselinePolicy([route]),storage.journal,storage.workStore);
+  assert.equal(first.attemptedPasses,1);
+  assert.equal(first.decision,'BASELINE_VALIDATED');
+  const report=await readPublicHypotheses(input,storage);
+  assert.equal(report.status,'PARTIAL');assert.equal(report.candidates.length,1);
+  assert.equal(report.candidates[0].proposal.type,'HYPOTHESIS');
+  assert.equal(report.completionFingerprint,null);
+  const again=await runPublicBaseline(input,baselinePolicy([route]),storage.journal,storage.workStore);
+  assert.equal(again.attemptedPasses,0);assert.equal(again.decision,'BASELINE_VALIDATED');assert.deepEqual(calls,['valid']);
+  assert.deepEqual(await readPublicHypotheses(input,storage),report);
+  assert.equal(await storage.workStore.readCompletion(),null);
+});
+test('baseline preserves failed/unknown attempts and refuses another attempt or excess budget',async()=>{
+  const input=preparePublicAdmission(bytes,digest);
+  for(const behavior of ['invalid','unknown']){
+    const storage=stores(), calls=[], p=baselinePolicy([baselineRoute(calls,behavior)]);
+    await runPublicBaseline(input,p,storage.journal,storage.workStore);
+    const report=await readPublicHypotheses(input,storage);
+    assert.equal(report.status,behavior==='unknown'?'EXECUTION_UNKNOWN':'PARTIAL');
+    assert.equal(report.candidates.length,0);
+    assert.equal((await runPublicBaseline(input,p,storage.journal,storage.workStore)).attemptedPasses,0);
+    assert.deepEqual(calls,[behavior]);
+  }
+  const storage=stores(),p=baselinePolicy([baselineRoute([])]);
+  await assert.rejects(runPublicBaseline(input,{...p,maxInvocations:2},storage.journal,storage.workStore),/PUBLIC_BASELINE/);
+  const synthetic={...input,request:{...input.request,scope:'SYNTHETIC_FIXTURE'}};
+  await assert.rejects(runPublicBaseline(synthetic,p,storage.journal,storage.workStore),/PUBLIC_BASELINE/);
+});
+
+test('optional independent continuation reuses the first baseline perspective',async()=>{
+  const input=preparePublicAdmission(bytes,digest), storage=stores(), calls=[];
+  await runPublicBaseline(input,baselinePolicy([baselineRoute(calls)]),storage.journal,storage.workStore);
+  const first=(await readPublicHypotheses(input,storage)).candidates[0];
+  const critic={...baselineRoute(calls),id:'independent',provider:'second-provider',model:'second-model',modelFamily:'second-family',
+    async infer(){calls.push('second');return {provider:'second-provider',model:'second-model',finishReason:'stop',
+      text:JSON.stringify({schema:'theseus.dreaming-worker.proposals.v1',proposals:[{
+        type:'UNKNOWN',claim:'Needs more evidence',why_unknown:'Alternative mechanism',required_evidence:['Matched observation'],
+        source_refs:[{source_ref:evidence.sourceRef,evidence_hash:evidence.evidenceHash}]
+      }]})};}};
+  const result=await runPublicAdmission(input,storage,async()=>[critic],1,()=>100);
+  assert.equal(result.decision,'COMMITTED');assert.deepEqual(calls,['valid','second']);
+  const report=await readPublicHypotheses(input,storage);
+  assert.equal(report.status,'COMPLETE');assert.deepEqual(report.candidates[0],first);
 });
