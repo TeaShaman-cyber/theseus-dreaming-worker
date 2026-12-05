@@ -153,3 +153,40 @@ returns the canonical theseus.dreaming-worker.pilot1-receipt.v1 result.
 This endpoint is an acceptance canary, not a general inference API. Public
 workers.dev routing should remain disabled outside a bounded acceptance
 window until a separately reviewed invocation/authentication surface exists.
+
+## Public single-perspective baseline (#134)
+
+The portable public admission and readback functions now live in
+`src/dreaming/public-packet.ts`. The accepted operator CLI reuses them
+without changing existing work or packet identities.
+
+`src/runtime/cloudflare-public-baseline.ts` composes exact reviewed
+public candidate admission with the existing Postgres journal through a
+Hyperdrive connection string. A trusted preview runtime must supply an
+independently authorized free-model adapter; no request-controlled model
+configuration, new binding authority, or public HTTP route is introduced
+by this module.
+
+For a new public work the baseline may make **one** inference attempt.
+A validated first perspective returns BASELINE_VALIDATED and a
+readback report with PARTIAL paired-completion status. A known failure
+returns BASELINE_FAILED; an unknown outcome blocks replay. Another
+baseline invocation cannot dispatch on work with an existing START.
+The existing independent paired runner may later complete the missing
+perspective on the same work identity; it retains the first result.
+No source checkpoint advances on single-pass success. The original
+paired source-batch acknowledgement and canonical promotion contracts
+are unchanged. Existing attempt journal and completion store remain
+authoritative; no schema migration.
+
+2026-12-05 verification: the cloud composition (executed in Node, NOT
+on an edge Worker) read the actual Neon public pilot work
+sha256:e89d3fd1c20efa8038db94ec5d47284bc5e606843699e33bf6d7f62882a7ddba
+and returned the identical prior discussion report, PARTIAL, one
+validated perspective, zero calls, no writes. The composition bundled
+offline with esbuild's workerd conditions. The existing Cloudflare
+deployment and disabled public routing were not modified. Live edge
+inference remains unverified: the earlier preview receipt requires an
+independently entitled preview model binding, and the current Cloudflare
+billing read returned HTTP 403. No production secret is copied and no
+paid runtime is authorized by this change.
