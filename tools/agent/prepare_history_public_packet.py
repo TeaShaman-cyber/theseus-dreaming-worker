@@ -4,7 +4,7 @@ from collections import defaultdict
 import hashlib
 import json
 import pathlib
-import subprocess
+import urllib.request
 
 from tools.agent.select_history_public_refs import canonical_issue_ref, write_private_json
 
@@ -32,12 +32,18 @@ def api_path(ref):
     return "repos/" + ref.removeprefix("https://github.com/")
 
 
-def gh_api(path):
-    raw = subprocess.check_output(["gh", "api", path], timeout=25, text=True)
-    return json.loads(raw)
+def public_api(path):
+    # Anonymous retrieval: an authenticated operator cannot accidentally
+    # fetch newly private issue bodies after the visibility check.
+    request = urllib.request.Request(
+        "https://api.github.com/" + path,
+        headers={"Accept": "application/vnd.github+json", "User-Agent": "theseus-dreaming-worker"},
+    )
+    with urllib.request.urlopen(request, timeout=25) as response:
+        return json.load(response)
 
 
-def prepare(refs, api=gh_api):
+def prepare(refs, api=public_api):
     if not isinstance(refs, list) or len(refs) > MAX_URLS:
         raise ValueError("PUBLIC_REFS_INVALID")
     refs = sorted({canonical_issue_ref(ref) for ref in refs})
@@ -108,7 +114,7 @@ def prepare(refs, api=gh_api):
         "packet": {
             "schema": "theseus-evidence-packet-v1",
             "packetId": "indexed-public-" + fingerprint[7:23],
-            "acceptedNewEvidence": bool(evidence),
+            "acceptedNewEvidence": False,
             "coverage": {"state": "PARTIAL", "currentness": "UNKNOWN"},
             "evidence": evidence,
         },
@@ -133,6 +139,7 @@ def main():
         "evidenceCount": len(request["packet"]["evidence"]),
         "publicRepositories": len({x["repo"] for x in manifest["sources"]}),
         "omissions": manifest["omissions"], "externalModelCalls": 0,
+        "candidateSha256": digest((args.output_dir / "request.json").read_text(encoding="utf-8")),
     }))
 
 

@@ -88,19 +88,50 @@ python3 -m tools.agent.prepare_history_public_packet \
 ```
 
 The latter command reads only the canonical URL list, not the private
-selection manifest or corpus. Native gh reads repository visibility and
-matching public issues. It excludes PRs and non-research-labelled issues,
+selection manifest or corpus. Anonymous GitHub API requests (no operator
+GitHub credential) read repository visibility and matching public issues. It excludes PRs and non-research-labelled issues,
 selects the earliest/latest created research issue per repository (at most
 two), and records exact bounded issue body/last-comment excerpts, full-body
 digests, source URLs, excerpt boundaries and omission counts. The
 PUBLICATION_SAFE request has PARTIAL/UNKNOWN coverage/currentness. Private
 dialogue and session identifiers are not sent to model routes. No model
-inference is performed by either preparation command. The existing
-`tools/agent/run-pilot2.mjs` accepts this request and a separately verified
-bounded model route configuration. A freshly prepared request is not
-proof of new source evidence or authorization to repeat an inference;
-durable source admission/checkpoint and unattended source authority remain
-separate. Empty selection is not evidence of absence.
+inference is performed by either preparation command. The preparer emits
+an **unaccepted** candidate (`acceptedNewEvidence=false`), together with
+its exact file SHA-256. The ordinary non-durable runner therefore does
+not infer on that candidate. Empty selection is not evidence of absence.
+
+### Operator admission and durable analysis
+
+An authorized operator reviews the public candidate and supplies its exact
+SHA-256 explicitly. Use an existing, authorized laboratory ledger connection
+through the runtime's governed ephemeral credential route; do not put it in
+a file or command argument. The route file contains only id, provider
+(openrouter or nous), model, modelFamily and maxOutputTokens for each of two
+to four explicitly selected free routes.
+
+```sh
+node tools/agent/run-history-public-packet.mjs \
+  --candidate /private/new-packet/request.json \
+  --accept-sha256 sha256:REVIEWED_CANDIDATE_DIGEST \
+  --routes /private/free-routes.json \
+  --max-invocations 3
+```
+
+This command binds exact UTF-8 bytes, validates the existing packet schema,
+source locators, bounds and excerpt digests, and uses the existing durable
+Postgres pooled runner. It checks persisted work with zero inference
+budget first. Completed work is returned without catalog access or new
+inference; a partial result can resume only through remaining distinct
+eligible attempts. Total work budget is four attempts. Fresh exact free
+catalog membership/pricing is required before dispatch; no paid fallback.
+The CLI does not create databases or provision credentials. Use
+`--max-invocations 0` for zero-inference read/recovery. Budget exhaustion
+or unknown execution state must not be bypassed with a new work identity.
+The result is a derived proposal, not accepted knowledge. Exact work
+identity protects replay of an identical packet; overlapping sources in
+different packets still require separate source-level admission policy.
+The operator step does not authorize unattended private source access,
+canonical promotion, or production scheduling.
 
 ### Exploratory December 5 operator witness
 
@@ -141,3 +172,47 @@ All private selection locators and exact captured run artifacts remain
 on the operator runtime; the experiment directory occupies about 320 KB.
 No private egress or additional corpus copy, no new database, no scheduler
 or production deployment.
+
+### Durable public pilot, December 5, 2026
+
+The public-preparation boundary was corrected after PR #214 review:
+candidate indexed-public-3049eab4025e8548 (four actual anonymous public
+excerpts from two projects) returned Pilot0 NO_DATA and zero inference
+calls before explicit admission. Preparation no longer asserts acceptance.
+
+A new indexed selection excluding all previously considered references
+found six links across four projects, but the research-label filter left
+one project. A deterministic union of previously unprocessed candidate
+links and these new links, excluding the 22 already analyzed issue URLs,
+gave 21 candidates; ten excerpts from five issues across four repositories
+passed the research filter. Packet indexed-public-95dcef0bead34239;
+candidate SHA-256 8be9cf0fb931da509fd2cf8aeef4f4e1bee57bf0eeed8bcdbe89363ce655d739.
+
+The existing Neon project was verified free, and an isolated laboratory
+branch live-public-134-v1 was created from its existing schema
+(0.25 CU endpoint, no production change). Existing runtime role and
+actual pooled Postgres journal were used, not a new storage implementation.
+Work sha256:e89d3fd1c20efa8038db94ec5d47284bc5e606843699e33bf6d7f62882a7ddba.
+
+- ERNIE: VALIDATED, one evidence-linked hypothesis.
+- Solar: HTTP 400, known failure.
+- Nemotron Lightning: INVALID_SCHEMA, known failure.
+- Continuation, Gemma 31B: HTTP 429, known failure.
+- Replay with positive invocation budget: BUDGET_EXHAUSTED, zero attempted
+  passes, exact prior journal prefix preserved, four START events and one
+  VALIDATED event confirmed by fresh database readback. No work completion,
+  no canonical write or source acknowledgement.
+
+The validated candidate connects usage-window exhaustion with the
+Observatory's event-time vs observation-time distinction: repeated limit
+responses might be observations of one exhausted window rather than
+independent intensity signals. It proposes comparing last-successful-call
+timing and uncached-input pressure against first-limit time, raw repeated
+limit counts and token totals (Model Usage Lab #1, Observatory #13).
+The proposed timing rule is a hypothesis, not a verified exhaustion time;
+the last success and first limit bound an interval, and hidden work or
+other account state may affect it. Novelty is unverified. The partial
+journal is retained in the named lab branch; exact captured local
+artifacts occupy about 152 KB, without a new corpus copy. Four dispatches
+used catalog-listed zero-price routes; actual billing was not independently
+reconciled. No further inference is permitted on this exhausted work.

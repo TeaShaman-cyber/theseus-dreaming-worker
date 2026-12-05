@@ -1,4 +1,6 @@
 import hashlib
+import io
+from unittest.mock import patch
 import unittest
 
 from tools.agent import prepare_history_public_packet as packet
@@ -15,6 +17,14 @@ def issue(url=URL, title="Research: a bounded observation", body="Observed resul
 
 
 class PublicPacketTest(unittest.TestCase):
+    def test_public_api_does_not_send_operator_credentials(self):
+        with patch("urllib.request.urlopen", return_value=io.BytesIO(b'{"private": false}')) as fetch:
+            self.assertEqual(packet.public_api("repos/TeaShaman-cyber/theseus-research"), {"private": False})
+        req = fetch.call_args.args[0]
+        self.assertEqual(req.full_url, "https://api.github.com/repos/TeaShaman-cyber/theseus-research")
+        self.assertFalse(any(k.lower() == "authorization" for k, _ in req.header_items()))
+        self.assertEqual(fetch.call_args.kwargs["timeout"], 25)
+
     def test_private_repo_rejected_before_issue_read(self):
         calls = []
         def api(path):
@@ -30,6 +40,7 @@ class PublicPacketTest(unittest.TestCase):
             return {"private": False} if path.endswith(REPO) else issue()
         result, _ = packet.prepare([URL], api)
         evidence = result["packet"]["evidence"]
+        self.assertFalse(result["packet"]["acceptedNewEvidence"])
         self.assertEqual(len(evidence), 1)
         self.assertEqual(evidence[0]["text"], "Observed result")
         self.assertEqual(evidence[0]["evidenceHash"],
