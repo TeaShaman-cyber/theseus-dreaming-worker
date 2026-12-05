@@ -89,7 +89,7 @@ python3 -m tools.agent.prepare_history_public_packet \
 
 The latter command reads only the canonical URL list, not the private
 selection manifest or corpus. Anonymous GitHub API requests (no operator
-GitHub credential) read repository visibility and matching public issues. It excludes PRs and non-research-labelled issues,
+GitHub credential) read repository visibility and matching public issues. It excludes PRs and issues without one of the research title prefixes (`research:`, `research `, `discovery:`, `method:`, `architecture:`),
 selects the earliest/latest created research issue per repository (at most
 two), and records exact bounded issue body/last-comment excerpts, full-body
 digests, source URLs, excerpt boundaries and omission counts. The
@@ -104,12 +104,23 @@ not infer on that candidate. Empty selection is not evidence of absence.
 
 An authorized operator reviews the public candidate and supplies its exact
 SHA-256 explicitly. Use an existing, authorized laboratory ledger connection
-through the runtime's governed ephemeral credential route; do not put it in
-a file or command argument. The caller supplies an envelope on standard input, with `candidate`
+through the runtime's governed ephemeral credential route in the
+`LEDGER_DATABASE_URL` environment variable; do not put it in a file or
+command argument. The caller supplies an envelope on standard input, with `candidate`
 containing the exact UTF-8 candidate file bytes as a string, and optional
 `routes` containing the route configuration object. The latter contains
 only id, provider (openrouter or nous), model, modelFamily and
 maxOutputTokens for each of two to four explicitly selected free routes.
+A fresh run needs at least two eligible distinct model families.
+For example (identifiers are illustrative; fresh catalog validation is mandatory):
+
+```json
+{"routes":[
+  {"id":"ernie-free","provider":"openrouter","model":"baidu/ernie-5.5-flash-preview:free","modelFamily":"ernie-5.5","maxOutputTokens":16384},
+  {"id":"gemma-free","provider":"openrouter","model":"google/gemma-4-31b-it:free","modelFamily":"gemma4","maxOutputTokens":8192}
+]}
+```
+
 The CLI does not open arbitrary paths supplied in arguments.
 
 ```sh
@@ -254,3 +265,24 @@ matched the earlier independent journal witness; proposal fingerprint
 sha256:758a3c38a388a07984353535b65770dd66c9829921cad853117bc9add5101002.
 Zero model calls, zero canonical writes. The report occupies only a few
 kilobytes. No new corpus copy or cloud branch.
+
+### Canonical identity and final dispatch guard
+
+The exact candidate bytes still require an explicit SHA-256 admission.
+Validated evidence is ordered by unique ASCII sourceRef with a fixed
+field layout and deterministic packet label. Permutations and arbitrary
+packet labels cannot create a fresh work identity for the same evidence
+and task. Distinct content remains distinct work. This is not a
+source-level novelty ledger for overlapping batches.
+
+The original catalog retrieval fixes its expiry. The actual inference
+callback refuses a dispatch once that deadline expires, even if a durable
+START was delayed. In that case the existing journal conservatively
+preserves unresolved execution, not a fictional provider response;
+no automatic retry. A callback-entry attempt count is not proof of
+physical network dispatch.
+
+The actual earlier public run (work e89d3fd1..., branch live-public-134-v1)
+retains its original identity: the complete read-only discussion report
+after this change is byte-identical to the previous report. Zero model
+calls, zero canonical writes.

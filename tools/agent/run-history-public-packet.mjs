@@ -42,13 +42,19 @@ export function preparePublicAdmission(bytes, expectedDigest) {
     if (typeof item.text !== 'string' || [...item.text].length > cap ||
         sha256Fingerprint(item.text) !== item.evidenceHash) throw Error('EVIDENCE_DIGEST_OR_BOUND');
   }
-  // Existing work identity ignores packetId and the admission flag. Preparation
-  // is never authority; this explicit operator call admits exact reviewed bytes.
-  request.packet.acceptedNewEvidence = evidence.length > 0;
-  const acceptedSourceFingerprint = sha256Fingerprint(JSON.stringify(evidence));
-  const { input } = prepareCheckpointedPilot2({
-    request, acceptedSourceFingerprint, analysisVersion: VERSION,
-    checkpoint: {status:'AVAILABLE',committed:null},
+  // Validate all original fields before canonicalizing equivalent content.
+  const checked=prepareCheckpointedPilot2({
+    request,acceptedSourceFingerprint:expectedDigest,analysisVersion:VERSION,
+    checkpoint:{status:'AVAILABLE',committed:null},
+  }).input.request;
+  const ordered=[...checked.packet.evidence].sort((a,b)=>a.sourceRef<b.sourceRef?-1:a.sourceRef>b.sourceRef?1:0);
+  const acceptedSourceFingerprint=sha256Fingerprint(JSON.stringify(ordered));
+  const canonical={...checked,packet:{...checked.packet,evidence:ordered,
+    packetId:'indexed-public-'+acceptedSourceFingerprint.slice(7,23),
+    acceptedNewEvidence:ordered.length>0}};
+  const {input}=prepareCheckpointedPilot2({
+    request:canonical,acceptedSourceFingerprint,analysisVersion:VERSION,
+    checkpoint:{status:'AVAILABLE',committed:null},
   });
   return {request:input.request,acceptedSourceFingerprint,analysisVersion:VERSION};
 }
@@ -77,6 +83,13 @@ export async function runPublicAdmission(input, {journal,workStore}, getRoutes, 
   return runPooledDurablePilot2(input,policy(routes,maxInvocations,clock),journal,workStore);
 }
 
+export function guardCatalogDeadline(infer, deadline, clock=Date.now) {
+  return async (...args)=>{
+    if(!Number.isSafeInteger(deadline)||clock()>=deadline)throw Error('PUBLIC_CATALOG_EXPIRED');
+    return infer(...args);
+  };
+}
+
 async function liveRoutes(config) {
   if (!Array.isArray(config?.routes)||config.routes.length<2||config.routes.length>MAX_ATTEMPTS)
     throw Error('PUBLIC_ROUTE_COUNT');
@@ -93,15 +106,17 @@ async function liveRoutes(config) {
     if(!catalog.has(r.provider)){
       try{
         const res=await fetch(base+'/models',{signal:AbortSignal.timeout(10000),redirect:'error'});
-        catalog.set(r.provider,res.ok?await res.json():null);
-      }catch{catalog.set(r.provider,null);}
+        const data=res.ok?await res.json():null;
+        catalog.set(r.provider,{data,deadline:Date.now()+300000});
+      }catch{catalog.set(r.provider,{data:null,deadline:0});}
     }
-    const present=freeCatalogContains(catalog.get(r.provider),r.model);
+    const {data,deadline}=catalog.get(r.provider);
+    const present=freeCatalogContains(data,r.model);
     routes.push({id:r.id,provider:r.provider,model:r.model,modelFamily:r.modelFamily,
       admission:present?'FREE_RESEARCH':'NOT_AUTHORIZED',qualifiedTasks:['analysis'],
-      catalog:present?'PRESENT':'UNKNOWN',catalogValidUntilMs:Date.now()+300000,
-      infer:createOpenAIChatInference({baseURL:base,configuredProvider:r.provider,configuredModel:r.model,
-        configuredModelFamily:r.modelFamily,maxOutputTokens:r.maxOutputTokens,timeoutMs:90000,stream:true})});
+      catalog:present?'PRESENT':'UNKNOWN',catalogValidUntilMs:deadline,
+      infer:guardCatalogDeadline(createOpenAIChatInference({baseURL:base,configuredProvider:r.provider,configuredModel:r.model,
+        configuredModelFamily:r.modelFamily,maxOutputTokens:r.maxOutputTokens,timeoutMs:90000,stream:true}),deadline)});
   }
   return routes;
 }

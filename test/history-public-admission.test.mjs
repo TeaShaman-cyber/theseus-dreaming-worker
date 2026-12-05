@@ -3,7 +3,7 @@ import test from 'node:test';
 import { Readable } from 'node:stream';
 import { spawnSync } from 'node:child_process';
 import { sha256Fingerprint } from '../src/dreaming/proposal-schema.ts';
-import { preparePublicAdmission, runPublicAdmission, freeCatalogContains, readPublicHypotheses, readPublicEnvelope } from '../tools/agent/run-history-public-packet.mjs';
+import { preparePublicAdmission, runPublicAdmission, freeCatalogContains, readPublicHypotheses, readPublicEnvelope, guardCatalogDeadline } from '../tools/agent/run-history-public-packet.mjs';
 import { makePoolJournalEntry, poolJournalAdmission, preparePoolJournal, replayPoolJournal } from '../src/dreaming/pool-attempt-journal.ts';
 
 const evidence = {sourceRef:'https://github.com/TeaShaman-cyber/theseus-research/issues/1',
@@ -107,4 +107,23 @@ test('CLI rejects path arguments and readback with positive budget before openin
     assert.match(run.stderr,/PUBLIC_ADMISSION_FAILED/);
     assert.equal(run.stdout,'');
   }
+});
+
+test('same evidence set and task retain work and packet identity across order and labels',()=>{
+  const second={...evidence,sourceRef:'https://github.com/TeaShaman-cyber/theseus-research/issues/2'};
+  const a=structuredClone(request);a.packet.evidence=[evidence,second];
+  const b=structuredClone(a);b.packet.packetId='different-label';
+  b.packet.evidence=[{text:second.text,evidenceHash:second.evidenceHash,sourceRef:second.sourceRef},evidence];
+  const admit=x=>{const raw=JSON.stringify(x);return preparePublicAdmission(raw,sha256Fingerprint(raw));};
+  assert.deepEqual(admit(a),admit(b));
+  assert.equal(preparePoolJournal(admit(a)).workFingerprint,preparePoolJournal(admit(b)).workFingerprint);
+});
+
+test('catalog deadline is enforced at actual dispatch without calling adapter',async()=>{
+  let now=99,calls=0;
+  const infer=guardCatalogDeadline(async()=>{calls++;return 'ok';},100,()=>now);
+  assert.equal(await infer(),'ok');
+  now=100;
+  await assert.rejects(infer(),/PUBLIC_CATALOG_EXPIRED/);
+  assert.equal(calls,1);
 });

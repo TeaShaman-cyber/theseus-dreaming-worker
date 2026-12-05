@@ -108,6 +108,8 @@ def prepare(refs, api=public_api):
                 "excerptStart": 0, "excerptEnd": len(excerpt),
                 "fullBodyChars": len(body), "evidenceHash": item["evidenceHash"],
             })
+    evidence.sort(key=lambda item: item["sourceRef"])
+    sources.sort(key=lambda item: item["sourceRef"])
     fingerprint = digest(json.dumps(evidence, ensure_ascii=False, separators=(",", ":")))
     request = {
         "scope": "PUBLICATION_SAFE", "task": TASK,
