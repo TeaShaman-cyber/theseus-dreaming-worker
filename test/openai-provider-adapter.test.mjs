@@ -1522,3 +1522,35 @@ test('body error code and non-429 Retry-After do not widen cooldown authority',a
     });
   }
 });
+
+test('explicit reasoning effort is forwarded to the provider without affecting default requests',async()=>{
+  const requests=[];
+  await withServer(async(req,res)=>{
+    const chunks=[];
+    for await(const chunk of req)chunks.push(chunk);
+    requests.push(JSON.parse(Buffer.concat(chunks).toString()));
+    res.setHeader('content-type','application/json');
+    res.end(JSON.stringify({choices:[{message:{content:'{}'},finish_reason:'stop'}]}));
+  },async baseURL=>{
+    await inference(baseURL,{reasoningEffort:'low',maxOutputTokens:8192})(request,correlation);
+    await inference(baseURL)(request,correlation);
+  });
+  assert.equal(requests.length,2);
+  assert.deepEqual(requests[0].reasoning,{effort:'low'});
+  assert.equal(requests[0].max_tokens,8192);
+  assert.ok(!('reasoning' in requests[1]));
+});
+
+test('shared chat transport forwards explicit reasoning effort',async()=>{
+  let body;
+  await withServer(async(req,res)=>{
+    const chunks=[];
+    for await(const chunk of req)chunks.push(chunk);
+    body=JSON.parse(Buffer.concat(chunks).toString());
+    res.setHeader('content-type','application/json');
+    res.end(JSON.stringify({choices:[{message:{content:'ok'},finish_reason:'stop'}]}));
+  },async baseURL=>{
+    await executeOpenAIChatTransport({baseURL,configuredProvider:'fixture',configuredModel:'fixture/model',reasoningEffort:'medium',messages:[{role:'user',content:'fixture'}]});
+  });
+  assert.deepEqual(body.reasoning,{effort:'medium'});
+});

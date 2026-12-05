@@ -84,6 +84,7 @@ export type OpenAIChatInferenceOptions = {
   configuredModelFamily?: string;
   timeoutMs?: number;
   maxOutputTokens?: number;
+  reasoningEffort?: 'low' | 'medium' | 'high';
   apiKey?: string;
   responseFormat?: 'json_object';
   stream?: boolean;
@@ -102,6 +103,7 @@ export type OpenAIChatTransportOptions = {
   configuredModel: string;
   timeoutMs?: number;
   maxOutputTokens?: number;
+  reasoningEffort?: 'low' | 'medium' | 'high';
   apiKey?: string;
   responseFormat?: 'json_object';
   stream?: boolean;
@@ -512,6 +514,9 @@ export async function executeOpenAIChatTransport(
         model: options.configuredModel,
         messages: options.messages,
         max_tokens: options.maxOutputTokens,
+        ...(options.reasoningEffort === undefined
+          ? {}
+          : { reasoning: { effort: options.reasoningEffort } }),
         ...(options.responseFormat === undefined
           ? {}
           : { response_format: { type: options.responseFormat } }),
@@ -616,6 +621,7 @@ export function createOpenAIChatInference(options: OpenAIChatInferenceOptions): 
         configuredModel: options.configuredModel,
         timeoutMs: options.timeoutMs,
         maxOutputTokens: options.maxOutputTokens,
+        reasoningEffort: options.reasoningEffort,
         apiKey: options.apiKey,
         responseFormat: options.responseFormat,
         stream: options.stream,
