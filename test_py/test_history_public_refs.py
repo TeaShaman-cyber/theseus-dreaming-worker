@@ -77,5 +77,34 @@ class HistoryPublicRefsTest(unittest.TestCase):
                                    lambda path, descriptor: pathlib.Path("other.sqlite3"))
 
 
+class IndexedHistoryTest(unittest.TestCase):
+    def test_stratified_index_bounds_and_exclusion(self):
+        repo = "theseus-research"
+        rows = [
+            {"session_id": "a", "ordinal": 0, "month": "2026-01", "create_time": 1},
+            {"session_id": "a~branch-b", "ordinal": 2, "month": "2026-01", "create_time": 2},
+            {"session_id": "b", "ordinal": 1, "month": "2026-02", "create_time": 3},
+        ]
+        pages = {
+            "a": page([message(url(1))]),
+            "b": page([message(url(2))]),
+        }
+        result = module.select_indexed_references(
+            [repo], lambda name: rows,
+            lambda row: pages[row["session_id"]], {url(1)},
+        )
+        self.assertEqual([x["public_ref"] for x in result["references"]], [url(2)])
+        self.assertEqual(result["pages_read"], 2)
+        self.assertNotIn("text", result["references"][0])
+
+    def test_indexed_stamp_change_fails_closed(self):
+        rows = [{"session_id": str(i), "ordinal": 0, "month": str(i),
+                 "create_time": i} for i in range(2)]
+        with self.assertRaisesRegex(ValueError, "PROJECTION_CHANGED"):
+            module.select_indexed_references(
+                ["theseus-research"], lambda repo: rows,
+                lambda row: {**page([]), "projection_stamp": row["session_id"]},
+            )
+
 if __name__ == "__main__":
     unittest.main()

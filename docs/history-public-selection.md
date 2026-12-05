@@ -60,3 +60,197 @@ evidence bridge, not direct model analysis of private conversations and
 not a scheduled end-to-end worker. Repeated inference on unchanged input
 is not part of this tool; the existing checkpoint/ledger contract remains
 responsible for that future composition.
+
+## Indexed selection and public packet preparation
+
+Use the same receipt-bound local SQLite without creating another corpus.
+The opt-in indexed strategy uses the existing Session Search FTS query
+compiler to find bounded exact issue-link candidate messages. It samples
+distinct conversation roots across months for each allowlisted repository,
+reads at most 12 single-message pages per repository (24,000 characters
+each), and returns at most four unique issue links per repository (28
+overall). The 600 candidate rows per repository are a bounded recent
+window, not a complete historical inventory. Optional explicit exclusion
+of previously considered issue URLs serves exploratory diversity, **not**
+durable source-version deduplication: an excluded issue may have changed.
+
+```sh
+python3 tools/agent/select_history_public_refs.py \
+  --session-search-repo /path/to/session-search \
+  --corpus /private/accepted-corpus \
+  --receipt /private/accepted-receipt.json \
+  --strategy indexed \
+  --output-dir /private/new-selection
+
+python3 -m tools.agent.prepare_history_public_packet \
+  --refs /private/new-selection/public-refs.json \
+  --output-dir /private/new-packet
+```
+
+The latter command reads only the canonical URL list, not the private
+selection manifest or corpus. Anonymous GitHub API requests (no operator
+GitHub credential) read repository visibility and matching public issues. It excludes PRs and non-research-labelled issues,
+selects the earliest/latest created research issue per repository (at most
+two), and records exact bounded issue body/last-comment excerpts, full-body
+digests, source URLs, excerpt boundaries and omission counts. The
+PUBLICATION_SAFE request has PARTIAL/UNKNOWN coverage/currentness. Private
+dialogue and session identifiers are not sent to model routes. No model
+inference is performed by either preparation command. The preparer emits
+an **unaccepted** candidate (`acceptedNewEvidence=false`), together with
+its exact file SHA-256. The ordinary non-durable runner therefore does
+not infer on that candidate. Empty selection is not evidence of absence.
+
+### Operator admission and durable analysis
+
+An authorized operator reviews the public candidate and supplies its exact
+SHA-256 explicitly. Use an existing, authorized laboratory ledger connection
+through the runtime's governed ephemeral credential route; do not put it in
+a file or command argument. The caller supplies an envelope on standard input, with `candidate`
+containing the exact UTF-8 candidate file bytes as a string, and optional
+`routes` containing the route configuration object. The latter contains
+only id, provider (openrouter or nous), model, modelFamily and
+maxOutputTokens for each of two to four explicitly selected free routes.
+The CLI does not open arbitrary paths supplied in arguments.
+
+```sh
+jq -n --rawfile candidate /private/new-packet/request.json \
+  --slurpfile route_config /private/free-routes.json \
+  '{candidate:$candidate,routes:$route_config[0]}' | \
+node tools/agent/run-history-public-packet.mjs \
+  --accept-sha256 sha256:REVIEWED_CANDIDATE_DIGEST \
+  --max-invocations 3
+```
+
+This command binds exact UTF-8 bytes, validates the existing packet schema,
+source locators, bounds and excerpt digests, and uses the existing durable
+Postgres pooled runner. It checks persisted work with zero inference
+budget first. Completed work is returned without catalog access or new
+inference; a partial result can resume only through remaining distinct
+eligible attempts. Total work budget is four attempts. Fresh exact free
+catalog membership/pricing is required before dispatch; no paid fallback.
+The CLI does not create databases or provision credentials. Use
+`--max-invocations 0` for zero-inference recovery. Use the strictly
+read-only projection below when recovery must not write. Budget exhaustion
+or unknown execution state must not be bypassed with a new work identity.
+The result is a derived proposal, not accepted knowledge. Exact work
+identity protects replay of an identical packet; overlapping sources in
+different packets still require separate source-level admission policy.
+The operator step does not authorize unattended private source access,
+canonical promotion, or production scheduling.
+
+### Exploratory December 5 operator witness
+
+A time-stratified 48-conversation page sample across eight months read
+1,019,357 characters locally and selected five additional public references
+from two repositories. The separate index-directed sample, explicitly
+excluding those five and references from earlier experiments, read 80,114
+characters locally and selected 21 additional references across seven
+repositories. These different selection populations are descriptive
+observations, not a matched recall/efficiency benchmark.
+
+The implemented indexed CLI reproduced the exact 21-reference set and
+80,114-character count on the same verified snapshot, without inference.
+The public preparer generated a separate request of 16 excerpts across
+five repositories, packet indexed-public-510891b3f21c5553. Pilot0
+PROCESSED, zero model calls, all excerpt digests verified; selection cap
+omitted three issues and research-title filtering omitted ten.
+
+Earlier in the exploratory run, the combined 26-reference roster was
+filtered to eight research issues across five projects (15 excerpts,
+26,519 characters); packet diverse-public-2eb7d3fab7a47afd. ERNIE
+generated three provenance-valid candidate hypotheses (14,974 reported
+tokens); the distinct Step route failed HTTP 400. Result PARTIAL, no
+durable two-perspective completion or canonical write. A specific
+candidate links Tempo's observed 2048-character root-payload clipping
+with potential bias in cross-backend trace clustering and missing-output
+correlation (Model Usage Lab #22 and Math Research Lab #24). The latter
+is an analogy, not independent causal evidence. A matched trace
+comparison stratified by clipping and capture eligibility could
+distinguish the effect. Another candidate tests the effect of displaying
+statement-only corpus authority labels on unsupported proof-like claims
+(Repo Search #34, Research #89); novelty not established. The third,
+admission-field prompts versus completion-budget increases, remains
+speculative. Do not equate any of these hypotheses with accepted
+research findings.
+
+All private selection locators and exact captured run artifacts remain
+on the operator runtime; the experiment directory occupies about 320 KB.
+No private egress or additional corpus copy, no new database, no scheduler
+or production deployment.
+
+### Durable public pilot, December 5, 2026
+
+The public-preparation boundary was corrected after PR #214 review:
+candidate indexed-public-3049eab4025e8548 (four actual anonymous public
+excerpts from two projects) returned Pilot0 NO_DATA and zero inference
+calls before explicit admission. Preparation no longer asserts acceptance.
+
+A new indexed selection excluding all previously considered references
+found six links across four projects, but the research-label filter left
+one project. A deterministic union of previously unprocessed candidate
+links and these new links, excluding the 22 already analyzed issue URLs,
+gave 21 candidates; ten excerpts from five issues across four repositories
+passed the research filter. Packet indexed-public-95dcef0bead34239;
+candidate SHA-256 8be9cf0fb931da509fd2cf8aeef4f4e1bee57bf0eeed8bcdbe89363ce655d739.
+
+The existing Neon project was verified free, and an isolated laboratory
+branch live-public-134-v1 was created from its existing schema
+(0.25 CU endpoint, no production change). Existing runtime role and
+actual pooled Postgres journal were used, not a new storage implementation.
+Work sha256:e89d3fd1c20efa8038db94ec5d47284bc5e606843699e33bf6d7f62882a7ddba.
+
+- ERNIE: VALIDATED, one evidence-linked hypothesis.
+- Solar: HTTP 400, known failure.
+- Nemotron Lightning: INVALID_SCHEMA, known failure.
+- Continuation, Gemma 31B: HTTP 429, known failure.
+- Replay with positive invocation budget: BUDGET_EXHAUSTED, zero attempted
+  passes, exact prior journal prefix preserved, four START events and one
+  VALIDATED event confirmed by fresh database readback. No work completion,
+  no canonical write or source acknowledgement.
+
+The validated candidate connects usage-window exhaustion with the
+Observatory's event-time vs observation-time distinction: repeated limit
+responses might be observations of one exhausted window rather than
+independent intensity signals. It proposes comparing last-successful-call
+timing and uncached-input pressure against first-limit time, raw repeated
+limit counts and token totals (Model Usage Lab #1, Observatory #13).
+The proposed timing rule is a hypothesis, not a verified exhaustion time;
+the last success and first limit bound an interval, and hidden work or
+other account state may affect it. Novelty is unverified. The partial
+journal is retained in the named lab branch; exact captured local
+artifacts occupy about 152 KB, without a new corpus copy. Four dispatches
+used catalog-listed zero-price routes; actual billing was not independently
+reconciled. No further inference is permitted on this exhausted work.
+
+### Discussion readback
+
+A partial pass can be worth discussing even when a second independent
+model is unavailable. The operator can obtain the validated proposals
+directly from the existing pool journal without executing inference or
+attempting completion recovery:
+
+```sh
+jq -n --rawfile candidate /private/new-packet/request.json \
+  '{candidate:$candidate}' | \
+node tools/agent/run-history-public-packet.mjs \
+  --accept-sha256 sha256:REVIEWED_CANDIDATE_DIGEST \
+  --max-invocations 0 --readback
+```
+
+The report contains exact proposal fingerprints, source references,
+model identity, typed failures and remaining attempt budget. The journal
+hash chain and provenance are replayed; a complete result must agree
+with independently read durable completion. Partial or unknown execution
+is not a committed completion. The report excludes reservation owner
+tokens and raw input evidence bodies. It is not a novelty or truth
+assessment and does not publish or promote proposals.
+
+Real readback, 2026-12-05, branch live-public-134-v1: work
+sha256:e89d3fd1c20efa8038db94ec5d47284bc5e606843699e33bf6d7f62882a7ddba,
+journal tip sha256:9057ca7c90c572e4152df7c8cea9af8355985660ad032e151c1d66d833b74c61.
+PARTIAL, four attempts, one validated perspective, three failures, zero
+remaining attempts, no completion. Exact ERNIE candidate and receipt
+matched the earlier independent journal witness; proposal fingerprint
+sha256:758a3c38a388a07984353535b65770dd66c9829921cad853117bc9add5101002.
+Zero model calls, zero canonical writes. The report occupies only a few
+kilobytes. No new corpus copy or cloud branch.
