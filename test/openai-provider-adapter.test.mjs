@@ -1435,3 +1435,71 @@ test('shared OpenAI chat transport accepts caller-supplied messages and preserve
   assert.deepEqual(observedBody.response_format, { type: 'json_object' });
   assert.equal(observedBody.stream, false);
 });
+
+test('OpenRouter failure evidence retains bounded attribution but never raw error text', async () => {
+  let calls = 0;
+  let observed;
+  await withServer((_req, res) => {
+    calls++;
+    res.writeHead(429, {'content-type':'application/json','retry-after':'1','x-request-id':'fixture-id','x-ratelimit-reset':'1796500000000'});
+    res.end(JSON.stringify({error:{code:429,message:'sensitive fixture',metadata:{
+      limit_source:'upstream_provider_shared_pool',provider_name:'Particle AI',
+      raw:'private upstream fixture',
+    }}}));
+  }, async baseURL => {
+    await assert.rejects(inference(baseURL,{onEvidence:e=>{observed=e;}})(request,correlation), e=>{
+      assert.equal(e.code,'RATE_LIMITED');
+      assert.deepEqual(e.diagnostics,{limitSource:'upstream_provider_shared_pool',providerName:'Particle AI',providerErrorCode:429,requestId:'fixture-id',rateLimitResetMs:1796500000000});
+      return true;
+    });
+  });
+  assert.equal(calls,1);
+  assert.equal(observed.diagnostics.limitSource,'upstream_provider_shared_pool');
+  assert.equal(observed.retryAfterMs,1000);
+  assert.ok(!JSON.stringify(observed).includes('private upstream fixture'));
+  assert.ok(!JSON.stringify(observed).includes('sensitive fixture'));
+});
+
+test('oversized HTTP error body does not erase original status or leak data', async()=>{
+  await withServer((_req,res)=>{
+    res.writeHead(429,{'content-type':'application/json','x-request-id':'fixture-id'});
+    res.end(JSON.stringify({error:{message:'x'.repeat(20000),metadata:{limit_source:'upstream_provider_shared_pool'}}}));
+  },async baseURL=>{
+    await assert.rejects(inference(baseURL)(request,correlation),e=>{
+      assert.equal(e.code,'RATE_LIMITED');
+      assert.equal(e.status,429);
+      assert.deepEqual(e.diagnostics,{requestId:'fixture-id'});
+      return true;
+    });
+  });
+});
+
+test('redirect cannot silently submit another model POST',async()=>{
+  let calls=0;
+  await withServer((req,res)=>{
+    calls++;
+    if(req.url.endsWith('/chat/completions')){
+      res.writeHead(307,{location:'/v1/redirected'});res.end();
+    }else{
+      res.end(JSON.stringify({choices:[{message:{content:'{}'},finish_reason:'stop'}]}));
+    }
+  },async baseURL=>{
+    await assert.rejects(inference(baseURL)(request,correlation),e=>e.code==='HTTP_ERROR');
+  });
+  assert.equal(calls,1);
+});
+
+test('explicit SSE error preserves rate-limit evidence without accepting partial output',async()=>{
+  await withServer((_req,res)=>{
+    res.writeHead(200,{'content-type':'text/event-stream'});
+    res.write('data: {"choices":[{"delta":{"content":"partial"},"finish_reason":null}]}\n\n');
+    res.end('data: '+JSON.stringify({error:{code:429,message:'private',metadata:{limit_source:'openrouter_free_tier_per_minute'}}})+'\n\n');
+  },async baseURL=>{
+    await assert.rejects(inference(baseURL,{stream:true})(request,correlation),e=>{
+      assert.equal(e.code,'RATE_LIMITED');assert.equal(e.status,200);
+      assert.equal(e.diagnostics.providerErrorCode,429);
+      assert.equal(e.diagnostics.limitSource,'openrouter_free_tier_per_minute');
+      return true;
+    });
+  });
+});

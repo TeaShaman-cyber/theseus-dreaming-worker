@@ -190,3 +190,52 @@ inference remains unverified: the earlier preview receipt requires an
 independently entitled preview model binding, and the current Cloudflare
 billing read returned HTTP 403. No production secret is copied and no
 paid runtime is authorized by this change.
+
+## Node transport selection and failure attribution (#134)
+
+2026-12-05, following the Vercel public pilot: the portable inference
+adapter uses Node's built-in fetch (Node 22.23.5, Undici 6.29.1 in the
+development comparison). OpenRouter authentication and network reachability
+from Vercel are verified; one direct ERNIE request returned 429 after 353 ms.
+The old adapter discarded the failure body, so the exact limit source is
+unknown. Do not infer this was the same upstream refusal observed earlier
+in Model Usage Lab or Observatory.
+
+Evaluated the official OpenRouter SDK (source 91d04aef, version 1.5.183),
+OpenAI Node SDK, OpenRouter AI SDK provider, Got, and Undici/OTel
+diagnostics. Source links:
+https://github.com/OpenRouterTeam/typescript-sdk
+https://github.com/openai/openai-node
+https://github.com/OpenRouterTeam/ai-sdk-provider
+https://github.com/sindresorhus/got
+https://github.com/nodejs/undici/blob/main/docs/docs/api/DiagnosticsChannel.md
+https://www.npmjs.com/package/@opentelemetry/instrumentation-undici
+
+Independent Haiku 5.5 consultation favored existing Undici transport,
+typed failure attribution, explicit deadlines and no hidden retries;
+the response was truncated at its output limit. The actual loopback
+comparison used the already installed transitive OpenAI SDK 7.62.0
+with maxRetries=0 and the existing native-fetch adapter. Each made one
+POST per scenario. The SDK preserved a synthetic 429 limit_source while
+the old adapter did not. For a cleanly closed incomplete SSE stream
+without finish_reason or DONE, the SDK iterator ended normally; the
+existing adapter rejected it as STREAM_ERROR. This is a behavioral
+comparison, not a throughput or provider availability benchmark.
+No external inference was used for the comparison.
+
+Decision: keep ready native Undici transport, not another full SDK.
+Preserve existing bounded work and completion rules. On HTTP failures
+read at most 16 KiB within the existing request deadline, retain only
+structured allowlisted limit source, provider label, numeric error code,
+request ID and rate reset; no raw messages or upstream data in telemetry.
+Refuse HTTP redirects rather than silently dispatch another POST.
+Recognize explicit JSON/SSE error envelopes (including 429 inside HTTP
+200) without treating preceding partial content as a valid artifact.
+The provider evidence callback now carries diagnostics; no existing
+journal schema, retry policy, or model eligibility changes. Request
+correlation, latency, HTTP status and existing Retry-After are retained.
+The existing provider-wide conservative cooldown on 429 without
+Retry-After is unchanged (shared cooldown propagation only applies to
+source-bound journals). Source-aware scheduling, persistent diagnostic
+projection and OTel/Undici phase instrumentation are separate follow-ups;
+do not infer them from this patch. No new dependency or cloud resource.
