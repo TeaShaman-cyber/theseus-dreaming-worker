@@ -331,3 +331,88 @@ model call or journal write. This is a development-shell witness, not
 yet a Vercel runtime witness. Only two repositories contributed in the
 bounded list window; wider history coverage and scientific value are
 not established.
+
+### Persistent unaccepted public candidate custody (#134)
+
+The portable discovery composition now supports storing the original
+candidate string in the existing laboratory PostgreSQL ledger through
+`createPostgresPublicCandidateStore` and `discoverAndStagePublicCandidate`
+from `src/dreaming/public-candidate-postgres.ts`. A separate migration,
+`infra/postgres/dw_public_candidates_v1.sql`, defines an append-only
+digest-keyed table with the existing laboratory runtime role.
+
+After independently authorized migration of the laboratory database,
+a trusted discovery invocation stages a successful candidate and returns
+its digest only after exact fresh readback. A second invocation can read
+the exact original bytes by that digest using a new store instance and
+pass them to the existing explicit public-admission runner. Discovery
+does not grant admission, call a model, create a work reservation or
+advance source progress. The operator must still review and explicitly
+admit the exact digest. Missing candidates return null; corrupt or
+unavailable storage throws a typed error, not a false absence result.
+Ambiguous insert acknowledgement is resolved by fresh readback only.
+
+This increment stores exact candidate evidence excerpts; the full-body
+discovery manifest is not yet persisted here. Source-version exclusion,
+pending candidate enumeration, endpoint wiring, scheduler, and real
+private source access remain separate. No migration or runtime deployment
+is performed by the adapter.
+
+### Restart-aware public selection
+
+`discoverNextPublicCandidate` composes the existing candidate store,
+verified public journal readback and bounded discovery. It derives an
+identity for each exact set of included issue/comment excerpt references
+and hashes, grouped by issue within one candidate. Only a verified
+validated perspective for the fixed research task contributes; a staged
+candidate, known failure or unresolved execution does not by itself
+establish analyzed coverage. A validated single baseline counts as
+analyzed input, not a completed independent pair or established truth.
+
+The pilot scans at most 64 stored candidates (an additional row signals
+PUBLIC_HISTORY_BOUND); corrupt or unavailable history stops discovery
+rather than returning an empty exclusion set. A previously analyzed exact
+excerpt set is skipped in favor of the next ranked issue; changed
+included text or a changed comment identity stays eligible. Discovery is
+still bounded to 20 list entries per repository, with at most three
+comment reads per repository (five GETs including metadata/list). The
+operator's explicit root exclusion list is independent. Coverage remains
+PARTIAL/UNKNOWN; changes outside the included excerpts may be invisible.
+Pending candidates can be rediscovered, but exact storage and journal
+identity protect replay. This is a bounded pilot, not an unbounded
+historical index or a concurrent source-admission lock.
+
+An isolated PostgreSQL 17.12 integration witness
+(`qa/postgres/public-source-version-integration.mjs`) used synthetic
+GitHub responses and one local synthetic inference callback. Independent
+store instances recovered the pending candidate, then excluded its
+verified analyzed versions, selected a second issue, and rediscovered
+the first issue after an excerpt change. No external model call or live
+database migration was performed.
+
+### Stored digest baseline composition
+
+The trusted runtime can invoke `discoverNextPublicCandidate` for selection
+and independently invoke `runStoredPublicBaseline` with the explicitly
+admitted digest. No packet copy is needed in the execution invocation.
+The latter verifies exact stored bytes and delegates to the existing
+readback-first public baseline. Without an eligible route it is readback-only;
+missing storage returns NOT_FOUND and corrupt/unavailable storage stops.
+A digest identifies content, not an authorization token. The protected
+runtime must independently establish operator admission and route eligibility.
+No HTTP endpoint, scheduler, cloud deployment or new authority is introduced.
+The existing heavy PostgreSQL lane exercises the composed restart and replay.
+
+### Operator recovery of staged candidates
+
+The bounded `listCandidates()` read-only adapter returns exact digest/bytes
+pairs for the at-most-64-row pilot ledger, validating every pair before
+returning it. This gives an operator a reconciliation path if a process
+commits a candidate but stops before returning its digest. The list is not a
+pending/analysis status, does not establish novelty or admission, and cannot
+invoke inference. A bound overflow, corrupt row or unavailable read fails closed. Use the
+read-only `tools/agent/recover-public-candidates.mjs` command with the existing
+`LEDGER_DATABASE_URL` to list digest/metadata pairs, then pass one digest with
+`--digest` to recover the exact candidate bytes. Neither command admits or
+executes a candidate. The existing database role already has SELECT authority;
+no new role, table, endpoint or scheduler is added.

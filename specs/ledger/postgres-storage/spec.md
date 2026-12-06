@@ -14,6 +14,10 @@ The adapter receives the existing Hyperdrive PostgreSQL connection string. It do
 
 A fresh `pg.Client` is created for each adapter operation. Hyperdrive owns connection pooling.
 
+### Requirement: Unaccepted public candidate custody
+
+A trusted discovery caller MAY stage exact PUBLICATION_SAFE unaccepted candidate bytes by their SHA-256 digest in an append-only store. The adapter MUST validate candidate bytes before storage and independently verify exact readback. Missing, corrupt or unavailable storage MUST NOT grant admission or dispatch. Repeated identical staging MUST be idempotent. Explicit operator digest admission remains necessary; staging alone does not acknowledge a source, authorize inference or change canonical truth.
+
 ### Requirement: Append behavior
 
 Before insert, append acquires one transaction-scoped advisory lock, reads and revalidates persisted ledger history, and applies the existing `appendLedgerEvent` contract to the candidate event.

@@ -1,0 +1,2 @@
+- op: no-op
+  description: Recovery is read-only and does not change the canonical analysis or admission state.

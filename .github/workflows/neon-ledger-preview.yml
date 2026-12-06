@@ -61,6 +61,8 @@ jobs:
         run: |
           psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f infra/postgres/dw_ledger_v1.sql
           psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f infra/postgres/dw_ledger_v1.sql
+          psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f infra/postgres/dw_public_candidates_v1.sql
+          psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -f infra/postgres/dw_public_candidates_v1.sql
 
       - name: Verify ledger schema and runtime grants
         env:
