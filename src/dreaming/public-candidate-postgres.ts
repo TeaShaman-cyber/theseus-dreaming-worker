@@ -1,7 +1,10 @@
 import { Client } from 'pg';
-import type { LedgerPgClient, LedgerPgClientFactory } from './proposal-ledger-postgres.ts';
-import { preparePublicAdmission } from './public-packet.ts';
-import { discoverPublicPacket } from './public-source-discovery.ts';
+import { createPostgresPoolJournalStore, createPostgresPooledCompletionStore, type LedgerPgClient, type LedgerPgClientFactory } from './proposal-ledger-postgres.ts';
+import { preparePublicAdmission, readPublicHypotheses } from './public-packet.ts';
+import taskConfig from '../../config/public-research-task.json' with { type: 'json' };
+import { discoverPublicPacket, publicIssueVersions } from './public-source-discovery.ts';
+
+type ReportReader = (input: ReturnType<typeof preparePublicAdmission>) => Promise<{status:string;validatedPerspectives?:number}>;
 
 type Options = {
   connectionString: string;
@@ -62,7 +65,33 @@ export function createPostgresPublicCandidateStore(options: Options) {
     if (stored!==candidate) throw Error('PUBLIC_CANDIDATE_CORRUPT');
   }
 
-  return { read, stage };
+  /** Pilot-bounded history scan; fail closed rather than truncate or claim absence. */
+  async function readAnalyzedVersions(inspect: ReportReader = input=>readPublicHypotheses(input,{
+    journal:createPostgresPoolJournalStore(options),
+    workStore:createPostgresPooledCompletionStore(options,input),
+  })): Promise<string[]> {
+    let rows: {digest:string;candidate:string}[];
+    try {
+      rows=await withClient(async client=>(await client.query<{digest:string;candidate:string}>(
+        'SELECT digest, candidate FROM dw_ledger.public_candidates ORDER BY digest LIMIT 65')).rows);
+    } catch { throw Error('PUBLIC_HISTORY_UNKNOWN'); }
+    if (rows.length>64) throw Error('PUBLIC_HISTORY_BOUND');
+    const versions=new Set<string>();
+    try {
+      for (const row of rows) {
+        const input=preparePublicAdmission(row.candidate,row.digest);
+        if (input.request.task!==taskConfig.task) continue;
+        const report=await inspect(input);
+        if (report.status==='STORAGE_UNKNOWN') throw Error('PUBLIC_HISTORY_UNKNOWN');
+        if (report.status!=='COMPLETE' && report.status!=='PARTIAL') continue;
+        if (!report.validatedPerspectives || report.validatedPerspectives<1) continue;
+        for (const version of publicIssueVersions(input.request.packet.evidence)) versions.add(version);
+      }
+    } catch { throw Error('PUBLIC_HISTORY_UNKNOWN'); }
+    return [...versions].sort();
+  }
+
+  return { read, stage, readAnalyzedVersions };
 }
 
 /** Store exact successful discovery output before returning its digest. */
@@ -74,4 +103,14 @@ export async function discoverAndStagePublicCandidate(
   const result=await discoverPublicPacket(options,fetchImpl);
   if (result.status==='CANDIDATE') await store.stage(result.candidate,result.digest);
   return result;
+}
+
+/** Resume selection using only verified prior analysis, then stage unaccepted evidence. */
+export async function discoverNextPublicCandidate(
+  options: Omit<Parameters<typeof discoverPublicPacket>[0],'knownVersions'>,
+  store: Pick<ReturnType<typeof createPostgresPublicCandidateStore>,'stage'|'readAnalyzedVersions'>,
+  fetchImpl: typeof fetch = fetch,
+) {
+  const knownVersions=await store.readAnalyzedVersions();
+  return discoverAndStagePublicCandidate({...options,knownVersions},store,fetchImpl);
 }

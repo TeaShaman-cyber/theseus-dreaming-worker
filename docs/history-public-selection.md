@@ -357,3 +357,35 @@ discovery manifest is not yet persisted here. Source-version exclusion,
 pending candidate enumeration, endpoint wiring, scheduler, and real
 private source access remain separate. No migration or runtime deployment
 is performed by the adapter.
+
+### Restart-aware public selection
+
+`discoverNextPublicCandidate` composes the existing candidate store,
+verified public journal readback and bounded discovery. It derives an
+identity for each exact set of included issue/comment excerpt references
+and hashes, grouped by issue within one candidate. Only a verified
+validated perspective for the fixed research task contributes; a staged
+candidate, known failure or unresolved execution does not by itself
+establish analyzed coverage. A validated single baseline counts as
+analyzed input, not a completed independent pair or established truth.
+
+The pilot scans at most 64 stored candidates (an additional row signals
+PUBLIC_HISTORY_BOUND); corrupt or unavailable history stops discovery
+rather than returning an empty exclusion set. A previously analyzed exact
+excerpt set is skipped in favor of the next ranked issue; changed
+included text or a changed comment identity stays eligible. Discovery is
+still bounded to 20 list entries per repository, with at most three
+comment reads per repository (five GETs including metadata/list). The
+operator's explicit root exclusion list is independent. Coverage remains
+PARTIAL/UNKNOWN; changes outside the included excerpts may be invisible.
+Pending candidates can be rediscovered, but exact storage and journal
+identity protect replay. This is a bounded pilot, not an unbounded
+historical index or a concurrent source-admission lock.
+
+An isolated PostgreSQL 17.12 integration witness
+(`qa/postgres/public-source-version-integration.mjs`) used synthetic
+GitHub responses and one local synthetic inference callback. Independent
+store instances recovered the pending candidate, then excluded its
+verified analyzed versions, selected a second issue, and rediscovered
+the first issue after an excerpt change. No external model call or live
+database migration was performed.

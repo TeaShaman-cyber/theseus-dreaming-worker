@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { discoverPublicPacket } from '../src/dreaming/public-source-discovery.ts';
+import { discoverPublicPacket, publicIssueVersions } from '../src/dreaming/public-source-discovery.ts';
 import { preparePublicAdmission } from '../src/dreaming/public-packet.ts';
 import { sha256Fingerprint } from '../src/dreaming/proposal-schema.ts';
 
@@ -76,4 +76,33 @@ test('untrusted repository or exclusion locator rejected before network',async()
   for(const options of [{repositories:['unrelated'],excludeRefs:[]},{repositories:repos,excludeRefs:['https://example.com/1']},{repositories:repos,excludeRefs:[ref(repos[0],2)+'\n']},{repositories:repos[0],excludeRefs:[]}])
     await assert.rejects(discoverPublicPacket(options,f.fetchImpl),/PUBLIC_DISCOVERY_CONFIG/);
   assert.equal(f.calls.length,0);
+});
+
+test('exact analyzed excerpt versions are skipped, but changed comments remain eligible',async()=>{
+  const opts={repositories:repos,excludeRefs:[]};
+  const first=await discoverPublicPacket(opts,fixture().fetchImpl);
+  const knownVersions=publicIssueVersions(JSON.parse(first.candidate).packet.evidence);
+  assert.equal(knownVersions.length,2);
+  const next=await discoverPublicPacket({...opts,knownVersions},fixture().fetchImpl);
+  assert.equal(next.status,'CANDIDATE');
+  assert.ok(JSON.parse(next.candidate).packet.evidence.every(e=>e.sourceRef.endsWith('/3')));
+  const changed=fixture({override:(path,repo)=>path.endsWith('/comments')?
+    Response.json([{html_url:ref(repo,2)+'#issuecomment-41',body:'Changed public evidence',updated_at:'2026-12-06T12:00:00Z'}]):undefined});
+  const updated=await discoverPublicPacket({...opts,knownVersions},changed.fetchImpl);
+  assert.equal(updated.status,'CANDIDATE');
+  assert.ok(JSON.parse(updated.candidate).packet.evidence.some(e=>e.text==='Changed public evidence'));
+});
+
+test('known version scan bounds comment requests even when all available items were analyzed',async()=>{
+  const opts={repositories:repos,excludeRefs:[]};
+  const rows=repo=>Array.from({length:5},(_,i)=>row(repo,i+1,{comments:1}));
+  const evidence=repos.flatMap(repo=>rows(repo).flatMap(r=>[
+    {sourceRef:r.html_url,text:r.body,evidenceHash:sha256Fingerprint(r.body)},
+    {sourceRef:r.html_url+'#issuecomment-41',text:'Follow-up evidence',evidenceHash:sha256Fingerprint('Follow-up evidence')},
+  ]));
+  const f=fixture({override:(path,repo)=>path.endsWith('/issues')?Response.json(rows(repo)):
+    path.endsWith('/comments')?Response.json([{html_url:ref(repo,Number(path.split('/').at(-2)))+'#issuecomment-41',body:'Follow-up evidence',updated_at:'2026-12-05T12:00:00Z'}]):undefined});
+  const r=await discoverPublicPacket({...opts,knownVersions:publicIssueVersions(evidence)},f.fetchImpl);
+  assert.equal(r.status,'INSUFFICIENT');
+  assert.equal(r.requests,10);
 });

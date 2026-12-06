@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createPostgresPublicCandidateStore, discoverAndStagePublicCandidate } from '../src/dreaming/public-candidate-postgres.ts';
+import { createPostgresPublicCandidateStore, discoverAndStagePublicCandidate, discoverNextPublicCandidate } from '../src/dreaming/public-candidate-postgres.ts';
 import { sha256Fingerprint } from '../src/dreaming/proposal-schema.ts';
+import { publicIssueVersions } from "../src/dreaming/public-source-discovery.ts";
+import taskConfig from "../config/public-research-task.json" with {type:"json"};
 
 const ref='https://github.com/TeaShaman-cyber/theseus-research/issues/1';
 const body='Public observation: α and β.';
@@ -26,6 +28,7 @@ function fixture(){
       }
       assert.match(sql,/^SELECT /);
       if(state.readFails)throw Error('read failed');
+      if(sql.includes("ORDER BY digest"))return {rows:[...rows.entries()].slice(0,65).map(([digest,candidate])=>({digest,candidate}))};
       return {rows:rows.has(args[0])?[{candidate:rows.get(args[0])}]:[]};
     },
   });
@@ -91,4 +94,48 @@ test('discovery persists only successful candidate bytes, never infers or admits
   const fail=await discoverAndStagePublicCandidate(opts,f.store(),async()=>new Response('',{status:429}));
   assert.equal(fail.status,'ACQUISITION_FAILED');
   assert.equal(f.rows.size,1);
+});
+
+test('only verified prior analysis for the fixed research task contributes exact versions',async()=>{
+  const f=fixture();
+  const make=(n,task=taskConfig.task)=>JSON.stringify({...JSON.parse(candidate),task,packet:{...JSON.parse(candidate).packet,
+    evidence:[{sourceRef:ref.replace(/1$/,String(n)),text:body,evidenceHash:sha256Fingerprint(body)}]}});
+  for(const [n,task] of [[1],[2],[3],[4,'Other task']]){
+    const bytes=make(n,task);
+    await f.store().stage(bytes,sha256Fingerprint(bytes));
+  }
+  const reports={
+    1:{status:'PARTIAL',validatedPerspectives:1},
+    2:{status:'NOT_RUN'},
+    3:{status:'PARTIAL',validatedPerspectives:0},
+  };
+  const checked=[];
+  const versions=await f.store().readAnalyzedVersions(async input=>{
+    const n=Number(input.request.packet.evidence[0].sourceRef.split('/').at(-1));
+    checked.push(n);
+    return reports[n];
+  });
+  assert.deepEqual(checked.sort(),[1,2,3]);
+  assert.deepEqual(versions,publicIssueVersions(JSON.parse(make(1)).packet.evidence));
+  await assert.rejects(f.store().readAnalyzedVersions(async()=>({status:'STORAGE_UNKNOWN'})),/PUBLIC_HISTORY_UNKNOWN/);
+  f.state.readFails=true;
+  await assert.rejects(f.store().readAnalyzedVersions(async()=>({status:'NOT_RUN'})),/PUBLIC_HISTORY_UNKNOWN/);
+});
+
+test('history exceeding the explicit pilot bound does not masquerade as empty',async()=>{
+  const f=fixture();
+  for(let n=1;n<=65;n++){
+    const bytes=JSON.stringify({...JSON.parse(candidate),task:taskConfig.task,packet:{...JSON.parse(candidate).packet,packetId:'test-'+n}});
+    f.rows.set(sha256Fingerprint(bytes),bytes);
+  }
+  await assert.rejects(f.store().readAnalyzedVersions(async()=>({status:'NOT_RUN'})),/PUBLIC_HISTORY_BOUND/);
+});
+
+test('history failure blocks discovery before public network access',async()=>{
+  const f=fixture();f.state.readFails=true;
+  let calls=0;
+  await assert.rejects(discoverNextPublicCandidate({excludeRefs:[]},f.store(),async()=>{
+    calls++;throw Error('unexpected request');
+  }),/PUBLIC_HISTORY_UNKNOWN/);
+  assert.equal(calls,0);
 });

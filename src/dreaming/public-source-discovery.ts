@@ -11,7 +11,7 @@ const MAX_RESPONSE_BYTES = 1_000_000;
 const MAX_LIST = 20;
 const compareText = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
 
-type Options = { repositories?: readonly string[]; excludeRefs: readonly string[] };
+type Options = { repositories?: readonly string[]; excludeRefs: readonly string[]; knownVersions?: readonly string[] };
 type Evidence = { sourceRef: string; evidenceHash: string; text: string };
 type Source = { sourceRef: string; updatedAt: string; fullBodyHash: string; fullBodyChars: number; excerptChars: number };
 type DiscoveryResult =
@@ -27,6 +27,19 @@ function issueRef(repo: string, number: unknown): string {
   if (!Number.isSafeInteger(number) || Number(number) < 1 || Number(number) > 999999) throw new Error('PUBLIC_ISSUE_IDENTITY');
   return ROOT + repo + '/issues/' + number;
 }
+/** Identity of the exact bounded issue/comment excerpts, not the full issue. */
+export function publicIssueVersions(evidence: readonly Pick<Evidence,'sourceRef'|'evidenceHash'>[]): string[] {
+  const groups = new Map<string, [string,string][]>();
+  for (const {sourceRef,evidenceHash} of evidence) {
+    const root=sourceRef.split('#')[0];
+    const group=groups.get(root) ?? [];
+    group.push([sourceRef,evidenceHash]);
+    groups.set(root,group);
+  }
+  return [...groups.values()].map(group=>sha256Fingerprint(JSON.stringify(
+    group.sort((a,b)=>compareText(a[0],b[0])||compareText(a[1],b[1]))))).sort(compareText);
+}
+
 function optionsFor(raw: Options) {
   if (raw.repositories !== undefined && !Array.isArray(raw.repositories)) throw new Error('PUBLIC_DISCOVERY_CONFIG');
   const repos = [...new Set(raw.repositories ?? PUBLIC_REPOSITORIES)].sort(compareText);
@@ -40,7 +53,11 @@ function optionsFor(raw: Options) {
       throw new Error('PUBLIC_DISCOVERY_CONFIG');
     }
   }
-  return { repos, excluded };
+  const versions=raw.knownVersions ?? [];
+  if (!Array.isArray(versions) || versions.length>1792 || versions.some(v=>
+    typeof v!=='string' || v.length!==71 || !/^sha256:[a-f0-9]{64}$/.test(v)))
+    throw Error('PUBLIC_DISCOVERY_CONFIG');
+  return { repos, excluded, known:new Set(versions) };
 }
 
 class AcquisitionFailure extends Error {
@@ -91,17 +108,17 @@ function addExcerpt(evidence: Evidence[], sources: Source[], ref: string, body: 
 
 type ReadPublicJson = (path: string) => Promise<unknown>;
 
-async function chooseIssue(repo: string, excluded: Set<string>, get: ReadPublicJson) {
+async function chooseIssues(repo: string, excluded: Set<string>, get: ReadPublicJson) {
   const base = '/repos/'+OWNER+'/'+repo;
   const meta = object(await get(base));
   if (meta.full_name !== OWNER+'/'+repo) throw new Error('PUBLIC_REPO_IDENTITY');
-  if (meta.private !== false) return undefined;
+  if (meta.private !== false) return [];
   const list = await get(base+'/issues?state=all&sort=updated&direction=desc&per_page='+MAX_LIST);
   if (!Array.isArray(list) || list.length > MAX_LIST) throw new Error('PUBLIC_DISCOVERY_DATA');
   return list.map(object).filter(row=>!('pull_request' in row)).map(v=>checkedIssue(v,repo))
     .filter(row=>!excluded.has(row.html_url) && typeof row.body === 'string' && row.body.trim()
       && PREFIXES.some(p=>row.title.toLowerCase().startsWith(p)))
-    .sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at)||a.number-b.number)[0];
+    .sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at)||a.number-b.number);
 }
 
 async function collectIssue(repo: string, chosen: ReturnType<typeof checkedIssue>,
@@ -123,7 +140,7 @@ async function collectIssue(repo: string, chosen: ReturnType<typeof checkedIssue
 
 /** Discover unaccepted public candidates only. No inference, private credentials or scheduler. */
 export async function discoverPublicPacket(raw: Options, fetchImpl: typeof fetch = fetch): Promise<DiscoveryResult> {
-  const {repos,excluded} = optionsFor(raw);
+  const {repos,excluded,known} = optionsFor(raw);
   const evidence: Evidence[] = [], sources: Source[] = [];
   const deadline = AbortSignal.timeout(90_000);
   let requests = 0, represented = 0;
@@ -138,8 +155,19 @@ export async function discoverPublicPacket(raw: Options, fetchImpl: typeof fetch
   };
   try {
     for (const repo of repos) {
-      const chosen = await chooseIssue(repo,excluded,get);
-      if (chosen && await collectIssue(repo,chosen,get,evidence,sources)) represented++;
+      const choices = await chooseIssues(repo,excluded,get);
+      let commentReads=0;
+      for (const chosen of choices) {
+        if (chosen.comments>0 && commentReads>=3) break;
+        if (chosen.comments>0) commentReads++;
+        const itemEvidence: Evidence[] = [], itemSources: Source[] = [];
+        if (!await collectIssue(repo,chosen,get,itemEvidence,itemSources)) continue;
+        if (known.has(publicIssueVersions(itemEvidence)[0])) continue;
+        evidence.push(...itemEvidence);
+        sources.push(...itemSources);
+        represented++;
+        break;
+      }
     }
     if (represented < 2) return {status:'INSUFFICIENT',requests};
     const ordered = evidence.sort((a,b)=>compareText(a.sourceRef,b.sourceRef));
