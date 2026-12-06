@@ -140,50 +140,83 @@ function expiryState(env: Environment, clock: () => number) {
   };
 }
 
-async function inspectModelEligibility(token: string | undefined, fetchImpl: typeof fetch): Promise<Eligibility> {
-  if (typeof token !== 'string' || !token) return { eligible: false, code: 'KEY_MISSING' };
-  let keyResponse: Response;
+
+type KeyMetadata = NonNullable<Eligibility['meta']>;
+type KeyInspection =
+  | { key: Record<string, unknown>; meta: KeyMetadata }
+  | { failure: Eligibility };
+type CatalogInspection =
+  | { pricing: Record<string, unknown> | null }
+  | { failure: Eligibility };
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
+    ? value as Record<string, unknown> : null;
+}
+
+async function inspectOpenRouterKey(token: string | undefined, fetchImpl: typeof fetch): Promise<KeyInspection> {
+  if (typeof token !== 'string' || !token) return { failure: { eligible: false, code: 'KEY_MISSING' } };
+  let response: Response;
   try {
-    keyResponse = await fetchImpl(OPENROUTER_BASE + '/key', {
+    response = await fetchImpl(OPENROUTER_BASE + '/key', {
       headers: { authorization: 'Bearer ' + token },
       signal: AbortSignal.timeout(10_000),
       redirect: 'error',
     });
   } catch {
-    return { eligible: false, code: 'KEY_UNAVAILABLE' };
+    return { failure: { eligible: false, code: 'KEY_UNAVAILABLE' } };
   }
-  if (!keyResponse.ok) return { eligible: false, code: 'KEY_HTTP', status: keyResponse.status };
-  let keyPayload: any;
-  try { keyPayload = await keyResponse.json(); }
-  catch { return { eligible: false, code: 'KEY_METADATA' }; }
-  const key = keyPayload?.data;
-  if (!key || typeof key !== 'object') return { eligible: false, code: 'KEY_METADATA' };
-  const meta = {
-    limit: key.limit ?? null,
-    limitRemaining: key.limit_remaining ?? null,
-    isFreeTier: key.is_free_tier ?? null,
-    freeRemaining: key.free_model_daily_requests?.remaining ?? null,
-  };
+  if (!response.ok)
+    return { failure: { eligible: false, code: 'KEY_HTTP', status: response.status } };
 
-  let catalogResponse: Response;
+  let payload: unknown;
+  try { payload = await response.json(); }
+  catch { return { failure: { eligible: false, code: 'KEY_METADATA' } }; }
+  const key = asRecord(asRecord(payload)?.data);
+  if (!key) return { failure: { eligible: false, code: 'KEY_METADATA' } };
+  const freeRequests = asRecord(key.free_model_daily_requests);
+  return {
+    key,
+    meta: {
+      limit: key.limit ?? null,
+      limitRemaining: key.limit_remaining ?? null,
+      isFreeTier: key.is_free_tier ?? null,
+      freeRemaining: freeRequests?.remaining ?? null,
+    },
+  };
+}
+
+async function inspectOpenRouterCatalog(fetchImpl: typeof fetch, meta: KeyMetadata): Promise<CatalogInspection> {
+  let response: Response;
   try {
-    catalogResponse = await fetchImpl(OPENROUTER_BASE + '/models', {
+    response = await fetchImpl(OPENROUTER_BASE + '/models', {
       signal: AbortSignal.timeout(10_000),
       redirect: 'error',
     });
   } catch {
-    return { eligible: false, code: 'CATALOG_UNAVAILABLE', meta, model: PINNED_PUBLIC_MODEL };
+    return { failure: { eligible: false, code: 'CATALOG_UNAVAILABLE', meta, model: PINNED_PUBLIC_MODEL } };
   }
-  if (!catalogResponse.ok)
-    return { eligible: false, code: 'CATALOG_HTTP', status: catalogResponse.status, meta, model: PINNED_PUBLIC_MODEL };
-  let catalog: any;
-  try { catalog = await catalogResponse.json(); }
-  catch { return { eligible: false, code: 'CATALOG_INVALID', meta, model: PINNED_PUBLIC_MODEL }; }
-  const matches = Array.isArray(catalog?.data)
-    ? catalog.data.filter((item: any) => item?.id === PINNED_PUBLIC_MODEL) : [];
-  if (matches.length !== 1)
-    return { eligible: false, code: 'MODEL_CATALOG_ENTRY', meta, model: PINNED_PUBLIC_MODEL };
-  const pricing = matches[0]?.pricing;
+  if (!response.ok) {
+    return { failure: { eligible: false, code: 'CATALOG_HTTP', status: response.status, meta, model: PINNED_PUBLIC_MODEL } };
+  }
+
+  let payload: unknown;
+  try { payload = await response.json(); }
+  catch { return { failure: { eligible: false, code: 'CATALOG_INVALID', meta, model: PINNED_PUBLIC_MODEL } }; }
+  const data = asRecord(payload)?.data;
+  const matches = Array.isArray(data)
+    ? data.filter(item => asRecord(item)?.id === PINNED_PUBLIC_MODEL) : [];
+  if (matches.length !== 1) {
+    return { failure: { eligible: false, code: 'MODEL_CATALOG_ENTRY', meta, model: PINNED_PUBLIC_MODEL } };
+  }
+  return { pricing: asRecord(asRecord(matches[0])?.pricing) };
+}
+
+function evaluateModelEligibility(
+  key: Record<string, unknown>,
+  meta: KeyMetadata,
+  pricing: Record<string, unknown> | null,
+): Eligibility {
   const zero = (value: unknown) => value === 0 || value === '0';
   const priceIsZero = !!pricing && zero(pricing.prompt) && zero(pricing.completion)
     && Object.values(pricing).every(zero);
@@ -192,11 +225,238 @@ async function inspectModelEligibility(token: string | undefined, fetchImpl: typ
   const eligible = PINNED_PUBLIC_MODEL.endsWith(':free') && priceIsZero && allowance && keyAllowed;
   return {
     eligible,
-    ...(eligible ? {} : { code: !priceIsZero ? 'MODEL_NOT_ZERO_PRICED' : !allowance ? 'FREE_ALLOWANCE_EXHAUSTED' : 'MODEL_NOT_AUTHORIZED' }),
+    ...(eligible ? {} : {
+      code: !priceIsZero ? 'MODEL_NOT_ZERO_PRICED'
+        : !allowance ? 'FREE_ALLOWANCE_EXHAUSTED' : 'MODEL_NOT_AUTHORIZED',
+    }),
     meta,
     model: PINNED_PUBLIC_MODEL,
-    pricing,
+    pricing: pricing ?? undefined,
   };
+}
+
+async function inspectModelEligibility(token: string | undefined, fetchImpl: typeof fetch): Promise<Eligibility> {
+  const key = await inspectOpenRouterKey(token, fetchImpl);
+  if ('failure' in key) return key.failure;
+  const catalog = await inspectOpenRouterCatalog(fetchImpl, key.meta);
+  if ('failure' in catalog) return catalog.failure;
+  return evaluateModelEligibility(key.key, key.meta, catalog.pricing);
+}
+
+type PilotAction = 'probe' | 'discover' | 'readback' | 'run';
+type PilotContext = {
+  env: Environment;
+  fetchImpl: typeof fetch;
+  clock: () => number;
+  clientFactory: RuntimeClientFactory;
+  storeFactory: (options: RunOptions) => CandidateStore;
+  discover: typeof discoverNextPublicCandidate;
+  runStored: typeof runStoredPublicBaseline;
+  createInference: typeof createOpenAIChatInference;
+  options: RunOptions;
+  sourceHead: string | null;
+  res: any;
+};
+
+async function handleProbe(body: Record<string, unknown>, context: PilotContext) {
+  exactFields(body, []);
+  const client = context.clientFactory(context.options.connectionString);
+  let database: Record<string, unknown>;
+  try {
+    await client.connect();
+    const result = await client.query<{
+      database: string;
+      role: string;
+      ledger_schema: boolean;
+      public_candidates: boolean;
+    }>(
+      'SELECT current_database() AS database, current_user AS role, ' +
+      'to_regnamespace($1) IS NOT NULL AS ledger_schema, ' +
+      'to_regclass($2) IS NOT NULL AS public_candidates',
+      ['dw_ledger', 'dw_ledger.public_candidates'],
+    );
+    if (!result.rows[0]) throw new Error('LEDGER_PROBE_EMPTY');
+    database = result.rows[0];
+  } finally {
+    await client.end();
+  }
+  const modelAccess = await inspectModelEligibility(context.env.OPENROUTER_API_KEY, context.fetchImpl);
+  const expiry = expiryState(context.env, context.clock);
+  response(context.res, 200, {
+    action: 'probe',
+    node: process.version,
+    environment: context.env.VERCEL_ENV,
+    region: context.env.VERCEL_REGION ?? null,
+    database,
+    modelAccess,
+    expiry: { valid: expiry.valid, expiresAt: expiry.expiresAt, expired: expiry.expired },
+    externalModelCalls: 0,
+  }, context.sourceHead);
+}
+
+async function handleDiscover(body: Record<string, unknown>, context: PilotContext) {
+  exactFields(body, ['additionalExcludeRefs']);
+  const historical = new Set(DEFAULT_EXCLUDE_REFS);
+  const extras = additionalExclusions(body.additionalExcludeRefs).filter(ref => !historical.has(ref));
+  const excludeRefs = [...DEFAULT_EXCLUDE_REFS, ...extras];
+  const store = context.storeFactory(context.options);
+  const result = await context.discover({ excludeRefs }, store, context.fetchImpl);
+  if (result.status === 'CANDIDATE') {
+    response(context.res, 200, {
+      action: 'discover',
+      status: result.status,
+      digest: result.digest,
+      requests: result.requests,
+      sources: result.sources,
+      historicalExclusions: DEFAULT_EXCLUDE_REFS.length,
+      additionalExclusions: extras.length,
+      staged: true,
+      externalModelCalls: 0,
+    }, context.sourceHead);
+    return;
+  }
+  if (result.status === 'INSUFFICIENT') {
+    response(context.res, 200, {
+      action: 'discover',
+      status: result.status,
+      requests: result.requests,
+      externalModelCalls: 0,
+    }, context.sourceHead);
+    return;
+  }
+  response(context.res, 502, {
+    action: 'discover',
+    status: result.status,
+    code: result.code,
+    httpStatus: result.httpStatus ?? null,
+    requests: result.requests,
+    externalModelCalls: 0,
+  }, context.sourceHead);
+}
+
+async function handleReadback(body: Record<string, unknown>, context: PilotContext) {
+  exactFields(body, ['digest']);
+  const digest = checkedDigest(body.digest);
+  const store = context.storeFactory(context.options);
+  const candidate = await store.read(digest);
+  if (candidate === null) {
+    response(context.res, 404, { action: 'readback', code: 'NOT_FOUND', digest, externalModelCalls: 0 }, context.sourceHead);
+    return;
+  }
+  const result = await context.runStored(digest, context.options, undefined, context.clock);
+  if (result.report?.status === 'STORAGE_UNKNOWN') {
+    response(context.res, 503, { action: 'readback', code: 'PUBLIC_HISTORY_UNKNOWN', digest, externalModelCalls: 0 }, context.sourceHead);
+    return;
+  }
+  response(context.res, 200, {
+    action: 'readback',
+    digest,
+    candidate,
+    result,
+    externalModelCalls: 0,
+  }, context.sourceHead);
+}
+
+type RunState = {
+  routeEligibility: Eligibility | null;
+  providerEvidence: ProviderCallEvidence | null;
+  physicalCalls: number;
+};
+
+function createRouteResolver(context: PilotContext, state: RunState) {
+  return async () => {
+    const expiry = expiryState(context.env, context.clock);
+    if (expiry.expired) {
+      state.routeEligibility = { eligible: false, code: 'EXPIRED' };
+      return null;
+    }
+    state.routeEligibility = await inspectModelEligibility(context.env.OPENROUTER_API_KEY, context.fetchImpl);
+    if (!state.routeEligibility.eligible || expiry.timestamp === null) return null;
+    const infer = context.createInference({
+      baseURL: OPENROUTER_BASE,
+      apiKey: context.env.OPENROUTER_API_KEY,
+      configuredProvider: 'openrouter',
+      configuredModel: PINNED_PUBLIC_MODEL,
+      configuredModelFamily: 'ernie-5.5',
+      timeoutMs: 260_000,
+      stream: true,
+      onEvidence: evidence => { state.providerEvidence = evidence; },
+    });
+    return {
+      id: 'openrouter-ernie-free',
+      provider: 'openrouter',
+      model: PINNED_PUBLIC_MODEL,
+      modelFamily: 'ernie-5.5',
+      admission: 'FREE_RESEARCH' as const,
+      qualifiedTasks: ['analysis'],
+      catalog: 'PRESENT' as const,
+      catalogValidUntilMs: Math.min(expiry.timestamp, context.clock() + 60_000),
+      infer: async (...args: Parameters<typeof infer>) => {
+        state.physicalCalls++;
+        return infer(...args);
+      },
+    };
+  };
+}
+
+function respondToRun(result: Awaited<ReturnType<typeof runStoredPublicBaseline>>, state: RunState, digest: string, context: PilotContext) {
+  if (result.decision === 'NOT_FOUND') {
+    response(context.res, 404, { action: 'run', code: 'NOT_FOUND', digest, physicalCalls: state.physicalCalls, externalModelCalls: state.physicalCalls }, context.sourceHead);
+    return;
+  }
+  if (result.report?.status === 'STORAGE_UNKNOWN') {
+    response(context.res, 503, { action: 'run', code: 'PUBLIC_HISTORY_UNKNOWN', digest, physicalCalls: state.physicalCalls, externalModelCalls: state.physicalCalls }, context.sourceHead);
+    return;
+  }
+  if (result.decision === 'INSUFFICIENT_ELIGIBILITY' && state.routeEligibility && !state.routeEligibility.eligible) {
+    response(context.res, 409, {
+      action: 'run',
+      code: state.routeEligibility.code ?? 'MODEL_NOT_AUTHORIZED',
+      eligibility: state.routeEligibility,
+      digest,
+      physicalCalls: state.physicalCalls,
+      externalModelCalls: state.physicalCalls,
+      result,
+    }, context.sourceHead);
+    return;
+  }
+  response(context.res, 200, {
+    action: 'run',
+    digest,
+    physicalCalls: state.physicalCalls,
+    providerEvidence: state.providerEvidence,
+    externalModelCalls: state.physicalCalls,
+    result,
+  }, context.sourceHead);
+}
+
+async function handleRun(body: Record<string, unknown>, context: PilotContext) {
+  exactFields(body, ['digest', 'operatorApproved']);
+  if (body.operatorApproved !== true) {
+    response(context.res, 403, { action: 'run', code: 'OPERATOR_APPROVAL_REQUIRED', externalModelCalls: 0 }, context.sourceHead);
+    return;
+  }
+  const digest = checkedDigest(body.digest);
+  const state: RunState = { routeEligibility: null, providerEvidence: null, physicalCalls: 0 };
+  const result = await context.runStored(digest, context.options, createRouteResolver(context, state), context.clock);
+  respondToRun(result, state, digest, context);
+}
+
+function parseAction(requestUrl: string | undefined): PilotAction | null {
+  const url = new URL(requestUrl ?? '/', 'https://local.invalid');
+  const actions = url.searchParams.getAll('action');
+  if (actions.length !== 1 || [...url.searchParams.keys()].some(key => key !== 'action')) return null;
+  const action = actions[0];
+  return ['probe', 'discover', 'readback', 'run'].includes(action) ? action as PilotAction : null;
+}
+
+async function dispatchAction(action: PilotAction, body: Record<string, unknown>, context: PilotContext) {
+  switch (action) {
+    case 'probe': return handleProbe(body, context);
+    case 'discover': return handleDiscover(body, context);
+    case 'readback': return handleReadback(body, context);
+    case 'run': return handleRun(body, context);
+  }
 }
 
 export function createVercelPilotHandler(dependencies: Dependencies = {}) {
@@ -213,181 +473,22 @@ export function createVercelPilotHandler(dependencies: Dependencies = {}) {
   return async function handler(req: any, res: any) {
     if (env.VERCEL_ENV !== 'preview' || req.method !== 'POST')
       return response(res, 404, { code: 'PREVIEW_ONLY' }, sourceHead);
-
-    const url = new URL(req.url ?? '/', 'http://local');
-    const actions = url.searchParams.getAll('action');
-    if (actions.length !== 1 || [...url.searchParams.keys()].some(key => key !== 'action'))
-      return response(res, 400, { code: 'ACTION' }, sourceHead);
-    const action = actions[0];
-    if (!['probe', 'discover', 'readback', 'run'].includes(action))
-      return response(res, 400, { code: 'ACTION' }, sourceHead);
+    const action = parseAction(req.url);
+    if (!action) return response(res, 400, { code: 'ACTION' }, sourceHead);
 
     try {
       const body = await readJsonObject(req);
       const connectionString = env.LEDGER_DATABASE_URL;
       if (!connectionString) throw new Error('LEDGER_BINDING_MISSING');
-      const options: RunOptions = { connectionString, clientFactory };
-
-      if (action === 'probe') {
-        exactFields(body, []);
-        const client = clientFactory(connectionString);
-        let database: Record<string, unknown>;
-        try {
-          await client.connect();
-          const result = await client.query<{
-            database: string;
-            role: string;
-            ledger_schema: boolean;
-            public_candidates: boolean;
-          }>(
-            'SELECT current_database() AS database, current_user AS role, ' +
-            'to_regnamespace($1) IS NOT NULL AS ledger_schema, ' +
-            'to_regclass($2) IS NOT NULL AS public_candidates',
-            ['dw_ledger', 'dw_ledger.public_candidates'],
-          );
-          if (!result.rows[0]) throw new Error('LEDGER_PROBE_EMPTY');
-          database = result.rows[0];
-        } finally {
-          await client.end();
-        }
-        const modelAccess = await inspectModelEligibility(env.OPENROUTER_API_KEY, fetchImpl);
-        const expiry = expiryState(env, clock);
-        return response(res, 200, {
-          action,
-          node: process.version,
-          environment: env.VERCEL_ENV,
-          region: env.VERCEL_REGION ?? null,
-          database,
-          modelAccess,
-          expiry: { valid: expiry.valid, expiresAt: expiry.expiresAt, expired: expiry.expired },
-          externalModelCalls: 0,
-        }, sourceHead);
-      }
-
-      if (action === 'discover') {
-        exactFields(body, ['additionalExcludeRefs']);
-        const historical = new Set(DEFAULT_EXCLUDE_REFS);
-        const extras = additionalExclusions(body.additionalExcludeRefs).filter(ref => !historical.has(ref));
-        const excludeRefs = [...DEFAULT_EXCLUDE_REFS, ...extras];
-        const store = storeFactory(options);
-        const result = await discover({ excludeRefs }, store, fetchImpl);
-        if (result.status === 'CANDIDATE') {
-          return response(res, 200, {
-            action,
-            status: result.status,
-            digest: result.digest,
-            requests: result.requests,
-            sources: result.sources,
-            historicalExclusions: DEFAULT_EXCLUDE_REFS.length,
-            additionalExclusions: extras.length,
-            staged: true,
-            externalModelCalls: 0,
-          }, sourceHead);
-        }
-        if (result.status === 'INSUFFICIENT') {
-          return response(res, 200, {
-            action,
-            status: result.status,
-            requests: result.requests,
-            externalModelCalls: 0,
-          }, sourceHead);
-        }
-        return response(res, 502, {
-          action,
-          status: result.status,
-          code: result.code,
-          httpStatus: result.httpStatus ?? null,
-          requests: result.requests,
-          externalModelCalls: 0,
-        }, sourceHead);
-      }
-
-      if (action === 'readback') {
-        exactFields(body, ['digest']);
-        const digest = checkedDigest(body.digest);
-        const store = storeFactory(options);
-        const candidate = await store.read(digest);
-        if (candidate === null)
-          return response(res, 404, { action, code: 'NOT_FOUND', digest, externalModelCalls: 0 }, sourceHead);
-        const result = await runStored(digest, options, undefined, clock);
-        if (result.report?.status === 'STORAGE_UNKNOWN')
-          return response(res, 503, { action, code: 'PUBLIC_HISTORY_UNKNOWN', digest, externalModelCalls: 0 }, sourceHead);
-        return response(res, 200, {
-          action,
-          digest,
-          candidate,
-          result,
-          externalModelCalls: 0,
-        }, sourceHead);
-      }
-
-      exactFields(body, ['digest', 'operatorApproved']);
-      if (body.operatorApproved !== true)
-        return response(res, 403, { action, code: 'OPERATOR_APPROVAL_REQUIRED', externalModelCalls: 0 }, sourceHead);
-      const digest = checkedDigest(body.digest);
-      const routeEligibility: { current: Eligibility | null } = { current: null };
-      let providerEvidence: ProviderCallEvidence | null = null;
-      let physicalCalls = 0;
-      const getRoute = async () => {
-        const expiry = expiryState(env, clock);
-        if (expiry.expired) {
-          routeEligibility.current = { eligible: false, code: 'EXPIRED' };
-          return null;
-        }
-        routeEligibility.current = await inspectModelEligibility(env.OPENROUTER_API_KEY, fetchImpl);
-        if (!routeEligibility.current.eligible || expiry.timestamp === null) return null;
-        const infer = createInference({
-          baseURL: OPENROUTER_BASE,
-          apiKey: env.OPENROUTER_API_KEY,
-          configuredProvider: 'openrouter',
-          configuredModel: PINNED_PUBLIC_MODEL,
-          configuredModelFamily: 'ernie-5.5',
-          timeoutMs: 260_000,
-          stream: true,
-          onEvidence: evidence => { providerEvidence = evidence; },
-        });
-        return {
-          id: 'openrouter-ernie-free',
-          provider: 'openrouter',
-          model: PINNED_PUBLIC_MODEL,
-          modelFamily: 'ernie-5.5',
-          admission: 'FREE_RESEARCH' as const,
-          qualifiedTasks: ['analysis'],
-          catalog: 'PRESENT' as const,
-          catalogValidUntilMs: Math.min(expiry.timestamp, clock() + 60_000),
-          infer: async (...args: Parameters<typeof infer>) => {
-            physicalCalls++;
-            return infer(...args);
-          },
-        };
+      const context: PilotContext = {
+        env, fetchImpl, clock, clientFactory, storeFactory, discover, runStored, createInference,
+        options: { connectionString, clientFactory },
+        sourceHead, res,
       };
-      const result = await runStored(digest, options, getRoute, clock);
-      if (result.decision === 'NOT_FOUND')
-        return response(res, 404, { action, code: 'NOT_FOUND', digest, physicalCalls, externalModelCalls: physicalCalls }, sourceHead);
-      if (result.report?.status === 'STORAGE_UNKNOWN')
-        return response(res, 503, { action, code: 'PUBLIC_HISTORY_UNKNOWN', digest, physicalCalls, externalModelCalls: physicalCalls }, sourceHead);
-      if (result.decision === 'INSUFFICIENT_ELIGIBILITY' && routeEligibility.current && !routeEligibility.current.eligible) {
-        return response(res, 409, {
-          action,
-          code: routeEligibility.current.code ?? 'MODEL_NOT_AUTHORIZED',
-          eligibility: routeEligibility.current,
-          digest,
-          physicalCalls,
-          externalModelCalls: physicalCalls,
-          result,
-        }, sourceHead);
-      }
-      return response(res, 200, {
-        action,
-        digest,
-        physicalCalls,
-        providerEvidence,
-        externalModelCalls: physicalCalls,
-        result,
-      }, sourceHead);
+      await dispatchAction(action, body, context);
     } catch (error) {
       const code = errorCode(error);
-      return response(res, errorStatus(code), { action, code, externalModelCalls: 0 }, sourceHead);
+      response(res, errorStatus(code), { action, code, externalModelCalls: 0 }, sourceHead);
     }
   };
 }

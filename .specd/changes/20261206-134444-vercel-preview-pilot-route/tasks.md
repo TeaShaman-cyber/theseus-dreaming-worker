@@ -11,8 +11,12 @@
       docs/history-public-selection.md.
       (Req: Separation of authority)
 
+- [x] 1.4 Split provider eligibility and action dispatch into bounded helpers; use an HTTPS parsing base and keep runtime complexity within the quality gate.
+      src/runtime/vercel-pilot.ts, test/vercel-pilot.test.mjs.
+      (Req: Preview-only access boundary; Explicit bounded inference)
+
 ## 2. Verification and Preview acceptance
-- [ ] 2.1 Run focused tests, full JS suite, typecheck, lint, SpecD and reverse trace.
+- [x] 2.1 Run focused tests, full JS suite, typecheck, lint, SpecD and reverse trace.
       test/vercel-pilot.test.mjs and repository QA.
       (Req: all)
 - [x] 2.2 Build locally to .vercel/output, verify the standalone Build Output API and verify function route, runtime, region and duration.
