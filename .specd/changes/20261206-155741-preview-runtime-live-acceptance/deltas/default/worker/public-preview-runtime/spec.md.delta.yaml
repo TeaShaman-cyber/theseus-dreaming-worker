@@ -1,0 +1,2 @@
+- op: no-op
+  description: Preserve the existing public Preview runtime contract; this follow-up adds live deployment verification only.
