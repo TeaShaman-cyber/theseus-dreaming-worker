@@ -107,7 +107,7 @@ export const MUTATION_SHARDS = Object.freeze({
   }),
   'vercel-pilot': Object.freeze({
     mutate: Object.freeze(['src/runtime/vercel-pilot.ts']),
-    tests: Object.freeze(['test/vercel-pilot.test.mjs', 'test/vercel-output-normalizer.test.mjs']),
+    tests: Object.freeze(['test/vercel-pilot.test.mjs']),
   }),
   observability: Object.freeze({
     mutate: Object.freeze([

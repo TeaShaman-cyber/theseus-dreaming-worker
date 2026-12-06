@@ -168,7 +168,7 @@ test('public candidate migration and integration are exercised by the existing d
 
 test('public Preview pilot route is tracked, bounded and mutation-tested', () => {
   const route = readFileSync('api/pilot.ts', 'utf8');
-  const normalizer = readFileSync('tools/build/normalize-vercel-output.mjs', 'utf8');
+  const builder = readFileSync('tools/build/build-vercel-preview.mjs', 'utf8');
   const runtime = readFileSync('src/runtime/vercel-pilot.ts', 'utf8');
   const config = JSON.parse(readFileSync('vercel.json', 'utf8'));
   const exclusions = JSON.parse(readFileSync('config/public-discovery-exclusions.json', 'utf8'));
@@ -184,9 +184,9 @@ test('public Preview pilot route is tracked, bounded and mutation-tested', () =>
   assert.deepEqual(config.regions, ['fra1']);
   assert.match(route, /maxDuration:\s*300/);
   assert.match(route, /runtime:\s*'nodejs'/);
-  assert.match(normalizer, /pilot\.ts\.func/);
-  assert.match(normalizer, /regions = \['fra1'\]/);
-  assert.match(normalizer, /nodejs22\.x/);
+  assert.ok(builder.includes('functions/api/pilot.func'));
+  assert.ok(builder.includes("regions: ['fra1']"));
+  assert.ok(builder.includes('nodejs22.x'));
   assert.match(manifest, /src\/runtime\/vercel-pilot\.ts/);
   assert.match(manifest, /test\/vercel-pilot\.test\.mjs/);
   assert.match(workflow, /src\/runtime\/vercel-pilot\.ts/);

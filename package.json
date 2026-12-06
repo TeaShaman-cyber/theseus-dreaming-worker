@@ -22,7 +22,8 @@
     "cloudflare:check": "tools/dev/cloudflare-check",
     "cloudflare:startup-check": "cf workers check",
     "cloudflare:schema": "node tools/cloudflare/export-postgres-schema.mjs",
-    "pilot2": "node tools/agent/run-pilot2.mjs"
+    "pilot2": "node tools/agent/run-pilot2.mjs",
+    "build:vercel-preview": "node tools/build/build-vercel-preview.mjs"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "1.0.63",
@@ -49,6 +50,7 @@
     "@types/node": "latest",
     "@types/pg": "^8.23.1",
     "cf": "1.0.0-rc.2",
+    "esbuild": "0.28.2",
     "mastra": "latest",
     "typescript": "6.0.3",
     "vite": "8.3.8"

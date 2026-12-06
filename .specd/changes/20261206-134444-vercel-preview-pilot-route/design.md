@@ -26,9 +26,9 @@ Store the exact 44 prior discovery roots in config/public-discovery-exclusions.j
 
 Use the existing linked Vercel project only. vercel.json selects only api/pilot.ts through @vercel/node and pins the default region to fra1; package.json engines pins the function runtime to Node 22.x. This explicit builds array avoids auto-detecting the repository's Mastra/Vite application and its unrelated dist output.
 
-Build with the managed Node 22 toolchain to .vercel/output. The @vercel/node builder emits api/pilot.ts.func, so tools/build/normalize-vercel-output.mjs validates the Node 22/maxDuration 300 function, restores the established api/pilot.func route path, pins fra1 in .vc-config.json, reduces config.json to the Build Output API v3 contract, and removes CLI-only diagnostics. The resulting output contains only the existing /api/pilot function and no static application.
+Build directly with the lock-pinned esbuild 0.28.2 using npm run build:vercel-preview. The standard builder produced unresolved .ts imports in compiled JavaScript. The direct bundle contains the exact API handler, Node 22, fra1 and 300-second function metadata, and no static app. It refuses to overwrite an existing output directory. Verify the actual bundle in an isolated temporary directory without inherited service bindings.
 
-Deploy the normalized prebuilt output explicitly to Preview with --skip-domain. Preserve SSO and existing environment bindings. Do not create aliases, new credentials, new environment variables or a new project.
+Deploy the verified prebuilt output explicitly to Preview with --skip-domain. Preserve SSO and existing environment bindings. Do not create aliases, new credentials, new environment variables or a new project.
 
 ## Live acceptance and stopping conditions
 

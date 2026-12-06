@@ -15,7 +15,7 @@
 - [ ] 2.1 Run focused tests, full JS suite, typecheck, lint, SpecD and reverse trace.
       test/vercel-pilot.test.mjs and repository QA.
       (Req: all)
-- [ ] 2.2 Build locally to .vercel/output, normalize the Build Output API and verify function route, runtime, region and duration.
+- [ ] 2.2 Build locally to .vercel/output, verify the standalone Build Output API and verify function route, runtime, region and duration.
       Existing Vercel project; no production target.
       (Req: Preview-only access boundary)
 - [ ] 2.3 Deploy only to the existing protected Preview and read back deployment identity.

@@ -13,7 +13,7 @@ class ReviewGateRequiredTests(unittest.TestCase):
             'scripts/review_gate_required.py',
             'scripts/verify-repo.mjs',
             'api/pilot.ts',
-            'tools/build/normalize-vercel-output.mjs',
+            'tools/build/build-vercel-preview.mjs',
             'vercel.json',
             'config/public-discovery-exclusions.json',
             'tools/dev/check',

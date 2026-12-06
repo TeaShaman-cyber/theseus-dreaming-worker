@@ -453,10 +453,12 @@ the live migration/grant. Candidate staging and inspection do not authorize
 inference; the user must separately approve the exact digest after reviewing it.
 
 
-The Vercel build is intentionally API-only: vercel.json selects only the
-existing api/pilot.ts function through @vercel/node, and package.json pins the
-function runtime to Node 22.x. After vercel build writes .vercel/output,
-tools/build/normalize-vercel-output.mjs restores the established
-functions/api/pilot.func path, asserts Node 22 and 300 seconds, pins fra1 in
-the function config, and removes CLI diagnostics. The resulting Build Output
-API contains only config.json and the one existing /api/pilot function.
+The Vercel build is intentionally API-only. The ordinary Vercel builder
+produced JavaScript with unresolved TypeScript import extensions. Instead,
+npm run build:vercel-preview creates a fresh Build Output API directory
+with a self-contained CommonJS bundle, using esbuild 0.28.2 already present
+in the lockfile. No environment download or shared dependency install is
+performed by this build command. Existing output is not overwritten.
+The isolated build test loads the resulting handler outside the repository,
+without NODE_PATH or service bindings, and verifies the fail-closed route.
+Deploy only the checked prebuilt output to the existing protected Preview.
