@@ -15,7 +15,7 @@ async function main() {
   if (process.argv.length > 4 || !process.env.LEDGER_DATABASE_URL)
     throw new Error('PUBLIC_CANDIDATE_RECOVERY_USAGE');
   const store = createPostgresPublicCandidateStore({ connectionString: process.env.LEDGER_DATABASE_URL });
-  if (values.digest) {
+  if (values.digest !== undefined) {
     const candidate = await store.read(values.digest);
     process.stdout.write(JSON.stringify({
       schema: 'theseus.public-candidate-recovery.v1',

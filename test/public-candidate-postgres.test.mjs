@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { spawnSync } from 'node:child_process';
 import { createPostgresPublicCandidateStore, discoverAndStagePublicCandidate, discoverNextPublicCandidate, runStoredPublicBaseline } from '../src/dreaming/public-candidate-postgres.ts';
 import { sha256Fingerprint } from '../src/dreaming/proposal-schema.ts';
 import { publicIssueVersions } from "../src/dreaming/public-source-discovery.ts";
@@ -165,4 +166,17 @@ test('committed candidate remains recoverable when staging readback fails',async
   await assert.rejects(f.store().stage(candidate,digest),/PUBLIC_CANDIDATE_STORAGE_UNKNOWN/);
   f.state.readFails=false;
   assert.deepEqual(await f.store().listCandidates(),[{digest,candidate}]);
+});
+
+test('recovery CLI rejects an explicitly empty digest instead of listing candidates',()=>{
+  for (const args of [['--digest='],['--digest','']]) {
+    const result=spawnSync(process.execPath,['tools/agent/recover-public-candidates.mjs',...args],{
+      env:{LEDGER_DATABASE_URL:'postgresql://fixture:fixture@127.0.0.1:1/fixture'},
+      encoding:'utf8',timeout:15000,
+    });
+    assert.equal(result.error,undefined);
+    assert.equal(result.status,2);
+    assert.equal(result.stdout,'');
+    assert.match(result.stderr,/PUBLIC_CANDIDATE_RECOVERY_FAILED: CANDIDATE_DIGEST/);
+  }
 });
