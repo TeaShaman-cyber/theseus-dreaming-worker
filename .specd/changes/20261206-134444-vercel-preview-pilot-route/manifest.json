@@ -77,7 +77,7 @@
           "key": "design",
           "filename": "design.md",
           "state": "complete",
-          "validatedHash": "sha256:e008815382d41401e2b4f38a7ce6cb7d3cbce12b43c5e8315463817f55a0feb7"
+          "validatedHash": "sha256:b04f9a7984fb31924f01a703a7ef9a346bbddde6705bf5123d152b830b711cc0"
         }
       ]
     },
@@ -94,7 +94,7 @@
           "key": "tasks",
           "filename": "tasks.md",
           "state": "complete",
-          "validatedHash": "sha256:38f97d8486253300d7f507dc44b589017044b027a54c302decbda07e26cb3416"
+          "validatedHash": "sha256:93a44b30d7efcf3409c4234bb5f0b398cd733a812211e829b809eff610160a1f"
         }
       ]
     }
@@ -263,6 +263,40 @@
       },
       "from": "ready",
       "to": "implementing"
+    },
+    {
+      "type": "invalidated",
+      "at": "2026-12-06T15:21:18.715Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "cause": "artifact-drift",
+      "message": "Invalidated because validated artifacts drifted: design [design]; tasks [tasks]",
+      "affectedArtifacts": [
+        {
+          "type": "design",
+          "files": [
+            "design"
+          ]
+        },
+        {
+          "type": "tasks",
+          "files": [
+            "tasks"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-06T15:21:18.715Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "from": "implementing",
+      "to": "designing"
     }
   ]
 }
