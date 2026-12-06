@@ -50,6 +50,9 @@ printf '%s\n' '== public candidate custody integration =='
 LEDGER_DATABASE_URL="postgresql://dw_runtime_issue23:runtime-test@${PGHOST}:${PGPORT}/${PGDATABASE}" \
   node qa/postgres/public-candidate-integration.mjs
 
+LEDGER_DATABASE_URL="postgresql://dw_runtime_issue23:runtime-test@${PGHOST}:${PGPORT}/${PGDATABASE}" \
+  node qa/postgres/public-source-version-integration.mjs
+
 printf '%s\n' '== research work atomicity probe =='
 psql -X -v ON_ERROR_STOP=1 -f qa/postgres/work-atomicity-probe.sql
 LEDGER_DATABASE_URL="postgresql://dw_runtime_issue23:runtime-test@${PGHOST}:${PGPORT}/${PGDATABASE}" \

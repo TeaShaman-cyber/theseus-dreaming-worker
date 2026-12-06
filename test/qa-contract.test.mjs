@@ -159,6 +159,7 @@ test('public candidate migration and integration are exercised by the existing d
   assert.ok(heavy.includes('src/dreaming/public-candidate-postgres.ts'));
   assert.ok(heavy.includes('test/public-candidate-postgres.test.mjs'));
   assert.ok(runner.includes('qa/postgres/public-candidate-integration.mjs'));
+  assert.ok(runner.includes('qa/postgres/public-source-version-integration.mjs'));
 });
 
 test('ledger mutation shard covers the Postgres storage adapter', () => {

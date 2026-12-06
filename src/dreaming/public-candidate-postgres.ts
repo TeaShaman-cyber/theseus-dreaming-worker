@@ -1,6 +1,6 @@
 import { Client } from 'pg';
 import { createPostgresPoolJournalStore, createPostgresPooledCompletionStore, type LedgerPgClient, type LedgerPgClientFactory } from './proposal-ledger-postgres.ts';
-import { preparePublicAdmission, readPublicHypotheses } from './public-packet.ts';
+import { preparePublicAdmission, readPublicHypotheses, runPublicBaselineForDiscussion, type PublicBaselineRoute } from './public-packet.ts';
 import taskConfig from '../../config/public-research-task.json' with { type: 'json' };
 import { discoverPublicPacket, publicIssueVersions } from './public-source-discovery.ts';
 
@@ -113,4 +113,19 @@ export async function discoverNextPublicCandidate(
 ) {
   const knownVersions=await store.readAnalyzedVersions();
   return discoverAndStagePublicCandidate({...options,knownVersions},store,fetchImpl);
+}
+
+
+/** Explicit trusted caller admission by digest; discovery alone never invokes this. */
+export async function runStoredPublicBaseline(
+  admittedDigest: string, options: Options,
+  getRoute?: () => Promise<PublicBaselineRoute | null>, clock=Date.now,
+) {
+  const bytes=await createPostgresPublicCandidateStore(options).read(admittedDigest);
+  if (bytes===null) return {decision:'NOT_FOUND',attemptedPasses:0,report:null} as const;
+  const input=preparePublicAdmission(bytes,admittedDigest);
+  return runPublicBaselineForDiscussion(input,{
+    journal:createPostgresPoolJournalStore(options),
+    workStore:createPostgresPooledCompletionStore(options,input),
+  },getRoute,clock);
 }

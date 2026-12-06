@@ -389,3 +389,16 @@ store instances recovered the pending candidate, then excluded its
 verified analyzed versions, selected a second issue, and rediscovered
 the first issue after an excerpt change. No external model call or live
 database migration was performed.
+
+### Stored digest baseline composition
+
+The trusted runtime can invoke `discoverNextPublicCandidate` for selection
+and independently invoke `runStoredPublicBaseline` with the explicitly
+admitted digest. No packet copy is needed in the execution invocation.
+The latter verifies exact stored bytes and delegates to the existing
+readback-first public baseline. Without an eligible route it is readback-only;
+missing storage returns NOT_FOUND and corrupt/unavailable storage stops.
+A digest identifies content, not an authorization token. The protected
+runtime must independently establish operator admission and route eligibility.
+No HTTP endpoint, scheduler, cloud deployment or new authority is introduced.
+The existing heavy PostgreSQL lane exercises the composed restart and replay.

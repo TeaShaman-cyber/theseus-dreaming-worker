@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createPostgresPublicCandidateStore, discoverAndStagePublicCandidate, discoverNextPublicCandidate } from '../src/dreaming/public-candidate-postgres.ts';
+import { createPostgresPublicCandidateStore, discoverAndStagePublicCandidate, discoverNextPublicCandidate, runStoredPublicBaseline } from '../src/dreaming/public-candidate-postgres.ts';
 import { sha256Fingerprint } from '../src/dreaming/proposal-schema.ts';
 import { publicIssueVersions } from "../src/dreaming/public-source-discovery.ts";
 import taskConfig from "../config/public-research-task.json" with {type:"json"};
@@ -33,7 +33,7 @@ function fixture(){
     },
   });
   const store=()=>createPostgresPublicCandidateStore({connectionString:'fixture',clientFactory});
-  return {rows,state,store};
+  return {rows,state,store,clientFactory};
 }
 
 test('exact public candidate survives a separate instance; duplicate staging is idempotent',async()=>{
@@ -138,4 +138,20 @@ test('history failure blocks discovery before public network access',async()=>{
     calls++;throw Error('unexpected request');
   }),/PUBLIC_HISTORY_UNKNOWN/);
   assert.equal(calls,0);
+});
+
+
+test('stored baseline requires verified candidate custody before route selection',async()=>{
+  const f=fixture();
+  let routes=0;
+  const options={connectionString:'fixture',clientFactory:f.clientFactory};
+  const route=async()=>{routes++;throw new Error('unexpected route');};
+  const missing=await runStoredPublicBaseline(digest,options,route);
+  assert.deepEqual(missing,{decision:'NOT_FOUND',attemptedPasses:0,report:null});
+  f.rows.set(digest,candidate+' ');
+  await assert.rejects(runStoredPublicBaseline(digest,options,route),/PUBLIC_CANDIDATE_CORRUPT/);
+  f.state.readFails=true;
+  await assert.rejects(runStoredPublicBaseline(digest,options,route),/PUBLIC_CANDIDATE_STORAGE_UNKNOWN/);
+  assert.equal(routes,0);
+  assert.equal(f.state.inserts,0);
 });
