@@ -331,3 +331,29 @@ model call or journal write. This is a development-shell witness, not
 yet a Vercel runtime witness. Only two repositories contributed in the
 bounded list window; wider history coverage and scientific value are
 not established.
+
+### Persistent unaccepted public candidate custody (#134)
+
+The portable discovery composition now supports storing the original
+candidate string in the existing laboratory PostgreSQL ledger through
+`createPostgresPublicCandidateStore` and `discoverAndStagePublicCandidate`
+from `src/dreaming/public-candidate-postgres.ts`. A separate migration,
+`infra/postgres/dw_public_candidates_v1.sql`, defines an append-only
+digest-keyed table with the existing laboratory runtime role.
+
+After independently authorized migration of the laboratory database,
+a trusted discovery invocation stages a successful candidate and returns
+its digest only after exact fresh readback. A second invocation can read
+the exact original bytes by that digest using a new store instance and
+pass them to the existing explicit public-admission runner. Discovery
+does not grant admission, call a model, create a work reservation or
+advance source progress. The operator must still review and explicitly
+admit the exact digest. Missing candidates return null; corrupt or
+unavailable storage throws a typed error, not a false absence result.
+Ambiguous insert acknowledgement is resolved by fresh readback only.
+
+This increment stores exact candidate evidence excerpts; the full-body
+discovery manifest is not yet persisted here. Source-version exclusion,
+pending candidate enumeration, endpoint wiring, scheduler, and real
+private source access remain separate. No migration or runtime deployment
+is performed by the adapter.

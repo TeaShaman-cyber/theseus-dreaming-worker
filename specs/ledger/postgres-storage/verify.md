@@ -268,3 +268,18 @@
 - **WHEN** the batch is acknowledged
 - **THEN** the receipt preserves both identities and exact readback
 - **AND** an unbound generic completion cannot advance the chain
+
+### Requirement: Unaccepted public candidate custody
+
+#### Scenario: Exact restart readback
+
+- **GIVEN** a validated unaccepted public candidate
+- **WHEN** it is staged and retrieved through a new store instance
+- **THEN** exact bytes and digest are returned without admission
+- **AND** identical staging does not create a duplicate
+
+#### Scenario: Invalid or missing custody
+
+- **GIVEN** missing, corrupt or unavailable candidate storage
+- **WHEN** a caller attempts readback
+- **THEN** storage failure is not treated as absence or authorization
