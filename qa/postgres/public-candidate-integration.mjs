@@ -24,6 +24,11 @@ assert.equal(await store().read(sha256Fingerprint('not staged')),null);
 const client=new Client({connectionString});
 try{
   await client.connect();
+  const otherDigest=sha256Fingerprint(candidate+' ');
+  await assert.rejects(client.query(
+    'INSERT INTO dw_ledger.public_candidates (digest,candidate) VALUES ($1,$2)',
+    [otherDigest,candidate]), {code:'23514'});
+  assert.equal(await store().read(otherDigest),null);
   const {rows}=await client.query('SELECT count(*)::int AS n FROM dw_ledger.public_candidates WHERE digest=$1',[digest]);
   assert.equal(rows[0].n,1);
   for(const privilege of ['UPDATE','DELETE','TRUNCATE','REFERENCES','TRIGGER']){
