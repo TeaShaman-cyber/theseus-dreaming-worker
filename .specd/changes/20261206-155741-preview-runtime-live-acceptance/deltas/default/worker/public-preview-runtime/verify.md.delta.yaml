@@ -1,0 +1,80 @@
+- op: added
+  position:
+    parent:
+      type: section
+      matches: '^Requirement: Preview-only access boundary$'
+    after:
+      type: section
+      matches: '^Scenario: non-Preview or non-POST request$'
+  content: |
+    #### Scenario: protected Preview remains private
+
+    - **GIVEN** the new source revision is deployed to the existing Vercel project
+    - **WHEN** deployment metadata and project protection are read back
+    - **THEN** the deployment is Preview-only and SSO protection remains enabled
+    - **AND** no production alias, public share link or protection bypass exists
+    - **AND** the function is configured for Node 22, fra1 and 300 seconds
+- op: added
+  position:
+    parent:
+      type: section
+      matches: '^Requirement: Read-only probe$'
+    after:
+      type: section
+      matches: '^Scenario: probe with existing Preview bindings$'
+  content: |
+    #### Scenario: live probe confirms existing candidate custody
+
+    - **GIVEN** the exact deployment identity and protected Preview URL have been verified
+    - **WHEN** the operator invokes probe
+    - **THEN** the source revision, runtime, region, ledger schema and candidate-table availability are reported
+    - **AND** model eligibility and expiry are reported without inference
+    - **AND** no candidate or journal row is written
+- op: added
+  position:
+    parent:
+      type: section
+      matches: '^Requirement: Bounded public discovery$'
+    after:
+      type: section
+      matches: '^Scenario: invalid discovery scope$'
+  content: |
+    #### Scenario: absent live candidate table stops the pilot
+
+    - **GIVEN** probe reports that dw_ledger.public_candidates is absent or the ledger is unavailable
+    - **WHEN** live acceptance is evaluated
+    - **THEN** discovery is not invoked
+    - **AND** no migration, grant, new binding or inference is attempted
+- op: added
+  position:
+    parent:
+      type: section
+      matches: '^Requirement: Bounded public discovery$'
+    after:
+      type: section
+      matches: '^Scenario: absent live candidate table stops the pilot$'
+  content: |
+    #### Scenario: live discovery stages without inference
+
+    - **GIVEN** probe confirms the existing candidate table is available
+    - **WHEN** discover is invoked against the fixed public repository allowlist
+    - **THEN** one exact validated candidate may be staged under its SHA-256 digest
+    - **AND** the historical exclusions remain applied
+    - **AND** external model calls equal zero
+    - **AND** candidate staging does not acknowledge the source or change canonical truth
+- op: added
+  position:
+    parent:
+      type: section
+      matches: '^Requirement: Exact staged readback$'
+    after:
+      type: section
+      matches: '^Scenario: missing or corrupt custody$'
+  content: |
+    #### Scenario: live candidate is independently read back
+
+    - **GIVEN** discovery returns a staged candidate digest
+    - **WHEN** readback is invoked with that exact digest
+    - **THEN** candidate bytes and source references match the staged record exactly
+    - **AND** verified journal state is returned
+    - **AND** external model calls equal zero
