@@ -416,3 +416,47 @@ read-only `tools/agent/recover-public-candidates.mjs` command with the existing
 `--digest` to recover the exact candidate bytes. Neither command admits or
 executes a candidate. The existing database role already has SELECT authority;
 no new role, table, endpoint or scheduler is added.
+
+
+### Tracked Vercel Preview operator route
+
+The existing SSO-protected Vercel Preview route is now represented by tracked
+source at api/pilot.ts, composed through src/runtime/vercel-pilot.ts. It
+retains the existing /api/pilot path and the probe, readback, and run actions,
+and adds discover.
+
+The 44 historical public issue-root exclusions are versioned in
+config/public-discovery-exclusions.json; they were recovered from the exact
+prior discovery deployment, not reconstructed by guesswork. Optional request
+exclusions are additive only. Discovery uses discoverNextPublicCandidate,
+stages exact unaccepted bytes by digest, and reports zero model calls.
+Readback requires the exact digest and returns the candidate plus verified
+journal state. Neither operation invokes a model.
+
+Run requires operatorApproved: true and the exact staged digest. The route
+loads candidate bytes from PostgreSQL and delegates to the existing
+readback-first baseline. It accepts no caller-provided candidate or model route.
+The only eligible route is the existing pinned
+baidu/ernie-5.5-flash-preview:free OpenRouter route, after key metadata,
+unique catalog entry, all-zero pricing, free allowance and future
+PILOT_EXPIRES_AT checks. The expiry applies to inference; safe probe,
+discovery and readback remain available after expiry. A stale expiry returns
+EXPIRED before key/catalog requests or model inference.
+
+The existing project remains SSO-protected, Node 22, Frankfurt (fra1) and
+300-second maximum function duration. Deployments are built to
+.vercel/output and sent explicitly to Preview with --skip-domain; no
+production alias, public share link or new credentials are created. A live
+probe must establish that dw_ledger.public_candidates exists before
+discovery. If the table is absent, stop and obtain separate authorization for
+the live migration/grant. Candidate staging and inspection do not authorize
+inference; the user must separately approve the exact digest after reviewing it.
+
+
+The Vercel build is intentionally API-only: vercel.json selects only the
+existing api/pilot.ts function through @vercel/node, and package.json pins the
+function runtime to Node 22.x. After vercel build writes .vercel/output,
+tools/build/normalize-vercel-output.mjs restores the established
+functions/api/pilot.func path, asserts Node 22 and 300 seconds, pins fra1 in
+the function config, and removes CLI diagnostics. The resulting Build Output
+API contains only config.json and the one existing /api/pilot function.

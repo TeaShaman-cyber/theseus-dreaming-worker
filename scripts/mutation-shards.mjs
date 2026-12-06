@@ -105,6 +105,10 @@ export const MUTATION_SHARDS = Object.freeze({
     mutate: Object.freeze(['src/dreaming/source-cycle.ts']),
     tests: Object.freeze(['test/source-cycle.test.mjs']),
   }),
+  'vercel-pilot': Object.freeze({
+    mutate: Object.freeze(['src/runtime/vercel-pilot.ts']),
+    tests: Object.freeze(['test/vercel-pilot.test.mjs', 'test/vercel-output-normalizer.test.mjs']),
+  }),
   observability: Object.freeze({
     mutate: Object.freeze([
       'src/mastra/observability-routing.ts',
