@@ -413,9 +413,18 @@ pending/analysis status, does not establish novelty or admission, and cannot
 invoke inference. A bound overflow, corrupt row or unavailable read fails closed. Use the
 read-only `tools/agent/recover-public-candidates.mjs` command with the existing
 `LEDGER_DATABASE_URL` to list digest/metadata pairs, then pass one digest with
-`--digest` to recover the exact candidate bytes. Neither command admits or
-executes a candidate. The existing database role already has SELECT authority;
-no new role, table, endpoint or scheduler is added.
+`--digest` to recover the exact candidate bytes. On Node 22.13–22.17, native
+TypeScript stripping must be enabled explicitly; the flag remains accepted on
+Node 22.18 and later:
+
+```sh
+theseus-run node --experimental-strip-types tools/agent/recover-public-candidates.mjs
+theseus-run node --experimental-strip-types tools/agent/recover-public-candidates.mjs --digest sha256:<64-hex-digest>
+```
+
+Neither command admits or executes a candidate. The existing database role
+already has SELECT authority; no new role, table, endpoint or scheduler is
+added.
 
 
 ### Tracked Vercel Preview operator route

@@ -168,9 +168,16 @@ test('committed candidate remains recoverable when staging readback fails',async
   assert.deepEqual(await f.store().listCandidates(),[{digest,candidate}]);
 });
 
-test('recovery CLI rejects an explicitly empty digest instead of listing candidates',()=>{
+test('recovery CLI uses Node 22 type stripping and rejects an explicitly empty digest',()=>{
+  const script='tools/agent/recover-public-candidates.mjs';
+  const help=spawnSync(process.execPath,['--experimental-strip-types',script,'--help'],{
+    env:{},encoding:'utf8',timeout:15000,
+  });
+  assert.equal(help.error,undefined);
+  assert.equal(help.status,0);
+  assert.match(help.stdout,/node --experimental-strip-types tools\/agent\/recover-public-candidates\.mjs/);
   for (const args of [['--digest='],['--digest','']]) {
-    const result=spawnSync(process.execPath,['tools/agent/recover-public-candidates.mjs',...args],{
+    const result=spawnSync(process.execPath,['--experimental-strip-types',script,...args],{
       env:{LEDGER_DATABASE_URL:'postgresql://fixture:fixture@127.0.0.1:1/fixture'},
       encoding:'utf8',timeout:15000,
     });
