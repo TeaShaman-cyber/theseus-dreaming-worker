@@ -22,9 +22,6 @@
 - [x] 2.2 Build locally to .vercel/output, verify the standalone Build Output API and verify function route, runtime, region and duration.
       Existing Vercel project; no production target.
       (Req: Preview-only access boundary)
-- [ ] 2.3 Deploy only to the existing protected Preview and read back deployment identity.
-      Existing Vercel project; explicit Preview target and skip-domain.
-      (Req: Preview-only access boundary)
-- [ ] 2.4 Probe live candidate-table availability; if present, discover, stage, read back and inspect candidate without inference.
-      Existing Preview and Neon ledger.
-      (Req: Bounded public discovery; Exact staged readback)
+Live deployment and candidate inspection are intentionally deferred to the
+follow-up SpecD change preview-runtime-live-acceptance. They remain pending
+and are not represented as completed by this implementation archive.

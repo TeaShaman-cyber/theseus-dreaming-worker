@@ -1,5 +1,11 @@
 # Design: vercel-preview-pilot-route
 
+## Affected areas
+- `config/public-discovery-exclusions.json`
+- `package.json`
+- `pnpm-lock.yaml`
+- `src/runtime/vercel-pilot.ts`
+
 ## Architecture
 
 Keep the API boundary thin. api/pilot.ts exports the default handler from src/runtime/vercel-pilot.ts. The runtime module is independently testable through injected environment, fetch, PostgreSQL client factory, store/discovery/baseline functions, clock and inference factory.
@@ -22,7 +28,9 @@ Expiry applies to inference, not safe probe/discover/readback operations. A stal
 
 Store the exact 44 prior discovery roots in config/public-discovery-exclusions.json. They are recovered from the previous deployment's actual compiled source. Caller-supplied additional roots are additive only and validated by the existing public discovery allowlist. No private history reader is introduced.
 
-## Deployment
+## Deployment handoff
+
+This change implements and verifies the reproducible local Preview function artifact only. The actual protected Preview deployment and live database/discovery acceptance are a separate follow-up change; they are not claimed complete here.
 
 Use the existing linked Vercel project only. vercel.json selects only api/pilot.ts through @vercel/node and pins the default region to fra1; package.json engines pins the function runtime to Node 22.x. This explicit builds array avoids auto-detecting the repository's Mastra/Vite application and its unrelated dist output.
 

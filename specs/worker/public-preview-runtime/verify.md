@@ -9,11 +9,6 @@
 - **WHEN** a caller invokes the existing route
 - **THEN** the request fails closed without opening the ledger or contacting a model
 
-#### Scenario: protected Preview remains private
-- **GIVEN** the route is deployed to the existing Preview project
-- **WHEN** the deployment is inspected
-- **THEN** SSO remains enabled, the function remains in fra1, and no production alias or public share link is created
-
 ### Requirement: Read-only probe
 
 #### Scenario: probe with existing Preview bindings
@@ -94,3 +89,11 @@
 - **WHEN** no explicit operator-approved run request is made
 - **THEN** no model inference or canonical write occurs
 - **AND** the candidate remains unaccepted
+
+## Deferred live acceptance
+
+The protected Preview SSO/deployment inspection and live candidate-table,
+discovery and exact readback checks are deliberately not claimed by this
+local implementation verification. They are tracked in the follow-up
+preview-runtime-live-acceptance change and must pass before the public
+Preview pilot is considered operationally accepted.

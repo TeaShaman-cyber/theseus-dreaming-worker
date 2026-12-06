@@ -59,7 +59,7 @@
           "key": "default:worker/public-preview-runtime",
           "filename": "specs/default/worker/public-preview-runtime/verify.md",
           "state": "complete",
-          "validatedHash": "sha256:cada06ecacbd7988a156cd6b5ae0c57ae476668b90fc350a7c8d436fbf27fd3c"
+          "validatedHash": "sha256:6049a9c06258b00b55cf4ae31effe286eef4b73b02a0d005bee62100a008ee03"
         }
       ]
     },
@@ -77,7 +77,7 @@
           "key": "design",
           "filename": "design.md",
           "state": "complete",
-          "validatedHash": "sha256:b04f9a7984fb31924f01a703a7ef9a346bbddde6705bf5123d152b830b711cc0"
+          "validatedHash": "sha256:a699c91491ebed07df800595f1487b18d9ec61809cf047ea2a1f6ce555e90253"
         }
       ]
     },
@@ -94,7 +94,7 @@
           "key": "tasks",
           "filename": "tasks.md",
           "state": "complete",
-          "validatedHash": "sha256:6938059e2abbc9b4455df4ccf2666cb224f2a8546731047745560e409d68e1ba"
+          "validatedHash": "sha256:2e2fb625fff54668ffc30c9b68f04a7f627348a7b119bab2e925ed5a8d3ae1e2"
         }
       ]
     }
@@ -365,6 +365,111 @@
       },
       "from": "ready",
       "to": "implementing"
+    },
+    {
+      "type": "invalidated",
+      "at": "2026-12-06T15:54:58.647Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "cause": "artifact-drift",
+      "message": "Invalidated because validated artifacts drifted: verify [default:worker/public-preview-runtime]; design [design]; tasks [tasks]",
+      "affectedArtifacts": [
+        {
+          "type": "verify",
+          "files": [
+            "default:worker/public-preview-runtime"
+          ]
+        },
+        {
+          "type": "design",
+          "files": [
+            "design"
+          ]
+        },
+        {
+          "type": "tasks",
+          "files": [
+            "tasks"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-06T15:54:58.647Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "from": "implementing",
+      "to": "designing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-06T15:55:35.001Z",
+      "by": {
+        "name": "exe.dev user",
+        "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+      },
+      "from": "designing",
+      "to": "ready"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-06T15:55:35.462Z",
+      "by": {
+        "name": "exe.dev user",
+        "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+      },
+      "from": "ready",
+      "to": "implementing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-06T15:55:35.830Z",
+      "by": {
+        "name": "exe.dev user",
+        "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+      },
+      "from": "implementing",
+      "to": "verifying"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-06T15:55:56.572Z",
+      "by": {
+        "name": "exe.dev user",
+        "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+      },
+      "from": "verifying",
+      "to": "done"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-06T15:56:34.870Z",
+      "by": {
+        "name": "exe.dev user",
+        "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+      },
+      "from": "done",
+      "to": "archivable"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-06T15:56:51.335Z",
+      "by": {
+        "name": "exe.dev user",
+        "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+      },
+      "from": "archivable",
+      "to": "archiving"
     }
-  ]
+  ],
+  "archivedAt": "2026-12-06T15:56:51.346Z",
+  "archivedBy": {
+    "name": "exe.dev user",
+    "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+  }
 }
