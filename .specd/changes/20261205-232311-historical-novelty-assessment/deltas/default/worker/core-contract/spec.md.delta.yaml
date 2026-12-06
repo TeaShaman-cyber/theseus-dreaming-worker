@@ -1,0 +1,26 @@
+- op: added
+  position:
+    parent:
+      type: section
+      matches: '^Requirements$'
+    after:
+      type: section
+      matches: '^Requirement: Deterministic sufficiency precedes additional model work$'
+  content: |
+    ### Requirement: Historical novelty is scoped and separate from proposal authority
+
+    The worker MAY attach a historical novelty assessment to a derived proposal, but the assessment MUST remain a separate derived artifact and MUST NOT change the proposal type, evidence, truth status, ledger authority, or canonical memory.
+
+    Each assessment MUST identify the exact candidate/work and proposal fingerprints, inspected source classes, exact source references and evidence hashes, retrieval/search mode, observed coverage/currentness, unavailable sources or shards, and the basis of each facet-level disposition.
+
+    Each atomic facet MUST use one disposition: ALREADY_DOCUMENTED, KNOWN_COMPONENTS_NEW_RELATION, NO_MATCH_IN_COVERED_SCOPE, or INDETERMINATE. A composite hypothesis MAY have different dispositions for its constituent claim and proposed relation.
+
+    ALREADY_DOCUMENTED MUST cite evidence that supports the same claim or relation. KNOWN_COMPONENTS_NEW_RELATION MUST cite at least two separately observed components and MUST be scoped to the history actually examined. NO_MATCH_IN_COVERED_SCOPE MUST identify its explicit search scope and MUST NOT be represented as global absence or scientific novelty. INDETERMINATE MUST be used when source identity, retrieval, coverage, currentness, or semantic comparison is insufficient or conflicting.
+
+    A lexical or semantic search miss, partial projection, incomplete source set, unavailable shard, or unknown currentness MUST NOT establish global novelty. Retrieval is candidate evidence, not hypothesis authority.
+
+    Historical novelty, scientific/literature novelty, factual validity, and usefulness MUST remain separate assessments. Unless independently assessed, scientific novelty, factual validity, and usefulness MUST remain NOT_ASSESSED.
+
+    Session Search evidence MUST retain its private source class and visibility. An assessment containing Session Search sources MUST be PRIVATE_ONLY; it MUST NOT be placed in a public artifact. The operator-selected intake boundary remains in force. No App OAuth reuse, broad SQL credential, unattended private reader, or external model egress is authorized by this requirement.
+
+    The initial deterministic baseline MAY establish normalized exact-claim matches. Failure to find an exact match MUST NOT by itself produce a semantic novelty claim. Any later model-based novelty stage MUST satisfy the deterministic-sufficiency requirement with comparable evaluation, failures, and abstention evidence.

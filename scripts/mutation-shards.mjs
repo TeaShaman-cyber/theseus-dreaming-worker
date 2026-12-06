@@ -31,6 +31,10 @@ export const MUTATION_SHARDS = Object.freeze({
       'test/proposal-schema.test.mjs',
     ]),
   }),
+  'historical-novelty': Object.freeze({
+    mutate: Object.freeze(['src/dreaming/historical-novelty.ts']),
+    tests: Object.freeze(['test/historical-novelty.test.mjs']),
+  }),
   pilot2: Object.freeze({
     mutate: Object.freeze([
       'src/dreaming/pilot2-runner.ts',

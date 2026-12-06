@@ -37,6 +37,8 @@ Heavy mutation QA is GitHub-runner-first. The governed exe.dev VM is the control
 
 The hosted mutation workflow runs the independent shards declared in `scripts/mutation-shards.mjs`. The repository wrapper requires an explicit shard name, so plain `npm run mutation` fails before Stryker starts instead of accidentally launching the whole heavy suite locally.
 
+The historical-novelty shard mutates the pure-core, operator-assisted novelty receipt and exact-claim baseline. It does not exercise retrieval, private-history egress, persistence, model calls or runtime integration; those remain separately gated.
+
 The source-batch-fixed, source-batch-pooled and source-cycle shards (#104, #111) require classified baselines before promotion. The two source-batch ranges use the same complete behavior test file and native Stryker range selection. The boundary is resolved from the current top-level pooled declaration; canonical fast QA verifies exact disjoint union against the full-file mutant inventory using the pinned instrumenter. A missing boundary or lost/duplicated mutant fails closed. Both ranges retain the 100% threshold and run as independent hosted jobs; neither alone is source-batch acceptance.
 
 Ledger mutations (#115) run as two whole-file shards, ledger-core and ledger-postgres, each using all three original ledger behavior test entrypoints. Both retain the 60-minute safety deadline and the 100% threshold. All scopes must pass for acceptance.

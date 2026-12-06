@@ -15,6 +15,7 @@ outputs:
   - model/provider provenance and unresolved disagreement
   - falsifiers/counterevidence when available
   - durable run receipts and checkpoints
+  - optional facet-level historical novelty receipts, separate from proposal truth and canonical memory
 
 non_goals:
   - replace or redefine Session Search
@@ -31,6 +32,8 @@ invariants:
   - deterministic sufficiency precedes additional model work; use deterministic software when sufficient, and require comparative evidence of incremental value for an additional model stage
   - generator capability is not acceptance authority
   - state claims require exact-state evidence; lexical labels such as production/configured/deployed MUST NOT promote lifecycle, capability, review, or authority state
-  - exact source provenance survives every derived proposal
+  - exact source provenance survives every derived proposal and novelty facet
+  - historical novelty is scoped to inspected evidence; partial coverage and search misses never establish global absence
+  - Session Search novelty evidence remains private-only and is not sent to external models without separate explicit egress approval
   - retries, spend, batch size, and external data egress are bounded and explicit
   - Mastra is a development surface; Git contracts and verified runtime state remain authoritative

@@ -1,0 +1,51 @@
+- op: added
+  position:
+    parent:
+      type: section
+      matches: '^Requirements$'
+    after:
+      type: section
+      matches: '^Requirement: Deterministic sufficiency precedes additional model work$'
+  content: |
+    ### Requirement: Historical novelty is scoped and separate from proposal authority
+
+    #### Scenario: Exact prior claim is found
+
+    - **GIVEN** a candidate facet and a prior normalized exact claim with verified source provenance
+    - **WHEN** the deterministic baseline compares them
+    - **THEN** the exact match is recorded as ALREADY_DOCUMENTED
+    - **AND** the original proposal remains unchanged
+
+    #### Scenario: Known components form a candidate new relation
+
+    - **GIVEN** two separately sourced components and an operator semantic assessment of their proposed relation
+    - **WHEN** a novelty receipt is prepared
+    - **THEN** the relation is scoped to the inspected history and records both source references
+    - **AND** the receipt does not claim scientific novelty or truth
+
+    #### Scenario: No match in a bounded covered scope
+
+    - **GIVEN** a completed bounded retrieval receipt with explicit scope and no unavailable sources
+    - **WHEN** an operator records no semantic match in that scope
+    - **THEN** the disposition is NO_MATCH_IN_COVERED_SCOPE
+    - **AND** the report does not claim global absence
+
+    #### Scenario: Retrieval is partial or unavailable
+
+    - **GIVEN** partial/blocked retrieval, unknown coverage, unavailable shards, or conflicting source identity
+    - **WHEN** a no-match or new-relation disposition is proposed
+    - **THEN** preparation rejects the overclaim or requires INDETERMINATE
+
+    #### Scenario: Private Session Search evidence is included
+
+    - **GIVEN** an assessment references Session Search history
+    - **WHEN** the receipt is prepared
+    - **THEN** visibility is PRIVATE_ONLY
+    - **AND** it cannot be represented as a public-safe artifact or sent to an external model without separate approval
+
+    #### Scenario: No exact match is found by deterministic software
+
+    - **GIVEN** the exact-claim baseline finds no normalized exact duplicate
+    - **WHEN** the comparison completes
+    - **THEN** it returns NO_EXACT_MATCH only
+    - **AND** it does not infer semantic novelty

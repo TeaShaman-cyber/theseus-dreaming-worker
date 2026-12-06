@@ -58,19 +58,17 @@ export const unknownProposal = z
   })
   .strict();
 
+export const proposalSchema = z.discriminatedUnion('type', [
+  factProposal,
+  inferenceProposal,
+  hypothesisProposal,
+  unknownProposal,
+]);
+
 export const proposalSetSchema = z
   .object({
     schema: z.literal('theseus.dreaming-worker.proposals.v1'),
-    proposals: z
-      .array(
-        z.discriminatedUnion('type', [
-          factProposal,
-          inferenceProposal,
-          hypothesisProposal,
-          unknownProposal,
-        ]),
-      )
-      .min(1),
+    proposals: z.array(proposalSchema).min(1),
   })
   .strict();
 

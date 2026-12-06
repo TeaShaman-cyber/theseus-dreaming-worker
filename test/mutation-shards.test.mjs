@@ -11,6 +11,7 @@ test('heavy mutation is split into explicit hosted shards', () => {
     'checkpoint',
     'critique',
     'critique-live',
+    'historical-novelty',
     'ledger-core',
     'ledger-postgres',
     'observability',
