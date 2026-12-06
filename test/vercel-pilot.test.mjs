@@ -18,10 +18,11 @@ function makeRequest(action,body={},options={}){
   return req;
 }
 function harness(overrides={}){
-  const state={fetch:[],discover:[],run:[],inference:0,db:0,storeReads:[]};
+  const state={fetch:[],fetchRequests:[],discover:[],run:[],inference:0,db:0,dbLifecycle:[],dbQueries:[],storeReads:[],storeOptions:[],route:null,inferenceOptions:[]};
   const env={VERCEL_ENV:'preview',VERCEL_REGION:'fra1',LEDGER_DATABASE_URL:'fixture',OPENROUTER_API_KEY:'opaque',PILOT_EXPIRES_AT:'5000',SOURCE_HEAD:'fixture-head',...overrides.env};
-  const fetchImpl=overrides.fetchImpl??(async url=>{
+  const fetchImpl=overrides.fetchImpl??(async (url,init={})=>{
     state.fetch.push(String(url));
+    state.fetchRequests.push({url:String(url),init});
     if(String(url).endsWith('/key'))return Response.json({data:{
       limit:null,limit_remaining:null,is_free_tier:false,free_model_daily_requests:{remaining:1000}
     }});
@@ -31,14 +32,16 @@ function harness(overrides={}){
     return Response.json({});
   });
   const clientFactory=overrides.clientFactory??(()=>({
-    async connect(){},async end(){},
-    async query(){state.db++;return {rows:[{
+    async connect(){state.dbLifecycle.push('connect');},
+    async end(){state.dbLifecycle.push('end');},
+    async query(sql,params){state.db++;state.dbQueries.push({sql,params});return {rows:[{
       database:'fixture_db',role:'dw_runtime_issue23',ledger_schema:true,public_candidates:true
     }]};}
   }));
-  const storeFactory=overrides.storeFactory??(()=>({
-    async read(value){state.storeReads.push(value);return candidate;}
-  }));
+  const storeFactory=overrides.storeFactory??(options=>{
+    state.storeOptions.push(options);
+    return {async read(value){state.storeReads.push(value);return candidate;}};
+  });
   const discover=overrides.discover??(async(options)=>{
     state.discover.push(options);
     return {status:'CANDIDATE',candidate,digest,requests:8,sources:[{sourceRef:ref,excerptChars:20}]};
@@ -47,6 +50,7 @@ function harness(overrides={}){
     state.run.push({value,hasRoute:typeof getRoute==='function'});
     if(getRoute){
       const route=await getRoute();
+      state.route=route;
       if(route){
         await route.infer({messages:[]});
         return {decision:'BASELINE_VALIDATED',attemptedPasses:1,report:{status:'PARTIAL'}};
@@ -55,10 +59,13 @@ function harness(overrides={}){
     }
     return {decision:'READBACK',attemptedPasses:0,report:{status:'PARTIAL'}};
   });
-  const createInference=overrides.createInference??(options=>async()=>{
+  const createInference=overrides.createInference??(options=>{
+    state.inferenceOptions.push(options);
+    return async()=>{
     state.inference++;
     options.onEvidence?.({requestId:'fixture-request'});
     return {provider:'Baidu',model:PINNED_PUBLIC_MODEL,finishReason:'stop',text:'{}'};
+    };
   });
   const handler=createVercelPilotHandler({
     env,fetchImpl,clientFactory,storeFactory,discover,runStored,createInference,
@@ -66,10 +73,13 @@ function harness(overrides={}){
   });
   return {handler,state,env};
 }
-async function invoke(h,action,body={},options={}){
+async function invokeRequest(h,req){
   const res=response();
-  await h.handler(makeRequest(action,body,options),res);
+  await h.handler(req,res);
   return {status:res.statusCode,headers:res.headers,body:JSON.parse(res.body)};
+}
+async function invoke(h,action,body={},options={}){
+  return invokeRequest(h,makeRequest(action,body,options));
 }
 
 test('the recovered exclusion set is exact, bounded and immutable input',()=>{
@@ -251,4 +261,403 @@ test('readback never disguises unknown journal storage as an empty result',async
   assert.equal(r.status,503);
   assert.equal(r.body.code,'PUBLIC_HISTORY_UNKNOWN');
   assert.equal(h.state.inference,0);
+});
+
+function rawRequest(url,chunks,headers={}){
+  const req=Readable.from(chunks);
+  req.method='POST';req.url=url;req.headers=headers;
+  return req;
+}
+
+test('response envelope is JSON, non-cacheable and protected by response headers',async()=>{
+  const h=harness();
+  const r=await invoke(h,'probe');
+  assert.deepEqual(r.headers,{
+    'content-type':'application/json; charset=utf-8',
+    'cache-control':'no-store',
+    'x-content-type-options':'nosniff',
+  });
+  assert.equal(r.body.action,'probe');
+  assert.equal(r.body.sourceHead,'fixture-head');
+});
+
+test('probe reports the exact pinned model, OpenRouter URLs, headers and key metadata',async()=>{
+  const h=harness();
+  const r=await invoke(h,'probe');
+  assert.equal(PINNED_PUBLIC_MODEL,'baidu/ernie-5.5-flash-preview:free');
+  assert.deepEqual(h.state.fetch,[
+    'https://openrouter.ai/api/v1/key',
+    'https://openrouter.ai/api/v1/models',
+  ]);
+  assert.deepEqual(h.state.fetchRequests[0].init.headers,{authorization:'Bearer opaque'});
+  assert.equal(h.state.fetchRequests[0].init.redirect,'error');
+  assert.equal(h.state.fetchRequests[1].init.redirect,'error');
+  assert.ok(h.state.fetchRequests[0].init.signal instanceof AbortSignal);
+  assert.ok(h.state.fetchRequests[1].init.signal instanceof AbortSignal);
+  assert.deepEqual(r.body.modelAccess.meta,{
+    limit:null,limitRemaining:null,isFreeTier:false,freeRemaining:1000,
+  });
+  assert.deepEqual(r.body.modelAccess.pricing,{prompt:'0',completion:'0'});
+  assert.equal(r.body.modelAccess.model,PINNED_PUBLIC_MODEL);
+});
+
+test('OpenRouter key failures are classified and stop before catalog lookup',async()=>{
+  const cases=[
+    ['network',async()=>{throw new Error('network');},'KEY_UNAVAILABLE',undefined],
+    ['HTTP',async()=>new Response('{}',{status:401}),'KEY_HTTP',401],
+    ['invalid JSON',async()=>new Response('{',{status:200}),'KEY_METADATA',undefined],
+    ['invalid data shape',async()=>Response.json({data:[]}),'KEY_METADATA',undefined],
+    ['missing data',async()=>Response.json({}), 'KEY_METADATA',undefined],
+  ];
+  for(const [name,fetchImpl,code,status] of cases){
+    const h=harness({fetchImpl});
+    const r=await invoke(h,'probe');
+    assert.equal(r.status,200,name);
+    assert.equal(r.body.modelAccess.code,code,name);
+    if(status!==undefined)assert.equal(r.body.modelAccess.status,status,name);
+    assert.equal(h.state.fetch.length,0,name);
+  }
+});
+
+test('OpenRouter catalog failures are classified without inference',async()=>{
+  const cases=[
+    ['network',async url=>String(url).endsWith('/key')?Response.json({data:{free_model_daily_requests:{remaining:10}}}):(async()=>{throw new Error('network');})(),'CATALOG_UNAVAILABLE'],
+    ['HTTP',async url=>String(url).endsWith('/key')?Response.json({data:{free_model_daily_requests:{remaining:10}}}):new Response('{}',{status:503}),'CATALOG_HTTP'],
+    ['invalid JSON',async url=>String(url).endsWith('/key')?Response.json({data:{free_model_daily_requests:{remaining:10}}}):new Response('{'),'CATALOG_INVALID'],
+    ['non-array data',async url=>String(url).endsWith('/key')?Response.json({data:{free_model_daily_requests:{remaining:10}}}):Response.json({data:{}}),'MODEL_CATALOG_ENTRY'],
+    ['missing model',async url=>String(url).endsWith('/key')?Response.json({data:{free_model_daily_requests:{remaining:10}}}):Response.json({data:[]}),'MODEL_CATALOG_ENTRY'],
+    ['duplicate model',async url=>String(url).endsWith('/key')?Response.json({data:{free_model_daily_requests:{remaining:10}}}):Response.json({data:[
+      {id:PINNED_PUBLIC_MODEL,pricing:{prompt:'0',completion:'0'}},
+      {id:PINNED_PUBLIC_MODEL,pricing:{prompt:'0',completion:'0'}},
+    ]}),'MODEL_CATALOG_ENTRY'],
+  ];
+  for(const [name,fetchImpl,code] of cases){
+    const h=harness({fetchImpl});
+    const r=await invoke(h,'probe');
+    assert.equal(r.body.modelAccess.code,code,name);
+    assert.equal(h.state.inference,0,name);
+  }
+});
+
+test('eligibility rejects zero daily allowance and management or provisioning keys',async()=>{
+  const cases=[
+    ['exhausted allowance',{free_model_daily_requests:{remaining:0}},'FREE_ALLOWANCE_EXHAUSTED'],
+    ['management key',{is_management_key:true,free_model_daily_requests:{remaining:10}},'MODEL_NOT_AUTHORIZED'],
+    ['provisioning key',{is_provisioning_key:true,free_model_daily_requests:{remaining:10}},'MODEL_NOT_AUTHORIZED'],
+  ];
+  for(const [name,keyFields,code] of cases){
+    const h=harness({fetchImpl:async url=>{
+      if(String(url).endsWith('/key'))return Response.json({data:keyFields});
+      return Response.json({data:[{id:PINNED_PUBLIC_MODEL,pricing:{prompt:0,completion:'0',request:0}}]});
+    }});
+    const r=await invoke(h,'probe');
+    assert.equal(r.body.modelAccess.eligible,false,name);
+    assert.equal(r.body.modelAccess.code,code,name);
+    assert.equal(h.state.inference,0,name);
+  }
+});
+
+test('all catalog price fields must be zero and a null free allowance remains eligible',async()=>{
+  const h=harness({fetchImpl:async url=>{
+    if(String(url).endsWith('/key'))return Response.json({data:{limit:0,limit_remaining:0,is_free_tier:null}});
+    return Response.json({data:[{id:PINNED_PUBLIC_MODEL,pricing:{prompt:0,completion:'0',request:0}}]});
+  }});
+  const r=await invoke(h,'probe');
+  assert.equal(r.body.modelAccess.eligible,true);
+  assert.deepEqual(r.body.modelAccess.meta,{
+    limit:0,limitRemaining:0,isFreeTier:null,freeRemaining:null,
+  });
+  const paid=harness({fetchImpl:async url=>{
+    if(String(url).endsWith('/key'))return Response.json({data:{free_model_daily_requests:{remaining:1}}});
+    return Response.json({data:[{id:PINNED_PUBLIC_MODEL,pricing:{prompt:'0',completion:'0',request:'0.0001'}}]});
+  }});
+  const denied=await invoke(paid,'probe');
+  assert.equal(denied.body.modelAccess.code,'MODEL_NOT_ZERO_PRICED');
+});
+
+test('expiry is valid before its deadline and expired exactly at its deadline',async()=>{
+  const before=harness({env:{PILOT_EXPIRES_AT:'5000'}});
+  const live=await invoke(before,'probe');
+  assert.deepEqual(live.body.expiry,{valid:true,expiresAt:new Date(5000).toISOString(),expired:false});
+  const at=harness({env:{PILOT_EXPIRES_AT:'1000'}});
+  const boundary=await invoke(at,'probe');
+  assert.deepEqual(boundary.body.expiry,{valid:true,expiresAt:new Date(1000).toISOString(),expired:true});
+});
+
+test('invalid expiry values fail closed with no valid timestamp',async()=>{
+  for(const value of ['not-a-time','0','-1','1.5','8640000000000001']){
+    const h=harness({env:{PILOT_EXPIRES_AT:value}});
+    const r=await invoke(h,'probe');
+    assert.deepEqual(r.body.expiry,{valid:false,expiresAt:null,expired:true},value);
+  }
+});
+
+test('body parser rejects invalid UTF-8, invalid JSON and non-object JSON distinctly',async()=>{
+  const cases=[
+    ['UTF-8',[Buffer.from([0xc3,0x28])],'PILOT_BODY_UTF8'],
+    ['JSON',[Buffer.from('{')],'PILOT_BODY_JSON'],
+    ['null',[Buffer.from('null')],'PILOT_BODY_OBJECT'],
+    ['array',[Buffer.from('[]')],'PILOT_BODY_OBJECT'],
+    ['string',[Buffer.from('"hello"')],'PILOT_BODY_OBJECT'],
+    ['number',[Buffer.from('7')],'PILOT_BODY_OBJECT'],
+  ];
+  for(const [name,chunks,code] of cases){
+    const h=harness();
+    const r=await invokeRequest(h,rawRequest('/api/pilot?action=probe',chunks));
+    assert.equal(r.status,400,name);
+    assert.equal(r.body.code,code,name);
+    assert.equal(h.state.db,0,name);
+  }
+});
+
+test('declared oversized body is rejected before stream consumption and empty body is an empty object',async()=>{
+  const oversized=harness();
+  const rejected=await invokeRequest(oversized,rawRequest('/api/pilot?action=probe',[],{'content-length':'64001'}));
+  assert.equal(rejected.status,413);
+  assert.equal(rejected.body.code,'PILOT_BODY_TOO_LARGE');
+  assert.equal(oversized.state.db,0);
+  const empty=harness();
+  const accepted=await invokeRequest(empty,rawRequest('/api/pilot?action=probe',[]));
+  assert.equal(accepted.status,200);
+  assert.equal(accepted.body.action,'probe');
+  assert.equal(empty.state.db,1);
+});
+
+test('each action rejects body fields outside its exact contract',async()=>{
+  const probe=harness();
+  const p=await invoke(probe,'probe',{extra:true});
+  assert.equal(p.status,400);
+  assert.equal(p.body.code,'PILOT_BODY_FIELDS');
+  assert.equal(probe.state.db,0);
+  const readback=harness();
+  const rb=await invoke(readback,'readback',{digest,extra:true});
+  assert.equal(rb.status,400);
+  assert.equal(rb.body.code,'PILOT_BODY_FIELDS');
+  assert.equal(readback.state.storeReads.length,0);
+  const run=harness();
+  const rr=await invoke(run,'run',{digest,operatorApproved:true,extra:true});
+  assert.equal(rr.status,400);
+  assert.equal(rr.body.code,'PILOT_BODY_FIELDS');
+  assert.equal(run.state.run.length,0);
+});
+
+test('digest validation rejects uppercase, wrong length and non-string values before storage',async()=>{
+  for(const invalid of ['sha256:'+'A'.repeat(64),'sha256:'+'a'.repeat(63),42,null]){
+    const h=harness();
+    const r=await invoke(h,'readback',{digest:invalid});
+    assert.equal(r.status,400);
+    assert.equal(r.body.code,'CANDIDATE_DIGEST');
+    assert.equal(h.state.storeReads.length,0);
+  }
+});
+
+test('additional exclusions are deduplicated and historical exclusions cannot be removed',async()=>{
+  const historical=DEFAULT_EXCLUDE_REFS[0];
+  const h=harness();
+  const r=await invoke(h,'discover',{additionalExcludeRefs:[ref,ref,historical]});
+  assert.equal(r.status,200);
+  assert.equal(r.body.additionalExclusions,1);
+  assert.equal(h.state.discover[0].excludeRefs.length,45);
+  assert.equal(h.state.discover[0].excludeRefs.filter(x=>x===ref).length,1);
+  assert.equal(h.state.discover[0].excludeRefs.filter(x=>x===historical).length,1);
+});
+
+test('additional exclusion limit accepts 956 unique issue references and rejects 957',async()=>{
+  const refs=Array.from({length:956},(_,i)=>'https://github.com/TeaShaman-cyber/theseus-research/issues/'+(1000+i));
+  const accepted=harness();
+  const ok=await invoke(accepted,'discover',{additionalExcludeRefs:refs});
+  assert.equal(ok.status,200);
+  assert.equal(ok.body.additionalExclusions,956);
+  assert.equal(accepted.state.discover[0].excludeRefs.length,1000);
+  const rejected=harness();
+  const no=await invoke(rejected,'discover',{additionalExcludeRefs:[...refs,'https://github.com/TeaShaman-cyber/theseus-research/issues/9999']});
+  assert.equal(no.status,400);
+  assert.equal(no.body.code,'PUBLIC_DISCOVERY_CONFIG');
+  assert.equal(rejected.state.discover.length,0);
+});
+
+test('public issue references reject non-allowlisted, zero, padded and decorated forms',async()=>{
+  const invalid=[
+    'https://github.com/other/project/issues/1',
+    'https://github.com/TeaShaman-cyber/theseus-research/issues/0',
+    'https://github.com/TeaShaman-cyber/theseus-research/issues/01',
+    'https://github.com/TeaShaman-cyber/theseus-research/issues/1/',
+    'https://github.com/TeaShaman-cyber/theseus-research/issues/1?x=1',
+    'https://github.com/TeaShaman-cyber/theseus-research/issues/1#comment',
+  ];
+  for(const value of invalid){
+    const h=harness();
+    const r=await invoke(h,'discover',{additionalExcludeRefs:[value]});
+    assert.equal(r.status,400,value);
+    assert.equal(r.body.code,'PUBLIC_DISCOVERY_CONFIG',value);
+    assert.equal(h.state.discover.length,0,value);
+  }
+});
+
+test('probe always closes the database client and uses the exact ledger identity query',async()=>{
+  const h=harness();
+  const r=await invoke(h,'probe');
+  assert.equal(r.status,200);
+  assert.deepEqual(h.state.dbLifecycle,['connect','end']);
+  assert.deepEqual(h.state.dbQueries,[{
+    sql:'SELECT current_database() AS database, current_user AS role, to_regnamespace($1) IS NOT NULL AS ledger_schema, to_regclass($2) IS NOT NULL AS public_candidates',
+    params:['dw_ledger','dw_ledger.public_candidates'],
+  }]);
+  assert.equal(h.state.storeOptions.length,0);
+});
+
+test('empty ledger probe rows return LEDGER_PROBE_EMPTY and still close the client',async()=>{
+  const lifecycle=[];
+  const h=harness({clientFactory:()=>({
+    async connect(){lifecycle.push('connect');},
+    async end(){lifecycle.push('end');},
+    async query(){return {rows:[]};},
+  })});
+  const r=await invoke(h,'probe');
+  assert.equal(r.status,500);
+  assert.equal(r.body.code,'LEDGER_PROBE_EMPTY');
+  assert.deepEqual(lifecycle,['connect','end']);
+});
+
+test('missing ledger binding is a 503 and does not create a database client',async()=>{
+  const h=harness({env:{LEDGER_DATABASE_URL:undefined}});
+  const r=await invoke(h,'probe');
+  assert.equal(r.status,503);
+  assert.equal(r.body.code,'LEDGER_BINDING_MISSING');
+  assert.equal(h.state.db,0);
+});
+
+test('discover preserves insufficient and upstream failure outcomes without inference',async()=>{
+  const insufficient=harness({discover:async()=>({status:'INSUFFICIENT',requests:4})});
+  const short=await invoke(insufficient,'discover');
+  assert.equal(short.status,200);
+  assert.equal(short.body.status,'INSUFFICIENT');
+  assert.equal(short.body.requests,4);
+  assert.equal(short.body.externalModelCalls,0);
+  const failed=harness({discover:async()=>({status:'UNAVAILABLE',code:'GITHUB_UNAVAILABLE',httpStatus:429,requests:2})});
+  const bad=await invoke(failed,'discover');
+  assert.equal(bad.status,502);
+  assert.equal(bad.body.status,'UNAVAILABLE');
+  assert.equal(bad.body.code,'GITHUB_UNAVAILABLE');
+  assert.equal(bad.body.httpStatus,429);
+  assert.equal(bad.body.externalModelCalls,0);
+});
+
+test('readback storage corruption and recovery uncertainty remain distinct HTTP outcomes',async()=>{
+  const corrupt=harness({storeFactory:()=>({read:async()=>{throw new Error('PUBLIC_CANDIDATE_CORRUPT');}})});
+  const c=await invoke(corrupt,'readback',{digest});
+  assert.equal(c.status,409);
+  assert.equal(c.body.code,'PUBLIC_CANDIDATE_CORRUPT');
+  const unknown=harness({storeFactory:()=>({read:async()=>{throw new Error('PUBLIC_CANDIDATE_RECOVERY_UNKNOWN');}})});
+  const u=await invoke(unknown,'readback',{digest});
+  assert.equal(u.status,503);
+  assert.equal(u.body.code,'PUBLIC_CANDIDATE_RECOVERY_UNKNOWN');
+});
+
+test('run exposes exact pinned route configuration, bounded catalog validity and provider evidence',async()=>{
+  const h=harness({env:{PILOT_EXPIRES_AT:'120000'}});
+  const r=await invoke(h,'run',{digest,operatorApproved:true});
+  assert.equal(r.status,200);
+  assert.equal(r.body.providerEvidence.requestId,'fixture-request');
+  assert.equal(r.body.physicalCalls,1);
+  assert.equal(r.body.externalModelCalls,1);
+  assert.equal(h.state.route.id,'openrouter-ernie-free');
+  assert.equal(h.state.route.provider,'openrouter');
+  assert.equal(h.state.route.model,PINNED_PUBLIC_MODEL);
+  assert.equal(h.state.route.modelFamily,'ernie-5.5');
+  assert.equal(h.state.route.admission,'FREE_RESEARCH');
+  assert.deepEqual(h.state.route.qualifiedTasks,['analysis']);
+  assert.equal(h.state.route.catalog,'PRESENT');
+  assert.equal(h.state.route.catalogValidUntilMs,61000);
+  assert.deepEqual(h.state.inferenceOptions[0],{
+    baseURL:'https://openrouter.ai/api/v1',
+    apiKey:'opaque',
+    configuredProvider:'openrouter',
+    configuredModel:PINNED_PUBLIC_MODEL,
+    configuredModelFamily:'ernie-5.5',
+    timeoutMs:260000,
+    stream:true,
+    onEvidence:h.state.inferenceOptions[0].onEvidence,
+  });
+  assert.equal(typeof h.state.inferenceOptions[0].onEvidence,'function');
+});
+
+test('run reports unknown journal storage as 503 without hiding physical call count',async()=>{
+  const h=harness({runStored:async()=>({decision:'READBACK',attemptedPasses:0,report:{status:'STORAGE_UNKNOWN'}})});
+  const r=await invoke(h,'run',{digest,operatorApproved:true});
+  assert.equal(r.status,503);
+  assert.equal(r.body.code,'PUBLIC_HISTORY_UNKNOWN');
+  assert.equal(r.body.physicalCalls,0);
+  assert.equal(r.body.externalModelCalls,0);
+});
+
+test('run preserves invocation accounting and provider evidence when post-inference readback throws',async()=>{
+  const h=harness({runStored:async(_digest,_options,getRoute)=>{
+    const route=await getRoute();
+    assert.ok(route);
+    await route.infer({messages:[]});
+    throw new Error('POST_RUN_READBACK_FAILURE');
+  }});
+  const r=await invoke(h,'run',{digest,operatorApproved:true});
+  assert.equal(r.status,500);
+  assert.equal(r.body.code,'POST_RUN_READBACK_FAILURE');
+  assert.equal(r.body.digest,digest);
+  assert.equal(r.body.physicalCalls,1);
+  assert.equal(r.body.externalModelCalls,1);
+  assert.deepEqual(r.body.providerEvidence,{requestId:'fixture-request'});
+  assert.equal(h.state.inference,1);
+});
+
+test('action parsing rejects absent, unknown and duplicate action parameters',async()=>{
+  for(const url of [
+    '/api/pilot',
+    '/api/pilot?action=unknown',
+    '/api/pilot?action=probe&action=discover',
+  ]){
+    const h=harness();
+    const r=await invokeRequest(h,rawRequest(url,[Buffer.from('{}')]));
+    assert.equal(r.status,400,url);
+    assert.equal(r.body.code,'ACTION',url);
+    assert.equal(h.state.db,0,url);
+  }
+});
+
+test('source head falls back to Vercel commit SHA and absent region is explicit null',async()=>{
+  const h=harness({env:{SOURCE_HEAD:undefined,VERCEL_GIT_COMMIT_SHA:'vercel-source-sha',VERCEL_REGION:undefined}});
+  const r=await invoke(h,'probe');
+  assert.equal(r.body.sourceHead,'vercel-source-sha');
+  assert.equal(r.body.region,null);
+});
+
+test('non-error thrown values become PILOT_RUNTIME_UNKNOWN while uppercase error codes are preserved',async()=>{
+  const thrown=harness({discover:async()=>{throw 'plain failure';}});
+  const unknown=await invoke(thrown,'discover');
+  assert.equal(unknown.status,500);
+  assert.equal(unknown.body.code,'PILOT_RUNTIME_UNKNOWN');
+  const known=harness({discover:async()=>{throw new Error('PUBLIC_HISTORY_BOUND');}});
+  const bounded=await invoke(known,'discover');
+  assert.equal(bounded.status,409);
+  assert.equal(bounded.body.code,'PUBLIC_HISTORY_BOUND');
+});
+
+test('run preserves provider evidence when the runner returns unknown journal state after inference',async()=>{
+  const h=harness({runStored:async(_digest,_options,getRoute)=>{
+    const route=await getRoute();
+    assert.ok(route);
+    await route.infer({messages:[]});
+    return {
+      decision:'STORAGE_UNKNOWN',
+      attemptedPasses:1,
+      report:{status:'STORAGE_UNKNOWN',candidates:[],failures:[],completionFingerprint:null,
+        externalModelCalls:0,canonicalWrites:0},
+    };
+  }});
+  const r=await invoke(h,'run',{digest,operatorApproved:true});
+  assert.equal(r.status,503);
+  assert.equal(r.body.code,'PUBLIC_HISTORY_UNKNOWN');
+  assert.equal(r.body.digest,digest);
+  assert.equal(r.body.physicalCalls,1);
+  assert.equal(r.body.externalModelCalls,1);
+  assert.deepEqual(r.body.providerEvidence,{requestId:'fixture-request'});
+  assert.equal(h.state.inference,1);
 });

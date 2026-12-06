@@ -52,7 +52,7 @@ class GraphLinkTests(unittest.TestCase):
     def test_native_graph_positive_snapshot(self):
         result = self.run_graph(lambda workspace, outside: None)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertRegex(result.stdout, r"SPECD_GRAPH_PASS files=\d+ symbols=\d+ specs=10 calls=\d+ dependencies=\d+ linkedSymbols=\d+ storageContext=\d+")
+        self.assertRegex(result.stdout, r"SPECD_GRAPH_PASS files=\d+ symbols=\d+ specs=11 calls=\d+ dependencies=\d+ linkedSymbols=\d+ storageContext=\d+")
 
     def test_legacy_dependency_mismatch_rejected(self):
         def mutate(workspace, outside):

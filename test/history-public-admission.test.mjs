@@ -227,3 +227,56 @@ test('cloud composition skips absent entitlement and empty evidence without touc
   assert.equal(result.report.status,'INTAKE_UNKNOWN');
   assert.equal(result.attemptedPasses,0);
 });
+
+test('public composition reports unknown after one inference when the outcome journal append fails',async()=>{
+  const input=preparePublicAdmission(bytes,digest);
+  const storage=stores();
+  let reads=0;
+  const calls=[],appends=[];
+  const journal={
+    async read(value){
+      reads++;
+      if(reads<=2)return storage.journal.read(value);
+      return {status:'UNAVAILABLE'};
+    },
+    async admit(...args){return storage.journal.admit(...args);},
+    async append(value,tip,event){
+      appends.push(event.kind);
+      if(event.kind==='START')return storage.journal.append(value,tip,event);
+      assert.equal(event.kind,'VALIDATED');
+      throw Error('outcome append unavailable');
+    },
+  };
+  const result=await runPublicBaselineForDiscussion(input,{journal,workStore:storage.workStore},
+    async()=>baselineRoute(calls),()=>100);
+  assert.equal(result.decision,'STORAGE_UNKNOWN');
+  assert.equal(result.attemptedPasses,1);
+  assert.equal(result.report.status,'STORAGE_UNKNOWN');
+  assert.deepEqual(calls,['valid']);
+  assert.deepEqual(appends,['START','VALIDATED']);
+  assert.equal(reads,3);
+});
+
+test('public composition propagates a final readback exception after one successful inference',async()=>{
+  const input=preparePublicAdmission(bytes,digest);
+  const storage=stores();
+  let reads=0;
+  const calls=[];
+  const journal={
+    async read(value){
+      reads++;
+      if(reads<=2)return storage.journal.read(value);
+      throw Error('FINAL_PUBLIC_READBACK_FAILURE');
+    },
+    async admit(...args){return storage.journal.admit(...args);},
+    async append(...args){return storage.journal.append(...args);},
+  };
+  await assert.rejects(
+    runPublicBaselineForDiscussion(input,{journal,workStore:storage.workStore},
+      async()=>baselineRoute(calls),()=>100),
+    /FINAL_PUBLIC_READBACK_FAILURE/,
+  );
+  assert.deepEqual(calls,['valid']);
+  assert.equal(reads,3);
+  assert.equal((await storage.journal.read(input)).state.validated.length,1);
+});

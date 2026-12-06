@@ -9,18 +9,25 @@
   "specIds": [
     "default:worker/public-preview-runtime"
   ],
+  "specDependsOn": {
+    "default:worker/public-preview-runtime": [
+      "default:worker/core-contract",
+      "default:ledger/postgres-storage",
+      "default:pilot1/bounded-inference"
+    ]
+  },
   "artifacts": [
     {
       "type": "proposal",
       "optional": false,
       "requires": [],
-      "state": "complete",
+      "state": "pending-review",
       "files": [
         {
           "key": "proposal",
           "filename": "proposal.md",
-          "state": "complete",
-          "validatedHash": "sha256:18fda4a21ce33c3f71a15958a8ed4b83ca4b5b9d86afebdc60ed7bbbbf5d770c"
+          "state": "pending-review",
+          "validatedHash": "sha256:035158c51b60fa0fed56293eff2e522a3a19eb4ee8c0eb3e758a7ec30f03732f"
         }
       ]
     },
@@ -30,13 +37,13 @@
       "requires": [
         "proposal"
       ],
-      "state": "complete",
+      "state": "pending-review",
       "files": [
         {
           "key": "default:worker/public-preview-runtime",
           "filename": "deltas/default/worker/public-preview-runtime/spec.md.delta.yaml",
-          "state": "complete",
-          "validatedHash": "sha256:f1d541b9bf4edebd60b701e5268fea673b8a6c19ff788ff2c9096ae5580381fb"
+          "state": "pending-review",
+          "validatedHash": "sha256:c8edb5daf80f7b074d3072c953ddfe9ded0b5315329d3d34e70ccf49ea53d0ba"
         }
       ]
     },
@@ -46,13 +53,13 @@
       "requires": [
         "specs"
       ],
-      "state": "complete",
+      "state": "pending-review",
       "files": [
         {
           "key": "default:worker/public-preview-runtime",
           "filename": "deltas/default/worker/public-preview-runtime/verify.md.delta.yaml",
-          "state": "complete",
-          "validatedHash": "sha256:e639150f988d38fe3d6fa2a2006bab49db3302e271d073f4e6647c6485284da4"
+          "state": "pending-review",
+          "validatedHash": "sha256:f514e6af4b96c713e39c0e0f9100ba53c13f66128e45b07115bf4df7e8cbe015"
         }
       ]
     },
@@ -64,13 +71,13 @@
         "specs",
         "verify"
       ],
-      "state": "complete",
+      "state": "drifted-pending-review",
       "files": [
         {
           "key": "design",
           "filename": "design.md",
-          "state": "complete",
-          "validatedHash": "sha256:2ed7ee18a04d3c7e7a0925e47a12acf853737ebc484a48c794fd6f2aaae3f84c"
+          "state": "drifted-pending-review",
+          "validatedHash": "sha256:a5183a47f6af2d087a9abb3ef7f13bf1005ff61f99aab39096c41c3119da1a47"
         }
       ]
     },
@@ -81,13 +88,13 @@
         "specs",
         "design"
       ],
-      "state": "complete",
+      "state": "pending-review",
       "files": [
         {
           "key": "tasks",
           "filename": "tasks.md",
-          "state": "complete",
-          "validatedHash": "sha256:a43742b805d8ebfc41e39bb1b435e4f678bf811910dde82bdd162d145be60951"
+          "state": "pending-review",
+          "validatedHash": "sha256:36203955865352e7c2229fce31fe7b75219b87d854d2aefd2192d9156e04565f"
         }
       ]
     }
@@ -198,6 +205,344 @@
       },
       "from": "ready",
       "to": "implementing"
+    },
+    {
+      "type": "invalidated",
+      "at": "2026-12-06T16:56:10.086Z",
+      "by": {
+        "name": "exe.dev user",
+        "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+      },
+      "cause": "artifact-review-required",
+      "message": "Invalidated because the change returned to designing and all artifacts require review.",
+      "affectedArtifacts": [
+        {
+          "type": "proposal",
+          "files": [
+            "proposal"
+          ]
+        },
+        {
+          "type": "specs",
+          "files": [
+            "default:worker/public-preview-runtime"
+          ]
+        },
+        {
+          "type": "verify",
+          "files": [
+            "default:worker/public-preview-runtime"
+          ]
+        },
+        {
+          "type": "design",
+          "files": [
+            "design"
+          ]
+        },
+        {
+          "type": "tasks",
+          "files": [
+            "tasks"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-06T16:56:10.086Z",
+      "by": {
+        "name": "exe.dev user",
+        "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+      },
+      "from": "implementing",
+      "to": "designing"
+    },
+    {
+      "type": "invalidated",
+      "at": "2026-12-06T17:19:45.467Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "cause": "artifact-drift",
+      "message": "Invalidated because validated artifacts drifted: specs [default:worker/public-preview-runtime]",
+      "affectedArtifacts": [
+        {
+          "type": "specs",
+          "files": [
+            "default:worker/public-preview-runtime"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "invalidated",
+      "at": "2026-12-06T17:30:39.499Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "cause": "artifact-drift",
+      "message": "Invalidated because validated artifacts drifted: proposal [proposal]",
+      "affectedArtifacts": [
+        {
+          "type": "proposal",
+          "files": [
+            "proposal"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-06T17:36:39.724Z",
+      "by": {
+        "name": "exe.dev user",
+        "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+      },
+      "from": "designing",
+      "to": "ready"
+    },
+    {
+      "type": "invalidated",
+      "at": "2026-12-06T17:40:40.152Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "cause": "artifact-drift",
+      "message": "Invalidated because validated artifacts drifted: proposal [proposal]",
+      "affectedArtifacts": [
+        {
+          "type": "proposal",
+          "files": [
+            "proposal"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-06T17:40:40.152Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "from": "ready",
+      "to": "designing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-06T17:42:28.642Z",
+      "by": {
+        "name": "exe.dev user",
+        "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+      },
+      "from": "designing",
+      "to": "ready"
+    },
+    {
+      "type": "invalidated",
+      "at": "2026-12-06T18:38:51.439Z",
+      "by": {
+        "name": "exe.dev user",
+        "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+      },
+      "cause": "artifact-review-required",
+      "message": "Invalidated because the change returned to designing and all artifacts require review.",
+      "affectedArtifacts": [
+        {
+          "type": "proposal",
+          "files": [
+            "proposal"
+          ]
+        },
+        {
+          "type": "specs",
+          "files": [
+            "default:worker/public-preview-runtime"
+          ]
+        },
+        {
+          "type": "verify",
+          "files": [
+            "default:worker/public-preview-runtime"
+          ]
+        },
+        {
+          "type": "design",
+          "files": [
+            "design"
+          ]
+        },
+        {
+          "type": "tasks",
+          "files": [
+            "tasks"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-06T18:38:51.439Z",
+      "by": {
+        "name": "exe.dev user",
+        "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+      },
+      "from": "ready",
+      "to": "designing"
+    },
+    {
+      "type": "invalidated",
+      "at": "2026-12-06T18:46:35.159Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "cause": "artifact-drift",
+      "message": "Invalidated because validated artifacts drifted: design [design]; tasks [tasks]",
+      "affectedArtifacts": [
+        {
+          "type": "design",
+          "files": [
+            "design"
+          ]
+        },
+        {
+          "type": "tasks",
+          "files": [
+            "tasks"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "invalidated",
+      "at": "2026-12-06T19:01:13.940Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "cause": "artifact-drift",
+      "message": "Invalidated because validated artifacts drifted: proposal [proposal]",
+      "affectedArtifacts": [
+        {
+          "type": "proposal",
+          "files": [
+            "proposal"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "invalidated",
+      "at": "2026-12-06T20:26:57.570Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "cause": "artifact-drift",
+      "message": "Invalidated because validated artifacts drifted: proposal [proposal]",
+      "affectedArtifacts": [
+        {
+          "type": "proposal",
+          "files": [
+            "proposal"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "invalidated",
+      "at": "2026-12-06T20:55:51.733Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "cause": "artifact-drift",
+      "message": "Invalidated because validated artifacts drifted: proposal [proposal]",
+      "affectedArtifacts": [
+        {
+          "type": "proposal",
+          "files": [
+            "proposal"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-06T20:56:40.156Z",
+      "by": {
+        "name": "exe.dev user",
+        "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+      },
+      "from": "designing",
+      "to": "ready"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-06T20:56:40.627Z",
+      "by": {
+        "name": "exe.dev user",
+        "email": "exedev@theseus-exe-shell-probe.exe.xyz"
+      },
+      "from": "ready",
+      "to": "implementing"
+    },
+    {
+      "type": "invalidated",
+      "at": "2026-12-06T21:01:33.437Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "cause": "artifact-drift",
+      "message": "Invalidated because validated artifacts drifted: design [design]; tasks [tasks]",
+      "affectedArtifacts": [
+        {
+          "type": "design",
+          "files": [
+            "design"
+          ]
+        },
+        {
+          "type": "tasks",
+          "files": [
+            "tasks"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-06T21:01:33.437Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "from": "implementing",
+      "to": "designing"
+    },
+    {
+      "type": "invalidated",
+      "at": "2026-12-06T21:02:18.997Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "cause": "artifact-drift",
+      "message": "Invalidated because validated artifacts drifted: design [design]",
+      "affectedArtifacts": [
+        {
+          "type": "design",
+          "files": [
+            "design"
+          ]
+        }
+      ]
     }
   ]
 }

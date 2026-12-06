@@ -405,7 +405,7 @@ function respondToRun(result: Awaited<ReturnType<typeof runStoredPublicBaseline>
     return;
   }
   if (result.report?.status === 'STORAGE_UNKNOWN') {
-    response(context.res, 503, { action: 'run', code: 'PUBLIC_HISTORY_UNKNOWN', digest, physicalCalls: state.physicalCalls, externalModelCalls: state.physicalCalls }, context.sourceHead);
+    response(context.res, 503, { action: 'run', code: 'PUBLIC_HISTORY_UNKNOWN', digest, physicalCalls: state.physicalCalls, externalModelCalls: state.physicalCalls, providerEvidence: state.providerEvidence }, context.sourceHead);
     return;
   }
   if (result.decision === 'INSUFFICIENT_ELIGIBILITY' && state.routeEligibility && !state.routeEligibility.eligible) {
@@ -438,7 +438,21 @@ async function handleRun(body: Record<string, unknown>, context: PilotContext) {
   }
   const digest = checkedDigest(body.digest);
   const state: RunState = { routeEligibility: null, providerEvidence: null, physicalCalls: 0 };
-  const result = await context.runStored(digest, context.options, createRouteResolver(context, state), context.clock);
+  let result: Awaited<ReturnType<typeof runStoredPublicBaseline>>;
+  try {
+    result = await context.runStored(digest, context.options, createRouteResolver(context, state), context.clock);
+  } catch (error) {
+    const code = errorCode(error);
+    response(context.res, errorStatus(code), {
+      action: 'run',
+      code,
+      digest,
+      physicalCalls: state.physicalCalls,
+      externalModelCalls: state.physicalCalls,
+      providerEvidence: state.providerEvidence,
+    }, context.sourceHead);
+    return;
+  }
   respondToRun(result, state, digest, context);
 }
 

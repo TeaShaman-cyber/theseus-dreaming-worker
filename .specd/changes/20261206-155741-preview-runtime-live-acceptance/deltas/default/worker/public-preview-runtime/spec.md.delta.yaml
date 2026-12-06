@@ -1,2 +1,19 @@
-- op: no-op
-  description: Preserve the existing public Preview runtime contract; this follow-up adds live deployment verification only.
+- op: modified
+  description: Define the public invocation-count aliases and preserve provider evidence across both returned-unknown and thrown readback failures.
+  selector:
+    type: section
+    matches: '^Requirement: Explicit bounded inference$'
+  content: |
+    The run action MUST require both operatorApproved=true and an exact staged SHA-256 digest. It MUST load and validate candidate bytes from PostgreSQL; caller-supplied candidate bytes are forbidden.
+
+    Readback MUST precede route selection. A completed or already-started work item MUST NOT trigger a duplicate inference call.
+
+    The only permitted route is the existing pinned baidu/ernie-5.5-flash-preview:free OpenRouter route. Before a new inference call, the runtime MUST verify that the existing key is usable, the exact catalog entry is unique and zero-priced for every pricing field, and PILOT_EXPIRES_AT is a valid future timestamp.
+
+    The runtime MUST make at most one invocation for one explicit operator-approved request. Missing key, unavailable catalog, nonzero price or expiry MUST fail closed with zero inference calls.
+
+    The request-local runtime counter MUST increment exactly once immediately before invoking the selected route's infer callback. The public response fields physicalCalls and externalModelCalls are compatibility aliases and MUST contain the same value from that one counter. The counter records an inference-adapter invocation attempt; it MUST NOT be treated as proof that the provider received or billed a request or returned a response.
+
+    Provider evidence emitted by the inference adapter, including request identifiers, status, failure diagnostics and usage when observed, MUST remain independently observable if a later journal write, readback or handler operation fails. If the runner returns STORAGE_UNKNOWN after an invocation, the HTTP response MUST retain the exact digest, both counter aliases and any provider evidence already emitted while continuing to report PUBLIC_HISTORY_UNKNOWN. If a later run-boundary operation throws, the runtime MUST return a typed failure with the exact digest, both counter aliases and any provider evidence already emitted. The runtime MUST NOT retry the invocation or invent a journal readback that was not returned. An unknown journal state MUST remain unknown; provider evidence MUST NOT be presented as proof of durable persistence.
+
+    Model output MUST remain a derived proposal, never canonical truth.
