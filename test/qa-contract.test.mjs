@@ -149,6 +149,18 @@ test('hosted PostgreSQL contract lane uses the runner PostgreSQL service without
   assert.match(runner, /server_version_num/);
 });
 
+test('public candidate migration and integration are exercised by the existing database QA lanes', () => {
+  const preview = readFileSync('.github/workflows/neon-ledger-preview.yml', 'utf8');
+  const heavy = readFileSync('.github/workflows/heavy-postgres.yml', 'utf8');
+  const runner = readFileSync('tools/ci/heavy-postgres', 'utf8');
+  const migration = 'infra/postgres/dw_public_candidates_v1.sql';
+  assert.equal(preview.split(migration).length-1,2);
+  assert.equal(runner.split(migration).length-1,2);
+  assert.ok(heavy.includes('src/dreaming/public-candidate-postgres.ts'));
+  assert.ok(heavy.includes('test/public-candidate-postgres.test.mjs'));
+  assert.ok(runner.includes('qa/postgres/public-candidate-integration.mjs'));
+});
+
 test('ledger mutation shard covers the Postgres storage adapter', () => {
   const manifest = readFileSync('scripts/mutation-shards.mjs', 'utf8');
   assert.match(manifest, /src\/dreaming\/proposal-ledger-postgres\.ts/);
