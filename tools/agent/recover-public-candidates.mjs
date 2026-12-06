@@ -9,7 +9,7 @@ async function main() {
     help: { type: 'boolean' },
   } });
   if (values.help) {
-    process.stdout.write('Usage: LEDGER_DATABASE_URL=... node tools/agent/recover-public-candidates.mjs [--digest sha256:<64 hex>]\n');
+    process.stdout.write('Usage: LEDGER_DATABASE_URL=... node --experimental-strip-types tools/agent/recover-public-candidates.mjs [--digest sha256:<64 hex>]\n');
     return;
   }
   if (process.argv.length > 4 || !process.env.LEDGER_DATABASE_URL)
