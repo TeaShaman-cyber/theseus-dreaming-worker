@@ -35,12 +35,20 @@ printf '%s\n' '== ledger migration replay =='
 psql -X -v ON_ERROR_STOP=1 -f infra/postgres/dw_ledger_v1.sql
 psql -X -v ON_ERROR_STOP=1 -f infra/postgres/dw_ledger_v1.sql
 
+printf '%s\n' '== public candidate custody migration replay =='
+psql -X -v ON_ERROR_STOP=1 -f infra/postgres/dw_public_candidates_v1.sql
+psql -X -v ON_ERROR_STOP=1 -f infra/postgres/dw_public_candidates_v1.sql
+
 printf '%s\n' '== ledger database contract ==' 
 psql -X -v ON_ERROR_STOP=1 -f infra/postgres/verify_dw_ledger_v1.sql
 
 printf '%s\n' '== ledger adapter integration ==' 
 LEDGER_DATABASE_URL="postgresql://dw_runtime_issue23:runtime-test@${PGHOST}:${PGPORT}/${PGDATABASE}" \
   node qa/postgres/ledger-adapter-integration.mjs
+
+printf '%s\n' '== public candidate custody integration =='
+LEDGER_DATABASE_URL="postgresql://dw_runtime_issue23:runtime-test@${PGHOST}:${PGPORT}/${PGDATABASE}" \
+  node qa/postgres/public-candidate-integration.mjs
 
 printf '%s\n' '== research work atomicity probe =='
 psql -X -v ON_ERROR_STOP=1 -f qa/postgres/work-atomicity-probe.sql
