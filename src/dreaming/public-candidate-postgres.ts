@@ -65,6 +65,24 @@ export function createPostgresPublicCandidateStore(options: Options) {
     if (stored!==candidate) throw new Error('PUBLIC_CANDIDATE_CORRUPT');
   }
 
+  /** Bounded read-only recovery index for operators; listing does not imply analysis or admission. */
+  async function listCandidates(): Promise<{digest:string;candidate:string}[]> {
+    let rows: {digest:string;candidate:unknown}[];
+    try {
+      rows=await withClient(async client=>(await client.query<{digest:string;candidate:unknown}>(
+        'SELECT digest, candidate FROM dw_ledger.public_candidates ORDER BY digest LIMIT 65')).rows);
+    } catch { throw new Error('PUBLIC_CANDIDATE_RECOVERY_UNKNOWN'); }
+    if (rows.length>64) throw new Error('PUBLIC_CANDIDATE_RECOVERY_BOUND');
+    try {
+      return rows.map(row=>{
+        if(typeof row.digest!=='string'||typeof row.candidate!=='string')
+          throw new Error('PUBLIC_CANDIDATE_CORRUPT');
+        validateCandidate(row.candidate,row.digest);
+        return {digest:row.digest,candidate:row.candidate};
+      });
+    } catch { throw new Error('PUBLIC_CANDIDATE_CORRUPT'); }
+  }
+
   /** Pilot-bounded history scan; fail closed rather than truncate or claim absence. */
   async function readAnalyzedVersions(inspect: ReportReader = input=>readPublicHypotheses(input,{
     journal:createPostgresPoolJournalStore(options),
@@ -91,7 +109,7 @@ export function createPostgresPublicCandidateStore(options: Options) {
     return [...versions].sort((a,b)=>a<b?-1:a>b?1:0);
   }
 
-  return { read, stage, readAnalyzedVersions };
+  return { read, stage, listCandidates, readAnalyzedVersions };
 }
 
 /** Store exact successful discovery output before returning its digest. */

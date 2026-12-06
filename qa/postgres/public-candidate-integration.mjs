@@ -18,6 +18,17 @@ const store=()=>createPostgresPublicCandidateStore({connectionString});
 await Promise.all([store().stage(candidate,digest),store().stage(candidate,digest)]);
 const recovered=await store().read(digest);
 assert.equal(recovered,candidate);
+const orphanCandidate=candidate.replace('public-custody-integration','public-custody-orphan');
+const orphanDigest=sha256Fingerprint(orphanCandidate);
+const recoveryClient=new Client({connectionString});
+try{
+  await recoveryClient.connect();
+  await recoveryClient.query(
+    'INSERT INTO dw_ledger.public_candidates (digest,candidate) VALUES ($1,$2)',
+    [orphanDigest,orphanCandidate]);
+}finally{await recoveryClient.end();}
+const recoveredCandidates=await store().listCandidates();
+assert.ok(recoveredCandidates.some(row=>row.digest===orphanDigest&&row.candidate===orphanCandidate));
 assert.equal(JSON.parse(recovered).packet.acceptedNewEvidence,false);
 assert.equal(preparePublicAdmission(recovered,digest).request.packet.acceptedNewEvidence,true);
 assert.equal(await store().read(sha256Fingerprint('not staged')),null);

@@ -402,3 +402,17 @@ A digest identifies content, not an authorization token. The protected
 runtime must independently establish operator admission and route eligibility.
 No HTTP endpoint, scheduler, cloud deployment or new authority is introduced.
 The existing heavy PostgreSQL lane exercises the composed restart and replay.
+
+### Operator recovery of staged candidates
+
+The bounded `listCandidates()` read-only adapter returns exact digest/bytes
+pairs for the at-most-64-row pilot ledger, validating every pair before
+returning it. This gives an operator a reconciliation path if a process
+commits a candidate but stops before returning its digest. The list is not a
+pending/analysis status, does not establish novelty or admission, and cannot
+invoke inference. A bound overflow, corrupt row or unavailable read fails closed. Use the
+read-only `tools/agent/recover-public-candidates.mjs` command with the existing
+`LEDGER_DATABASE_URL` to list digest/metadata pairs, then pass one digest with
+`--digest` to recover the exact candidate bytes. Neither command admits or
+executes a candidate. The existing database role already has SELECT authority;
+no new role, table, endpoint or scheduler is added.

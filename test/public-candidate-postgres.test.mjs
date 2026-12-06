@@ -62,6 +62,7 @@ test('missing is distinct from corrupt or unavailable readback',async()=>{
   assert.equal(await f.store().read(digest),null);
   f.rows.set(digest,candidate+' ');
   await assert.rejects(f.store().read(digest),/PUBLIC_CANDIDATE_CORRUPT/);
+  await assert.rejects(f.store().listCandidates(),/PUBLIC_CANDIDATE_CORRUPT/);
   f.state.readFails=true;
   await assert.rejects(f.store().read(digest),/PUBLIC_CANDIDATE_STORAGE_UNKNOWN/);
 });
@@ -129,6 +130,7 @@ test('history exceeding the explicit pilot bound does not masquerade as empty',a
     f.rows.set(sha256Fingerprint(bytes),bytes);
   }
   await assert.rejects(f.store().readAnalyzedVersions(async()=>({status:'NOT_RUN'})),/PUBLIC_HISTORY_BOUND/);
+  await assert.rejects(f.store().listCandidates(),/PUBLIC_CANDIDATE_RECOVERY_BOUND/);
 });
 
 test('history failure blocks discovery before public network access',async()=>{
@@ -154,4 +156,13 @@ test('stored baseline requires verified candidate custody before route selection
   await assert.rejects(runStoredPublicBaseline(digest,options,route),/PUBLIC_CANDIDATE_STORAGE_UNKNOWN/);
   assert.equal(routes,0);
   assert.equal(f.state.inserts,0);
+});
+
+test('committed candidate remains recoverable when staging readback fails',async()=>{
+  const f=fixture();
+  f.state.ambiguous=true;
+  f.state.readFails=true;
+  await assert.rejects(f.store().stage(candidate,digest),/PUBLIC_CANDIDATE_STORAGE_UNKNOWN/);
+  f.state.readFails=false;
+  assert.deepEqual(await f.store().listCandidates(),[{digest,candidate}]);
 });
