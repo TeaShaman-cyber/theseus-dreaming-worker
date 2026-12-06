@@ -13,7 +13,7 @@ type Options = {
 
 function validateDigest(digest: string) {
   if (typeof digest !== 'string' || !/^sha256:[a-f0-9]{64}$/.test(digest) || digest.length !== 71)
-    throw Error('CANDIDATE_DIGEST');
+    throw new Error('CANDIDATE_DIGEST');
 }
 
 function validateCandidate(candidate: string, digest: string) {
@@ -41,13 +41,13 @@ export function createPostgresPublicCandidateStore(options: Options) {
       rows=await withClient(async client=>(await client.query<{candidate: unknown}>(
         'SELECT candidate FROM dw_ledger.public_candidates WHERE digest = $1',[digest])).rows);
     } catch {
-      throw Error('PUBLIC_CANDIDATE_STORAGE_UNKNOWN');
+      throw new Error('PUBLIC_CANDIDATE_STORAGE_UNKNOWN');
     }
     if (rows.length===0) return null;
     const candidate=rows[0]?.candidate;
-    if (rows.length!==1 || typeof candidate!=='string') throw Error('PUBLIC_CANDIDATE_CORRUPT');
+    if (rows.length!==1 || typeof candidate!=='string') throw new Error('PUBLIC_CANDIDATE_CORRUPT');
     try { validateCandidate(candidate,digest); }
-    catch { throw Error('PUBLIC_CANDIDATE_CORRUPT'); }
+    catch { throw new Error('PUBLIC_CANDIDATE_CORRUPT'); }
     return candidate;
   }
 
@@ -61,8 +61,8 @@ export function createPostgresPublicCandidateStore(options: Options) {
       // A transport failure after commit is ambiguous; read using a fresh client.
     }
     const stored=await read(digest);
-    if (stored===null) throw Error('PUBLIC_CANDIDATE_WRITE_UNKNOWN');
-    if (stored!==candidate) throw Error('PUBLIC_CANDIDATE_CORRUPT');
+    if (stored===null) throw new Error('PUBLIC_CANDIDATE_WRITE_UNKNOWN');
+    if (stored!==candidate) throw new Error('PUBLIC_CANDIDATE_CORRUPT');
   }
 
   /** Pilot-bounded history scan; fail closed rather than truncate or claim absence. */
@@ -74,21 +74,21 @@ export function createPostgresPublicCandidateStore(options: Options) {
     try {
       rows=await withClient(async client=>(await client.query<{digest:string;candidate:string}>(
         'SELECT digest, candidate FROM dw_ledger.public_candidates ORDER BY digest LIMIT 65')).rows);
-    } catch { throw Error('PUBLIC_HISTORY_UNKNOWN'); }
-    if (rows.length>64) throw Error('PUBLIC_HISTORY_BOUND');
+    } catch { throw new Error('PUBLIC_HISTORY_UNKNOWN'); }
+    if (rows.length>64) throw new Error('PUBLIC_HISTORY_BOUND');
     const versions=new Set<string>();
     try {
       for (const row of rows) {
         const input=preparePublicAdmission(row.candidate,row.digest);
         if (input.request.task!==taskConfig.task) continue;
         const report=await inspect(input);
-        if (report.status==='STORAGE_UNKNOWN') throw Error('PUBLIC_HISTORY_UNKNOWN');
+        if (report.status==='STORAGE_UNKNOWN') throw new Error('PUBLIC_HISTORY_UNKNOWN');
         if (report.status!=='COMPLETE' && report.status!=='PARTIAL') continue;
         if (!report.validatedPerspectives || report.validatedPerspectives<1) continue;
         for (const version of publicIssueVersions(input.request.packet.evidence)) versions.add(version);
       }
-    } catch { throw Error('PUBLIC_HISTORY_UNKNOWN'); }
-    return [...versions].sort();
+    } catch { throw new Error('PUBLIC_HISTORY_UNKNOWN'); }
+    return [...versions].sort((a,b)=>a<b?-1:a>b?1:0);
   }
 
   return { read, stage, readAnalyzedVersions };

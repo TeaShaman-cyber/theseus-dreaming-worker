@@ -56,7 +56,7 @@ function optionsFor(raw: Options) {
   const versions=raw.knownVersions ?? [];
   if (!Array.isArray(versions) || versions.length>1792 || versions.some(v=>
     typeof v!=='string' || v.length!==71 || !/^sha256:[a-f0-9]{64}$/.test(v)))
-    throw Error('PUBLIC_DISCOVERY_CONFIG');
+    throw new Error('PUBLIC_DISCOVERY_CONFIG');
   return { repos, excluded, known:new Set(versions) };
 }
 
@@ -138,6 +138,22 @@ async function collectIssue(repo: string, chosen: ReturnType<typeof checkedIssue
   return evidence.length > before;
 }
 
+async function collectUnseenIssue(repo: string, choices: Awaited<ReturnType<typeof chooseIssues>>,
+    known: Set<string>, get: ReadPublicJson, evidence: Evidence[], sources: Source[]) {
+  let commentReads=0;
+  for (const chosen of choices) {
+    if (chosen.comments>0 && commentReads>=3) continue;
+    if (chosen.comments>0) commentReads++;
+    const itemEvidence: Evidence[] = [], itemSources: Source[] = [];
+    if (!await collectIssue(repo,chosen,get,itemEvidence,itemSources)) continue;
+    if (known.has(publicIssueVersions(itemEvidence)[0])) continue;
+    evidence.push(...itemEvidence);
+    sources.push(...itemSources);
+    return true;
+  }
+  return false;
+}
+
 /** Discover unaccepted public candidates only. No inference, private credentials or scheduler. */
 export async function discoverPublicPacket(raw: Options, fetchImpl: typeof fetch = fetch): Promise<DiscoveryResult> {
   const {repos,excluded,known} = optionsFor(raw);
@@ -156,18 +172,7 @@ export async function discoverPublicPacket(raw: Options, fetchImpl: typeof fetch
   try {
     for (const repo of repos) {
       const choices = await chooseIssues(repo,excluded,get);
-      let commentReads=0;
-      for (const chosen of choices) {
-        if (chosen.comments>0 && commentReads>=3) break;
-        if (chosen.comments>0) commentReads++;
-        const itemEvidence: Evidence[] = [], itemSources: Source[] = [];
-        if (!await collectIssue(repo,chosen,get,itemEvidence,itemSources)) continue;
-        if (known.has(publicIssueVersions(itemEvidence)[0])) continue;
-        evidence.push(...itemEvidence);
-        sources.push(...itemSources);
-        represented++;
-        break;
-      }
+      if (await collectUnseenIssue(repo,choices,known,get,evidence,sources)) represented++;
     }
     if (represented < 2) return {status:'INSUFFICIENT',requests};
     const ordered = evidence.sort((a,b)=>compareText(a.sourceRef,b.sourceRef));

@@ -106,3 +106,17 @@ test('known version scan bounds comment requests even when all available items w
   assert.equal(r.status,'INSUFFICIENT');
   assert.equal(r.requests,10);
 });
+
+test('exhausted comment budget still permits an unseen comment-free issue',async()=>{
+  const rows=repo=>Array.from({length:5},(_,i)=>row(repo,i+1,{comments:i<4?1:0}));
+  const knownVersions=publicIssueVersions(repos.flatMap(repo=>rows(repo).slice(0,3).flatMap(r=>[
+    {sourceRef:r.html_url,evidenceHash:sha256Fingerprint(r.body)},
+    {sourceRef:r.html_url+'#issuecomment-41',evidenceHash:sha256Fingerprint('Follow-up evidence')},
+  ])));
+  const f=fixture({override:(path,repo)=>path.endsWith('/issues')?Response.json(rows(repo)):
+    path.endsWith('/comments')?Response.json([{html_url:ref(repo,Number(path.split('/').at(-2)))+'#issuecomment-41',body:'Follow-up evidence',updated_at:'2026-12-05T12:00:00Z'}]):undefined});
+  const result=await discoverPublicPacket({repositories:repos,excludeRefs:[],knownVersions},f.fetchImpl);
+  assert.equal(result.status,'CANDIDATE');
+  assert.equal(result.requests,10);
+  assert.ok(JSON.parse(result.candidate).packet.evidence.every(e=>e.sourceRef.endsWith('/5')));
+});
