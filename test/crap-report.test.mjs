@@ -23,3 +23,16 @@ test('rejects inconsistent score and invalid coverage rather than reporting gree
  assert.throws(()=>summarizeMetrics([metric('bad',2,101)]),/CRAP_COVERAGE/);
  assert.throws(()=>summarizeMetrics([]),/CRAP_EMPTY/);
 });
+
+test('structural N/A is not measured coverage and is not scored as a hotspot',()=>{
+ const m=metric('emptyHook',1,100);
+ m.coverage={percent:100,status:'structural_na',unknownReason:null};
+ m.statementCoverage={percent:null,status:'structural_na',unknownReason:null};
+ m.branchCoverage={percent:null,status:'structural_na',unknownReason:null};
+ const r=summarizeMetrics([m]);
+ assert.equal(r.methods[0].coverageStatus,'structural_na');
+ assert.equal(r.methods[0].coverage,null);
+ assert.equal(r.methods[0].crap,null);
+ assert.equal(r.unknown,1);
+ assert.equal(r.above30,0);
+});

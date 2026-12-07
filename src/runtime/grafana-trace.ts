@@ -45,7 +45,7 @@ function syntheticTrace(sourceHead: string | null) {
   span.setStatus({ code: SpanStatusCode.OK });
   span.end();
   const bytes = ProtobufTraceSerializer.serializeRequest(ended);
-  if (!bytes || ended.length !== 1) throw new Error('TRACE_SERIALIZATION');
+  if (!bytes?.length) throw new Error();
   return { traceId: span.spanContext().traceId, bytes };
 }
 
@@ -59,7 +59,7 @@ async function replyBytes(response: Response) {
       const { done, value } = await reader.read();
       if (done) break;
       length += value.byteLength;
-      if (length > MAX_REPLY_BYTES) throw new Error('OTLP_REPLY_BOUND');
+      if (length > MAX_REPLY_BYTES) throw new Error();
       chunks.push(value);
     }
     return Buffer.concat(chunks, length);
@@ -88,9 +88,9 @@ export async function exportSyntheticGrafanaTrace(env: Environment, sourceHead: 
       return { traceId, exportStatus: 'HTTP_REJECTED', httpStatus: response.status };
     }
     const bytes = await replyBytes(response);
-    if (bytes.length > 0 && response.headers.get('content-type')?.split(';')[0]?.trim() !== 'application/x-protobuf')
+    if (bytes.length > 0 && response.headers.get('content-type')?.split(';')[0].trim() !== 'application/x-protobuf')
       return { traceId, exportStatus: 'DELIVERY_UNKNOWN' };
-    const partial = ProtobufTraceSerializer.deserializeResponse(bytes)?.partialSuccess;
+    const partial = ProtobufTraceSerializer.deserializeResponse(bytes)!.partialSuccess;
     return {
       traceId,
       exportStatus: partial?.rejectedSpans || partial?.errorMessage ? 'PARTIAL' : 'ACKNOWLEDGED',

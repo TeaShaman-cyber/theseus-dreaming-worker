@@ -22,7 +22,7 @@ No test or timeout assertion is disabled. Failed runs do not produce CRAP report
 The report builder accepts an existing coverage JSON, and is intended for
 the runner, not arbitrary historical coverage files. Do not assign a source
 commit to coverage collected on a different checkout. The report includes
-both coverage metrics, attribution status and unknown reasons. CRAP >30 is a
+both coverage metrics, attribution status and unknown reasons. Structurally inapplicable methods retain structural_na status and are unscored (included in the historical unknown/unscored count); the analyzer’s conventional 100% is not a measured coverage observation. CRAP >30 is a
 navigation aid, not an acceptance threshold. Statement coverage does not
 prove branch coverage; V8 branch counts can change between suites.
 
