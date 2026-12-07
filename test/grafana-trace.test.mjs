@@ -1,3 +1,5 @@
+import { exportPublicReadbackGrafanaTrace } from '../src/runtime/grafana-trace.ts';
+import { otlpFields, onlyField, otlpSpan } from './otlp-wire-helpers.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Readable } from 'node:stream';
@@ -109,4 +111,42 @@ test('reply byte bound is enforced and reader is released on both sides of the l
     assert.equal(stream.locked,false);
     assert.equal(cancelled,size===4096?0:1);assert.equal(pulls,0);
   }
+});
+
+test('known HTTP rejection survives errored response body cancellation',async()=>{
+  const stream=new ReadableStream({start(c){c.error(new Error('private-cancel-error'));}});
+  const r=await invoke(harness(async()=>new Response(stream,{status:401})));
+  assert.equal(r.body.exportStatus,'HTTP_REJECTED');
+  assert.equal(r.body.httpStatus,401);
+  assert.ok(!JSON.stringify(r.body).includes('private-cancel-error'));
+});
+
+test('readback exporter preserves explicit operation identity, exact timestamps and status boundary',async()=>{
+ for(const status of [200,399,400,503]){
+  let wire;
+  const start=Date.now()-50;
+  const receipt=await exportPublicReadbackGrafanaTrace(env,env.SOURCE_HEAD,async(_url,init)=>{
+   wire=Buffer.from(init.body);return new Response(null,{status:200});
+  },start,status);
+  assert.equal(receipt.exportStatus,'ACKNOWLEDGED');
+  const span=otlpSpan(wire);
+  assert.equal(onlyField(span,1).toString('hex'),receipt.traceId);
+  assert.equal(onlyField(span,5).toString(),'public.readback');
+  assert.equal(onlyField(span,7),BigInt(start)*1000000n);
+  assert.ok(onlyField(span,8)>=onlyField(span,7));
+  const attrs=new Map(span.get(9).map(bytes=>{const kv=otlpFields(bytes);return [onlyField(kv,1).toString(),otlpFields(onlyField(kv,2))];}));
+  assert.equal(attrs.size,3);
+  assert.equal(onlyField(attrs.get('theseus.scope'),1).toString(),'PUBLICATION_SAFE');
+  assert.equal(onlyField(attrs.get('http.response.status_code'),3),BigInt(status));
+  assert.equal(onlyField(attrs.get('theseus.external_model_calls'),3),0n);
+  assert.equal(onlyField(otlpFields(onlyField(span,15)),3),status>=400?2n:1n);
+ }
+});
+test('HTTP rejection cancels an unread response stream',async()=>{
+ let cancelled=0;
+ const stream=new ReadableStream({cancel(){cancelled++;}},{highWaterMark:0});
+ const r=await invoke(harness(async()=>new Response(stream,{status:401})));
+ assert.equal(r.body.exportStatus,'HTTP_REJECTED');
+ assert.equal(r.body.httpStatus,401);
+ assert.equal(cancelled,1);
 });

@@ -1,0 +1,2 @@
+- op: no-op
+  description: Existing explicit safe scope, bounded egress and evidence requirements preserved; add opt-in readback witness.
