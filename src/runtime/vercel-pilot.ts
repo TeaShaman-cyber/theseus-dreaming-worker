@@ -1,3 +1,4 @@
+import { exportSyntheticGrafanaTrace } from './grafana-trace.ts';
 import { Client } from 'pg';
 import historicalExclusions from '../../config/public-discovery-exclusions.json' with { type: 'json' };
 import {
@@ -241,7 +242,7 @@ async function inspectModelEligibility(token: string | undefined, fetchImpl: typ
   return evaluateModelEligibility(key.key, key.meta, catalog.pricing);
 }
 
-type PilotAction = 'probe' | 'discover' | 'readback' | 'run';
+type PilotAction = 'probe' | 'discover' | 'readback' | 'run' | 'trace-probe';
 type PilotContext = {
   env: Environment;
   fetchImpl: typeof fetch;
@@ -459,7 +460,7 @@ function parseAction(requestUrl: string | undefined): PilotAction | null {
   const actions = url.searchParams.getAll('action');
   if (actions.length !== 1 || [...url.searchParams.keys()].some(key => key !== 'action')) return null;
   const action = actions[0];
-  return ['probe', 'discover', 'readback', 'run'].includes(action) ? action as PilotAction : null;
+  return ['probe', 'discover', 'readback', 'run', 'trace-probe'].includes(action) ? action as PilotAction : null;
 }
 
 async function dispatchAction(action: PilotAction, body: Record<string, unknown>, context: PilotContext) {
@@ -490,6 +491,13 @@ export function createVercelPilotHandler(dependencies: Dependencies = {}) {
 
     try {
       const body = await readJsonObject(req);
+      if (action === 'trace-probe') {
+        exactFields(body, ['operatorApproved']);
+        if (body.operatorApproved !== true)
+          return response(res, 403, { action, code: 'OPERATOR_APPROVAL_REQUIRED', externalModelCalls: 0 }, sourceHead);
+        const receipt = await exportSyntheticGrafanaTrace(env, sourceHead, fetchImpl);
+        return response(res, 200, { action, ...receipt, externalModelCalls: 0 }, sourceHead);
+      }
       const connectionString = env.LEDGER_DATABASE_URL;
       if (!connectionString) throw new Error('LEDGER_BINDING_MISSING');
       const context: PilotContext = {

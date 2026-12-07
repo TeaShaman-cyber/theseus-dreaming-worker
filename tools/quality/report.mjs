@@ -14,9 +14,15 @@ export function summarizeMetrics(metrics){
   const expected=percent===null?null:m.complexity**2*(1-percent/100)**3+m.complexity;
   assert.ok(expected===null?m.crapScore===null:Number.isFinite(m.crapScore)&&Math.abs(m.crapScore-expected)<1e-8,'CRAP_SCORE');
   const stmt=m.statementCoverage,branch=m.branchCoverage;
+  const structural=m.coverage.status==='structural_na';
+  if(structural){
+   assert.ok(percent===100&&stmt.status==='structural_na'&&branch.status==='structural_na','CRAP_STRUCTURAL_NA');
+  } else {
+   assert.ok(m.coverage.status==='measured'?percent!==null:m.coverage.status==='unknown'&&percent===null,'CRAP_COVERAGE_STATUS');
+  }
   const kind=m.coverage.status!=='measured'?'N/A':stmt.status==='measured'?(branch.status==='measured'&&branch.percent<stmt.percent?'branch':'stmt'):'branch';
   return {file:m.relativePath,name:m.displayName,start:m.startLine,end:m.endLine,complexity:m.complexity,
-   coverage:percent,coverageKind:kind,statementCoverage:stmt,branchCoverage:branch,coverageStatus:m.coverage.status,unknownReason:m.coverage.unknownReason,crap:m.crapScore};
+   coverage:structural?null:percent,coverageKind:kind,statementCoverage:stmt,branchCoverage:branch,coverageStatus:m.coverage.status,unknownReason:m.coverage.unknownReason,crap:structural?null:m.crapScore};
  }).sort((a,b)=>(b.crap??-1)-(a.crap??-1)||a.file.localeCompare(b.file)||a.start-b.start||a.name.localeCompare(b.name));
  return {total:methods.length,unknown:methods.filter(m=>m.crap===null).length,above30:methods.filter(m=>m.crap!==null&&m.crap>30).length,methods};
 }

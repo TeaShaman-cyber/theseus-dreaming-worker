@@ -62,6 +62,8 @@ test('targeted mutation workflow delegates scope to the shard manifest', () => {
     'test/pilot2-critique.test.mjs',
     'src/runtime/vercel-pilot.ts',
     'test/vercel-pilot.test.mjs',
+    'src/runtime/grafana-trace.ts',
+    'test/grafana-trace.test.mjs',
   ]) {
     assert.ok(manifest.includes(required), 'missing mutation shard entry: ' + required);
   }
