@@ -2,3 +2,16 @@
 research/runs/20261204-native-observation-packet/packet.json -text
 research/runs/20261204-native-property-lookup/report.json -text
 artifacts/acceptance/native-public-review/** -text
+research/model-pool/live-acceptance/heldout-live-v5-manifest.json -text
+research/model-pool/live-acceptance/heldout-live-v5-observations.jsonl -text
+research/model-pool/live-acceptance/heldout-live-v5-readback.json -text
+research/model-pool/live-acceptance/heldout-live-v5-receipt.json -text
+research/model-pool/live-acceptance/heldout-live-v5-replay.jsonl -text
+research/model-pool/live-acceptance/heldout-live-v6-raw-manifest.json -text
+research/model-pool/live-acceptance/heldout-live-v6-raw-observations.jsonl -text
+research/model-pool/live-acceptance/heldout-live-v6-raw-readback.json -text
+research/model-pool/live-acceptance/heldout-source.json -text
+research/model-pool/live-acceptance/raw-custody.mjs -text
+research/model-pool/live-acceptance/run-heldout-live.mjs -text
+research/model-pool/live-acceptance/run-heldout-raw.mjs -text
+research/runs/20261204-native-receipt-projection/observations.json -text
