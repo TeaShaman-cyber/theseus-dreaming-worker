@@ -8,9 +8,9 @@ Architecture coordination: `TeaShaman-cyber/theseus-research#127`. Bootstrap imp
 
 ## Development surface
 
-Mastra Dev / Studio and its dedicated MCP gate were retired on 2026-12-07 (issue #223). Do not restart the old Builder services or treat their historical URLs as available. The tracked Cloudflare canary still contains Mastra dependencies pending removal; the Studio implementation has been retired and its synthetic receipt is covered by a native test; neither is an operating production service. Historical setup and experiment records remain in Git.
+The active public research candidate is the protected Vercel Preview (#134), using Neon and direct OpenRouter. The obsolete Mastra Studio/Builder/MCP and Cloudflare synthetic canary source/build path are retired under #223. Existing cloud resources and historical evidence are untouched. The portable Cloudflare public baseline is retained. Grafana/Langfuse integration on Vercel is deferred to #225.
 
-Use the repo-owned deterministic checks on the governed VM with Node 22:
+Run the repo-owned deterministic checks with Node 22:
 
 ```sh
 npm run check

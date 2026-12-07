@@ -1,5 +1,7 @@
 # Cloudflare target runtime readiness and pre-operational acceptance
 
+> Historical Mastra/Cloudflare synthetic-canary instructions below refer to Git main `2d5f7b7` before #223 retirement, not an available launch path. Current research: Vercel Preview (#134). Existing resources, schema data and prior trace evidence are preserved; native Vercel observability is deferred to #225. The retained configuration-only readiness probe does not establish live export.
+
 > Environment terminology: the current Cloudflare/Neon resources are a development/test environment. Cloudflare's technical deployment mode named `production` does not mean the Theseus project is a real production service.
 
 Issue: #23. Architecture authority: TeaShaman-cyber/theseus-research#127.

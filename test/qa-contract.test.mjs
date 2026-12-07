@@ -12,7 +12,7 @@ test('repository exposes one canonical development QA gate', () => {
     'npm run test',
     "python3 -m unittest discover -s test_py -p 'test_*.py'",
     'npm run typecheck',
-    'npm run cloudflare:check',
+    'npm run build:check',
     'python3 tools/reverse_trace/check_current.py',
     'git diff --check',
   ]) {
@@ -20,14 +20,10 @@ test('repository exposes one canonical development QA gate', () => {
   }
 });
 
-test('remaining Cloudflare candidate is built once and dry-run without provisioning', () => {
-  const gate = readFileSync('tools/dev/cloudflare-check', 'utf8');
+test('canonical build verifies actual standalone Vercel HTTP bundle without deployment', () => {
   const build = readFileSync('tools/ci/build-check', 'utf8');
-  assert.match(gate, /npm run build:check/);
-  assert.match(gate, /cf deploy --prebuilt --mode production --dry-run --no-provision/);
-  assert.match(build, /npm run build/);
-  assert.match(build, /cloudflare-readiness.mjs/);
-  assert.doesNotMatch(build, /mastra build|studio-smoke/);
+  assert.match(build, /node --test test\/vercel-preview-build.test.mjs/);
+  assert.doesNotMatch(build, /cf deploy|vercel deploy|mastra build|studio-smoke/);
 });
 
 test('hosted QA invokes the same canonical gate', () => {
@@ -61,8 +57,8 @@ test('targeted mutation workflow delegates scope to the shard manifest', () => {
     'src/dreaming/pilot2-critique-live.ts',
     'src/dreaming/proposal-ledger.ts',
     'src/dreaming/proposal-schema.ts',
-    'src/mastra/observability-routing.ts',
-    'src/mastra/pilot1-tracing.ts',
+    'src/runtime/observability-config.ts',
+    'src/runtime/pilot1-correlation.ts',
     'test/pilot2-critique.test.mjs',
     'src/runtime/vercel-pilot.ts',
     'test/vercel-pilot.test.mjs',

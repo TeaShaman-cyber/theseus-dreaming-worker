@@ -4,7 +4,7 @@ Before changing architecture, workflow semantics, storage, provider routing, or 
 
 Do not silently broaden the worker beyond that contract. If a requested change conflicts with it, surface the conflict and update the contract through the normal Issue/PR path before implementation.
 
-Session Search is an evidence/currentness dependency, never hypothesis authority. Mastra Studio/Agent Builder are retired development interfaces, not canonical state or production authority. Do not restart them. Remaining Cloudflare candidate dependencies are tracked for removal in #223.
+Session Search is an evidence/currentness dependency, never hypothesis authority. Mastra Studio/Agent Builder are retired development interfaces, not canonical state or production authority. Do not restart them. The obsolete Cloudflare synthetic canary is retired under #223; preserve the portable public baseline and historical evidence. Current research runtime is Vercel Preview (#134). Observability integration is deferred to #225; do not mistake configuration-only checks for live exporter acceptance.
 
 ## Advisory code readability
 

@@ -3,7 +3,7 @@ import type { Pilot1Correlation } from '../dreaming/pilot1-runner.ts';
 import {
   EXTERNAL_SAFE_SCOPE,
   OBSERVABILITY_SCOPE_KEY,
-} from './observability-routing.ts';
+} from './observability-config.ts';
 
 export function buildPilot1TracingEnvelope(correlation: Pilot1Correlation) {
   return {

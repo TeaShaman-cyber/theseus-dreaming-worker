@@ -2,7 +2,5 @@
 set -eu
 ROOT=$(git rev-parse --show-toplevel)
 cd "$ROOT"
-export THESEUS_RELEASE="${THESEUS_RELEASE:-$(git rev-parse HEAD)}"
-npm run build
-node tools/dev/cloudflare-readiness.mjs
+node --test test/vercel-preview-build.test.mjs
 printf '%s\n' 'BUILD_CHECK_PASS'

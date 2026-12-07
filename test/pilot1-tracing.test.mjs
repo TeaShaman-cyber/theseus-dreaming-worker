@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { buildPilot1TracingEnvelope } from '../src/mastra/pilot1-tracing.ts';
+import { buildPilot1TracingEnvelope } from '../src/runtime/pilot1-correlation.ts';
 import {
   EXTERNAL_SAFE_SCOPE,
   OBSERVABILITY_SCOPE_KEY,
-} from '../src/mastra/observability-routing.ts';
+} from '../src/runtime/observability-config.ts';
 
 const correlation = {
   scope: 'SYNTHETIC_FIXTURE',

@@ -58,9 +58,10 @@ test('native source preview preserves the retired Studio receipt exactly without
 
 test('retired Studio entrypoints and direct development dependencies cannot be launched by repository scripts', () => {
   const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
-  for (const path of ['src/mastra/index.ts', 'src/mastra/workflows/source-batch-preview.ts', 'tools/agent/sync-pilot1.mjs', 'tools/ci/studio-smoke.mjs', 'tools/patch_mcp_gate_path.py']) assert.equal(existsSync(path), false, path);
+  for (const path of ['src/mastra/index.ts', 'src/mastra/workflows/source-batch-preview.ts', 'tools/agent/sync-pilot1.mjs', 'tools/ci/studio-smoke.mjs', 'tools/patch_mcp_gate_path.py', 'src/runtime/cloudflare-worker.ts', 'cloudflare.config.ts']) assert.equal(existsSync(path), false, path);
   for (const script of ['dev', 'start', 'agent:check', 'agent:apply']) assert.equal(Object.hasOwn(pkg.scripts, script), false, script);
-  for (const dep of ['@mastra/editor', '@mastra/libsql', '@mastra/mcp', 'mastra']) assert.ok(!Object.hasOwn(pkg.dependencies, dep) && !Object.hasOwn(pkg.devDependencies, dep), dep);
-  assert.equal(pkg.scripts.build, 'cf build');
+  for (const dep of Object.keys({...pkg.dependencies, ...pkg.devDependencies})) assert.doesNotMatch(dep, /^(?:@mastra\/|mastra$|@ai-sdk\/openai-compatible$)/);
+  assert.ok(!Object.keys(pkg.scripts).some(name => name.startsWith('cloudflare:')));
+  assert.equal(pkg.scripts.build, pkg.scripts['build:vercel-preview']);
   assert.doesNotMatch(readFileSync('tools/ci/build-check', 'utf8'), /mastra build|studio-smoke/);
 });
