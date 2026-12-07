@@ -1,0 +1,16 @@
+{
+  "outcome": "INCOMPLETE",
+  "raw_sha": "a214b5f472dbd3ad70a48caff3c73ae47115a0d68bcbbaa946a27debb27e5259",
+  "request_sha": "1c54fb84c584671006ccb5b11f79890a1068dc166da92fe37eeaa6a48b1e0f8c",
+  "transfer": {
+    "bytes": 769,
+    "exit": 0,
+    "headers": {
+      "content-type": "application/json",
+      "retry-after": "1"
+    },
+    "http": 429,
+    "reason": null,
+    "seconds": 8.466746581019834
+  }
+}

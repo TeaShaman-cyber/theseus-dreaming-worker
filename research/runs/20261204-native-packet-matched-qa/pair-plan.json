@@ -1,0 +1,10 @@
+{
+  "attempt": "phase-qualified-02",
+  "max_calls": 2,
+  "order": [
+    "compact",
+    "expanded"
+  ],
+  "original_plan_sha": "61123093173c05c40fd6fd4eee4f1116faf0e54f8f730eadb1229c4646bc5471",
+  "retry": false
+}

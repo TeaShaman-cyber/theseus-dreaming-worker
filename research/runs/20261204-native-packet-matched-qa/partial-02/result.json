@@ -1,0 +1,23 @@
+{
+  "outcome": "INCOMPLETE",
+  "raw_sha": "a214b5f472dbd3ad70a48caff3c73ae47115a0d68bcbbaa946a27debb27e5259",
+  "request_sha": "2d50bcafafd8af24535e36363a32a164be6afa647d377d18d3c329aa3620226c",
+  "transfer": {
+    "bytes": 769,
+    "exit": 0,
+    "headers": {
+      "content-type": "application/json",
+      "retry-after": "1"
+    },
+    "http": 429,
+    "phases": {
+      "connect_seconds": 0.003045,
+      "curl_total_seconds": 8.231384,
+      "first_byte_seconds": 8.228479,
+      "first_header_seconds": 8.25699528597761,
+      "tls_seconds": 0.022145
+    },
+    "reason": null,
+    "seconds": 8.257061737007461
+  }
+}

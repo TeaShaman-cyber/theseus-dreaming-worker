@@ -1,0 +1,23 @@
+{
+  "diagnosis": {
+    "classification": "PROVIDER_REPORTED_ADMISSION_TIMEOUT",
+    "connect_seconds": 0.003045,
+    "curl_exit": 0,
+    "curl_total_seconds": 8.231384,
+    "first_byte_seconds": 8.228479,
+    "first_header_seconds": 8.25699528597761,
+    "first_sse_seconds": null,
+    "http": 429,
+    "limit_source": "upstream_provider_shared_pool",
+    "local_reason": null,
+    "phase_observation": "POLL_UPPER_BOUND",
+    "provider_error_code": "admission_queue_timeout",
+    "provider_execution": "UNKNOWN",
+    "reported_origin": "provider",
+    "reported_provider": "Particle AI",
+    "retry_after_seconds": 1,
+    "tls_seconds": 0.022145,
+    "total_seconds": 8.257061737007461
+  },
+  "raw_sha": "a214b5f472dbd3ad70a48caff3c73ae47115a0d68bcbbaa946a27debb27e5259"
+}

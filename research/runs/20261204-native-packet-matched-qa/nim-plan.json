@@ -1,0 +1,31 @@
+{
+  "backend_observed_previously": "private/nvidia/nemotron-3.5-super-120b-a12b",
+  "max_calls": 2,
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "order": [
+    "compact",
+    "expanded"
+  ],
+  "original_plan_sha": "61123093173c05c40fd6fd4eee4f1116faf0e54f8f730eadb1229c4646bc5471",
+  "profile": {
+    "host": "nvidi-nim.int.exe.xyz",
+    "max_tokens": 131072,
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "options": {
+      "reasoning_effort": "high",
+      "temperature": 1,
+      "top_p": 0.95
+    }
+  },
+  "requests": {
+    "compact": {
+      "bytes": 9258,
+      "sha256": "fc469aa9397b86a46cbf79c346e8ef582052c79d638a3c33970d5a5edebfec7c"
+    },
+    "expanded": {
+      "bytes": 105276,
+      "sha256": "b5d464a285a16a8a7f78cc7d92622bcdbc134b240dd6add6621f07e811af5380"
+    }
+  },
+  "retry": false
+}
