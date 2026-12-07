@@ -1,0 +1,10 @@
+{
+  "arms": {
+    "compact": "INCOMPLETE",
+    "expanded": "NOT_STARTED"
+  },
+  "attempt": "phase-qualified-02",
+  "reason": "ARM_NOT_COMPLETE",
+  "source_sha": "7122d1cbe10cda88a8dd7258dd10e68d46019018",
+  "status": "INCOMPLETE"
+}
