@@ -30,7 +30,7 @@ export async function buildVercelPreview(outputDirectory = resolve(root, '.verce
       runtime: 'nodejs22.x',
       handler: 'index.cjs',
       launcherType: 'Nodejs',
-      shouldAddHelpers: true,
+      shouldAddHelpers: false,
       regions: ['fra1'],
       maxDuration: 300,
     }) + '\n');

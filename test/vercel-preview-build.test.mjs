@@ -19,15 +19,37 @@ test('the actual bundled pilot starts outside the repository without installed d
     assert.equal(config.maxDuration,300);
     assert.deepEqual(config.regions,['fra1']);
     assert.equal(config.handler,'index.cjs');
+    assert.equal(config.shouldAddHelpers,false);
     assert.deepEqual((await readdir(fn)).sort(),['.vc-config.json','index.cjs']);
     const result=execFileSync(process.execPath,['-e',`
+      const http=require('node:http');
       const h=require('./index.cjs').default;
       if(typeof h!=='function') throw Error('HANDLER_MISSING');
-      const res={setHeader(){},end(s){console.log(JSON.stringify({status:this.statusCode,body:JSON.parse(s)}))}};
-      h({method:'GET',url:'/api/pilot'},res);
-    `],{cwd:fn,env:{VERCEL_ENV:'preview'},encoding:'utf8',timeout:5000});
-    assert.equal(JSON.parse(result).status,404);
-    assert.equal(JSON.parse(result).body.code,'PREVIEW_ONLY');
+      const getRes={statusCode:200,setHeader(){},end(s){this.body=s??'';}};
+      (async()=>{
+        await h({method:'GET',url:'/api/pilot'},getRes);
+        const server=http.createServer((req,res)=>{void h(req,res);});
+        await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+        try {
+          const address=server.address();
+          const response=await fetch('http://127.0.0.1:'+address.port+'/api/pilot?action=readback',{
+            method:'POST',headers:{'content-type':'application/json'},body:'{"unexpected":true}',
+          });
+          const body=await response.json();
+          console.log(JSON.stringify({
+            get:{status:getRes.statusCode,body:JSON.parse(getRes.body)},
+            post:{status:response.status,body},
+          }));
+        } finally {
+          await new Promise((resolve,reject)=>server.close(error=>error?reject(error):resolve()));
+        }
+      })().catch(error=>{console.error(error);process.exitCode=1;});
+    `],{cwd:fn,env:{VERCEL_ENV:'preview',LEDGER_DATABASE_URL:'fixture'},encoding:'utf8',timeout:10000});
+    const resultBody=JSON.parse(result);
+    assert.equal(resultBody.get.status,404);
+    assert.equal(resultBody.get.body.code,'PREVIEW_ONLY');
+    assert.equal(resultBody.post.status,400);
+    assert.equal(resultBody.post.body.code,'PILOT_BODY_FIELDS');
     await assert.rejects(buildVercelPreview(out),{code:'EEXIST'});
   }finally{await rm(root,{recursive:true,force:true});}
 });

@@ -18,6 +18,22 @@
   position:
     parent:
       type: section
+      matches: '^Requirement: Preview-only access boundary$'
+    after:
+      type: section
+      matches: '^Scenario: protected Preview remains private$'
+  content: |
+    #### Scenario: raw JSON request body reaches the bounded parser
+
+    - **GIVEN** the function is built for the Vercel Node launcher and the handler parses the raw IncomingMessage async iterator
+    - **WHEN** a JSON POST containing a disallowed field crosses the bundled HTTP handler boundary
+    - **THEN** the Build Output API function config sets `shouldAddHelpers` to false
+    - **AND** the complete request body reaches the handler
+    - **AND** the disallowed field is rejected as `PILOT_BODY_FIELDS`, not misread as an empty body
+- op: added
+  position:
+    parent:
+      type: section
       matches: '^Requirement: Read-only probe$'
     after:
       type: section

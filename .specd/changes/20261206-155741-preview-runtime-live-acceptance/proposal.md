@@ -8,6 +8,8 @@ Deploy the tracked public research pilot to the existing protected Vercel Previe
 
 The public run route creates a request-local `RunState`. Its single `physicalCalls` counter increments immediately before the runtime invokes the selected `infer` callback. The response exposes that same count under both `physicalCalls` and the compatibility field `externalModelCalls`; these are aliases, not independent counters.
 
+The Preview function also parses bounded JSON directly from the raw Node `IncomingMessage` async iterator. Vercel's optional Node helpers read and restore the body through event listeners; a local reproduction confirmed that the original async iterator then yields no bytes. This makes an invalid JSON body appear empty and can bypass strict body-field validation.
+
 Provider evidence is captured separately by the adapter's `onEvidence` callback. The adapter emits success evidence after a provider response, or failure evidence before rethrowing a classified provider error. `executePerspective` turns provider exceptions into failure journal events.
 
 There are two later storage/readback failure paths:
@@ -32,6 +34,8 @@ The two composition tests prove the real journal/readback paths; the two handler
 
 Clarify the spec: `physicalCalls` and `externalModelCalls` are two response fields mirroring one runtime-owned invocation-attempt counter. The counter increments immediately before the `infer` callback. It is not proof of provider receipt, billing or successful completion. Provider evidence and journal state are separate facts.
 
+For the Vercel Node function, set Build Output API `shouldAddHelpers: false` so the raw async-iterator body parser receives the original request stream. Extend the standalone artifact test to send a real JSON POST through a Node HTTP server backed by the built handler and prove that an unexpected field is rejected rather than silently treated as an empty body.
+
 Then build and deploy the exact committed artifact to the existing Vercel project `theseus-dreaming-worker-preview`, Preview target only. Independently read back deployment identity and SSO protection. Invoke the read-only probe first; only if the existing candidate table is present, perform one bounded public discovery and read back the returned exact digest. Do not invoke `run`, migrate, grant access, alter bindings, create aliases or bypass SSO.
 
 ## Specs affected
@@ -53,6 +57,8 @@ _none_
 - `test_py/test_specd_graph_links.py`: graph snapshot count currently expects 10 while the repository index reports 11; this is a stale snapshot correction, not a new spec introduced by this change.
 - `.github/workflows/mutation.yml`: raise only the `vercel-pilot` mutation feedback timeout from 30 to 60 minutes as a bounded experiment; retain the existing 60-minute ledger shards and 30-minute default for other shards.
 - `test/qa-contract.test.mjs`: update the workflow contract test to assert the extended timeout for both ledger and Vercel pilot shards while preserving the 30-minute default.
+- `api/pilot.ts`, `tools/build/build-vercel-preview.mjs`, and `vercel.json`: the protected function entry point, Build Output API configuration and Preview routing boundary.
+- `test/vercel-preview-build.test.mjs`: verify the helper setting and a real JSON POST through the bundled handler.
 - Existing Vercel project `theseus-dreaming-worker-preview`, protected Preview deployment only.
 - Existing Neon `dw_ledger.public_candidates` custody table; no schema or permission change.
 
@@ -66,7 +72,7 @@ The managed exe.dev shell has two Node runtimes: raw `/bin/node` is v18.19.1 (AB
 
 The current worktree also has a broken project dependency projection: its root `node_modules` symlink resolves through `dw-native-public-review` and `dw-strict-model-json-54` to a 188 KiB directory without the locked `esbuild@0.28.2` package. The canonical local check reached 673/674 JavaScript tests; the only failure was `test/vercel-preview-build.test.mjs` being unable to resolve esbuild. No install was attempted because following the cross-worktree symlink could mutate another worktree. This environment prerequisite is tracked separately in Cloud Shell issue #14; the local canonical check remains blocked by that projection, but the hosted clean install already resolved the locked tree, so repairing the local projection is not a prerequisite for this PR.
 
-The standalone Build Output API contains `functions/api/pilot.func`, explicitly targets Node 22 and `fra1`, and sets a 300-second function limit. The Vercel project's account-level default currently reports Node 26.x, so the deployed function metadata must independently confirm the function-specific Node 22 configuration. The project is `theseus-dreaming-worker-preview`; `semyon-s-nakama` is the Vercel scope/team, not the project name.
+The standalone Build Output API contains `functions/api/pilot.func`, explicitly targets Node 22 and `fra1`, sets a 300-second function limit, and must set `shouldAddHelpers` to false. Vercel's `addHelpers` implementation reads the body and restores `.read`, `.on` and `.addListener` through a `PassThrough`; the original `Readable` async iterator remains exhausted. A local Node stream reproduction yielded the original bytes on the first read and an empty stream on the second. The Vercel project's account-level default currently reports Node 26.x, so the deployed function metadata must independently confirm the function-specific Node 22 configuration. The project is `theseus-dreaming-worker-preview`; `semyon-s-nakama` is the Vercel scope/team, not the project name.
 
 The live sequence remains deliberately non-inferential: probe reports existing bindings and table availability; discovery stages only a validated public candidate; readback uses the exact returned digest and verified journal state. Probe may call OpenRouter key/catalog endpoints to report eligibility, and discover makes public GitHub API requests. The guarantee is zero inference-adapter invocations (`externalModelCalls = 0`), not zero external HTTP requests. Missing storage or table availability is a stop condition, not permission to migrate or grant.
 

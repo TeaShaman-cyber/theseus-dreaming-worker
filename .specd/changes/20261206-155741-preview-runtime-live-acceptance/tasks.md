@@ -55,8 +55,9 @@
       (QA: complete mutation evidence; timeout/cancellation is not a pass)
 
 - [ ] 0.11 Run exact-head canonical QA and the full mutation shard.
+      Additional implementation evidence: test/vercel-pilot.test.mjs strengthens existing boundary assertions against the 56 survivors. tools/build/build-vercel-preview.mjs disables body-consuming Vercel helpers; test/vercel-preview-build.test.mjs checks the generated setting and real HTTP POST. The focused combined suite passes 66/66. Mutation survival after these changes remains unverified.
       `tools/dev/check`, `tools/dev/specd-check`, `test_py/test_specd_graph_links.py`, and the `vercel-pilot` mutation shard.
-      Approach: set `SPECD_DIFF_BASE` from PR #222's `baseRefOid` and run `SPECD_DIFF_BASE=$(gh pr view 222 -R TeaShaman-cyber/theseus-dreaming-worker --json baseRefOid --jq .baseRefOid) theseus-run ./tools/dev/check` only after the dependency projection is safe; otherwise require the clean hosted QA job from `.github/workflows/qa.yml`. Then run `theseus-run npm run mutation -- vercel-pilot` and retain the receipt. The full canonical tools/dev/check passed with SPECD_DIFF_BASE=a2cbe0d0ad8f0f1220c43533c0fc3009f22a3745 on the current worktree, including JavaScript 677/677, Python 136/136, graph 4/4, lint, typecheck, build:check, cloudflare:check, goal contract, reverse trace and shell checks. It used a read-only NODE_PATH to the exact locked esbuild already in .mastra/output; no dependency projection was mutated. Exact committed-head hosted CI and a complete 553-mutant receipt remain pending. A timeout/cancellation is not a pass.
+      Approach: set `SPECD_DIFF_BASE` from PR #222's current `baseRefOid` and run the canonical `theseus-run ./tools/dev/check`; retain the exact-head hosted QA receipt as a separate gate. The previous canonical worktree check passed JavaScript 677/677, Python 136/136, graph 4/4, lint, typecheck, build:check, cloudflare:check, goal contract, reverse trace and shell checks using a read-only NODE_PATH to the locked esbuild package. The first completed hosted `vercel-pilot` shard ran 24m18s and produced a receipt: 557 mutants, 331 killed, 56 survived, 170 compile errors, 0 timeout, score 85.53, disposition `SURVIVORS_REQUIRE_CLASSIFICATION`. The 60-minute timeout is sufficient; this is a real mutation-threshold failure, not a timeout. Classify survivors and add missing behavioral assertions without lowering the threshold. A timeout/cancellation is not a pass.
       (Req: Preview-only access boundary, Read-only probe, Bounded public discovery, Exact staged readback, Explicit bounded inference, Separation of authority)
 
 - [x] 0.12 Conduct the independent Haiku 5.5 review.
@@ -77,7 +78,7 @@
 
 - [ ] 1.2 Build and deploy the exact committed standalone artifact to Preview.
       `.vercel/output`, existing Vercel project `theseus-dreaming-worker-preview`: build from exact HEAD, deploy prebuilt to Preview only, skip domain assignment.
-      Approach: run `theseus-run npm run build:vercel-preview`; inspect the function-only Build Output API and Node 22 / fra1 / 300-second config; deploy with `theseus-run vercel deploy --prebuilt --environment preview --project theseus-dreaming-worker-preview --skip-domain --yes`. Do not use `--verify`, `--prod`, or `--create-if-missing`.
+      Approach: run `theseus-run npm run build:vercel-preview`; inspect the function-only Build Output API and Node 22 / fra1 / 300-second config with `shouldAddHelpers: false`; deploy with `theseus-run vercel deploy --prebuilt --environment preview --project theseus-dreaming-worker-preview --skip-domain --yes`. Do not use `--verify`, `--prod`, or `--create-if-missing`.
       (Req: Preview-only access boundary)
 
 - [ ] 1.3 Read back deployment identity and protection.

@@ -90,10 +90,14 @@ test('the recovered exclusion set is exact, bounded and immutable input',()=>{
 
 test('route is preview-only and POST-only',async()=>{
   const prod=harness({env:{VERCEL_ENV:'production'}});
-  assert.equal((await invoke(prod,'probe')).status,404);
+  const production=await invoke(prod,'probe');
+  assert.equal(production.status,404);
+  assert.equal(production.body.code,'PREVIEW_ONLY');
   assert.equal(prod.state.db,0);
   const get=harness();
-  assert.equal((await invoke(get,'probe',{}, {method:'GET'})).status,404);
+  const method=await invoke(get,'probe',{}, {method:'GET'});
+  assert.equal(method.status,404);
+  assert.equal(method.body.code,'PREVIEW_ONLY');
   assert.equal(get.state.db,0);
 });
 
@@ -101,6 +105,7 @@ test('probe reads database and current model eligibility without inference',asyn
   const h=harness({env:{PILOT_EXPIRES_AT:'999'}});
   const r=await invoke(h,'probe');
   assert.equal(r.status,200);
+  assert.equal(r.body.action,'probe');
   assert.equal(r.body.sourceHead,'fixture-head');
   assert.equal(r.body.database.public_candidates,true);
   assert.equal(r.body.modelAccess.eligible,true);
@@ -114,7 +119,9 @@ test('discover preserves the recovered 44 roots and accepts only bounded additiv
   const h=harness({env:{PILOT_EXPIRES_AT:'1'}});
   const r=await invoke(h,'discover',{additionalExcludeRefs:[ref]});
   assert.equal(r.status,200);
+  assert.equal(r.body.action,'discover');
   assert.equal(r.body.status,'CANDIDATE');
+  assert.equal(r.body.staged,true);
   assert.equal(r.body.digest,digest);
   assert.equal(r.body.externalModelCalls,0);
   assert.equal(h.state.discover[0].excludeRefs.length,45);
@@ -135,6 +142,7 @@ test('readback returns the exact staged candidate after expiry without model wor
   const h=harness({env:{PILOT_EXPIRES_AT:'1'}});
   const r=await invoke(h,'readback',{digest});
   assert.equal(r.status,200);
+  assert.equal(r.body.action,'readback');
   assert.equal(r.body.digest,digest);
   assert.equal(r.body.candidate,candidate);
   assert.equal(r.body.result.decision,'READBACK');
@@ -146,7 +154,10 @@ test('readback returns the exact staged candidate after expiry without model wor
 
 test('run requires explicit operator approval and exact digest before storage or route access',async()=>{
   const h=harness();
-  assert.equal((await invoke(h,'run',{digest,operatorApproved:false})).status,403);
+  const denied=await invoke(h,'run',{digest,operatorApproved:false});
+  assert.equal(denied.status,403);
+  assert.equal(denied.body.action,'run');
+  assert.equal(denied.body.code,'OPERATOR_APPROVAL_REQUIRED');
   assert.equal((await invoke(h,'run',{operatorApproved:true})).status,400);
   assert.equal(h.state.run.length,0);
   assert.equal(h.state.fetch.length,0);
@@ -157,6 +168,7 @@ test('expired run fails closed before key/catalog access or inference',async()=>
   const h=harness({env:{PILOT_EXPIRES_AT:'999'}});
   const r=await invoke(h,'run',{digest,operatorApproved:true});
   assert.equal(r.status,409);
+  assert.equal(r.body.action,'run');
   assert.equal(r.body.code,'EXPIRED');
   assert.equal(h.state.fetch.length,0);
   assert.equal(h.state.inference,0);
@@ -166,6 +178,7 @@ test('run uses only the pinned zero-price ERNIE route and counts physical infere
   const h=harness();
   const r=await invoke(h,'run',{digest,operatorApproved:true});
   assert.equal(r.status,200);
+  assert.equal(r.body.action,'run');
   assert.equal(r.body.result.decision,'BASELINE_VALIDATED');
   assert.equal(r.body.physicalCalls,1);
   assert.equal(r.body.externalModelCalls,1);
@@ -182,7 +195,9 @@ test('run rejects non-zero catalog pricing without model inference',async()=>{
   }});
   const r=await invoke(h,'run',{digest,operatorApproved:true});
   assert.equal(r.status,409);
+  assert.equal(r.body.action,'run');
   assert.equal(r.body.code,'MODEL_NOT_ZERO_PRICED');
+  assert.equal(r.body.eligibility.eligible,false);
   assert.equal(h.state.inference,0);
 });
 
@@ -204,6 +219,7 @@ test('readback reports a missing candidate without consulting the journal',async
   const h=harness({storeFactory:()=>({read:async()=>null})});
   const r=await invoke(h,'readback',{digest});
   assert.equal(r.status,404);
+  assert.equal(r.body.action,'readback');
   assert.equal(r.body.code,'NOT_FOUND');
   assert.equal(h.state.run.length,0);
   assert.equal(h.state.inference,0);
@@ -259,6 +275,7 @@ test('readback never disguises unknown journal storage as an empty result',async
   const h=harness({runStored:async()=>({decision:'READBACK',attemptedPasses:0,report:{status:'STORAGE_UNKNOWN'}})});
   const r=await invoke(h,'readback',{digest});
   assert.equal(r.status,503);
+  assert.equal(r.body.action,'readback');
   assert.equal(r.body.code,'PUBLIC_HISTORY_UNKNOWN');
   assert.equal(h.state.inference,0);
 });
@@ -531,12 +548,14 @@ test('discover preserves insufficient and upstream failure outcomes without infe
   const insufficient=harness({discover:async()=>({status:'INSUFFICIENT',requests:4})});
   const short=await invoke(insufficient,'discover');
   assert.equal(short.status,200);
+  assert.equal(short.body.action,'discover');
   assert.equal(short.body.status,'INSUFFICIENT');
   assert.equal(short.body.requests,4);
   assert.equal(short.body.externalModelCalls,0);
   const failed=harness({discover:async()=>({status:'UNAVAILABLE',code:'GITHUB_UNAVAILABLE',httpStatus:429,requests:2})});
   const bad=await invoke(failed,'discover');
   assert.equal(bad.status,502);
+  assert.equal(bad.body.action,'discover');
   assert.equal(bad.body.status,'UNAVAILABLE');
   assert.equal(bad.body.code,'GITHUB_UNAVAILABLE');
   assert.equal(bad.body.httpStatus,429);
@@ -547,10 +566,12 @@ test('readback storage corruption and recovery uncertainty remain distinct HTTP 
   const corrupt=harness({storeFactory:()=>({read:async()=>{throw new Error('PUBLIC_CANDIDATE_CORRUPT');}})});
   const c=await invoke(corrupt,'readback',{digest});
   assert.equal(c.status,409);
+  assert.equal(c.body.action,'readback');
   assert.equal(c.body.code,'PUBLIC_CANDIDATE_CORRUPT');
   const unknown=harness({storeFactory:()=>({read:async()=>{throw new Error('PUBLIC_CANDIDATE_RECOVERY_UNKNOWN');}})});
   const u=await invoke(unknown,'readback',{digest});
   assert.equal(u.status,503);
+  assert.equal(u.body.action,'readback');
   assert.equal(u.body.code,'PUBLIC_CANDIDATE_RECOVERY_UNKNOWN');
 });
 
@@ -634,6 +655,10 @@ test('non-error thrown values become PILOT_RUNTIME_UNKNOWN while uppercase error
   const unknown=await invoke(thrown,'discover');
   assert.equal(unknown.status,500);
   assert.equal(unknown.body.code,'PILOT_RUNTIME_UNKNOWN');
+  const prefixed=harness({discover:async()=>{throw new Error('prefixPUBLIC_HISTORY_BOUND');}});
+  assert.equal((await invoke(prefixed,'discover')).body.code,'PILOT_RUNTIME_UNKNOWN');
+  const suffixed=harness({discover:async()=>{throw new Error('PUBLIC_HISTORY_BOUNDsuffix');}});
+  assert.equal((await invoke(suffixed,'discover')).body.code,'PILOT_RUNTIME_UNKNOWN');
   const known=harness({discover:async()=>{throw new Error('PUBLIC_HISTORY_BOUND');}});
   const bounded=await invoke(known,'discover');
   assert.equal(bounded.status,409);
@@ -660,4 +685,153 @@ test('run preserves provider evidence when the runner returns unknown journal st
   assert.equal(r.body.externalModelCalls,1);
   assert.deepEqual(r.body.providerEvidence,{requestId:'fixture-request'});
   assert.equal(h.state.inference,1);
+});
+
+
+test('request body length headers and the exact byte ceiling are enforced without off-by-one rejection',async()=>{
+  const small=harness();
+  const smallRequest=makeRequest('probe');
+  smallRequest.headers['content-length']='2';
+  const accepted=await invokeRequest(small,smallRequest);
+  assert.equal(accepted.status,200);
+  assert.equal(accepted.body.action,'probe');
+
+  const declaredLimit=harness();
+  const declaredRequest=makeRequest('probe');
+  declaredRequest.headers['content-length']='64000';
+  assert.equal((await invokeRequest(declaredLimit,declaredRequest)).status,200);
+
+  const prefix='{"padding":"';
+  const suffix='"}';
+  const exactBody=Buffer.from(prefix+'x'.repeat(64_000-prefix.length-suffix.length)+suffix);
+  assert.equal(exactBody.length,64_000);
+  const actualRequest=Readable.from([exactBody]);
+  actualRequest.method='POST';
+  actualRequest.url='/api/pilot?action=probe';
+  actualRequest.headers={'content-type':'application/json'};
+  const actualLimit=await invokeRequest(harness(),actualRequest);
+  assert.equal(actualLimit.status,400);
+  assert.equal(actualLimit.body.code,'PILOT_BODY_FIELDS');
+});
+
+test('digest and public issue reference validators reject prefixes, suffixes and line terminators',async()=>{
+  for (const invalid of ['x'+digest,digest+'x',digest+'\n']) {
+    const r=await invoke(harness(),'readback',{digest:invalid});
+    assert.equal(r.status,400);
+    assert.equal(r.body.code,'CANDIDATE_DIGEST');
+  }
+  for (const invalid of [
+    'prefix'+ref,
+    ref+'\n',
+    ref.replace('github.com','githubXcom'),
+    [ref],
+  ]) {
+    const r=await invoke(harness(),'discover',{additionalExcludeRefs:[invalid]});
+    assert.equal(r.status,400);
+    assert.equal(r.body.code,'PUBLIC_DISCOVERY_CONFIG');
+  }
+});
+
+test('discover with no caller exclusions preserves only the fixed historical set',async()=>{
+  const h=harness();
+  const r=await invoke(h,'discover');
+  assert.equal(r.status,200);
+  assert.equal(r.body.action,'discover');
+  assert.equal(r.body.staged,true);
+  assert.equal(r.body.additionalExclusions,0);
+  assert.equal(h.state.discover[0].excludeRefs.length,44);
+  assert.deepEqual(h.state.discover[0].excludeRefs,DEFAULT_EXCLUDE_REFS);
+});
+
+test('expiry accepts the maximum valid JavaScript Date timestamp',async()=>{
+  const h=harness({env:{PILOT_EXPIRES_AT:'8640000000000000'},clock:()=>1});
+  const r=await invoke(h,'probe');
+  assert.equal(r.status,200);
+  assert.equal(r.body.expiry.valid,true);
+  assert.equal(r.body.expiry.expired,false);
+  assert.equal(r.body.expiry.expiresAt,new Date(8.64e15).toISOString());
+});
+
+test('OpenRouter key metadata rejects non-record JSON shapes and preserves nonzero metadata',async()=>{
+  for (const invalid of [null,7,'metadata',false,[]]) {
+    const h=harness({fetchImpl:async url=>{
+      h.state.fetch.push(String(url));
+      if(String(url).endsWith('/key')) return Response.json({data:invalid});
+      return Response.json({data:[{id:PINNED_PUBLIC_MODEL,pricing:{prompt:'0',completion:'0'}}]});
+    }});
+    const r=await invoke(h,'probe');
+    assert.equal(r.body.modelAccess.code,'KEY_METADATA');
+    assert.equal(r.body.modelAccess.eligible,false);
+    assert.equal(h.state.fetch.length,1);
+  }
+
+  const metadata=harness({fetchImpl:async url=>{
+    metadata.state.fetch.push(String(url));
+    if(String(url).endsWith('/key')) return Response.json({data:{
+      limit:500,limit_remaining:400,is_free_tier:true,free_model_daily_requests:{remaining:9},
+    }});
+    return Response.json({data:[{id:PINNED_PUBLIC_MODEL,pricing:{prompt:'0',completion:'0'}}]});
+  }});
+  const r=await invoke(metadata,'probe');
+  assert.deepEqual(r.body.modelAccess.meta,{
+    limit:500,limitRemaining:400,isFreeTier:true,freeRemaining:9,
+  });
+});
+
+test('truthy non-string OpenRouter token is rejected before transport',async()=>{
+  const h=harness({env:{OPENROUTER_API_KEY:42}});
+  const r=await invoke(h,'probe');
+  assert.equal(r.body.modelAccess.code,'KEY_MISSING');
+  assert.equal(r.body.modelAccess.eligible,false);
+  assert.equal(h.state.fetch.length,0);
+});
+
+test('catalog selects exactly the pinned entry among unrelated public models',async()=>{
+  const h=harness({fetchImpl:async url=>{
+    h.state.fetch.push(String(url));
+    if(String(url).endsWith('/key')) return Response.json({data:{
+      free_model_daily_requests:{remaining:9},
+    }});
+    return Response.json({data:[
+      {id:'another/provider:free',pricing:{prompt:'0',completion:'0'}},
+      {id:PINNED_PUBLIC_MODEL,pricing:{prompt:'0',completion:'0'}},
+    ]});
+  }});
+  const r=await invoke(h,'probe');
+  assert.equal(r.body.modelAccess.eligible,true);
+  assert.equal(r.body.modelAccess.model,PINNED_PUBLIC_MODEL);
+});
+
+test('probe rejects the mutation sentinel field and missing URL remains a typed action error',async()=>{
+  const h=harness();
+  const unexpected=await invoke(h,'probe',{'Stryker was here':true});
+  assert.equal(unexpected.status,400);
+  assert.equal(unexpected.body.code,'PILOT_BODY_FIELDS');
+  assert.equal(h.state.db,0);
+
+  const missingUrl=harness();
+  const req=makeRequest('probe');
+  req.url=undefined;
+  const action=await invokeRequest(missingUrl,req);
+  assert.equal(action.status,400);
+  assert.equal(action.body.code,'ACTION');
+  assert.equal(missingUrl.state.db,0);
+});
+
+test('run decision discriminator keeps non-insufficient results on the normal response path',async()=>{
+  const h=harness({
+    fetchImpl:async url=>{
+      h.state.fetch.push(String(url));
+      if(String(url).endsWith('/key')) return Response.json({data:{free_model_daily_requests:{remaining:9}}});
+      return Response.json({data:[{id:PINNED_PUBLIC_MODEL,pricing:{prompt:'0',completion:'1'}}]});
+    },
+    runStored:async(_value,_options,getRoute)=>{
+      await getRoute();
+      return {decision:'BASELINE_VALIDATED',attemptedPasses:0,report:{status:'PARTIAL'}};
+    },
+  });
+  const r=await invoke(h,'run',{digest,operatorApproved:true});
+  assert.equal(r.status,200);
+  assert.equal(r.body.action,'run');
+  assert.equal(r.body.result.decision,'BASELINE_VALIDATED');
 });

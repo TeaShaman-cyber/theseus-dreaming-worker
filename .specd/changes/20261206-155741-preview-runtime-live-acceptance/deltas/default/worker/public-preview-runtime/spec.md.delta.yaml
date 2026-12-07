@@ -17,3 +17,15 @@
     Provider evidence emitted by the inference adapter, including request identifiers, status, failure diagnostics and usage when observed, MUST remain independently observable if a later journal write, readback or handler operation fails. If the runner returns STORAGE_UNKNOWN after an invocation, the HTTP response MUST retain the exact digest, both counter aliases and any provider evidence already emitted while continuing to report PUBLIC_HISTORY_UNKNOWN. If a later run-boundary operation throws, the runtime MUST return a typed failure with the exact digest, both counter aliases and any provider evidence already emitted. The runtime MUST NOT retry the invocation or invent a journal readback that was not returned. An unknown journal state MUST remain unknown; provider evidence MUST NOT be presented as proof of durable persistence.
 
     Model output MUST remain a derived proposal, never canonical truth.
+
+- op: modified
+  description: Preserve the raw request stream consumed by the bounded JSON parser in the Vercel Node function.
+  selector:
+    type: section
+    matches: '^Requirement: Preview-only access boundary$'
+  content: |
+    The runtime MUST serve only POST requests when VERCEL_ENV is exactly preview. Other environments and methods MUST fail closed. Existing Vercel Preview SSO protection MUST remain enabled. The runtime MUST NOT create public share links, protection bypasses, production aliases or another authentication surface.
+
+    The function MUST use the existing Preview environment bindings, Node 22 runtime and Frankfurt region. It MUST NOT add a service, credential, database, endpoint path, scheduler, private Session Search reader or canonical write.
+
+    The handler MUST parse bounded JSON from the raw IncomingMessage async iterator. The Vercel Node function configuration MUST set `shouldAddHelpers` to false so request-body helpers do not consume and restore the stream through event listeners before the handler receives it.

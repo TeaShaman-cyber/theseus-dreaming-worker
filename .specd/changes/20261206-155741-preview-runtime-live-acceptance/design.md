@@ -16,7 +16,10 @@
 - `test_py/test_specd_graph_links.py` — update the graph snapshot from 10 to 11 specs. Hosted CI evidence confirms the only Python failure was the stale count.
 - `.github/workflows/mutation.yml` — change only the `vercel-pilot` shard timeout from 30 to 60 minutes; preserve the existing 60-minute `ledger-*` rule and 30-minute default for other shards. The previous run instrumented 553 mutants and passed its 391 ms dry run, but produced no receipt before timeout. Sixty minutes is a bounded experiment, not a measured runtime estimate; if it still produces no receipt, split the same mutant set into disjoint shards without dropping coverage.
 - `test/qa-contract.test.mjs` — update the workflow contract test to require 60 minutes for ledger and Vercel pilot shards, retaining the 30-minute default.
-- Read-only deployment inputs: `api/pilot.ts`, `vercel.json`, `tools/build/build-vercel-preview.mjs`. They define the route entrypoint, Frankfurt region and standalone Build Output API configuration; no edits are planned.
+- `api/pilot.ts` — exact Vercel function entrypoint; it exports the raw-stream handler and remains unchanged.
+- `tools/build/build-vercel-preview.mjs` — Build Output API generator; set `shouldAddHelpers: false` because `readJsonObject()` consumes the original IncomingMessage async iterator.
+- `vercel.json` — selects only `api/pilot.ts` through `@vercel/node` and the Frankfurt region; unchanged.
+- `test/vercel-preview-build.test.mjs` — assert the generated helper setting and send a real JSON POST through an HTTP server backed by the built handler; the strict parser must reject an unexpected field rather than see an empty body.
 - Existing resources only: Vercel project `theseus-dreaming-worker-preview`, its protected Preview environment, and Neon `dw_ledger.public_candidates`. Current read-only Vercel project readback confirms SSO enabled for Preview; re-read before acceptance. No resource is created or reconfigured.
 
 The graph's file-level view of `src/runtime/vercel-pilot.ts` is conservatively HIGH because it treats every symbol as changed. The exact changed-symbol view for `handleRun` is MEDIUM. `runStoredPublicBaseline` is HIGH fan-in but is not modified; keep the patch at the response boundary.
@@ -161,7 +164,8 @@ No database migration, grant, role change, or environment-binding change is requ
 - `theseus-run npm run lint`, `theseus-run npm run typecheck`, `theseus-run npm run build:check`, and `theseus-run npm run cloudflare:check`.
 - `theseus-run npm run mutation -- vercel-pilot` — full 553-mutant shard; try the 60-minute job timeout and retain its receipt. A cancellation/timeout is not a pass.
 - `SPECD_DIFF_BASE=$(gh pr view 222 -R TeaShaman-cyber/theseus-dreaming-worker --json baseRefOid --jq .baseRefOid) theseus-run ./tools/dev/check` — canonical repository QA, including `tools/dev/specd-check`, graph health, JS/Python tests, lint, typecheck, build checks, goal contract, reverse trace, shell syntax and whitespace.
-- `theseus-run npm run build:vercel-preview` — inspect the exact Build Output API artifact before deployment. The live function must report Node 22, `fra1`, and 300 seconds.
+- `theseus-run node --test test/vercel-preview-build.test.mjs` — verify `shouldAddHelpers: false` and a JSON POST through a real HTTP server backed by the built handler; the strict body parser must return `PILOT_BODY_FIELDS`.
+- `theseus-run npm run build:vercel-preview` — inspect the exact Build Output API artifact before deployment. The live function must report Node 22, `fra1`, 300 seconds and helpers disabled.
 
 ### Manual / E2E
 
