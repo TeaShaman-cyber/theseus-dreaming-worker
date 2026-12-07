@@ -722,7 +722,7 @@ test('request body length headers and the exact byte ceiling are enforced withou
 });
 
 test('digest and public issue reference validators reject prefixes, suffixes and line terminators',async()=>{
-  for (const invalid of ['x'+digest,digest+'x',digest+'\n']) {
+  for (const invalid of ['x'+digest,digest+'x',...['\n','\r','\r\n','\u2028','\u2029'].map(end=>digest+end)]) {
     const r=await invoke(harness(),'readback',{digest:invalid});
     assert.equal(r.status,400);
     assert.equal(r.body.code,'CANDIDATE_DIGEST');

@@ -14,7 +14,7 @@ import {
 } from '../dreaming/public-candidate-postgres.ts';
 import type { LedgerPgClient, LedgerPgClientFactory } from '../dreaming/proposal-ledger-postgres.ts';
 
-export const PINNED_PUBLIC_MODEL = 'baidu/ernie-5.5-flash-preview:free';
+export const PINNED_PUBLIC_MODEL = 'baidu/ernie-5.5-flash-preview:free' satisfies `${string}:free`;
 export const DEFAULT_EXCLUDE_REFS: readonly string[] = Object.freeze([...historicalExclusions]);
 const OPENROUTER_BASE = 'https://openrouter.ai/api/v1';
 const MAX_BODY_BYTES = 64_000;
@@ -29,9 +29,7 @@ type Environment = Record<string, string | undefined>;
 type RuntimeClientFactory = LedgerPgClientFactory;
 type CandidateStore = ReturnType<typeof createPostgresPublicCandidateStore>;
 type RunOptions = { connectionString: string; clientFactory?: RuntimeClientFactory };
-type Eligibility = {
-  eligible: boolean;
-  code?: string;
+type Eligibility = ({ eligible: true; code?: never } | { eligible: false; code: string }) & {
   status?: number;
   model?: string;
   pricing?: Record<string, unknown>;
@@ -112,7 +110,7 @@ function exactFields(body: Record<string, unknown>, allowed: readonly string[]) 
 }
 
 function checkedDigest(value: unknown): string {
-  if (typeof value !== 'string' || value.length !== 71 || !/^sha256:[a-f0-9]{64}$/.test(value))
+  if (typeof value !== 'string' || !/^sha256:[a-f0-9]{64}$/.test(value))
     throw new Error('CANDIDATE_DIGEST');
   return value;
 }
@@ -150,8 +148,8 @@ type CatalogInspection =
   | { failure: Eligibility };
 
 function asRecord(value: unknown): Record<string, unknown> | null {
-  return value !== null && typeof value === 'object' && !Array.isArray(value)
-    ? value as Record<string, unknown> : null;
+  return typeof value === 'object' && !Array.isArray(value)
+    ? value as Record<string, unknown> | null : null;
 }
 
 async function inspectOpenRouterKey(token: string | undefined, fetchImpl: typeof fetch): Promise<KeyInspection> {
@@ -171,7 +169,7 @@ async function inspectOpenRouterKey(token: string | undefined, fetchImpl: typeof
 
   let payload: unknown;
   try { payload = await response.json(); }
-  catch { return { failure: { eligible: false, code: 'KEY_METADATA' } }; }
+  catch { /* The absent payload is classified as KEY_METADATA below. */ }
   const key = asRecord(asRecord(payload)?.data);
   if (!key) return { failure: { eligible: false, code: 'KEY_METADATA' } };
   const freeRequests = asRecord(key.free_model_daily_requests);
@@ -222,13 +220,13 @@ function evaluateModelEligibility(
     && Object.values(pricing).every(zero);
   const allowance = meta.freeRemaining === null || Number(meta.freeRemaining) > 0;
   const keyAllowed = !key.is_management_key && !key.is_provisioning_key;
-  const eligible = PINNED_PUBLIC_MODEL.endsWith(':free') && priceIsZero && allowance && keyAllowed;
+  const eligible = priceIsZero && allowance && keyAllowed;
   return {
-    eligible,
-    ...(eligible ? {} : {
+    ...(eligible ? { eligible: true } as const : {
+      eligible: false,
       code: !priceIsZero ? 'MODEL_NOT_ZERO_PRICED'
         : !allowance ? 'FREE_ALLOWANCE_EXHAUSTED' : 'MODEL_NOT_AUTHORIZED',
-    }),
+    } as const),
     meta,
     model: PINNED_PUBLIC_MODEL,
     pricing: pricing ?? undefined,
@@ -411,7 +409,7 @@ function respondToRun(result: Awaited<ReturnType<typeof runStoredPublicBaseline>
   if (result.decision === 'INSUFFICIENT_ELIGIBILITY' && state.routeEligibility && !state.routeEligibility.eligible) {
     response(context.res, 409, {
       action: 'run',
-      code: state.routeEligibility.code ?? 'MODEL_NOT_AUTHORIZED',
+      code: state.routeEligibility.code,
       eligibility: state.routeEligibility,
       digest,
       physicalCalls: state.physicalCalls,
@@ -457,7 +455,7 @@ async function handleRun(body: Record<string, unknown>, context: PilotContext) {
 }
 
 function parseAction(requestUrl: string | undefined): PilotAction | null {
-  const url = new URL(requestUrl ?? '/', 'https://local.invalid');
+  const url = new URL(String(requestUrl), 'https://local.invalid');
   const actions = url.searchParams.getAll('action');
   if (actions.length !== 1 || [...url.searchParams.keys()].some(key => key !== 'action')) return null;
   const action = actions[0];
