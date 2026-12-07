@@ -206,8 +206,8 @@
     {
       "id": "CONFIG-01",
       "title": "Git owns the desired agent configuration",
-      "human_promise": "The Pilot 1 configuration in Git is the desired state; Mastra Studio is checked for drift and updated from that declaration rather than becoming the only source of truth.",
-      "why": "Manual Studio edits otherwise create invisible configuration drift.",
+      "human_promise": "Git owns the desired bounded Pilot 1 configuration. The retired Studio state is not authority; the remaining static candidate is constructed from Git, and the native CLI requires explicit route configuration.",
+      "why": "Runtime configuration must not silently drift into an untracked stored agent or implicit model route.",
       "status": "PARTIAL",
       "evidence": [
         {
@@ -216,14 +216,19 @@
           "supports": "Declares controlled Pilot 1 state."
         },
         {
-          "kind": "code",
-          "ref": "tools/agent/sync-pilot1.mjs",
-          "supports": "Implements check/apply against Mastra stored-agent state."
+          "kind": "historical",
+          "ref": "Retired Mastra stored-agent check/apply implementation (Git history, #223)",
+          "supports": "Historical drift synchronization only; no running Studio state remains."
         },
         {
           "kind": "test",
           "ref": "test/agent-config.test.mjs",
           "supports": "Checks critical bounded-authority fields in the Git declaration."
+        },
+        {
+          "kind": "test",
+          "ref": "test/pilot1-native-cli.test.mjs",
+          "supports": "Explicit bounded native route and environment-only credential reference."
         }
       ],
       "watch_paths": [
@@ -232,18 +237,18 @@
         "test/agent-config.test.mjs"
       ],
       "watch_terms": [
-        "PILOT1_CONFIG_DRIFT",
-        "PILOT1_CONFIG_IN_SYNC",
+        "PILOT1_ROUTE_INVALID",
+        "PILOT1_ROUTE_API_KEY_MISSING",
         "toolChoice",
         "memory"
       ],
       "proof_checks": [
         {
-          "ref": "tools/agent/sync-pilot1.mjs",
+          "ref": "test/pilot1-native-cli.test.mjs",
           "contains_all": [
-            "PILOT1_CONFIG_DRIFT",
-            "PILOT1_CONFIG_IN_SYNC",
-            "--apply"
+            "requires explicit bounded route",
+            "PILOT1_ROUTE_INVALID",
+            "PILOT1_ROUTE_API_KEY_MISSING"
           ]
         },
         {
@@ -257,8 +262,8 @@
     },
     {
       "id": "MODEL-01",
-      "title": "The exe.dev model adapter matches Mastra AI SDK 5",
-      "human_promise": "Custom exe.dev gateway models must satisfy the LanguageModelV2 contract expected by the installed Mastra AI SDK 5 stack.",
+      "title": "The remaining Cloudflare model adapter matches Mastra AI SDK 5",
+      "human_promise": "Until the remaining Cloudflare candidate is migrated, its OpenAI-compatible models must satisfy the LanguageModelV2 contract expected by its installed Mastra AI SDK 5 stack.",
       "why": "Provider discovery can look healthy while inference silently hangs when model protocol generations are incompatible.",
       "status": "STRONG",
       "evidence": [
@@ -277,7 +282,8 @@
         "package.json",
         "pnpm-lock.yaml",
         "src/mastra/gateways/*",
-        "test/provider-config.test.mjs"
+        "test/provider-config.test.mjs",
+        "src/runtime/cloudflare-worker.ts"
       ],
       "watch_terms": [
         "openai-compatible",

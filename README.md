@@ -8,7 +8,7 @@ Architecture coordination: `TeaShaman-cyber/theseus-research#127`. Bootstrap imp
 
 ## Development surface
 
-Mastra Dev / Studio and its dedicated MCP gate were retired on 2026-12-07 (issue #223). Do not restart the old Builder services or treat their historical URLs as available. The tracked Cloudflare canary and historical Studio implementation still contain Mastra dependencies pending removal; neither is an operating production service. Historical setup and experiment records remain in Git.
+Mastra Dev / Studio and its dedicated MCP gate were retired on 2026-12-07 (issue #223). Do not restart the old Builder services or treat their historical URLs as available. The tracked Cloudflare canary still contains Mastra dependencies pending removal; the Studio implementation has been retired and its synthetic receipt is covered by a native test; neither is an operating production service. Historical setup and experiment records remain in Git.
 
 Use the repo-owned deterministic checks on the governed VM with Node 22:
 

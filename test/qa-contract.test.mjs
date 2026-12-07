@@ -12,12 +12,22 @@ test('repository exposes one canonical development QA gate', () => {
     'npm run test',
     "python3 -m unittest discover -s test_py -p 'test_*.py'",
     'npm run typecheck',
-    'npm run build:check',
+    'npm run cloudflare:check',
     'python3 tools/reverse_trace/check_current.py',
     'git diff --check',
   ]) {
     assert.ok(gate.includes(required), 'missing canonical QA command: ' + required);
   }
+});
+
+test('remaining Cloudflare candidate is built once and dry-run without provisioning', () => {
+  const gate = readFileSync('tools/dev/cloudflare-check', 'utf8');
+  const build = readFileSync('tools/ci/build-check', 'utf8');
+  assert.match(gate, /npm run build:check/);
+  assert.match(gate, /cf deploy --prebuilt --mode production --dry-run --no-provision/);
+  assert.match(build, /npm run build/);
+  assert.match(build, /cloudflare-readiness.mjs/);
+  assert.doesNotMatch(build, /mastra build|studio-smoke/);
 });
 
 test('hosted QA invokes the same canonical gate', () => {

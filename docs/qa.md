@@ -22,7 +22,7 @@ It checks:
 | `npm run lint` | Biome catches mechanical JavaScript/TypeScript/JSON mistakes before review. |
 | `npm run test` | Unit and regression tests still describe the intended behavior. |
 | `npm run typecheck` | TypeScript relationships are internally consistent. |
-| `npm run build:check` | The Mastra application can actually be assembled in an isolated temporary copy, without disturbing a running Studio/dev server. |
+| `npm run build:check` | The remaining Cloudflare candidate is actually built and its generated readiness checked; the canonical Cloudflare gate invokes this once before the prebuilt dry-run. Retired Studio is not built. Its exact synthetic source receipt is verified by the native Node test. |
 | `npm run cloudflare:check` | The Cloudflare Worker candidate builds, emits a non-secret readiness receipt, and passes a prebuilt `cf deploy --dry-run --no-provision` without creating cloud resources. |
 | `python3 tools/check_goal_contract.py` | The explicit dreaming-worker authority contract is still present. |
 | `git diff --check` | The patch has no whitespace damage. |

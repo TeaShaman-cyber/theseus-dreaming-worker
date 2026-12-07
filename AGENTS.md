@@ -4,7 +4,7 @@ Before changing architecture, workflow semantics, storage, provider routing, or 
 
 Do not silently broaden the worker beyond that contract. If a requested change conflicts with it, surface the conflict and update the contract through the normal Issue/PR path before implementation.
 
-Session Search is an evidence/currentness dependency, never hypothesis authority. Mastra/Studio/Agent Builder are development interfaces, not canonical state or production authority.
+Session Search is an evidence/currentness dependency, never hypothesis authority. Mastra Studio/Agent Builder are retired development interfaces, not canonical state or production authority. Do not restart them. Remaining Cloudflare candidate dependencies are tracked for removal in #223.
 
 ## Advisory code readability
 

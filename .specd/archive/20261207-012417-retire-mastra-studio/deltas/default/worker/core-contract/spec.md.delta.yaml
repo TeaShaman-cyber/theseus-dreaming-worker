@@ -1,0 +1,2 @@
+- op: no-op
+  description: Existing portable worker requirements unchanged; retire development-only surface.
