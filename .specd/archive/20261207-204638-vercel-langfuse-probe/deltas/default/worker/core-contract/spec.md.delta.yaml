@@ -1,0 +1,2 @@
+- op: no-op
+  description: Existing explicit safe scope and bounded telemetry egress requirements unchanged.

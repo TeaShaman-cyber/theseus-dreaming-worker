@@ -20,6 +20,21 @@ distinct. The direct synthetic transport was independently verified in
 Grafana Tempo on 2026-12-07 (trace `7d53975647f1e64c9de9d94e3de777cf`, #225,
 PR226). The legacy readiness command below does not verify these bindings.
 
+## Dual-backend synthetic correlation (#225)
+
+On the existing synthetic probe, explicitly add `"langfuseApproved": true`
+alongside `"operatorApproved": true` to send the same completed synthetic
+OTLP span to both Grafana and Langfuse. Missing or false leaves the existing
+Grafana-only behavior and receipt unchanged. Langfuse uses the existing
+EU project, exact origin `https://cloud.langfuse.com`, the Preview-only
+`LANGFUSE_BASE_URL`, `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY`
+bindings, and the v4 OTLP ingestion header. No real generation, research
+payload or caller data is included. Each configured sink gets at most one
+bounded POST; the shared trace identity and separate delivery outcomes
+(`exportStatus`, `langfuseExportStatus`, optional HTTP statuses) do not
+establish independent backend readback. Live dual-backend acceptance is
+pending. Actual generation instrumentation remains separate.
+
 ## Opt-in public readback telemetry (#225)
 
 On the existing POST `/api/pilot?action=readback`, supply the exact staged

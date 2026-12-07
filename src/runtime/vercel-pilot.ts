@@ -1,4 +1,4 @@
-import { exportSyntheticGrafanaTrace, exportPublicReadbackGrafanaTrace } from './grafana-trace.ts';
+import { exportSyntheticGrafanaTrace, exportPublicReadbackGrafanaTrace, exportSyntheticDualTrace } from './grafana-trace.ts';
 import { Client } from 'pg';
 import historicalExclusions from '../../config/public-discovery-exclusions.json' with { type: 'json' };
 import {
@@ -510,10 +510,13 @@ export function createVercelPilotHandler(dependencies: Dependencies = {}) {
     try {
       const body = await readJsonObject(req);
       if (action === 'trace-probe') {
-        exactFields(body, ['operatorApproved']);
+        exactFields(body, ['operatorApproved', 'langfuseApproved']);
+        if (body.langfuseApproved !== undefined && typeof body.langfuseApproved !== 'boolean') throw new Error('PILOT_BODY_FIELDS');
         if (body.operatorApproved !== true)
           return response(res, 403, { action, code: 'OPERATOR_APPROVAL_REQUIRED', externalModelCalls: 0 }, sourceHead);
-        const receipt = await exportSyntheticGrafanaTrace(env, sourceHead, fetchImpl);
+        const receipt = body.langfuseApproved === true
+          ? await exportSyntheticDualTrace(env, sourceHead, fetchImpl)
+          : await exportSyntheticGrafanaTrace(env, sourceHead, fetchImpl);
         return response(res, 200, { action, ...receipt, externalModelCalls: 0 }, sourceHead);
       }
       const connectionString = env.LEDGER_DATABASE_URL;
