@@ -51,7 +51,7 @@ test('heavy mutation is split into explicit hosted shards', () => {
     'test/serializer-benchmark.test.mjs',
     'test/serializer-benchmark-runner.test.mjs',
   ]);
-  assert.ok(MUTATION_SHARDS.observability.mutate.includes('src/mastra/observability-routing.ts'));
+  assert.ok(MUTATION_SHARDS.observability.mutate.includes('src/runtime/observability-config.ts'));
 });
 
 test('mutation shard selection fails closed when no explicit shard is supplied', () => {

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import {
   OBSERVABILITY_SERVICE_NAME,
   buildExporterPlan,
-} from '../../src/mastra/observability-routing.ts';
+} from '../../src/runtime/observability-config.ts';
 
 const GRAFANA_KEYS = [
   'OTEL_EXPORTER_OTLP_ENDPOINT',
@@ -75,6 +75,7 @@ export function summarizeObservabilityReadiness(env) {
     schema: 'theseus.dreaming-worker.observability-readiness.v1',
     serviceName: OBSERVABILITY_SERVICE_NAME,
     overall,
+    exporterWiring: 'DEFERRED_225',
     grafana: {
       status: grafanaStatus,
       present: grafanaPresent,
