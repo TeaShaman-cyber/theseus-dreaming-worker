@@ -8,23 +8,9 @@ Architecture coordination: `TeaShaman-cyber/theseus-research#127`. Bootstrap imp
 
 ## Development surface
 
-Mastra Agent Builder runs in development mode on the existing governed exe.dev VM `theseus-exe-shell-probe`.
+Mastra Dev / Studio and its dedicated MCP gate were retired on 2026-12-07 (issue #223). Do not restart the old Builder services or treat their historical URLs as available. The tracked Cloudflare canary and historical Studio implementation still contain Mastra dependencies pending removal; neither is an operating production service. Historical setup and experiment records remain in Git.
 
-- Mastra Studio / Agent Builder runs internally on port 8001 under `theseus-dreaming-builder.service`.
-- Built-in Mastra MCP is `/api/mcp` internally.
-- ChatGPT reaches the Builder through exe.dev's official `mcp-gate` on port 8000 at `https://theseus-exe-shell-probe.exe.xyz/mcp`; the gate supplies OAuth and forwards `/mcp` to Mastra `/api/mcp`.
-- Setup, verification, security boundary, and troubleshooting: [`docs/exe-dev-remote-mcp.md`](docs/exe-dev-remote-mcp.md).
-- Registered synthetic source-batch graph and stage contracts: [Studio preview](docs/studio-source-preview.md).
-- Local Builder state: ignored LibSQL files and `.mastra/` workspace; Git remains code/contract authority.
-- Cloudflare Workers is the selected target runtime. The current Cloudflare state is pre-operational acceptance only: a technical version/deployment may exist, but Dreaming Worker has not been introduced into operation and is not a production service.
-
-Start on the governed VM with Node >=22.13:
-
-```sh
-npm run dev
-```
-
-Deterministic checks:
+Use the repo-owned deterministic checks on the governed VM with Node 22:
 
 ```sh
 npm run check
@@ -32,16 +18,17 @@ npm run check
 
 ## Model providers
 
-`src/mastra/gateways/exe-gateway.ts` exposes attached exe.dev OpenAI-compatible provider integrations through one custom Mastra gateway:
+Portable inference uses the existing OpenAI-compatible provider adapter with explicitly selected routes. Provider credentials remain in the authorized runtime and are supplied through environment variable references, not committed to Git. No provider or model is selected by default.
 
-- `exe/nvidia/...` -> NVIDIA NIM (`nvidi-nim` exe.dev integration)
-- `exe/openrouter/...` -> OpenRouter
-- `exe/groq/...` -> Groq
-- `exe/bothub/...` -> BotHub
+## Pilot 1 native CLI
 
-Model lists are discovered from each provider's read-only `/models` endpoint. Provider credentials remain in exe.dev integration state; this repository stores no provider API keys.
+The single-pass executable no longer requires Mastra Dev or a stored agent. Supply an explicit route JSON alongside the request:
 
-The Builder's own model must be explicitly selected through `BUILDER_MODEL` (a provider-qualified model ID). If unset or blank, the model-backed Builder is disabled; Studio, Editor, stored agents and workflows remain available. No provider/model is selected by default. Changing this is routing, not a change to the worker's goal contract.
+```sh
+npm run --silent pilot1 -- fixtures/pilot1-timeout.json /path/to/route.json
+```
+
+The route specifies `provider`, `model`, `baseURL`, positive integer `maxOutputTokens` and `timeoutMs`, optionally `apiKeyEnv` and `responseFormat` (`json_object`). Inline credentials are rejected. The existing runner still gates scope and accepted evidence before invoking inference. The result retains the deterministic receipt and adds correlated `providerEvidence`. A direct transport receipt is `CALLER_OBSERVED`, not an independent Mastra trace. No provider call is made for `NO_DATA`.
 
 ## Safety boundary
 

@@ -1,122 +1,58 @@
 #!/usr/bin/env node
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-
 import { runPilot1 } from '../../src/dreaming/pilot1-runner.ts';
-import { buildPilot1TracingEnvelope } from '../../src/mastra/pilot1-tracing.ts';
+import { createOpenAIChatInference } from '../../src/dreaming/openai-provider-adapter.ts';
 
-const requestPath = process.argv[2];
-if (!requestPath) {
-  console.error('usage: node tools/agent/run-pilot1.mjs <pilot1-request.json>');
+const [requestPath, routePath] = process.argv.slice(2);
+if (!requestPath || !routePath) {
+  console.error('usage: node tools/agent/run-pilot1.mjs <pilot1-request.json> <route.json>');
   process.exit(2);
 }
 
 const request = JSON.parse(readFileSync(resolve(requestPath), 'utf8'));
-const config = JSON.parse(
-  readFileSync('config/agents/dreaming-worker-pilot1.json', 'utf8'),
-);
-const baseUrl = (process.env.MASTRA_API_URL ?? 'http://127.0.0.1:8001/api').replace(/\/$/, '');
-const timeoutMs = Number(process.env.PILOT1_TIMEOUT_MS ?? 90_000);
+const route = JSON.parse(readFileSync(resolve(routePath), 'utf8'));
+const allowed = new Set(['provider', 'model', 'baseURL', 'maxOutputTokens', 'timeoutMs', 'apiKeyEnv', 'responseFormat']);
+const nonempty = value => typeof value === 'string' && value.trim().length > 0;
+const positiveInteger = value => Number.isSafeInteger(value) && value > 0;
 
-function renderPrompt(input) {
-  return [
-    `${input.scope}: true`,
-    `COVERAGE: ${input.packet.coverage.state}`,
-    `CURRENTNESS: ${input.packet.coverage.currentness}`,
-    'EVIDENCE_JSON:',
-    JSON.stringify(input.packet.evidence, null, 2),
-    '',
-    'TASK:',
-    input.task,
-  ].join('\n');
+function routeOptions(config) {
+  if (!config || typeof config !== 'object' || Array.isArray(config) ||
+      Object.keys(config).some(key => !allowed.has(key)) ||
+      ![config.provider, config.model, config.baseURL].every(nonempty) ||
+      !positiveInteger(config.maxOutputTokens) || !positiveInteger(config.timeoutMs) ||
+      config.timeoutMs > 4_294_967_295 ||
+      (config.responseFormat !== undefined && config.responseFormat !== 'json_object') ||
+      (config.apiKeyEnv !== undefined && !nonempty(config.apiKeyEnv))) {
+    throw new Error('PILOT1_ROUTE_INVALID');
+  }
+  let url;
+  try { url = new URL(config.baseURL); }
+  catch { throw new Error('PILOT1_ROUTE_INVALID'); }
+  if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash) {
+    throw new Error('PILOT1_ROUTE_INVALID');
+  }
+  const apiKey = config.apiKeyEnv === undefined ? undefined : process.env[config.apiKeyEnv];
+  if (config.apiKeyEnv !== undefined && !nonempty(apiKey)) {
+    throw new Error('PILOT1_ROUTE_API_KEY_MISSING');
+  }
+  return {
+    baseURL: config.baseURL,
+    configuredProvider: config.provider,
+    configuredModel: config.model,
+    timeoutMs: config.timeoutMs,
+    maxOutputTokens: config.maxOutputTokens,
+    responseFormat: config.responseFormat,
+    apiKey,
+  };
 }
 
-const result = await runPilot1(request, async (input, correlation) => {
-  const tracingEnvelope = buildPilot1TracingEnvelope(correlation);
-
-  const payload = {
-    ...tracingEnvelope,
-    messages: renderPrompt(input),
-    maxSteps: config.desired.defaultOptions.maxSteps,
-    activeTools: config.desired.defaultOptions.activeTools,
-    toolChoice: config.desired.defaultOptions.toolChoice,
-    requireToolApproval: config.desired.defaultOptions.requireToolApproval,
-    modelSettings: config.desired.defaultOptions.modelSettings,
-    versions: {
-      agents: {
-        [config.id]: { status: 'published' },
-      },
-    },
-  };
-
-  const response = await fetch(
-    `${baseUrl}/agents/${encodeURIComponent(config.id)}/generate`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(timeoutMs),
-    },
-  );
-
-  const text = await response.text();
-  if (!response.ok) {
-    throw new Error(`Mastra HTTP ${response.status}: ${text}`);
-  }
-
-  const body = JSON.parse(text);
-
-  async function readTraceWitness(traceId) {
-    if (!traceId) {
-      throw new Error('PILOT1_TRACE_REQUIRED: Mastra response did not include traceId');
-    }
-
-    for (let attempt = 0; attempt < 10; attempt += 1) {
-      const traceResponse = await fetch(
-        `${baseUrl}/observability/traces/${encodeURIComponent(traceId)}/light`,
-      );
-
-      if (traceResponse.ok) {
-        const trace = await traceResponse.json();
-        const spans = Array.isArray(trace.spans) ? trace.spans : [];
-        if (spans.length > 0) {
-          const count = spanType =>
-            spans.filter(span => span.spanType === spanType).length;
-          const toolTypes = new Set([
-            'tool_call',
-            'client_tool_call',
-            'provider_tool_call',
-            'mcp_tool_call',
-          ]);
-          return {
-            source: 'MASTRA_TRACE',
-            modelInferences: count('model_inference'),
-            toolCalls: spans.filter(span => toolTypes.has(span.spanType)).length,
-            memoryOperations: count('memory_operation'),
-            workspaceActions: count('workspace_action'),
-          };
-        }
-      }
-
-      await new Promise(resolve => setTimeout(resolve, 500));
-    }
-
-    throw new Error(
-      `PILOT1_TRACE_REQUIRED: trace ${traceId} was not observable after bounded retries`,
-    );
-  }
-
-  return {
-    text: body.text ?? '',
-    provider: config.desired.model.provider,
-    model: config.desired.model.name,
-    finishReason: body.finishReason,
-    toolCalls: body.toolCalls ?? [],
-    usage: body.usage,
-    runId: body.runId,
-    traceId: body.traceId,
-    runtimeWitness: await readTraceWitness(body.traceId),
-  };
-});
-
-process.stdout.write(JSON.stringify(result, null, 2) + '\n');
+const providerEvidence = [];
+const infer = createOpenAIChatInference({ ...routeOptions(route), onEvidence: evidence => providerEvidence.push(evidence) });
+try {
+  const result = await runPilot1(request, infer);
+  process.stdout.write(JSON.stringify({ ...result, providerEvidence }, null, 2) + '\n');
+} catch (error) {
+  if (providerEvidence.length > 0) console.error(JSON.stringify({ providerEvidence }));
+  throw error;
+}
