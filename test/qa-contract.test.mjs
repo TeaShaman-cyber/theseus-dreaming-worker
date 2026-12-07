@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { planMutation } from '../tools/ci/mutation-feedback.mjs';
 
 test('repository exposes one canonical development QA gate', () => {
@@ -18,6 +18,12 @@ test('repository exposes one canonical development QA gate', () => {
   ]) {
     assert.ok(gate.includes(required), 'missing canonical QA command: ' + required);
   }
+});
+
+test('canonical build verifies actual standalone Vercel HTTP bundle without deployment', () => {
+  const build = readFileSync('tools/ci/build-check', 'utf8');
+  assert.match(build, /node --test test\/vercel-preview-build.test.mjs/);
+  assert.doesNotMatch(build, /cf deploy|vercel deploy|mastra build|studio-smoke/);
 });
 
 test('hosted QA invokes the same canonical gate', () => {
@@ -51,8 +57,8 @@ test('targeted mutation workflow delegates scope to the shard manifest', () => {
     'src/dreaming/pilot2-critique-live.ts',
     'src/dreaming/proposal-ledger.ts',
     'src/dreaming/proposal-schema.ts',
-    'src/mastra/observability-routing.ts',
-    'src/mastra/pilot1-tracing.ts',
+    'src/runtime/observability-config.ts',
+    'src/runtime/pilot1-correlation.ts',
     'test/pilot2-critique.test.mjs',
     'src/runtime/vercel-pilot.ts',
     'test/vercel-pilot.test.mjs',
@@ -226,4 +232,13 @@ test('source orchestration mutation checks run on separate hosted matrix jobs', 
   assert.equal(names.filter(name => name === 'source-batch-pooled').length, 1);
   assert.ok(!names.includes('source-batch'));
   assert.equal(names.filter(name => name === 'source-cycle').length, 1);
+});
+
+
+test('Sonar source roots exist and include the actual Vercel API', () => {
+  const properties = readFileSync('sonar-project.properties', 'utf8');
+  const roots = properties.match(/^sonar\.sources=(.+)$/m)[1].split(',');
+  for (const root of roots) assert.ok(existsSync(root), `missing Sonar source: ${root}`);
+  assert.ok(roots.includes('api'));
+  assert.match(readFileSync('.github/workflows/quality-report.yml', 'utf8'), /'api\/\*\*'/);
 });

@@ -1,5 +1,7 @@
 # Remote MCP on exe.dev for ChatGPT
 
+> Historical experiment: Mastra Studio/Builder and its MCP gateway were retired on 2026-12-07 (#223). Instructions below describe the former setup, not an available or authorized restart path. The exact synthetic source receipt is now tested in `test/native-source-preview.test.mjs`.
+
 This is the working recipe for exposing a service's **Streamable HTTP MCP** from an exe.dev VM to ChatGPT without inventing a separate OAuth service.
 
 The key component is exe.dev's official [`mcp-gate.py`](https://exe.dev/deploy/mcp-server/mcp-gate.py). It provides the OAuth surface that ChatGPT expects, delegates human sign-in to exe.dev, restricts access to an explicit e-mail allowlist, and reverse-proxies authenticated MCP requests to the service running locally on the VM.

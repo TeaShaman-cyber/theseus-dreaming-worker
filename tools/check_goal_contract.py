@@ -11,7 +11,7 @@ required = [
     'deterministic sufficiency precedes additional model work',
     'partial or stale coverage cannot justify absence claims',
     'general-purpose autonomous agent',
-    'Mastra is a development surface',
+    'Git contracts and verified runtime state remain authoritative',
 ]
 missing = [x for x in required if x not in text]
 assert not missing, f'missing goal invariants: {missing}'

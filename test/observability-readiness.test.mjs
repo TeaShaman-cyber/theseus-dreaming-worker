@@ -30,6 +30,7 @@ test('readiness reports configured backends without disclosing any configuration
   assert.equal(result.grafana.status, 'CONFIGURED');
   assert.equal(result.langfuse.status, 'CONFIGURED');
   assert.equal(result.overall, 'EXTERNAL_READY');
+  assert.equal(result.exporterWiring, 'DEFERRED_225');
   assert.deepEqual(result.grafana.present, [
     'OTEL_EXPORTER_OTLP_ENDPOINT',
     'OTEL_EXPORTER_OTLP_PROTOCOL',

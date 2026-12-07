@@ -12,8 +12,8 @@ on:
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
     paths:
       - 'src/dreaming/**'
-      - 'src/mastra/observability-routing.ts'
-      - 'src/mastra/pilot1-tracing.ts'
+      - 'src/runtime/observability-config.ts'
+      - 'src/runtime/pilot1-correlation.ts'
       - 'src/runtime/vercel-pilot.ts'
       - 'api/pilot.ts'
       - 'tools/build/build-vercel-preview.mjs'
@@ -33,8 +33,8 @@ on:
     branches: [main]
     paths:
       - 'src/dreaming/**'
-      - 'src/mastra/observability-routing.ts'
-      - 'src/mastra/pilot1-tracing.ts'
+      - 'src/runtime/observability-config.ts'
+      - 'src/runtime/pilot1-correlation.ts'
       - 'src/runtime/vercel-pilot.ts'
       - 'api/pilot.ts'
       - 'tools/build/build-vercel-preview.mjs'

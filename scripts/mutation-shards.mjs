@@ -111,8 +111,8 @@ export const MUTATION_SHARDS = Object.freeze({
   }),
   observability: Object.freeze({
     mutate: Object.freeze([
-      'src/mastra/observability-routing.ts',
-      'src/mastra/pilot1-tracing.ts',
+      'src/runtime/observability-config.ts',
+      'src/runtime/pilot1-correlation.ts',
     ]),
     tests: Object.freeze([
       'test/observability-routing.test.mjs',

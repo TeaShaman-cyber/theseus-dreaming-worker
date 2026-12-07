@@ -33,11 +33,8 @@ python3 -m unittest discover -s test_py -p 'test_*.py'
 printf '%s\n' '== typecheck =='
 npm run typecheck
 
-printf '%s\n' '== build =='
+printf '%s\n' '== Vercel standalone build and HTTP verification =='
 npm run build:check
-
-printf '%s\n' '== Cloudflare build and deploy dry-run =='
-npm run cloudflare:check
 
 printf '%s\n' '== goal contract =='
 python3 tools/check_goal_contract.py

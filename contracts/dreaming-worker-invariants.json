@@ -206,8 +206,8 @@
     {
       "id": "CONFIG-01",
       "title": "Git owns the desired agent configuration",
-      "human_promise": "The Pilot 1 configuration in Git is the desired state; Mastra Studio is checked for drift and updated from that declaration rather than becoming the only source of truth.",
-      "why": "Manual Studio edits otherwise create invisible configuration drift.",
+      "human_promise": "Git owns the desired bounded Pilot 1 configuration. Retired Studio state is not authority; native CLI requires explicit route configuration and Vercel uses its versioned policy.",
+      "why": "Runtime configuration must not silently drift into an untracked stored agent or implicit model route.",
       "status": "PARTIAL",
       "evidence": [
         {
@@ -216,14 +216,19 @@
           "supports": "Declares controlled Pilot 1 state."
         },
         {
-          "kind": "code",
-          "ref": "tools/agent/sync-pilot1.mjs",
-          "supports": "Implements check/apply against Mastra stored-agent state."
+          "kind": "historical",
+          "ref": "Retired Mastra stored-agent check/apply implementation (Git history, #223)",
+          "supports": "Historical drift synchronization only; no running Studio state remains."
         },
         {
           "kind": "test",
           "ref": "test/agent-config.test.mjs",
           "supports": "Checks critical bounded-authority fields in the Git declaration."
+        },
+        {
+          "kind": "test",
+          "ref": "test/pilot1-native-cli.test.mjs",
+          "supports": "Explicit bounded native route and environment-only credential reference."
         }
       ],
       "watch_paths": [
@@ -232,18 +237,18 @@
         "test/agent-config.test.mjs"
       ],
       "watch_terms": [
-        "PILOT1_CONFIG_DRIFT",
-        "PILOT1_CONFIG_IN_SYNC",
+        "PILOT1_ROUTE_INVALID",
+        "PILOT1_ROUTE_API_KEY_MISSING",
         "toolChoice",
         "memory"
       ],
       "proof_checks": [
         {
-          "ref": "tools/agent/sync-pilot1.mjs",
+          "ref": "test/pilot1-native-cli.test.mjs",
           "contains_all": [
-            "PILOT1_CONFIG_DRIFT",
-            "PILOT1_CONFIG_IN_SYNC",
-            "--apply"
+            "requires explicit bounded route",
+            "PILOT1_ROUTE_INVALID",
+            "PILOT1_ROUTE_API_KEY_MISSING"
           ]
         },
         {
@@ -257,48 +262,42 @@
     },
     {
       "id": "MODEL-01",
-      "title": "The exe.dev model adapter matches Mastra AI SDK 5",
-      "human_promise": "Custom exe.dev gateway models must satisfy the LanguageModelV2 contract expected by the installed Mastra AI SDK 5 stack.",
+      "title": "Native model transport has bounded and observable provider behavior",
+      "human_promise": "The native OpenAI-compatible transport preserves provider/model identity, bounded inference, typed failures and explicit routing; the retired Mastra AI SDK protocol is historical.",
       "why": "Provider discovery can look healthy while inference silently hangs when model protocol generations are incompatible.",
       "status": "STRONG",
       "evidence": [
         {
           "kind": "test",
-          "ref": "test/provider-config.test.mjs",
-          "supports": "Asserts specificationVersion v2 for the OpenAI-compatible adapter."
+          "ref": "test/openai-provider-adapter.test.mjs",
+          "supports": "Native transport response and error conformance."
         },
         {
-          "kind": "code",
-          "ref": "package.json",
-          "supports": "Pins the compatible adapter version."
+          "kind": "historical",
+          "ref": "Git main 2d5f7b7: test/provider-config.test.mjs",
+          "supports": "Retired Mastra AI SDK 5 compatibility."
         }
       ],
       "watch_paths": [
+        "src/dreaming/openai-provider-adapter.ts",
+        "test/openai-provider-adapter.test.mjs",
         "package.json",
-        "pnpm-lock.yaml",
-        "src/mastra/gateways/*",
-        "test/provider-config.test.mjs"
+        "pnpm-lock.yaml"
       ],
       "watch_terms": [
-        "openai-compatible",
-        "specificationVersion",
-        "v2",
-        "exe/nvidia"
+        "configuredModel",
+        "configuredProvider",
+        "ProviderAdapterError",
+        "timeoutMs"
       ],
       "proof_checks": [
         {
-          "ref": "test/provider-config.test.mjs",
+          "ref": "src/dreaming/openai-provider-adapter.ts",
           "contains_all": [
-            "specificationVersion",
-            "'v2'",
-            "Mastra uses AI SDK 5"
-          ]
-        },
-        {
-          "ref": "package.json",
-          "contains_all": [
-            "@ai-sdk/openai-compatible",
-            "1.0.63"
+            "configuredModel",
+            "configuredProvider",
+            "ProviderAdapterError",
+            "timeoutMs"
           ]
         }
       ]
@@ -453,53 +452,52 @@
     {
       "id": "OBS-01",
       "title": "External observability is opt-in, scope-gated, minimized, and non-authoritative",
-      "human_promise": "External telemetry is selected only for explicitly safe Pilot 1 runs; Grafana receives operational spans without model input/output, Langfuse is enabled only with explicit credentials, and missing external telemetry never changes the deterministic runtime receipt.",
+      "human_promise": "External telemetry is selected only for explicitly safe Pilot 1 runs; Grafana receives operational spans without model input/output, Langfuse is enabled only with explicit credentials, and missing external telemetry never changes the deterministic runtime receipt. Native Vercel exporter wiring and independent live readback are deferred to #225; configuration policy tests are not export acceptance.",
       "why": "Observability must improve debugging without becoming a new privacy boundary, execution dependency, or source of truth.",
-      "status": "STRONG",
+      "status": "PARTIAL",
       "evidence": [
         {
           "kind": "code",
-          "ref": "src/mastra/observability-routing.ts",
-          "supports": "Defaults to local storage, gates external exporters on requestContext, disables exporters without env, and strips input/output from Grafana spans."
+          "ref": "src/runtime/observability-config.ts",
+          "supports": "Pure config, scope and redaction policy only."
         },
         {
           "kind": "code",
-          "ref": "src/mastra/pilot1-tracing.ts",
-          "supports": "Carries only non-sensitive correlation identifiers into requestContext/tracing metadata."
+          "ref": "src/runtime/pilot1-correlation.ts",
+          "supports": "Safe correlation metadata."
         },
         {
           "kind": "test",
           "ref": "test/observability-routing.test.mjs",
-          "supports": "Covers local default, explicit external-safe routing, optional exporter configuration, OTLP header parsing, and Grafana payload minimization."
+          "supports": "Pure config and policy tests."
         },
         {
           "kind": "test",
           "ref": "test/pilot1-tracing.test.mjs",
-          "supports": "Checks that tracing metadata excludes task and evidence payload."
+          "supports": "Correlation excludes evidence and task payload."
         },
         {
-          "kind": "runtime_readback",
-          "ref": "Mastra trace c3587244264161d80c7da05a6c829685",
-          "supports": "Synthetic Pilot 1 completed with external exporters unconfigured while correlation metadata remained present in the local Mastra trace."
+          "kind": "historical",
+          "ref": "Git main 2d5f7b7; issue #8",
+          "supports": "Prior dual-backend trace acceptance, not current Vercel export."
         }
       ],
       "watch_paths": [
-        "src/mastra/observability-routing.ts",
-        "src/mastra/pilot1-tracing.ts",
+        "src/runtime/observability-config.ts",
+        "src/runtime/pilot1-correlation.ts",
         "tools/agent/run-pilot1.mjs",
         "test/observability-routing.test.mjs",
         "test/pilot1-tracing.test.mjs",
         ".env.example",
-        "pnpm-workspace.yaml"
+        "pnpm-workspace.yaml",
+        "src/runtime/vercel-pilot.ts"
       ],
       "watch_terms": [
         "external-safe",
-        "MastraStorageExporter",
-        "OtelExporter",
-        "LangfuseExporter",
         "operationalSpanFormatter",
         "requestFingerprint",
-        "SensitiveDataFilter"
+        "LANGFUSE",
+        "OTEL_EXPORTER"
       ],
       "proof_checks": [
         {
