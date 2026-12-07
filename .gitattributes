@@ -1,0 +1,4 @@
+# Exact byte provenance: no checkout EOL conversion for these pinned artifacts.
+research/runs/20261204-native-observation-packet/packet.json -text
+research/runs/20261204-native-property-lookup/report.json -text
+artifacts/acceptance/native-public-review/** -text
