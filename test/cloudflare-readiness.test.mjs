@@ -54,6 +54,8 @@ test('readiness reaches deploy-config-ready only with real resource text config 
   assert.deepEqual(result.unconfigured, []);
   assert.equal(result.storage.schema, 'dw_issue23');
   assert.equal(result.storage.runtimeDdl, 'DISABLED');
+  assert.equal(result.storage.nativeSyntheticCanaryAccess, 'NONE');
+  assert.equal(result.observability.nativeSyntheticCanaryExport, 'NOT_WIRED');
 });
 
 test('readiness fails closed when a required secret binding is absent', () => {

@@ -72,6 +72,7 @@ export function summarizeCloudflareReadiness(workerConfig) {
       backend: 'HYPERDRIVE_POSTGRES',
       schema: CLOUDFLARE_STORAGE_SCHEMA,
       runtimeDdl: 'DISABLED',
+      nativeSyntheticCanaryAccess: 'NONE',
       configured: hyperdriveConfigured,
     },
     modelTransport: {
@@ -79,6 +80,7 @@ export function summarizeCloudflareReadiness(workerConfig) {
       secretBindingDeclared: secretBindingPresent(env.MODEL_API_KEY),
     },
     observability: {
+      nativeSyntheticCanaryExport: 'NOT_WIRED',
       otelEndpointConfigured: otelConfigured,
       langfuseBaseDeclared: textValue(env.LANGFUSE_BASE_URL).length > 0,
       externalSecretBindingsDeclared: [

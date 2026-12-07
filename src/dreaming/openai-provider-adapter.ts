@@ -84,9 +84,11 @@ export type OpenAIChatInferenceOptions = {
   configuredModelFamily?: string;
   timeoutMs?: number;
   maxOutputTokens?: number;
+  temperature?: number;
   apiKey?: string;
   responseFormat?: 'json_object';
   stream?: boolean;
+  systemInstructions?: string;
   onEvidence?: (evidence: ProviderCallEvidence) => void;
 };
 
@@ -102,6 +104,7 @@ export type OpenAIChatTransportOptions = {
   configuredModel: string;
   timeoutMs?: number;
   maxOutputTokens?: number;
+  temperature?: number;
   apiKey?: string;
   responseFormat?: 'json_object';
   stream?: boolean;
@@ -124,8 +127,8 @@ type OpenAIUsage = {
 
 type OpenAIChoice = {
   finish_reason?: unknown;
-  message?: { content?: unknown };
-  delta?: { content?: unknown };
+  message?: { content?: unknown; tool_calls?: unknown; function_call?: unknown };
+  delta?: { content?: unknown; tool_calls?: unknown; function_call?: unknown };
 };
 
 type OpenAIResponse = {
@@ -264,11 +267,11 @@ const proposalV1SystemPrompt = [
   'Do not claim provider/model identity from prose and do not emit runtime receipt fields.',
 ].join(' ');
 
-function transportMessages(request: Pilot1Request, correlation: Pilot1Correlation) {
+function transportMessages(request: Pilot1Request, correlation: Pilot1Correlation, systemInstructions?: string) {
   return [
     {
       role: 'system',
-      content: proposalV1SystemPrompt,
+      content: systemInstructions ? systemInstructions + "\n\n" + proposalV1SystemPrompt : proposalV1SystemPrompt,
     },
     {
       role: 'user',
@@ -304,6 +307,18 @@ function ensureUsableContent(
   );
 }
 
+function rejectUnexpectedTools(choice: OpenAIChoice, status: number, usage?: Pilot1InferenceResult['usage']) {
+  const hasToolFields = (message: OpenAIChoice['message']) =>
+    message?.function_call != null ||
+    (message?.tool_calls != null && (!Array.isArray(message.tool_calls) || message.tool_calls.length > 0));
+  if (choice.finish_reason === 'tool_calls' || choice.finish_reason === 'function_call' ||
+      hasToolFields(choice.message) || hasToolFields(choice.delta)) {
+    throw new ProviderAdapterError('MALFORMED_RESPONSE', 'Provider returned an unexpected tool call', {
+      status, providerState: 'RESPONDED', usage,
+    });
+  }
+}
+
 function normalizeJsonResponse(
   payload: OpenAIResponse,
   status: number,
@@ -316,6 +331,7 @@ function normalizeJsonResponse(
   const text =
     typeof choice.message?.content === 'string' ? choice.message.content : undefined;
   const usage = normalizeUsage(payload.usage);
+  rejectUnexpectedTools(choice, status, usage);
 
   const observedProvider =
     typeof payload.provider === 'string' && payload.provider.trim().length > 0
@@ -413,6 +429,7 @@ async function parseSse(
     }
 
     const choice = firstChoice(payload);
+    rejectUnexpectedTools(choice, response.status, usage);
     if (typeof choice.delta?.content === 'string') text += choice.delta.content;
     if (typeof choice.finish_reason === 'string') finishReason = choice.finish_reason;
     return false;
@@ -512,6 +529,7 @@ export async function executeOpenAIChatTransport(
         model: options.configuredModel,
         messages: options.messages,
         max_tokens: options.maxOutputTokens,
+        ...(options.temperature === undefined ? {} : { temperature: options.temperature }),
         ...(options.responseFormat === undefined
           ? {}
           : { response_format: { type: options.responseFormat } }),
@@ -616,10 +634,11 @@ export function createOpenAIChatInference(options: OpenAIChatInferenceOptions): 
         configuredModel: options.configuredModel,
         timeoutMs: options.timeoutMs,
         maxOutputTokens: options.maxOutputTokens,
+        temperature: options.temperature,
         apiKey: options.apiKey,
         responseFormat: options.responseFormat,
         stream: options.stream,
-        messages: transportMessages(request, correlation),
+        messages: transportMessages(request, correlation, options.systemInstructions),
       });
 
       emitEvidence({

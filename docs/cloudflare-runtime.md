@@ -13,35 +13,28 @@ Current lifecycle status is **pre-operational acceptance**. A Cloudflare version
 
 ## Cloudflare runtime contract
 
-The Worker uses:
+The current candidate uses the fixed synthetic canary directly:
 
 ```text
 Cloudflare Worker
-  -> Hono / Mastra HTTP adapter
-  -> Git-defined Pilot 1 Agent
-  -> OpenAI-compatible model endpoint from Worker bindings
-  -> @mastra/pg
-  -> Hyperdrive
-  -> issue-owned Neon/Postgres boundary
+  -> fixed synthetic POST admission
+  -> Git-defined Pilot 1 limits + portable runPilot1
+  -> native OpenAI-compatible transport
+  -> deterministic receipt + correlated provider evidence
 ```
 
-The runtime storage plan is fixed to schema `dw_issue23` and sets `disableInit: true`.
-The Worker runtime therefore does **not** create or alter Postgres schema objects on first request.
+This path no longer registers Mastra HTTP routes, constructs a stored agent,
+opens a PostgreSQL connection or initializes schemas. It returns
+`CALLER_OBSERVED`, not the historical `TRACE_VERIFIED` witness. The existing
+Hyperdrive binding and `dw_issue23` schema remain intact for other reviewed
+ledger compositions. No schema or live resource was changed.
 
-Cloudflare request lifecycle is also part of the storage contract:
-
-- each Worker invocation constructs a fresh Mastra/Postgres runtime; no `pg.Pool` is cached across requests;
-- Hyperdrive owns the reusable origin-side connection pool, while Worker-side database clients remain invocation-scoped;
-- observability `flush()` is registered with `ExecutionContext.waitUntil()` and is delayed until a streaming response completes (or is cancelled/errors), so Postgres/Grafana/Langfuse exporters are not abandoned when the response returns;
-- request-handler failures also schedule an observability flush before propagating the original error.
-
-Mastra DDL is exported deterministically with:
-
-```bash
-npm run cloudflare:schema
-```
-
-The schema name is intentionally short. A longer initial name caused generated Postgres index names to exceed PostgreSQL's 63-character identifier limit during `@mastra/pg exportSchemas()`; the regression is covered by tests.
+The Mastra observability/DDL tools are retained temporarily for historical
+comparison and pending migration (#223). The native canary does not export
+Grafana/Langfuse traces. Independent native trace evidence and authorized
+live acceptance are pending; a build receipt is not a go-live authorization.
+The generic per-invocation flush helper remains tested but is not used by
+this candidate. The historical schema exporter is not a migration command.
 
 ## Neon boundary
 
@@ -136,23 +129,21 @@ Until then the terminal state is pre-operational readiness/acceptance only, not 
 
 ## Target-runtime Pilot 1 HTTP boundary
 
-The target-runtime Worker does not expose the raw Mastra /api/* surface to
-external callers. Those routes are guarded by a per-runtime internal capability
-used only by the Worker itself.
+The native candidate registers no raw Mastra `/api/*` surface. All routes
+except the existing fixed `POST /__theseus/pilot1/synthetic` return 404
+before reading provider configuration or invoking inference.
 
-The bounded acceptance surface is:
+The canary uses only `fixtures/pilot1-timeout.json`; caller body content is
+not passed to the provider. The Git-defined prompt, model, 1200-token cap
+and temperature are retained with a 90-second transport deadline, no tools,
+no retries or fallback. Unexpected provider tool-call payloads fail closed.
+The response contains the canonical deterministic Pilot 1 receipt plus
+transport evidence, with `CALLER_OBSERVED` and no fabricated trace ID.
 
-POST /__theseus/pilot1/synthetic
-
-It accepts no caller-provided evidence or task. The route always runs the
-checked-in fixtures/pilot1-timeout.json fixture through the deterministic
-runPilot1 outer runner, invokes the internal Mastra Agent with the established
-external-safe tracing envelope, reads the resulting Mastra trace witness, and
-returns the canonical theseus.dreaming-worker.pilot1-receipt.v1 result.
-
-This endpoint is an acceptance canary, not a general inference API. Public
-workers.dev routing should remain disabled outside a bounded acceptance
-window until a separately reviewed invocation/authentication surface exists.
+This remains a pre-operational acceptance canary, not a general inference
+API. Public workers.dev routing must remain disabled outside an explicitly
+authorized bounded acceptance window. No deployment or live inference was
+performed by this change; native observability acceptance remains pending.
 
 ## Public single-perspective baseline (#134)
 
