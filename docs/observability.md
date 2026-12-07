@@ -1,7 +1,5 @@
 # Observability architecture
 
-> The Mastra-based trace experiments below are historical. The native Cloudflare candidate in #223 returns correlated provider evidence, not an independent trace witness. Grafana/Langfuse exporters are not wired into that candidate yet. Do not treat legacy configuration readiness as native telemetry acceptance.
-
 Theseus Dreaming Worker keeps observability separate from authority.
 
 ## Roles

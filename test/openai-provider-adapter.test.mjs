@@ -1522,24 +1522,3 @@ test('body error code and non-429 Retry-After do not widen cooldown authority',a
     });
   }
 });
-
-test('native transport rejects unexpected tool-call payloads in JSON and SSE without executing tools', async () => {
-  const choices = [
-    { finish_reason: 'stop', message: { content: '{}', tool_calls: [{}] } },
-    { finish_reason: 'stop', message: { content: '{}', tool_calls: {} } },
-    { finish_reason: 'stop', message: { content: '{}', function_call: {} } },
-    { finish_reason: 'tool_calls', message: { content: '{}' } },
-    { finish_reason: 'function_call', delta: { content: '{}' } },
-    { finish_reason: null, delta: { tool_calls: [{}] } },
-  ];
-  for (const choice of choices) {
-    const streaming = Object.hasOwn(choice, 'delta');
-    await withServer((_req, res) => {
-      res.setHeader('content-type', streaming ? 'text/event-stream' : 'application/json');
-      const payload = JSON.stringify({ choices: [choice] });
-      res.end(streaming ? `data: ${payload}\n\ndata: [DONE]\n\n` : payload);
-    }, async baseURL => {
-      await assert.rejects(inference(baseURL, { stream: streaming })(request, correlation), error => error instanceof ProviderAdapterError && error.code === 'MALFORMED_RESPONSE');
-    });
-  }
-});

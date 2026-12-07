@@ -1,45 +1,43 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { nativePilot1Options } from '../src/runtime/pilot1-agent.ts';
 
-const config = JSON.parse(readFileSync('config/agents/dreaming-worker-pilot1.json', 'utf8'));
+import { createPilot1Agent } from '../src/runtime/pilot1-agent.ts';
 
-test('native Pilot 1 uses Git prompt, model and limits without stored agent state', () => {
-  assert.deepEqual(nativePilot1Options(config), {
-    configuredProvider: config.desired.model.provider,
-    configuredModel: config.desired.model.name,
-    systemInstructions: config.desired.instructions,
-    maxOutputTokens: 1200, temperature: 0.2, timeoutMs: 90_000,
-  });
+const config = JSON.parse(
+  readFileSync('config/agents/dreaming-worker-pilot1.json', 'utf8'),
+);
+
+test('production Pilot 1 agent is constructed from Git desired config without Editor state', async () => {
+  const model = 'test/provider-model';
+  const agent = createPilot1Agent(config, model);
+
+  assert.equal(agent.id, config.id);
+  assert.equal(agent.name, config.desired.name);
+  assert.equal(agent.model, model);
+  assert.equal(await agent.getInstructions(), config.desired.instructions);
+  assert.equal(agent.getDescription(), config.desired.description);
+  assert.deepEqual(await agent.getMetadata(), config.desired.metadata);
+  assert.equal(await agent.getMemory(), undefined);
+  assert.deepEqual(await agent.getToolsForExecution({ requestContext: undefined }), {});
 });
 
-test('native Pilot 1 rejects Git config that enables memory or tools', () => {
-  for (const change of [
-    d => { d.memory = { enabled: true }; },
-    d => { d.tools = { unexpectedTool: {} }; },
-    d => { d.defaultOptions.activeTools = ['unexpected']; },
-    d => { d.defaultOptions.toolChoice = 'auto'; },
-  ]) {
-    const changed = structuredClone(config); change(changed.desired);
-    assert.throws(() => nativePilot1Options(changed), /PILOT1_STATIC_AGENT_INVALID/);
-  }
+test('production Pilot 1 agent rejects Git config that enables memory', () => {
+  const changed = structuredClone(config);
+  changed.desired.memory = { enabled: true };
+
+  assert.throws(
+    () => createPilot1Agent(changed, 'test/provider-model'),
+    /PILOT1_STATIC_AGENT_INVALID: memory must remain disabled/,
+  );
 });
 
-test('native Pilot 1 rejects unbounded or invalid model policy', () => {
-  for (const change of [
-    d => { d.defaultOptions.maxSteps = 2; },
-    d => { d.defaultOptions.maxProcessorRetries = 1; },
-    d => { d.defaultOptions.modelSettings.maxRetries = 1; },
-    d => { d.defaultOptions.modelSettings.maxTokens = 0; },
-    d => { d.defaultOptions.modelSettings.temperature = Infinity; },
-    d => { d.defaultOptions.modelSettings.temperature = -1; },
-    d => { d.defaultOptions.modelSettings.temperature = 3; },
-    d => { d.instructions = ' '; },
-    d => { d.model.provider = ' '; },
-    d => { d.model.name = ' '; },
-  ]) {
-    const changed = structuredClone(config); change(changed.desired);
-    assert.throws(() => nativePilot1Options(changed), /PILOT1_STATIC_AGENT_INVALID/);
-  }
+test('production Pilot 1 agent rejects Git config that enables tools', () => {
+  const changed = structuredClone(config);
+  changed.desired.tools = { unexpectedTool: {} };
+
+  assert.throws(
+    () => createPilot1Agent(changed, 'test/provider-model'),
+    /PILOT1_STATIC_AGENT_INVALID: tools must remain disabled/,
+  );
 });
