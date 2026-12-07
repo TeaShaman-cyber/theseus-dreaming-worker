@@ -266,6 +266,7 @@ test('run for a missing staged digest stops before provider eligibility',async()
   const h=harness({runStored:async()=>({decision:'NOT_FOUND',attemptedPasses:0,report:null})});
   const r=await invoke(h,'run',{digest,operatorApproved:true});
   assert.equal(r.status,404);
+  assert.equal(r.body.action,'run');
   assert.equal(r.body.code,'NOT_FOUND');
   assert.equal(h.state.fetch.length,0);
   assert.equal(h.state.inference,0);
@@ -327,12 +328,15 @@ test('OpenRouter key failures are classified and stop before catalog lookup',asy
     ['missing data',async()=>Response.json({}), 'KEY_METADATA',undefined],
   ];
   for(const [name,fetchImpl,code,status] of cases){
-    const h=harness({fetchImpl});
+    const requests=[];
+    const h=harness({fetchImpl:async (...args)=>{requests.push(String(args[0]));return fetchImpl(...args);}});
     const r=await invoke(h,'probe');
     assert.equal(r.status,200,name);
+    assert.equal(r.body.modelAccess.eligible,false,name);
+    assert.equal(requests.length,1,name);
     assert.equal(r.body.modelAccess.code,code,name);
     if(status!==undefined)assert.equal(r.body.modelAccess.status,status,name);
-    assert.equal(h.state.fetch.length,0,name);
+    assert.equal(h.state.inference,0,name);
   }
 });
 
@@ -352,6 +356,7 @@ test('OpenRouter catalog failures are classified without inference',async()=>{
     const h=harness({fetchImpl});
     const r=await invoke(h,'probe');
     assert.equal(r.body.modelAccess.code,code,name);
+    assert.equal(r.body.modelAccess.eligible,false,name);
     assert.equal(h.state.inference,0,name);
   }
 });
@@ -607,6 +612,7 @@ test('run reports unknown journal storage as 503 without hiding physical call co
   const h=harness({runStored:async()=>({decision:'READBACK',attemptedPasses:0,report:{status:'STORAGE_UNKNOWN'}})});
   const r=await invoke(h,'run',{digest,operatorApproved:true});
   assert.equal(r.status,503);
+  assert.equal(r.body.action,'run');
   assert.equal(r.body.code,'PUBLIC_HISTORY_UNKNOWN');
   assert.equal(r.body.physicalCalls,0);
   assert.equal(r.body.externalModelCalls,0);
@@ -621,6 +627,7 @@ test('run preserves invocation accounting and provider evidence when post-infere
   }});
   const r=await invoke(h,'run',{digest,operatorApproved:true});
   assert.equal(r.status,500);
+  assert.equal(r.body.action,'run');
   assert.equal(r.body.code,'POST_RUN_READBACK_FAILURE');
   assert.equal(r.body.digest,digest);
   assert.equal(r.body.physicalCalls,1);
@@ -834,4 +841,14 @@ test('run decision discriminator keeps non-insufficient results on the normal re
   assert.equal(r.status,200);
   assert.equal(r.body.action,'run');
   assert.equal(r.body.result.decision,'BASELINE_VALIDATED');
+});
+
+
+test('probe accepts a body stream without optional headers',async()=>{
+  const h=harness();
+  const req=makeRequest('probe');
+  delete req.headers;
+  const r=await invokeRequest(h,req);
+  assert.equal(r.status,200);
+  assert.equal(r.body.action,'probe');
 });
