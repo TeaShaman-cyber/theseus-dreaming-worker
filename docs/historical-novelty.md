@@ -51,6 +51,6 @@ The ERNIE hypothesis was generated from public GitHub evidence, not from Session
 - theseus-research#154 supplies the net heat-extraction / thermodynamic-accounting component.
 - The proposed net-heat / net-epistemic analogy is a candidate cross-domain relation, not a new empirical result. It may be classified as a new relation only within an explicitly inspected scope; it is not a scientific novelty claim.
 
-Partial conversation-history evidence does not establish global absence of the proposed relation. Historical novelty remains INDETERMINATE without sufficient scoped evidence.
+The operator-side Session Search check surfaced an earlier discussion of compact representations, but the exposed conversation slice was partial. That is enough to record a related historical component, not enough to establish absence of the exact relation from all prior discussions. Overall conversation-history novelty therefore remains INDETERMINATE.
 
 No additional model judge is added. Any future semantic model stage must demonstrate incremental value over this deterministic and operator baseline on comparable cases, including paraphrases, false matches, misses, partial coverage and abstention.
