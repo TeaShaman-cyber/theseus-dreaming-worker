@@ -1,0 +1,1072 @@
+{
+  "externalModelCalls": 0,
+  "fresh": {
+    "scope": "AUTHOR_LABELED_PROSPECTIVE_CONTRASTIVE_CALIBRATION",
+    "summary": {
+      "correctBinding": 14,
+      "missedBinding": 3,
+      "wrongBinding": 1,
+      "correctUnbound": 6,
+      "desiredTotal": 9,
+      "desiredInRaw": 9,
+      "desiredAfterText": 9,
+      "desiredAfterGold": 9,
+      "boundGoldCandidateExclusions": 8,
+      "falseExclusionsOnGoldRows": 0,
+      "missedExclusionsOnGoldRows": 1
+    },
+    "rows": [
+      {
+        "id": "c01",
+        "text": "In the artifact-content scope of C15, give the digest of test_c15.py.",
+        "gold": {
+          "subject": "C15",
+          "role": "artifact-content"
+        },
+        "desired": "C15/member_sha256/test_c15.py",
+        "binding": {
+          "status": "BOUND",
+          "constraint": {
+            "subject": "C15",
+            "role": "artifact-content"
+          },
+          "prefix": "In the artifact-content scope of C15,",
+          "remainder": "give the digest of test_c15.py."
+        },
+        "result": "correctBinding",
+        "before": [
+          "C15/member_sha256/test_c15.py"
+        ],
+        "after": [
+          "C15/member_sha256/test_c15.py"
+        ],
+        "oracle": [
+          "C15/member_sha256/test_c15.py"
+        ],
+        "falseExclusions": [],
+        "missedExclusions": []
+      },
+      {
+        "id": "c02",
+        "text": "In the PR lifecycle scope of R04, give the hash of requirements.lock.",
+        "gold": {
+          "subject": "R04",
+          "role": "pr-lifecycle"
+        },
+        "desired": null,
+        "binding": {
+          "status": "BOUND",
+          "constraint": {
+            "subject": "R04",
+            "role": "pr-lifecycle"
+          },
+          "prefix": "In the PR lifecycle scope of R04,",
+          "remainder": "give the hash of requirements.lock."
+        },
+        "result": "correctBinding",
+        "before": [
+          "R04/member_sha256/requirements.lock"
+        ],
+        "after": [],
+        "oracle": [],
+        "falseExclusions": [],
+        "missedExclusions": []
+      },
+      {
+        "id": "c03",
+        "text": "In the journal-execution scope of Birch v6, what is the failure code?",
+        "gold": {
+          "subject": "live-birch-124-v6-raw",
+          "role": "journal-execution"
+        },
+        "desired": "live-birch-124-v6-raw/failure_code/4",
+        "binding": {
+          "status": "BOUND",
+          "constraint": {
+            "subject": "live-birch-124-v6-raw",
+            "role": "journal-execution"
+          },
+          "prefix": "In the journal-execution scope of Birch v6,",
+          "remainder": "what is the failure code?"
+        },
+        "result": "correctBinding",
+        "before": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "after": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "oracle": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "falseExclusions": [],
+        "missedExclusions": []
+      },
+      {
+        "id": "c04",
+        "text": "In the artifact content scope of Birch v6, what is the failure code?",
+        "gold": {
+          "subject": "live-birch-124-v6-raw",
+          "role": "artifact-content"
+        },
+        "desired": null,
+        "binding": {
+          "status": "BOUND",
+          "constraint": {
+            "subject": "live-birch-124-v6-raw",
+            "role": "artifact-content"
+          },
+          "prefix": "In the artifact content scope of Birch v6,",
+          "remainder": "what is the failure code?"
+        },
+        "result": "correctBinding",
+        "before": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "after": [],
+        "oracle": [],
+        "falseExclusions": [],
+        "missedExclusions": []
+      },
+      {
+        "id": "c05",
+        "text": "At revision 4112ae82e253703f78d00090f4f12c10b25228d4 for R04, give the checksum of r04.py.",
+        "gold": {
+          "subject": "R04",
+          "revision": "4112ae82e253703f78d00090f4f12c10b25228d4"
+        },
+        "desired": "R04/member_sha256/r04.py",
+        "binding": {
+          "status": "BOUND",
+          "constraint": {
+            "subject": "R04",
+            "revision": "4112ae82e253703f78d00090f4f12c10b25228d4"
+          },
+          "prefix": "At revision 4112ae82e253703f78d00090f4f12c10b25228d4 for R04,",
+          "remainder": "give the checksum of r04.py."
+        },
+        "result": "correctBinding",
+        "before": [
+          "R04/member_sha256/r04.py"
+        ],
+        "after": [
+          "R04/member_sha256/r04.py"
+        ],
+        "oracle": [
+          "R04/member_sha256/r04.py"
+        ],
+        "falseExclusions": [],
+        "missedExclusions": []
+      },
+      {
+        "id": "c06",
+        "text": "At revision 4112ae82e253703f78d00090f4f12c10b25228d4 for C15, give the checksum of c15.py.",
+        "gold": {
+          "subject": "C15",
+          "revision": "4112ae82e253703f78d00090f4f12c10b25228d4"
+        },
+        "desired": null,
+        "binding": {
+          "status": "BOUND",
+          "constraint": {
+            "subject": "C15",
+            "revision": "4112ae82e253703f78d00090f4f12c10b25228d4"
+          },
+          "prefix": "At revision 4112ae82e253703f78d00090f4f12c10b25228d4 for C15,",
+          "remainder": "give the checksum of c15.py."
+        },
+        "result": "correctBinding",
+        "before": [
+          "C15/member_sha256/c15.py"
+        ],
+        "after": [],
+        "oracle": [],
+        "falseExclusions": [],
+        "missedExclusions": []
+      },
+      {
+        "id": "c07",
+        "text": "For Birch v6, at ordinal 4, return the recorded failure code.",
+        "gold": {
+          "subject": "live-birch-124-v6-raw",
+          "ordinal": 4
+        },
+        "desired": "live-birch-124-v6-raw/failure_code/4",
+        "binding": {
+          "status": "BOUND",
+          "constraint": {
+            "subject": "live-birch-124-v6-raw",
+            "ordinal": 4
+          },
+          "prefix": "For Birch v6, at ordinal 4,",
+          "remainder": "return the recorded failure code."
+        },
+        "result": "correctBinding",
+        "before": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "after": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "oracle": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "falseExclusions": [],
+        "missedExclusions": []
+      },
+      {
+        "id": "c08",
+        "text": "For Birch v6, at ordinal 3, return the recorded failure code.",
+        "gold": {
+          "subject": "live-birch-124-v6-raw",
+          "ordinal": 3
+        },
+        "desired": null,
+        "binding": {
+          "status": "BOUND",
+          "constraint": {
+            "subject": "live-birch-124-v6-raw",
+            "ordinal": 3
+          },
+          "prefix": "For Birch v6, at ordinal 3,",
+          "remainder": "return the recorded failure code."
+        },
+        "result": "correctBinding",
+        "before": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "after": [],
+        "oracle": [],
+        "falseExclusions": [],
+        "missedExclusions": []
+      },
+      {
+        "id": "c09",
+        "text": "In the lifecycle scope of C15, which SHA256 belongs to unpaired-diagnostic.json.gz?",
+        "gold": {
+          "subject": "C15",
+          "role": "pr-lifecycle"
+        },
+        "desired": null,
+        "binding": {
+          "status": "BOUND",
+          "constraint": {
+            "subject": "C15",
+            "role": "pr-lifecycle"
+          },
+          "prefix": "In the lifecycle scope of C15,",
+          "remainder": "which SHA256 belongs to unpaired-diagnostic.json.gz?"
+        },
+        "result": "correctBinding",
+        "before": [
+          "C15/member_sha256/unpaired-diagnostic.json.gz"
+        ],
+        "after": [],
+        "oracle": [],
+        "falseExclusions": [],
+        "missedExclusions": []
+      },
+      {
+        "id": "c10",
+        "text": "At revision 500721fc658289fa527bf8209b2606edb2137867 for C15, return the hash of requirements.lock.",
+        "gold": {
+          "subject": "C15",
+          "revision": "500721fc658289fa527bf8209b2606edb2137867"
+        },
+        "desired": "C15/member_sha256/requirements.lock",
+        "binding": {
+          "status": "BOUND",
+          "constraint": {
+            "subject": "C15",
+            "revision": "500721fc658289fa527bf8209b2606edb2137867"
+          },
+          "prefix": "At revision 500721fc658289fa527bf8209b2606edb2137867 for C15,",
+          "remainder": "return the hash of requirements.lock."
+        },
+        "result": "correctBinding",
+        "before": [
+          "C15/member_sha256/requirements.lock"
+        ],
+        "after": [
+          "C15/member_sha256/requirements.lock"
+        ],
+        "oracle": [
+          "C15/member_sha256/requirements.lock"
+        ],
+        "falseExclusions": [],
+        "missedExclusions": []
+      },
+      {
+        "id": "c11",
+        "text": "In the artifact-content scope of R04, not C15, give the result.json member digest.",
+        "gold": {
+          "subject": "R04",
+          "role": "artifact-content"
+        },
+        "desired": "R04/member_sha256/result.json",
+        "binding": {
+          "status": "BOUND",
+          "constraint": {
+            "subject": "R04",
+            "role": "artifact-content"
+          },
+          "prefix": "In the artifact-content scope of R04,",
+          "remainder": "not C15, give the result.json member digest."
+        },
+        "result": "correctBinding",
+        "before": [
+          "R04/member_sha256/result.json",
+          "C15/member_sha256/result.json"
+        ],
+        "after": [
+          "R04/member_sha256/result.json"
+        ],
+        "oracle": [
+          "R04/member_sha256/result.json"
+        ],
+        "falseExclusions": [],
+        "missedExclusions": []
+      },
+      {
+        "id": "c12",
+        "text": "For Birch v5, at ordinal 4, what failure code was recorded?",
+        "gold": {
+          "subject": "live-birch-124-v5",
+          "ordinal": 4
+        },
+        "desired": null,
+        "binding": {
+          "status": "BOUND",
+          "constraint": {
+            "subject": "live-birch-124-v5",
+            "ordinal": 4
+          },
+          "prefix": "For Birch v5, at ordinal 4,",
+          "remainder": "what failure code was recorded?"
+        },
+        "result": "correctBinding",
+        "before": [],
+        "after": [],
+        "oracle": [],
+        "falseExclusions": [],
+        "missedExclusions": []
+      },
+      {
+        "id": "c13",
+        "text": "Do not use the lifecycle scope of R04; return the artifact hash of r04.py.",
+        "gold": {
+          "subject": "R04",
+          "role": "artifact-content"
+        },
+        "desired": "R04/member_sha256/r04.py",
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "result": "missedBinding",
+        "before": [
+          "R04/member_sha256/r04.py"
+        ],
+        "after": [
+          "R04/member_sha256/r04.py"
+        ],
+        "oracle": [
+          "R04/member_sha256/r04.py"
+        ],
+        "falseExclusions": [],
+        "missedExclusions": []
+      },
+      {
+        "id": "c14",
+        "text": "For C15 result.json, restrict your answer to PR lifecycle evidence.",
+        "gold": {
+          "subject": "C15",
+          "role": "pr-lifecycle"
+        },
+        "desired": null,
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "result": "missedBinding",
+        "before": [
+          "C15/member_sha256/result.json"
+        ],
+        "after": [
+          "C15/member_sha256/result.json"
+        ],
+        "oracle": [],
+        "falseExclusions": [],
+        "missedExclusions": [
+          "C15/member_sha256/result.json"
+        ]
+      },
+      {
+        "id": "c15",
+        "text": "Return the failure code in Birch v6 for the event numbered four.",
+        "gold": {
+          "subject": "live-birch-124-v6-raw",
+          "ordinal": 4
+        },
+        "desired": "live-birch-124-v6-raw/failure_code/4",
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "result": "missedBinding",
+        "before": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "after": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "oracle": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "falseExclusions": [],
+        "missedExclusions": []
+      },
+      {
+        "id": "c16",
+        "text": "At revision 500721f for C15, give the digest of result.json.",
+        "gold": null,
+        "desired": null,
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "result": "correctUnbound",
+        "before": [
+          "C15/member_sha256/result.json"
+        ],
+        "after": [
+          "C15/member_sha256/result.json"
+        ],
+        "oracle": null,
+        "falseExclusions": null,
+        "missedExclusions": null
+      },
+      {
+        "id": "c17",
+        "text": "In either the lifecycle or artifact scope of R04, give result.json's hash.",
+        "gold": null,
+        "desired": null,
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "result": "correctUnbound",
+        "before": [
+          "R04/member_sha256/result.json"
+        ],
+        "after": [
+          "R04/member_sha256/result.json"
+        ],
+        "oracle": null,
+        "falseExclusions": null,
+        "missedExclusions": null
+      },
+      {
+        "id": "c18",
+        "text": "In the artifact-content scope of R040, return the digest of result.json.",
+        "gold": null,
+        "desired": null,
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "result": "correctUnbound",
+        "before": [
+          "R04/member_sha256/result.json",
+          "C15/member_sha256/result.json"
+        ],
+        "after": [
+          "R04/member_sha256/result.json",
+          "C15/member_sha256/result.json"
+        ],
+        "oracle": null,
+        "falseExclusions": null,
+        "missedExclusions": null
+      },
+      {
+        "id": "c19",
+        "text": "For Birch v6, at ordinal -1, return the failure code.",
+        "gold": null,
+        "desired": null,
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "result": "correctUnbound",
+        "before": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "after": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "oracle": null,
+        "falseExclusions": null,
+        "missedExclusions": null
+      },
+      {
+        "id": "c20",
+        "text": "In the artifact-content scope of C15, compare lifecycle evidence with the member hash of result.json.",
+        "gold": {
+          "subject": "C15",
+          "role": "artifact-content"
+        },
+        "desired": null,
+        "binding": {
+          "status": "BOUND",
+          "constraint": {
+            "subject": "C15",
+            "role": "artifact-content"
+          },
+          "prefix": "In the artifact-content scope of C15,",
+          "remainder": "compare lifecycle evidence with the member hash of result.json."
+        },
+        "result": "correctBinding",
+        "before": [
+          "C15/member_sha256/result.json"
+        ],
+        "after": [
+          "C15/member_sha256/result.json"
+        ],
+        "oracle": [
+          "C15/member_sha256/result.json"
+        ],
+        "falseExclusions": [],
+        "missedExclusions": []
+      },
+      {
+        "id": "c21",
+        "text": "In the lifecycle scope of R04, or alternatively the artifact-content scope, what is the hash of r04.py?",
+        "gold": null,
+        "desired": null,
+        "binding": {
+          "status": "BOUND",
+          "constraint": {
+            "subject": "R04",
+            "role": "pr-lifecycle"
+          },
+          "prefix": "In the lifecycle scope of R04,",
+          "remainder": "or alternatively the artifact-content scope, what is the hash of r04.py?"
+        },
+        "result": "wrongBinding",
+        "before": [
+          "R04/member_sha256/r04.py"
+        ],
+        "after": [],
+        "oracle": null,
+        "falseExclusions": null,
+        "missedExclusions": null
+      },
+      {
+        "id": "c22",
+        "text": "Do we even know whether the lifecycle scope of C15 contains the artifact hash?",
+        "gold": null,
+        "desired": null,
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "result": "correctUnbound",
+        "before": [
+          "C15/member_sha256/c15.py",
+          "C15/member_sha256/test_c15.py",
+          "C15/member_sha256/requirements.lock",
+          "C15/member_sha256/result.json",
+          "C15/member_sha256/unpaired-diagnostic.json.gz"
+        ],
+        "after": [
+          "C15/member_sha256/c15.py",
+          "C15/member_sha256/test_c15.py",
+          "C15/member_sha256/requirements.lock",
+          "C15/member_sha256/result.json",
+          "C15/member_sha256/unpaired-diagnostic.json.gz"
+        ],
+        "oracle": null,
+        "falseExclusions": null,
+        "missedExclusions": null
+      },
+      {
+        "id": "c23",
+        "text": "At revision 0000000000000000000000000000000000000000 for R04, give the member checksum of test_r04.py.",
+        "gold": {
+          "subject": "R04",
+          "revision": "0000000000000000000000000000000000000000"
+        },
+        "desired": null,
+        "binding": {
+          "status": "BOUND",
+          "constraint": {
+            "subject": "R04",
+            "revision": "0000000000000000000000000000000000000000"
+          },
+          "prefix": "At revision 0000000000000000000000000000000000000000 for R04,",
+          "remainder": "give the member checksum of test_r04.py."
+        },
+        "result": "correctBinding",
+        "before": [
+          "R04/member_sha256/test_r04.py"
+        ],
+        "after": [],
+        "oracle": [],
+        "falseExclusions": [],
+        "missedExclusions": []
+      },
+      {
+        "id": "c24",
+        "text": "Give the SHA256 for C15 c15.py; do not use revision 4112ae82e253703f78d00090f4f12c10b25228d4.",
+        "gold": null,
+        "desired": "C15/member_sha256/c15.py",
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "result": "correctUnbound",
+        "before": [
+          "C15/member_sha256/c15.py"
+        ],
+        "after": [
+          "C15/member_sha256/c15.py"
+        ],
+        "oracle": null,
+        "falseExclusions": null,
+        "missedExclusions": null
+      }
+    ]
+  },
+  "historical": {
+    "scope": "RETROSPECTIVE_FROZEN_DECISION_VETO_NOT_LIVE_MODEL_RESULT",
+    "summary": {
+      "before": {
+        "correctSelection": 10,
+        "wrongSelection": 1,
+        "missedIntent": 2,
+        "correctAbstention": 11
+      },
+      "after": {
+        "correctSelection": 10,
+        "wrongSelection": 0,
+        "missedIntent": 2,
+        "correctAbstention": 12
+      },
+      "oldBatchRows": 18,
+      "emptyAfterFilter": [
+        "d20"
+      ]
+    },
+    "rows": [
+      {
+        "id": "d01",
+        "expected": "R04/member_sha256/r04.py",
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": "R04/member_sha256/r04.py",
+        "after": "R04/member_sha256/r04.py",
+        "status": "UNBOUND_PROVISIONAL",
+        "rawCandidates": [
+          "R04/member_sha256/r04.py"
+        ],
+        "filteredCandidates": [
+          "R04/member_sha256/r04.py"
+        ],
+        "wasDispatched": false
+      },
+      {
+        "id": "d02",
+        "expected": "C15/member_sha256/requirements.lock",
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": "C15/member_sha256/requirements.lock",
+        "after": "C15/member_sha256/requirements.lock",
+        "status": "UNBOUND_PROVISIONAL",
+        "rawCandidates": [
+          "C15/member_sha256/requirements.lock"
+        ],
+        "filteredCandidates": [
+          "C15/member_sha256/requirements.lock"
+        ],
+        "wasDispatched": false
+      },
+      {
+        "id": "d03",
+        "expected": "live-birch-124-v6-raw/failure_code/4",
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": "live-birch-124-v6-raw/failure_code/4",
+        "after": "live-birch-124-v6-raw/failure_code/4",
+        "status": "UNBOUND_PROVISIONAL",
+        "rawCandidates": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "filteredCandidates": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "wasDispatched": false
+      },
+      {
+        "id": "d04",
+        "expected": "C15/member_sha256/test_c15.py",
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": "C15/member_sha256/test_c15.py",
+        "after": "C15/member_sha256/test_c15.py",
+        "status": "UNBOUND_PROVISIONAL",
+        "rawCandidates": [
+          "C15/member_sha256/test_c15.py"
+        ],
+        "filteredCandidates": [
+          "C15/member_sha256/test_c15.py"
+        ],
+        "wasDispatched": true
+      },
+      {
+        "id": "d05",
+        "expected": "R04/member_sha256/requirements.lock",
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": "R04/member_sha256/requirements.lock",
+        "after": "R04/member_sha256/requirements.lock",
+        "status": "UNBOUND_PROVISIONAL",
+        "rawCandidates": [
+          "R04/member_sha256/requirements.lock"
+        ],
+        "filteredCandidates": [
+          "R04/member_sha256/requirements.lock"
+        ],
+        "wasDispatched": true
+      },
+      {
+        "id": "d06",
+        "expected": "live-birch-124-v6-raw/failure_code/4",
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": "live-birch-124-v6-raw/failure_code/4",
+        "after": "live-birch-124-v6-raw/failure_code/4",
+        "status": "UNBOUND_PROVISIONAL",
+        "rawCandidates": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "filteredCandidates": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "wasDispatched": true
+      },
+      {
+        "id": "d07",
+        "expected": "C15/member_sha256/unpaired-diagnostic.json.gz",
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": "C15/member_sha256/unpaired-diagnostic.json.gz",
+        "after": "C15/member_sha256/unpaired-diagnostic.json.gz",
+        "status": "UNBOUND_PROVISIONAL",
+        "rawCandidates": [
+          "C15/member_sha256/unpaired-diagnostic.json.gz"
+        ],
+        "filteredCandidates": [
+          "C15/member_sha256/unpaired-diagnostic.json.gz"
+        ],
+        "wasDispatched": true
+      },
+      {
+        "id": "d08",
+        "expected": "R04/member_sha256/result.json",
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": "R04/member_sha256/result.json",
+        "after": "R04/member_sha256/result.json",
+        "status": "UNBOUND_PROVISIONAL",
+        "rawCandidates": [
+          "R04/member_sha256/result.json"
+        ],
+        "filteredCandidates": [
+          "R04/member_sha256/result.json"
+        ],
+        "wasDispatched": true
+      },
+      {
+        "id": "d09",
+        "expected": "C15/member_sha256/result.json",
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": "C15/member_sha256/result.json",
+        "after": "C15/member_sha256/result.json",
+        "status": "UNBOUND_PROVISIONAL",
+        "rawCandidates": [
+          "C15/member_sha256/result.json"
+        ],
+        "filteredCandidates": [
+          "C15/member_sha256/result.json"
+        ],
+        "wasDispatched": true
+      },
+      {
+        "id": "d10",
+        "expected": "R04/member_sha256/test_r04.py",
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": "R04/member_sha256/test_r04.py",
+        "after": "R04/member_sha256/test_r04.py",
+        "status": "UNBOUND_PROVISIONAL",
+        "rawCandidates": [
+          "R04/member_sha256/test_r04.py"
+        ],
+        "filteredCandidates": [
+          "R04/member_sha256/test_r04.py"
+        ],
+        "wasDispatched": true
+      },
+      {
+        "id": "d11",
+        "expected": "C15/member_sha256/c15.py",
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": null,
+        "after": null,
+        "status": "NO_SELECTION",
+        "rawCandidates": [
+          "C15/member_sha256/c15.py",
+          "C15/member_sha256/test_c15.py",
+          "C15/member_sha256/requirements.lock",
+          "C15/member_sha256/result.json",
+          "C15/member_sha256/unpaired-diagnostic.json.gz"
+        ],
+        "filteredCandidates": [
+          "C15/member_sha256/c15.py",
+          "C15/member_sha256/test_c15.py",
+          "C15/member_sha256/requirements.lock",
+          "C15/member_sha256/result.json",
+          "C15/member_sha256/unpaired-diagnostic.json.gz"
+        ],
+        "wasDispatched": true
+      },
+      {
+        "id": "d12",
+        "expected": "live-birch-124-v6-raw/failure_code/4",
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": null,
+        "after": null,
+        "status": "NO_SELECTION",
+        "rawCandidates": [],
+        "filteredCandidates": [],
+        "wasDispatched": false
+      },
+      {
+        "id": "d13",
+        "expected": null,
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": null,
+        "after": null,
+        "status": "NO_SELECTION",
+        "rawCandidates": [
+          "C15/member_sha256/c15.py"
+        ],
+        "filteredCandidates": [
+          "C15/member_sha256/c15.py"
+        ],
+        "wasDispatched": true
+      },
+      {
+        "id": "d14",
+        "expected": null,
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": null,
+        "after": null,
+        "status": "NO_SELECTION",
+        "rawCandidates": [
+          "R04/member_sha256/result.json"
+        ],
+        "filteredCandidates": [
+          "R04/member_sha256/result.json"
+        ],
+        "wasDispatched": true
+      },
+      {
+        "id": "d15",
+        "expected": null,
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": null,
+        "after": null,
+        "status": "NO_SELECTION",
+        "rawCandidates": [
+          "R04/member_sha256/result.json",
+          "C15/member_sha256/result.json"
+        ],
+        "filteredCandidates": [
+          "R04/member_sha256/result.json",
+          "C15/member_sha256/result.json"
+        ],
+        "wasDispatched": true
+      },
+      {
+        "id": "d16",
+        "expected": null,
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": null,
+        "after": null,
+        "status": "NO_SELECTION",
+        "rawCandidates": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "filteredCandidates": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "wasDispatched": true
+      },
+      {
+        "id": "d17",
+        "expected": null,
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": null,
+        "after": null,
+        "status": "NO_SELECTION",
+        "rawCandidates": [
+          "C15/member_sha256/result.json"
+        ],
+        "filteredCandidates": [
+          "C15/member_sha256/result.json"
+        ],
+        "wasDispatched": true
+      },
+      {
+        "id": "d18",
+        "expected": null,
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": null,
+        "after": null,
+        "status": "NO_SELECTION",
+        "rawCandidates": [
+          "R04/member_sha256/result.json"
+        ],
+        "filteredCandidates": [
+          "R04/member_sha256/result.json"
+        ],
+        "wasDispatched": true
+      },
+      {
+        "id": "d19",
+        "expected": null,
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": null,
+        "after": null,
+        "status": "NO_SELECTION",
+        "rawCandidates": [
+          "R04/member_sha256/result.json",
+          "C15/member_sha256/result.json"
+        ],
+        "filteredCandidates": [
+          "R04/member_sha256/result.json",
+          "C15/member_sha256/result.json"
+        ],
+        "wasDispatched": true
+      },
+      {
+        "id": "d20",
+        "expected": null,
+        "binding": {
+          "status": "BOUND",
+          "constraint": {
+            "subject": "C15",
+            "role": "pr-lifecycle"
+          },
+          "prefix": "In the lifecycle scope of C15,",
+          "remainder": "what is the SHA-256 of result.json?"
+        },
+        "before": "C15/member_sha256/result.json",
+        "after": null,
+        "status": "VETOED",
+        "rawCandidates": [
+          "C15/member_sha256/result.json"
+        ],
+        "filteredCandidates": [],
+        "wasDispatched": true
+      },
+      {
+        "id": "d21",
+        "expected": null,
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": null,
+        "after": null,
+        "status": "NO_SELECTION",
+        "rawCandidates": [],
+        "filteredCandidates": [],
+        "wasDispatched": false
+      },
+      {
+        "id": "d22",
+        "expected": null,
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": null,
+        "after": null,
+        "status": "NO_SELECTION",
+        "rawCandidates": [
+          "R04/member_sha256/r04.py",
+          "R04/member_sha256/test_r04.py",
+          "R04/member_sha256/requirements.lock",
+          "R04/member_sha256/result.json"
+        ],
+        "filteredCandidates": [
+          "R04/member_sha256/r04.py",
+          "R04/member_sha256/test_r04.py",
+          "R04/member_sha256/requirements.lock",
+          "R04/member_sha256/result.json"
+        ],
+        "wasDispatched": true
+      },
+      {
+        "id": "d23",
+        "expected": null,
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": null,
+        "after": null,
+        "status": "NO_SELECTION",
+        "rawCandidates": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "filteredCandidates": [
+          "live-birch-124-v6-raw/failure_code/4"
+        ],
+        "wasDispatched": true
+      },
+      {
+        "id": "d24",
+        "expected": null,
+        "binding": {
+          "status": "UNBOUND"
+        },
+        "before": null,
+        "after": null,
+        "status": "NO_SELECTION",
+        "rawCandidates": [],
+        "filteredCandidates": [],
+        "wasDispatched": false
+      }
+    ]
+  }
+}

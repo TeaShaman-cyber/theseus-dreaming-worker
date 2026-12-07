@@ -1,0 +1,31 @@
+{
+  "catalog": {
+    "context_length": null,
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "pricing": null,
+    "top_provider": null
+  },
+  "entitlement": "OWNER_CONFIRMED_DEVELOPER_TESTING",
+  "plan": {
+    "actual_debit": "UNKNOWN",
+    "batch_rows": 18,
+    "candidate_plan_sha": "e0210d20790bd50880ed4a0a2048d3a9a32b6c788240ae7425ca33abed4fda3b",
+    "fixture_sha": "509848c0139d90024ebe2daddd3d5554fbe562577c0b45d930fdd12a130fc9d6",
+    "max_calls": 1,
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "profile": {
+      "host": "nvidi-nim.int.exe.xyz",
+      "max_tokens": 131072,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "options": {
+        "reasoning_effort": "high",
+        "temperature": 1,
+        "top_p": 0.95
+      }
+    },
+    "request_bytes": 10873,
+    "request_sha": "69084fa1f104ee3cf30dd942078ecb42b6ec45a59c825b63bc415680c5b0b24e",
+    "retry": false
+  },
+  "source_sha": "f3ab2ceb32fa6f54797d9fa4bca0c63195963cad"
+}

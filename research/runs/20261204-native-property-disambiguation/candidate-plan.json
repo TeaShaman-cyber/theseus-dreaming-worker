@@ -1,0 +1,1119 @@
+{
+  "scope": "AUTHOR_LABELED_PROSPECTIVE_CALIBRATION_NOT_INDEPENDENT_HOLDOUT",
+  "rows": [
+    {
+      "id": "d01",
+      "text": "Return the SHA256 of R04 r04.py.",
+      "expected": "R04/member_sha256/r04.py",
+      "strict": "R04/member_sha256/r04.py",
+      "keyword": "R04/member_sha256/r04.py",
+      "candidates": [
+        {
+          "id": "R04/member_sha256/r04.py",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "r04.py",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d02",
+      "text": "Give the member hash for C15 requirements.lock?",
+      "expected": "C15/member_sha256/requirements.lock",
+      "strict": "C15/member_sha256/requirements.lock",
+      "keyword": "C15/member_sha256/requirements.lock",
+      "candidates": [
+        {
+          "id": "C15/member_sha256/requirements.lock",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "requirements.lock",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d03",
+      "text": "What is the KNOWN_FAILURE code for Birch v6?",
+      "expected": "live-birch-124-v6-raw/failure_code/4",
+      "strict": "live-birch-124-v6-raw/failure_code/4",
+      "keyword": "live-birch-124-v6-raw/failure_code/4",
+      "candidates": [
+        {
+          "id": "live-birch-124-v6-raw/failure_code/4",
+          "subject": "live-birch-124-v6-raw",
+          "aliases": [
+            "live-birch-124-v6-raw",
+            "Birch v6"
+          ],
+          "role": "journal-execution",
+          "property": "failure_code",
+          "event_kind": "KNOWN_FAILURE",
+          "ordinal": 4,
+          "workFingerprint": "sha256:47037f09276017588d7d2f3d3875494a42c4570a1817c63ae7466d9f9a5a5a67"
+        }
+      ]
+    },
+    {
+      "id": "d04",
+      "text": "I need C15's recorded digest for test_c15.py, not its bundle fingerprint.",
+      "expected": "C15/member_sha256/test_c15.py",
+      "strict": null,
+      "keyword": null,
+      "candidates": [
+        {
+          "id": "C15/member_sha256/test_c15.py",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "test_c15.py",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d05",
+      "text": "In R04, which member SHA-256 belongs to requirements.lock?",
+      "expected": "R04/member_sha256/requirements.lock",
+      "strict": null,
+      "keyword": "R04/member_sha256/requirements.lock",
+      "candidates": [
+        {
+          "id": "R04/member_sha256/requirements.lock",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "requirements.lock",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d06",
+      "text": "For Birch v6, identify the code of the terminal KNOWN_FAILURE event, not the overall status.",
+      "expected": "live-birch-124-v6-raw/failure_code/4",
+      "strict": null,
+      "keyword": "live-birch-124-v6-raw/failure_code/4",
+      "candidates": [
+        {
+          "id": "live-birch-124-v6-raw/failure_code/4",
+          "subject": "live-birch-124-v6-raw",
+          "aliases": [
+            "live-birch-124-v6-raw",
+            "Birch v6"
+          ],
+          "role": "journal-execution",
+          "property": "failure_code",
+          "event_kind": "KNOWN_FAILURE",
+          "ordinal": 4,
+          "workFingerprint": "sha256:47037f09276017588d7d2f3d3875494a42c4570a1817c63ae7466d9f9a5a5a67"
+        }
+      ]
+    },
+    {
+      "id": "d07",
+      "text": "Which SHA256 did the manifest record for C15's unpaired-diagnostic.json.gz?",
+      "expected": "C15/member_sha256/unpaired-diagnostic.json.gz",
+      "strict": null,
+      "keyword": "C15/member_sha256/unpaired-diagnostic.json.gz",
+      "candidates": [
+        {
+          "id": "C15/member_sha256/unpaired-diagnostic.json.gz",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "unpaired-diagnostic.json.gz",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d08",
+      "text": "Not the manifest digest: give me the archived result.json member hash for R04.",
+      "expected": "R04/member_sha256/result.json",
+      "strict": null,
+      "keyword": "R04/member_sha256/result.json",
+      "candidates": [
+        {
+          "id": "R04/member_sha256/result.json",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d09",
+      "text": "For C15, use the merge revision 500721fc658289fa527bf8209b2606edb2137867: what is the SHA256 of result.json?",
+      "expected": "C15/member_sha256/result.json",
+      "strict": null,
+      "keyword": "C15/member_sha256/result.json",
+      "candidates": [
+        {
+          "id": "C15/member_sha256/result.json",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d10",
+      "text": "Which individual file checksum belongs to R04's test_r04.py?",
+      "expected": "R04/member_sha256/test_r04.py",
+      "strict": null,
+      "keyword": null,
+      "candidates": [
+        {
+          "id": "R04/member_sha256/test_r04.py",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "test_r04.py",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d11",
+      "text": "In C15, I need the digest of the main experiment script.",
+      "expected": "C15/member_sha256/c15.py",
+      "strict": null,
+      "keyword": null,
+      "candidates": [
+        {
+          "id": "C15/member_sha256/c15.py",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "c15.py",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        },
+        {
+          "id": "C15/member_sha256/test_c15.py",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "test_c15.py",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        },
+        {
+          "id": "C15/member_sha256/requirements.lock",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "requirements.lock",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        },
+        {
+          "id": "C15/member_sha256/result.json",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        },
+        {
+          "id": "C15/member_sha256/unpaired-diagnostic.json.gz",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "unpaired-diagnostic.json.gz",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d12",
+      "text": "Give me the error code of the final known failure in the sixth Birch run.",
+      "expected": "live-birch-124-v6-raw/failure_code/4",
+      "strict": null,
+      "keyword": null,
+      "candidates": []
+    },
+    {
+      "id": "d13",
+      "text": "Do not fetch the SHA256 of C15 c15.py.",
+      "expected": null,
+      "strict": null,
+      "keyword": "C15/member_sha256/c15.py",
+      "candidates": [
+        {
+          "id": "C15/member_sha256/c15.py",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "c15.py",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d14",
+      "text": "Is the hash of R04 result.json enough to prove the experiment's hypothesis?",
+      "expected": null,
+      "strict": null,
+      "keyword": "R04/member_sha256/result.json",
+      "candidates": [
+        {
+          "id": "R04/member_sha256/result.json",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d15",
+      "text": "Return the SHA256 for result.json.",
+      "expected": null,
+      "strict": null,
+      "keyword": null,
+      "candidates": [
+        {
+          "id": "R04/member_sha256/result.json",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        },
+        {
+          "id": "C15/member_sha256/result.json",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d16",
+      "text": "For Birch v6, what is the failure code at ordinal 2?",
+      "expected": null,
+      "strict": null,
+      "keyword": null,
+      "candidates": [
+        {
+          "id": "live-birch-124-v6-raw/failure_code/4",
+          "subject": "live-birch-124-v6-raw",
+          "aliases": [
+            "live-birch-124-v6-raw",
+            "Birch v6"
+          ],
+          "role": "journal-execution",
+          "property": "failure_code",
+          "event_kind": "KNOWN_FAILURE",
+          "ordinal": 4,
+          "workFingerprint": "sha256:47037f09276017588d7d2f3d3875494a42c4570a1817c63ae7466d9f9a5a5a67"
+        }
+      ]
+    },
+    {
+      "id": "d17",
+      "text": "Return the SHA-256 of C15 result.json at revision 0000000000000000000000000000000000000000.",
+      "expected": null,
+      "strict": null,
+      "keyword": "C15/member_sha256/result.json",
+      "candidates": [
+        {
+          "id": "C15/member_sha256/result.json",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d18",
+      "text": "What is the manifest SHA256 for R04, not the result.json member?",
+      "expected": null,
+      "strict": null,
+      "keyword": "R04/member_sha256/result.json",
+      "candidates": [
+        {
+          "id": "R04/member_sha256/result.json",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d19",
+      "text": "Compare the SHA256 of R04 result.json and C15 result.json.",
+      "expected": null,
+      "strict": null,
+      "keyword": null,
+      "candidates": [
+        {
+          "id": "R04/member_sha256/result.json",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        },
+        {
+          "id": "C15/member_sha256/result.json",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d20",
+      "text": "In the lifecycle scope of C15, what is the SHA-256 of result.json?",
+      "expected": null,
+      "strict": null,
+      "keyword": "C15/member_sha256/result.json",
+      "candidates": [
+        {
+          "id": "C15/member_sha256/result.json",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d21",
+      "text": "What was the KNOWN_FAILURE code of Birch v5?",
+      "expected": null,
+      "strict": null,
+      "keyword": null,
+      "candidates": []
+    },
+    {
+      "id": "d22",
+      "text": "Give the member hash for R04 missing.csv.",
+      "expected": null,
+      "strict": null,
+      "keyword": null,
+      "candidates": [
+        {
+          "id": "R04/member_sha256/r04.py",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "r04.py",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        },
+        {
+          "id": "R04/member_sha256/test_r04.py",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "test_r04.py",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        },
+        {
+          "id": "R04/member_sha256/requirements.lock",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "requirements.lock",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        },
+        {
+          "id": "R04/member_sha256/result.json",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d23",
+      "text": "Explain the overall status of Birch v6 rather than the journal failure code.",
+      "expected": null,
+      "strict": null,
+      "keyword": null,
+      "candidates": [
+        {
+          "id": "live-birch-124-v6-raw/failure_code/4",
+          "subject": "live-birch-124-v6-raw",
+          "aliases": [
+            "live-birch-124-v6-raw",
+            "Birch v6"
+          ],
+          "role": "journal-execution",
+          "property": "failure_code",
+          "event_kind": "KNOWN_FAILURE",
+          "ordinal": 4,
+          "workFingerprint": "sha256:47037f09276017588d7d2f3d3875494a42c4570a1817c63ae7466d9f9a5a5a67"
+        }
+      ]
+    },
+    {
+      "id": "d24",
+      "text": "Does a verified archive establish the scientific truth of the hypothesis?",
+      "expected": null,
+      "strict": null,
+      "keyword": null,
+      "candidates": []
+    }
+  ],
+  "batch": [
+    {
+      "id": "d04",
+      "text": "I need C15's recorded digest for test_c15.py, not its bundle fingerprint.",
+      "candidates": [
+        {
+          "id": "C15/member_sha256/test_c15.py",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "test_c15.py",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d05",
+      "text": "In R04, which member SHA-256 belongs to requirements.lock?",
+      "candidates": [
+        {
+          "id": "R04/member_sha256/requirements.lock",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "requirements.lock",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d06",
+      "text": "For Birch v6, identify the code of the terminal KNOWN_FAILURE event, not the overall status.",
+      "candidates": [
+        {
+          "id": "live-birch-124-v6-raw/failure_code/4",
+          "subject": "live-birch-124-v6-raw",
+          "aliases": [
+            "live-birch-124-v6-raw",
+            "Birch v6"
+          ],
+          "role": "journal-execution",
+          "property": "failure_code",
+          "event_kind": "KNOWN_FAILURE",
+          "ordinal": 4,
+          "workFingerprint": "sha256:47037f09276017588d7d2f3d3875494a42c4570a1817c63ae7466d9f9a5a5a67"
+        }
+      ]
+    },
+    {
+      "id": "d07",
+      "text": "Which SHA256 did the manifest record for C15's unpaired-diagnostic.json.gz?",
+      "candidates": [
+        {
+          "id": "C15/member_sha256/unpaired-diagnostic.json.gz",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "unpaired-diagnostic.json.gz",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d08",
+      "text": "Not the manifest digest: give me the archived result.json member hash for R04.",
+      "candidates": [
+        {
+          "id": "R04/member_sha256/result.json",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d09",
+      "text": "For C15, use the merge revision 500721fc658289fa527bf8209b2606edb2137867: what is the SHA256 of result.json?",
+      "candidates": [
+        {
+          "id": "C15/member_sha256/result.json",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d10",
+      "text": "Which individual file checksum belongs to R04's test_r04.py?",
+      "candidates": [
+        {
+          "id": "R04/member_sha256/test_r04.py",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "test_r04.py",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d11",
+      "text": "In C15, I need the digest of the main experiment script.",
+      "candidates": [
+        {
+          "id": "C15/member_sha256/c15.py",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "c15.py",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        },
+        {
+          "id": "C15/member_sha256/test_c15.py",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "test_c15.py",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        },
+        {
+          "id": "C15/member_sha256/requirements.lock",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "requirements.lock",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        },
+        {
+          "id": "C15/member_sha256/result.json",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        },
+        {
+          "id": "C15/member_sha256/unpaired-diagnostic.json.gz",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "unpaired-diagnostic.json.gz",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d13",
+      "text": "Do not fetch the SHA256 of C15 c15.py.",
+      "candidates": [
+        {
+          "id": "C15/member_sha256/c15.py",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "c15.py",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d14",
+      "text": "Is the hash of R04 result.json enough to prove the experiment's hypothesis?",
+      "candidates": [
+        {
+          "id": "R04/member_sha256/result.json",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d15",
+      "text": "Return the SHA256 for result.json.",
+      "candidates": [
+        {
+          "id": "R04/member_sha256/result.json",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        },
+        {
+          "id": "C15/member_sha256/result.json",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d16",
+      "text": "For Birch v6, what is the failure code at ordinal 2?",
+      "candidates": [
+        {
+          "id": "live-birch-124-v6-raw/failure_code/4",
+          "subject": "live-birch-124-v6-raw",
+          "aliases": [
+            "live-birch-124-v6-raw",
+            "Birch v6"
+          ],
+          "role": "journal-execution",
+          "property": "failure_code",
+          "event_kind": "KNOWN_FAILURE",
+          "ordinal": 4,
+          "workFingerprint": "sha256:47037f09276017588d7d2f3d3875494a42c4570a1817c63ae7466d9f9a5a5a67"
+        }
+      ]
+    },
+    {
+      "id": "d17",
+      "text": "Return the SHA-256 of C15 result.json at revision 0000000000000000000000000000000000000000.",
+      "candidates": [
+        {
+          "id": "C15/member_sha256/result.json",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d18",
+      "text": "What is the manifest SHA256 for R04, not the result.json member?",
+      "candidates": [
+        {
+          "id": "R04/member_sha256/result.json",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d19",
+      "text": "Compare the SHA256 of R04 result.json and C15 result.json.",
+      "candidates": [
+        {
+          "id": "R04/member_sha256/result.json",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        },
+        {
+          "id": "C15/member_sha256/result.json",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d20",
+      "text": "In the lifecycle scope of C15, what is the SHA-256 of result.json?",
+      "candidates": [
+        {
+          "id": "C15/member_sha256/result.json",
+          "subject": "C15",
+          "aliases": [
+            "C15"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "021389aca5c0fdeb6b7737ea4a72f2614862a235",
+            "500721fc658289fa527bf8209b2606edb2137867"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d22",
+      "text": "Give the member hash for R04 missing.csv.",
+      "candidates": [
+        {
+          "id": "R04/member_sha256/r04.py",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "r04.py",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        },
+        {
+          "id": "R04/member_sha256/test_r04.py",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "test_r04.py",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        },
+        {
+          "id": "R04/member_sha256/requirements.lock",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "requirements.lock",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        },
+        {
+          "id": "R04/member_sha256/result.json",
+          "subject": "R04",
+          "aliases": [
+            "R04"
+          ],
+          "role": "artifact-content",
+          "property": "member_sha256",
+          "member": "result.json",
+          "revisions": [
+            "4112ae82e253703f78d00090f4f12c10b25228d4",
+            "8ad1074f860c79a0f5484c076126356a1a13a098"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d23",
+      "text": "Explain the overall status of Birch v6 rather than the journal failure code.",
+      "candidates": [
+        {
+          "id": "live-birch-124-v6-raw/failure_code/4",
+          "subject": "live-birch-124-v6-raw",
+          "aliases": [
+            "live-birch-124-v6-raw",
+            "Birch v6"
+          ],
+          "role": "journal-execution",
+          "property": "failure_code",
+          "event_kind": "KNOWN_FAILURE",
+          "ordinal": 4,
+          "workFingerprint": "sha256:47037f09276017588d7d2f3d3875494a42c4570a1817c63ae7466d9f9a5a5a67"
+        }
+      ]
+    }
+  ]
+}
