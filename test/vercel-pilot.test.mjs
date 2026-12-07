@@ -1,3 +1,4 @@
+import { otlpFields, onlyField, otlpSpan } from './otlp-wire-helpers.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Readable } from 'node:stream';
@@ -854,31 +855,6 @@ test('probe accepts a body stream without optional headers',async()=>{
 });
 
 
-function otlpFields(bytes){
- const fields=new Map();let i=0;
- function varint(){
-  let value=0n,shift=0n;
-  for(;;){assert.ok(i<bytes.length&&shift<70n);const b=bytes[i++];value|=BigInt(b&127)<<shift;if(!(b&128))return value;shift+=7n;}
- }
- while(i<bytes.length){
-  const tag=Number(varint()),field=tag>>>3,kind=tag&7;
-  let value;
-  if(kind===0)value=varint();
-  else if(kind===1){assert.ok(i+8<=bytes.length);value=bytes.readBigUInt64LE(i);i+=8;}
-  else if(kind===2){const n=Number(varint());assert.ok(i+n<=bytes.length);value=bytes.subarray(i,i+n);i+=n;}
-  else if(kind===5){assert.ok(i+4<=bytes.length);value=bytes.readUInt32LE(i);i+=4;}
-  else throw Error('unexpected OTLP wire type');
-  if(!fields.has(field))fields.set(field,[]);
-  fields.get(field).push(value);
- }
- return fields;
-}
-function onlyField(fields,n){assert.equal(fields.get(n)?.length,1);return fields.get(n)[0];}
-function otlpSpan(wire){
- const resource=otlpFields(onlyField(otlpFields(wire),1));
- const scope=otlpFields(onlyField(resource,2));
- return otlpFields(onlyField(scope,2));
-}
 const traceEnv={GRAFANA_OTLP_ENDPOINT:'https://otlp-gateway-prod-eu-west-2.grafana.net/otlp',GRAFANA_OTLP_INSTANCE_ID:'1891821',GRAFANA_OTLP_TOKEN:'fixture-token-not-in-wire',SOURCE_HEAD:'b'.repeat(40)};
 test('opt-in public readback traces the actual operation without changing its receipt',async()=>{
  const packets=[];let completed=false;
@@ -941,4 +917,13 @@ test('trace transport failure never overwrites readback or its original failure 
   assert.match(traced.headers['x-theseus-trace-id'],/^[a-f0-9]{32}$/);
   assert.equal(sends,1);assert.equal(h.state.inference,0);
  }
+});
+
+test('readback with missing telemetry configuration preserves the receipt without a trace ID',async()=>{
+ const h=harness({env:{...traceEnv,GRAFANA_OTLP_TOKEN:''},fetchImpl:async()=>{throw Error('unexpected egress');}});
+ const baseline=await invoke(h,'readback',{digest});
+ const traced=await invoke(h,'readback',{digest,traceApproved:true});
+ assert.equal(traced.status,200);assert.deepEqual(traced.body,baseline.body);
+ assert.equal(traced.headers['x-theseus-trace-export'],'CONFIG_INVALID');
+ assert.equal(Object.hasOwn(traced.headers,'x-theseus-trace-id'),false);
 });
