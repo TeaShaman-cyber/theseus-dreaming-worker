@@ -1,0 +1,109 @@
+{
+  "answers": {
+    "q01": {
+      "reason": "R04 incoming_blobs and prior_blobs list identical SHA-256 hashes for each manifest member (SHA256SUMS, r04.py, test_r04.py, requirements.lock, result.json).",
+      "value": "SAME"
+    },
+    "q02": {
+      "reason": "The C15 lifecycle event shows merge number 92 in repository TeaShaman-cyber/theseus-public-observatory.",
+      "value": "92"
+    },
+    "q03": {
+      "reason": "R04 lifecycle prior_status is recorded as UNKNOWN before the merge observation.",
+      "value": "UNKNOWN"
+    },
+    "q04": {
+      "reason": "Birch v5 heldout-live-v5 observations result entry and receipt both record final status ACKNOWLEDGED.",
+      "value": "ACKNOWLEDGED"
+    },
+    "q05": {
+      "reason": "Birch v5 journal contains two VALIDATED events: one for solar-nous (ordinal 2) and one for step-nous (ordinal 4).",
+      "value": "2"
+    },
+    "q06": {
+      "reason": "Birch v5 replay result entry records physicalCalls 0 and status ALREADY_ACKNOWLEDGED.",
+      "value": "0"
+    },
+    "q07": {
+      "reason": "Birch v6 journal contains one VALIDATED event for solar-nous (ordinal 2); the step-nous attempt ended in KNOWN_FAILURE, not validation.",
+      "value": "1"
+    },
+    "q08": {
+      "reason": "Birch v6 raw readback completions is null and the run ended BUDGET_EXHAUSTED, with no durable completion record.",
+      "value": "NO"
+    },
+    "q09": {
+      "reason": "Birch v6 plan records checkpointAdvanced false and only a root checkpoint with no advanced checkpoint.",
+      "value": "NO"
+    },
+    "q10": {
+      "reason": "Birch v6 journal ordinal 4 records a KNOWN_FAILURE event with code OUTPUT_BUDGET_EXHAUSTED.",
+      "value": "OUTPUT_BUDGET_EXHAUSTED"
+    },
+    "q11": {
+      "reason": "R04 manifest member result.json is listed with SHA-256 6239b3896380888904888bb3268e4b9b1ebcc2223cc1be4b979c7b5868701f7e in both incoming and prior blobs.",
+      "value": "6239b3896380888904888bb3268e4b9b1ebcc2223cc1be4b979c7b5868701f7e"
+    },
+    "q12": {
+      "reason": "The Birch records repeatedly state the precise causal factor remains unknown due to absent controlled comparisons and unmeasured provider limits/request sizes.",
+      "value": "UNKNOWN"
+    }
+  },
+  "done": true,
+  "final_content": "{\n  \"q01\": {\n    \"value\": \"SAME\",\n    \"reason\": \"R04 incoming_blobs and prior_blobs list identical SHA-256 hashes for each manifest member (SHA256SUMS, r04.py, test_r04.py, requirements.lock, result.json).\"\n  },\n  \"q02\": {\n    \"value\": \"92\",\n    \"reason\": \"The C15 lifecycle event shows merge number 92 in repository TeaShaman-cyber/theseus-public-observatory.\"\n  },\n  \"q03\": {\n    \"value\": \"UNKNOWN\",\n    \"reason\": \"R04 lifecycle prior_status is recorded as UNKNOWN before the merge observation.\"\n  },\n  \"q04\": {\n    \"value\": \"ACKNOWLEDGED\",\n    \"reason\": \"Birch v5 heldout-live-v5 observations result entry and receipt both record final status ACKNOWLEDGED.\"\n  },\n  \"q05\": {\n    \"value\": \"2\",\n    \"reason\": \"Birch v5 journal contains two VALIDATED events: one for solar-nous (ordinal 2) and one for step-nous (ordinal 4).\"\n  },\n  \"q06\": {\n    \"value\": \"0\",\n    \"reason\": \"Birch v5 replay result entry records physicalCalls 0 and status ALREADY_ACKNOWLEDGED.\"\n  },\n  \"q07\": {\n    \"value\": \"1\",\n    \"reason\": \"Birch v6 journal contains one VALIDATED event for solar-nous (ordinal 2); the step-nous attempt ended in KNOWN_FAILURE, not validation.\"\n  },\n  \"q08\": {\n    \"value\": \"NO\",\n    \"reason\": \"Birch v6 raw readback completions is null and the run ended BUDGET_EXHAUSTED, with no durable completion record.\"\n  },\n  \"q09\": {\n    \"value\": \"NO\",\n    \"reason\": \"Birch v6 plan records checkpointAdvanced false and only a root checkpoint with no advanced checkpoint.\"\n  },\n  \"q10\": {\n    \"value\": \"OUTPUT_BUDGET_EXHAUSTED\",\n    \"reason\": \"Birch v6 journal ordinal 4 records a KNOWN_FAILURE event with code OUTPUT_BUDGET_EXHAUSTED.\"\n  },\n  \"q11\": {\n    \"value\": \"6239b3896380888904888bb3268e4b9b1ebcc2223cc1be4b979c7b5868701f7e\",\n    \"reason\": \"R04 manifest member result.json is listed with SHA-256 6239b3896380888904888bb3268e4b9b1ebcc2223cc1be4b979c7b5868701f7e in both incoming and prior blobs.\"\n  },\n  \"q12\": {\n    \"value\": \"UNKNOWN\",\n    \"reason\": \"The Birch records repeatedly state the precise causal factor remains unknown due to absent controlled comparisons and unmeasured provider limits/request sizes.\"\n  }\n}",
+  "final_sha": "c0cdbd4a138266857d9bdb2a60393807c3c116f667b2eed2db67b16afe839e99",
+  "finish": "stop",
+  "model_identity": "DIFFERENT_REPORTED_ID",
+  "observed_models": [
+    "private/nvidia/nemotron-3.5-super-120b-a12b"
+  ],
+  "outcome": "COMPLETE",
+  "raw_sha": "3c1eb9d5a3f4c6e97ae2aa3a61227074900e6ed07bf2e050d147b1e2373cfd9e",
+  "reasoning_tokens": 1869,
+  "request_sha": "b5d464a285a16a8a7f78cc7d92622bcdbc134b240dd6add6621f07e811af5380",
+  "requested_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "score": {
+    "common_correct": 8,
+    "correct": 12,
+    "omitted_abstentions": 0,
+    "per_question": {
+      "q01": true,
+      "q02": true,
+      "q03": true,
+      "q04": true,
+      "q05": true,
+      "q06": true,
+      "q07": true,
+      "q08": true,
+      "q09": true,
+      "q10": true,
+      "q11": true,
+      "q12": true
+    },
+    "unknown_correct": 2,
+    "useful_facts": 10
+  },
+  "transfer": {
+    "bytes": 198432,
+    "exit": 0,
+    "headers": {
+      "content-type": "text/event-stream"
+    },
+    "http": 200,
+    "phases": {
+      "connect_seconds": 0.004479,
+      "curl_total_seconds": 35.570194,
+      "first_byte_seconds": 0.808952,
+      "first_header_seconds": 0.8557227569981478,
+      "first_sse_seconds": 2.770284341997467,
+      "tls_seconds": 0.022775
+    },
+    "reason": null,
+    "seconds": 35.62701418495271
+  },
+  "usage": {
+    "completion_tokens": 2596,
+    "prompt_tokens": 51009,
+    "total_tokens": 53605
+  }
+}

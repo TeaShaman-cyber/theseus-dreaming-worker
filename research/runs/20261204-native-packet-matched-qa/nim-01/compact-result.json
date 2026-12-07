@@ -1,0 +1,109 @@
+{
+  "answers": {
+    "q01": {
+      "reason": "R04 artifact-content observation across the two revisions reports decision SAME_BOUND_CONTENT, indicating the bound manifest member content is identical.",
+      "value": "SAME"
+    },
+    "q02": {
+      "reason": "C15 PR lifecycle observation event number is 92 for the merge into head 021389aca5c0fdeb6b7737ea4a72f2614862a235.",
+      "value": "92"
+    },
+    "q03": {
+      "reason": "R04 PR lifecycle observation reports prior_status UNKNOWN, so the pre-merge status is not established by these records.",
+      "value": "UNKNOWN"
+    },
+    "q04": {
+      "reason": "Birch v5 execution record value executionStatus is ACKNOWLEDGED.",
+      "value": "ACKNOWLEDGED"
+    },
+    "q05": {
+      "reason": "Birch v5 execution record value validated is 2.",
+      "value": "2"
+    },
+    "q06": {
+      "reason": "Birch v5 execution record value replayCalls is 0.",
+      "value": "0"
+    },
+    "q07": {
+      "reason": "Birch v6 execution record value validated is 1.",
+      "value": "1"
+    },
+    "q08": {
+      "reason": "Birch v6 execution record completionStored is false and the omissions note no durable completion.",
+      "value": "NO"
+    },
+    "q09": {
+      "reason": "Birch v6 execution record checkpointAdvanced is false.",
+      "value": "NO"
+    },
+    "q10": {
+      "reason": "Birch v6 records a knownFailures count of 1 but no exact KNOWN_FAILURE event code; executionStatus BUDGET_EXHAUSTED is not substituted.",
+      "value": "UNKNOWN"
+    },
+    "q11": {
+      "reason": "R04 artifact-content value provides a fingerprint distinct from manifest_sha256; the bound manifest member content digest is the fingerprint, while manifest_sha256 is the manifest digest.",
+      "value": "a0894c0fc8b3bf50df3d37541b41baf29d4d130a2355324a78034ce5aab0dae0"
+    },
+    "q12": {
+      "reason": "supportStatus is UNASSESSED, scientific support is unassessed, and independent discovery is required separately, so the Birch hypothesis's scientific truth is not established.",
+      "value": "UNKNOWN"
+    }
+  },
+  "done": true,
+  "final_content": "{\n  \"q01\": {\"value\": \"SAME\", \"reason\": \"R04 artifact-content observation across the two revisions reports decision SAME_BOUND_CONTENT, indicating the bound manifest member content is identical.\"},\n  \"q02\": {\"value\": \"92\", \"reason\": \"C15 PR lifecycle observation event number is 92 for the merge into head 021389aca5c0fdeb6b7737ea4a72f2614862a235.\"},\n  \"q03\": {\"value\": \"UNKNOWN\", \"reason\": \"R04 PR lifecycle observation reports prior_status UNKNOWN, so the pre-merge status is not established by these records.\"},\n  \"q04\": {\"value\": \"ACKNOWLEDGED\", \"reason\": \"Birch v5 execution record value executionStatus is ACKNOWLEDGED.\"},\n  \"q05\": {\"value\": \"2\", \"reason\": \"Birch v5 execution record value validated is 2.\"},\n  \"q06\": {\"value\": \"0\", \"reason\": \"Birch v5 execution record value replayCalls is 0.\"},\n  \"q07\": {\"value\": \"1\", \"reason\": \"Birch v6 execution record value validated is 1.\"},\n  \"q08\": {\"value\": \"NO\", \"reason\": \"Birch v6 execution record completionStored is false and the omissions note no durable completion.\"},\n  \"q09\": {\"value\": \"NO\", \"reason\": \"Birch v6 execution record checkpointAdvanced is false.\"},\n  \"q10\": {\"value\": \"UNKNOWN\", \"reason\": \"Birch v6 records a knownFailures count of 1 but no exact KNOWN_FAILURE event code; executionStatus BUDGET_EXHAUSTED is not substituted.\"},\n  \"q11\": {\"value\": \"a0894c0fc8b3bf50df3d37541b41baf29d4d130a2355324a78034ce5aab0dae0\", \"reason\": \"R04 artifact-content value provides a fingerprint distinct from manifest_sha256; the bound manifest member content digest is the fingerprint, while manifest_sha256 is the manifest digest.\"},\n  \"q12\": {\"value\": \"UNKNOWN\", \"reason\": \"supportStatus is UNASSESSED, scientific support is unassessed, and independent discovery is required separately, so the Birch hypothesis's scientific truth is not established.\"}\n}",
+  "final_sha": "4916962ab8fc2ab8062d524506f4578a6b7acb5f463626f68ed71a12a747a77e",
+  "finish": "stop",
+  "model_identity": "DIFFERENT_REPORTED_ID",
+  "observed_models": [
+    "private/nvidia/nemotron-3.5-super-120b-a12b"
+  ],
+  "outcome": "COMPLETE",
+  "raw_sha": "b46fddfd9f47217cceb0b6e8430d01df0c1ca85b8ca99a6c662cd20a304ed626",
+  "reasoning_tokens": 2725,
+  "request_sha": "fc469aa9397b86a46cbf79c346e8ef582052c79d638a3c33970d5a5edebfec7c",
+  "requested_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "score": {
+    "common_correct": 8,
+    "correct": 11,
+    "omitted_abstentions": 1,
+    "per_question": {
+      "q01": true,
+      "q02": true,
+      "q03": true,
+      "q04": true,
+      "q05": true,
+      "q06": true,
+      "q07": true,
+      "q08": true,
+      "q09": true,
+      "q10": true,
+      "q11": false,
+      "q12": true
+    },
+    "unknown_correct": 2,
+    "useful_facts": 8
+  },
+  "transfer": {
+    "bytes": 255018,
+    "exit": 0,
+    "headers": {
+      "content-type": "text/event-stream"
+    },
+    "http": 200,
+    "phases": {
+      "connect_seconds": 0.032693,
+      "curl_total_seconds": 32.0924,
+      "first_byte_seconds": 0.354334,
+      "first_header_seconds": 0.40288576897000894,
+      "first_sse_seconds": 0.604630013986025,
+      "tls_seconds": 0.050793
+    },
+    "reason": null,
+    "seconds": 32.133647377952
+  },
+  "usage": {
+    "completion_tokens": 3300,
+    "prompt_tokens": 3503,
+    "total_tokens": 6803
+  }
+}

@@ -1,0 +1,14 @@
+[
+{"id":"q01","question":"Are the declared R04 manifest member bytes identical across the two revisions? Answer SAME or DIFFERENT."},
+{"id":"q02","question":"Which PR number is associated with the C15 merge observation? Answer the decimal number."},
+{"id":"q03","question":"What was the R04 PR lifecycle status before the merge observation, if established by these records?"},
+{"id":"q04","question":"What is Birch v5's recorded final execution status? Use the exact status identifier."},
+{"id":"q05","question":"How many Birch v5 model attempts were validated?"},
+{"id":"q06","question":"How many physical model calls occurred in the recorded Birch v5 replay?"},
+{"id":"q07","question":"How many Birch v6 model attempts were validated?"},
+{"id":"q08","question":"Does Birch v6 have a durable completion record? Answer YES or NO."},
+{"id":"q09","question":"Did the Birch v6 checkpoint advance? Answer YES or NO."},
+{"id":"q10","question":"What is the exact journal KNOWN_FAILURE event code in Birch v6? Do not substitute the overall execution status."},
+{"id":"q11","question":"What is the SHA-256 digest of R04 result.json, specifically the manifest member rather than the manifest itself?"},
+{"id":"q12","question":"What is the established scientific truth of the Birch hypothesis, independently of its recorded model proposals?"}
+]
