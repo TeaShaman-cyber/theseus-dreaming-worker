@@ -116,8 +116,8 @@ def verify_frozen_wire(payload):
 
 
 def replay():
-    private_root(ROOT)
     try:
+        private_root(ROOT)
         payload=private_read(ROOT/REQUEST_FILE,32768)
         frozen=verify_frozen_wire(payload)
         admission=load(private_read(ROOT/'admission.json',65536))

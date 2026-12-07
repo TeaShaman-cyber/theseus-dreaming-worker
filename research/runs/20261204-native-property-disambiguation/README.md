@@ -64,3 +64,6 @@ ATTEMPT_OUTCOME_UNKNOWN, not proof of no delivery or billing. Historical
 source at f3ab2ce and original archive remain unchanged in Git history.
 Three regression tests reproduce the earlier deficiencies and pass after
 maintenance; existing private terminal receipt is unchanged.
+
+Review maintenance: missing capture directory now returns ATTEMPT_OUTCOME_UNKNOWN,
+consistent with missing capture files. Original evidence and wire plan unchanged.

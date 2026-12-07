@@ -69,3 +69,8 @@ class DisambiguationTest(unittest.TestCase):
                 (root/d.REQUEST_FILE).write_bytes(d.wire())
                 (root/d.REQUEST_FILE).chmod(0o600)
                 self.assertEqual(d.replay()['outcome'],'ATTEMPT_OUTCOME_UNKNOWN')
+
+    def test_missing_capture_root_is_explicitly_unknown(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch.object(d, 'ROOT', Path(tmp)/'absent'):
+                self.assertEqual(d.replay()['outcome'], 'ATTEMPT_OUTCOME_UNKNOWN')
