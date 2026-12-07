@@ -49,7 +49,9 @@ test('synthetic Preview probe sends one binary OTLP request to exact gateway and
 });
 test('probe denies unapproved, nonpreview, non-POST and caller content without any egress',async()=>{
   let sends=0;const f=async()=>{sends++;throw Error('unexpected')};
-  assert.equal((await invoke(harness(f),{})).statusCode,403);
+  const denied=await invoke(harness(f),{});
+  assert.equal(denied.statusCode,403);
+  assert.deepEqual(denied.body,{sourceHead:env.SOURCE_HEAD,action:'trace-probe',code:'OPERATOR_APPROVAL_REQUIRED',externalModelCalls:0});
   assert.equal((await invoke(harness(f),{operatorApproved:true,prompt:'private'})).statusCode,400);
   assert.equal((await invoke(harness(f,{VERCEL_ENV:'production'}))).statusCode,404);
   assert.equal((await invoke(harness(f),{operatorApproved:true},'GET')).statusCode,404);
