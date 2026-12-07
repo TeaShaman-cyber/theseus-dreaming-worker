@@ -150,3 +150,67 @@ test('HTTP rejection cancels an unread response stream',async()=>{
  assert.equal(r.body.httpStatus,401);
  assert.equal(cancelled,1);
 });
+
+const langfuseOrigin='https://cloud.langfuse.com';
+const langfuseEnv={LANGFUSE_BASE_URL:langfuseOrigin,LANGFUSE_PUBLIC_KEY:'pk-lf-fixture-only',LANGFUSE_SECRET_KEY:'sk-lf-fixture-only'};
+const dualBody={operatorApproved:true,langfuseApproved:true};
+
+test('explicit dual synthetic probe sends one identical span to each independently authenticated sink',async()=>{
+ const requests=[];
+ const h=harness(async(url,init)=>{requests.push({url,init,bytes:Buffer.from(init.body)});return new Response(null,{status:200});},langfuseEnv);
+ const r=await invoke(h,dualBody);
+ assert.equal(r.statusCode,200);assert.equal(r.body.exportStatus,'ACKNOWLEDGED');
+ assert.equal(r.body.langfuseExportStatus,'ACKNOWLEDGED');
+ assert.equal(r.body.langfuseHttpStatus,200);assert.equal(r.body.externalModelCalls,0);
+ assert.equal(requests.length,2);
+ const g=requests.find(x=>x.url===endpoint+'/v1/traces');
+ const l=requests.find(x=>x.url===langfuseOrigin+'/api/public/otel/v1/traces');
+ assert.ok(g&&l);assert.deepEqual(g.bytes,l.bytes);
+ assert.equal(onlyField(otlpSpan(l.bytes),1).toString('hex'),r.body.traceId);
+ assert.equal(l.init.headers.authorization,'Basic '+Buffer.from(langfuseEnv.LANGFUSE_PUBLIC_KEY+':'+langfuseEnv.LANGFUSE_SECRET_KEY).toString('base64'));
+ assert.equal(g.init.headers.authorization,'Basic '+Buffer.from('1891821:'+token).toString('base64'));
+ assert.equal(l.init.headers['x-langfuse-ingestion-version'],'4');
+ assert.equal(g.init.headers['x-langfuse-ingestion-version'],undefined);
+ for(const x of requests){
+  assert.equal(x.init.method,'POST');assert.equal(x.init.redirect,'error');
+  assert.equal(x.init.headers['content-type'],'application/x-protobuf');
+  assert.ok(x.init.signal instanceof AbortSignal);
+  for(const secret of [token,langfuseEnv.LANGFUSE_PUBLIC_KEY,langfuseEnv.LANGFUSE_SECRET_KEY,'never-export-request-headers'])assert.ok(!x.bytes.includes(Buffer.from(secret)));
+ }
+});
+
+test('dual probe remains explicit and legacy Grafana probe does not send Langfuse',async()=>{
+ let sends=0;const h=harness(async()=>{sends++;return new Response(null,{status:200});},langfuseEnv);
+ for(const body of [{operatorApproved:true},{operatorApproved:true,langfuseApproved:false}]){
+  const r=await invoke(h,body);assert.equal(r.statusCode,200);assert.equal(r.body.exportStatus,'ACKNOWLEDGED');assert.equal(Object.hasOwn(r.body,'langfuseExportStatus'),false);
+ }
+ for(const body of [{operatorApproved:true,langfuseApproved:'true'},{...dualBody,extra:'private'}])assert.equal((await invoke(h,body)).statusCode,400);
+ assert.equal((await invoke(h,{langfuseApproved:true})).statusCode,403);
+ assert.equal(sends,2);
+});
+
+test('dual backend failure and configuration outcomes are independent',async()=>{
+ for(const [overrides,gStatus,lStatus,expectedSends] of [
+  [{},'HTTP_REJECTED','ACKNOWLEDGED',2],
+  [{},'ACKNOWLEDGED','DELIVERY_UNKNOWN',2],
+  [{LANGFUSE_BASE_URL:'https://example.com'},'ACKNOWLEDGED','CONFIG_INVALID',1],
+  [{LANGFUSE_PUBLIC_KEY:''},'ACKNOWLEDGED','CONFIG_INVALID',1],
+  [{LANGFUSE_SECRET_KEY:'bad key'},'ACKNOWLEDGED','CONFIG_INVALID',1],
+  [{GRAFANA_OTLP_TOKEN:''},'CONFIG_INVALID','ACKNOWLEDGED',1],
+  [{GRAFANA_OTLP_TOKEN:'',LANGFUSE_SECRET_KEY:''},'CONFIG_INVALID','CONFIG_INVALID',0],
+ ]){
+  let sends=0;
+  const r=await invoke(harness(async url=>{
+   sends++;
+   if(url===endpoint+'/v1/traces'&&gStatus==='HTTP_REJECTED')return new Response(null,{status:401});
+   if(url===langfuseOrigin+'/api/public/otel/v1/traces'&&lStatus==='DELIVERY_UNKNOWN')throw Error('private-error');
+   return new Response(null,{status:200});
+  },{...langfuseEnv,...overrides}),dualBody);
+  assert.equal(r.statusCode,200);
+  assert.equal(r.body.exportStatus,gStatus);assert.equal(r.body.langfuseExportStatus,lStatus);
+  assert.equal(sends,expectedSends);assert.equal(r.body.externalModelCalls,0);
+  assert.ok(!JSON.stringify(r.body).includes('private-error'));
+  if(expectedSends===0)assert.equal(r.body.traceId,null);
+  else assert.match(r.body.traceId,/^[a-f0-9]{32}$/);
+ }
+});
