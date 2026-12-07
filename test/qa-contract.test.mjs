@@ -54,6 +54,8 @@ test('targeted mutation workflow delegates scope to the shard manifest', () => {
     'src/mastra/observability-routing.ts',
     'src/mastra/pilot1-tracing.ts',
     'test/pilot2-critique.test.mjs',
+    'src/runtime/vercel-pilot.ts',
+    'test/vercel-pilot.test.mjs',
   ]) {
     assert.ok(manifest.includes(required), 'missing mutation shard entry: ' + required);
   }
@@ -149,6 +151,48 @@ test('hosted PostgreSQL contract lane uses the runner PostgreSQL service without
   assert.match(runner, /server_version_num/);
 });
 
+test('public candidate migration and integration are exercised by the existing database QA lanes', () => {
+  const preview = readFileSync('.github/workflows/neon-ledger-preview.yml', 'utf8');
+  const heavy = readFileSync('.github/workflows/heavy-postgres.yml', 'utf8');
+  const runner = readFileSync('tools/ci/heavy-postgres', 'utf8');
+  const migration = 'infra/postgres/dw_public_candidates_v1.sql';
+  assert.equal(preview.split(migration).length-1,2);
+  assert.equal(runner.split(migration).length-1,2);
+  assert.ok(heavy.includes('src/dreaming/public-candidate-postgres.ts'));
+  assert.ok(heavy.includes('test/public-candidate-postgres.test.mjs'));
+  assert.ok(runner.includes('qa/postgres/public-candidate-integration.mjs'));
+  assert.ok(runner.includes('qa/postgres/public-source-version-integration.mjs'));
+  assert.ok(readFileSync('qa/postgres/public-candidate-integration.mjs','utf8').includes('listCandidates'));
+  assert.ok(readFileSync('tools/agent/recover-public-candidates.mjs','utf8').includes('store.listCandidates()'));
+});
+
+test('public Preview pilot route is tracked, bounded and mutation-tested', () => {
+  const route = readFileSync('api/pilot.ts', 'utf8');
+  const builder = readFileSync('tools/build/build-vercel-preview.mjs', 'utf8');
+  const runtime = readFileSync('src/runtime/vercel-pilot.ts', 'utf8');
+  const config = JSON.parse(readFileSync('vercel.json', 'utf8'));
+  const exclusions = JSON.parse(readFileSync('config/public-discovery-exclusions.json', 'utf8'));
+  const manifest = readFileSync('scripts/mutation-shards.mjs', 'utf8');
+  const workflow = readFileSync('.github/workflows/mutation.yml', 'utf8');
+
+  assert.match(route, /createVercelPilotHandler/);
+  assert.match(runtime, /operatorApproved/);
+  assert.match(runtime, /discoverNextPublicCandidate/);
+  assert.match(runtime, /PINNED_PUBLIC_MODEL/);
+  assert.equal(exclusions.length, 44);
+  assert.deepEqual(config.builds, [{src:'api/pilot.ts',use:'@vercel/node'}]);
+  assert.deepEqual(config.regions, ['fra1']);
+  assert.match(route, /maxDuration:\s*300/);
+  assert.match(route, /runtime:\s*'nodejs'/);
+  assert.ok(builder.includes('functions/api/pilot.func'));
+  assert.ok(builder.includes("regions: ['fra1']"));
+  assert.ok(builder.includes('nodejs22.x'));
+  assert.match(manifest, /src\/runtime\/vercel-pilot\.ts/);
+  assert.match(manifest, /test\/vercel-pilot\.test\.mjs/);
+  assert.match(workflow, /src\/runtime\/vercel-pilot\.ts/);
+  assert.match(workflow, /api\/pilot\.ts/);
+});
+
 test('ledger mutation shard covers the Postgres storage adapter', () => {
   const manifest = readFileSync('scripts/mutation-shards.mjs', 'utf8');
   assert.match(manifest, /src\/dreaming\/proposal-ledger-postgres\.ts/);
@@ -167,9 +211,9 @@ test('hosted PostgreSQL remains a path-scoped database QA lane, not a global PR 
   assert.doesNotMatch(workflow, /^\s*push:/m);
 });
 
-test('ledger mutation receives a bounded extended runner deadline without weakening other shards', () => {
+test('ledger and Vercel pilot mutation shards receive a bounded extended deadline without weakening other shards', () => {
   const workflow = readFileSync('.github/workflows/mutation.yml', 'utf8');
-  assert.ok(workflow.includes("timeout-minutes: ${{ startsWith(matrix.shard, 'ledger-') && 60 || 30 }}"));
+  assert.ok(workflow.includes("timeout-minutes: ${{ (startsWith(matrix.shard, 'ledger-') || matrix.shard == 'vercel-pilot') && 60 || 30 }}"));
   const config = readFileSync('stryker.config.mjs', 'utf8');
   assert.match(config, /break:\s*100/);
 });

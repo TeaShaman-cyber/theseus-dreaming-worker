@@ -153,3 +153,97 @@ returns the canonical theseus.dreaming-worker.pilot1-receipt.v1 result.
 This endpoint is an acceptance canary, not a general inference API. Public
 workers.dev routing should remain disabled outside a bounded acceptance
 window until a separately reviewed invocation/authentication surface exists.
+
+## Public single-perspective baseline (#134)
+
+The portable public admission and readback functions now live in
+`src/dreaming/public-packet.ts`. The accepted operator CLI reuses them
+without changing existing work or packet identities.
+
+`src/runtime/cloudflare-public-baseline.ts` composes exact reviewed
+public candidate admission with the existing Postgres journal through a
+Hyperdrive connection string. A trusted preview runtime must supply an
+independently authorized free-model adapter; no request-controlled model
+configuration, new binding authority, or public HTTP route is introduced
+by this module.
+
+For a new public work the baseline may make **one** inference attempt.
+A validated first perspective returns BASELINE_VALIDATED and a
+readback report with PARTIAL paired-completion status. A known failure
+returns BASELINE_FAILED; an unknown outcome blocks replay. Another
+baseline invocation cannot dispatch on work with an existing START.
+The existing independent paired runner may later complete the missing
+perspective on the same work identity; it retains the first result.
+No source checkpoint advances on single-pass success. The original
+paired source-batch acknowledgement and canonical promotion contracts
+are unchanged. Existing attempt journal and completion store remain
+authoritative; no schema migration.
+
+2026-12-05 verification: the cloud composition (executed in Node, NOT
+on an edge Worker) read the actual Neon public pilot work
+sha256:e89d3fd1c20efa8038db94ec5d47284bc5e606843699e33bf6d7f62882a7ddba
+and returned the identical prior discussion report, PARTIAL, one
+validated perspective, zero calls, no writes. The composition bundled
+offline with esbuild's workerd conditions. The existing Cloudflare
+deployment and disabled public routing were not modified. Live edge
+inference remains unverified: the earlier preview receipt requires an
+independently entitled preview model binding, and the current Cloudflare
+billing read returned HTTP 403. No production secret is copied and no
+paid runtime is authorized by this change.
+
+## Node transport selection and failure attribution (#134)
+
+2026-12-05, following the Vercel public pilot: the portable inference
+adapter uses Node's built-in fetch (Node 22.23.5, Undici 6.29.1 in the
+development comparison). OpenRouter authentication and network reachability
+from Vercel are verified; one direct ERNIE request returned 429 after 353 ms.
+The old adapter discarded the failure body, so the exact limit source is
+unknown. Do not infer this was the same upstream refusal observed earlier
+in Model Usage Lab or Observatory.
+
+Evaluated the official OpenRouter SDK (source 91d04aef, version 1.5.183),
+OpenAI Node SDK, OpenRouter AI SDK provider, Got, and Undici/OTel
+diagnostics. Source links:
+https://github.com/OpenRouterTeam/typescript-sdk
+https://github.com/openai/openai-node
+https://github.com/OpenRouterTeam/ai-sdk-provider
+https://github.com/sindresorhus/got
+https://github.com/nodejs/undici/blob/main/docs/docs/api/DiagnosticsChannel.md
+https://www.npmjs.com/package/@opentelemetry/instrumentation-undici
+
+Independent Haiku 5.5 consultation favored existing Undici transport,
+typed failure attribution, explicit deadlines and no hidden retries;
+the response was truncated at its output limit. The actual loopback
+comparison used the already installed transitive OpenAI SDK 7.62.0
+with maxRetries=0 and the existing native-fetch adapter. Each made one
+POST per scenario. The SDK preserved a synthetic 429 limit_source while
+the old adapter did not. For a cleanly closed incomplete SSE stream
+without finish_reason or DONE, the SDK iterator ended normally; the
+existing adapter rejected it as STREAM_ERROR. This is a behavioral
+comparison, not a throughput or provider availability benchmark.
+No external inference was used for the comparison.
+
+Decision: keep ready native Undici transport, not another full SDK.
+Preserve existing bounded work and completion rules. On HTTP failures
+read at most 16 KiB within the existing request deadline, retain only
+structured allowlisted limit source, provider label, numeric error code,
+request ID and rate reset; no raw messages or upstream data in telemetry.
+Refuse HTTP redirects rather than silently dispatch another POST.
+Recognize explicit JSON/SSE error envelopes (including 429 inside HTTP
+200) without treating preceding partial content as a valid artifact.
+The provider evidence callback now carries diagnostics; no existing
+journal schema, retry policy, or model eligibility changes. Request
+correlation, latency, HTTP status and existing Retry-After are retained.
+The existing provider-wide conservative cooldown on 429 without
+Retry-After is unchanged (shared cooldown propagation only applies to
+source-bound journals). Source-aware scheduling, persistent diagnostic
+projection and OTel/Undici phase instrumentation are separate follow-ups;
+do not infer them from this patch. No new dependency or cloud resource.
+
+Review correction: an error code inside a response body is diagnostic
+only. A body-level 429 in an HTTP 200 envelope is a failed response
+(`MALFORMED_RESPONSE`), not an HTTP rate-limit signal. Preserve the
+previous cooldown authority: only an actual HTTP 429 supplies the
+adapter's operational Retry-After hint. Non-429 response diagnostics do
+not create new retry authority. This deliberately does not implement a
+new source-aware cooldown policy.

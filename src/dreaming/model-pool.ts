@@ -41,9 +41,19 @@ function publicRoute(r: RouteIdentity): RouteIdentity {
 
 /** Pure decision over trusted caller observations. Not admission authority, reservation or inference. */
 export function selectModelPool(raw: ModelPoolInput): ModelPoolSelection {
+  return selectPool(raw, 2);
+}
+
+/** One eligible route for an explicit baseline; never a paired completion. */
+export function selectBaselineModel(raw: ModelPoolInput): ModelPoolSelection {
+  return selectPool(raw, 1);
+}
+
+function selectPool(raw: ModelPoolInput, firstPassSlots: 1 | 2): ModelPoolSelection {
   const p = inputSchema.parse(raw);
+  if (firstPassSlots === 1 && p.frozen) throw Error('BASELINE_MODEL_ALREADY_FROZEN');
   if (p.unresolvedAttempt) return { status: 'BLOCKED_UNKNOWN' };
-  const slots = p.frozen ? 1 : 2;
+  const slots = p.frozen ? 1 : firstPassSlots;
   if (p.remainingAttempts < slots) return { status: 'BUDGET_EXHAUSTED' };
   const count = p.routes.length;
   const tried = new Set(p.attemptedRouteIds);
@@ -61,7 +71,7 @@ export function selectModelPool(raw: ModelPoolInput): ModelPoolSelection {
   type Choice = { routes: typeof eligible; ready: number; separate: boolean };
   const choices: Choice[] = [];
   for (const [i, a] of eligible.entries()) {
-    if (p.frozen) choices.push({ routes: [a], ready: a.ready, separate: a.r.provider !== p.frozen.provider });
+    if (p.frozen || firstPassSlots === 1) choices.push({ routes: [a], ready: a.ready, separate: p.frozen !== null && a.r.provider !== p.frozen.provider });
     else for (const b of eligible.slice(i + 1)) {
       if (family(a.r) === family(b.r)) continue;
       const ready = Math.max(a.ready, b.ready);
