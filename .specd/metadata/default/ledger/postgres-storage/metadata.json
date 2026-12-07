@@ -17,6 +17,12 @@
       ]
     },
     {
+      "requirement": "Unaccepted public candidate custody",
+      "rules": [
+        "A trusted discovery caller MAY stage exact PUBLICATION_SAFE unaccepted candidate bytes by their SHA-256 digest in an append-only store. The adapter MUST validate candidate bytes before storage and independently verify exact readback. Missing, corrupt or unavailable storage MUST NOT grant admission or dispatch. Repeated identical staging MUST be idempotent. Explicit operator digest admission remains necessary; staging alone does not acknowledge a source, authorize inference or change canonical truth."
+      ]
+    },
+    {
       "requirement": "Append behavior",
       "rules": [
         "Before insert, append acquires one transaction-scoped advisory lock, reads and revalidates persisted ledger history, and applies the existing `appendLedgerEvent` contract to the candidate event.\n\nOnly after validation succeeds does the adapter issue a parameterized `INSERT`. There is no UPDATE or DELETE method.\n\nOn any validation or database error the transaction is rolled back and the client is closed."
@@ -557,11 +563,38 @@
         "the receipt preserves both identities and exact readback",
         "AND an unbound generic completion cannot advance the chain"
       ]
+    },
+    {
+      "requirement": "Unaccepted public candidate custody",
+      "name": "Exact restart readback",
+      "given": [
+        "a validated unaccepted public candidate"
+      ],
+      "when": [
+        "it is staged and retrieved through a new store instance"
+      ],
+      "then": [
+        "exact bytes and digest are returned without admission",
+        "AND identical staging does not create a duplicate"
+      ]
+    },
+    {
+      "requirement": "Unaccepted public candidate custody",
+      "name": "Invalid or missing custody",
+      "given": [
+        "missing, corrupt or unavailable candidate storage"
+      ],
+      "when": [
+        "a caller attempts readback"
+      ],
+      "then": [
+        "storage failure is not treated as absence or authorization"
+      ]
     }
   ],
   "contentHashes": {
-    "spec.md": "sha256:73664a3829d858ef21717ddcb1b85a38f79172832a8721333607cffca92d448c",
-    "verify.md": "sha256:9d76b879a4ca2784ce4f219b5f96cbd3bbbdc3750eda37b3e3a5372929d6e1a8"
+    "spec.md": "sha256:6d0c13a7a722481a0b6e357df20a2f04f3ea844c0b20e67c355f1e9bb1ec767d",
+    "verify.md": "sha256:a4d84e763883513cbd406df03aeb331bb9329f46c22abe406c068331a69f0c3c"
   },
   "generatedBy": "core"
 }

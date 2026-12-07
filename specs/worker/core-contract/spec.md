@@ -39,6 +39,10 @@ When the evidence gate accepts no new evidence, the worker MUST terminate withou
 
 A scheduler wake-up, retry, duplicate trigger, or unchanged checkpoint MUST NOT create paid model work by itself.
 
+### Requirement: Bounded public evidence version exclusion
+
+Public discovery MAY omit an exact previously analyzed issue excerpt set for the same fixed research task, based on validated candidate and durable journal readback. Pending candidates and failed or unknown analysis MUST NOT establish analyzed coverage. Changed excerpt identity MUST remain eligible; root-level exclusion is a separate explicit operator choice. Candidate history and discovery reads MUST be bounded; incomplete storage reads MUST NOT masquerade as empty history. This is bounded excerpt deduplication, not full source freshness, admission or scientific novelty.
+
 ### Requirement: Independent first passes remain independent
 
 When more than one model is used for the same evidence packet, each independent first pass MUST receive the same bounded primary evidence before it sees another model's judgment.

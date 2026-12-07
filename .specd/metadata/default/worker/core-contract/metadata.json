@@ -27,6 +27,12 @@
       ]
     },
     {
+      "requirement": "Bounded public evidence version exclusion",
+      "rules": [
+        "Public discovery MAY omit an exact previously analyzed issue excerpt set for the same fixed research task, based on validated candidate and durable journal readback. Pending candidates and failed or unknown analysis MUST NOT establish analyzed coverage. Changed excerpt identity MUST remain eligible; root-level exclusion is a separate explicit operator choice. Candidate history and discovery reads MUST be bounded; incomplete storage reads MUST NOT masquerade as empty history. This is bounded excerpt deduplication, not full source freshness, admission or scientific novelty."
+      ]
+    },
+    {
       "requirement": "Independent first passes remain independent",
       "rules": [
         "When more than one model is used for the same evidence packet, each independent first pass MUST receive the same bounded primary evidence before it sees another model's judgment.\n\nTwo endpoints serving the same underlying model family MUST NOT be counted as independent perspectives merely because the provider route differs.\n\nCross-model critique or synthesis MAY happen only after the independent first-pass outputs are frozen and auditable."
@@ -114,6 +120,34 @@
       ],
       "then": [
         "external model calls equal zero"
+      ]
+    },
+    {
+      "requirement": "Bounded public evidence version exclusion",
+      "name": "Exact versions and subsequent updates",
+      "given": [
+        "exact stored candidates and independently validated prior analysis"
+      ],
+      "when": [
+        "public discovery sees the same bounded excerpt set or a changed set"
+      ],
+      "then": [
+        "the same set is skipped and changed evidence remains eligible",
+        "AND the request bound and explicit admission are preserved"
+      ]
+    },
+    {
+      "requirement": "Bounded public evidence version exclusion",
+      "name": "Incomplete history or pending candidate",
+      "given": [
+        "unstarted, failed, corrupt or unavailable history"
+      ],
+      "when": [
+        "the discovery cycle derives its exclusion set"
+      ],
+      "then": [
+        "only verified analyzed versions may be excluded",
+        "AND unavailable or over-bound history does not trigger discovery"
       ]
     },
     {
@@ -242,8 +276,8 @@
     }
   ],
   "contentHashes": {
-    "spec.md": "sha256:cfae9a01a12452fee34846557f39c8f17261474ee59bbb9bca89d945d9eba667",
-    "verify.md": "sha256:dfafc2eecf37775d956d193a41e87dff77ae4afcff62bb7da6005ff9bc2974d3"
+    "spec.md": "sha256:aed42dac5810f13bd4c68f83555db5958e981f12a66bdc753ecc5fac9463f64f",
+    "verify.md": "sha256:573f84d4e2a00f2e5db59305bcf8ca6d9a4aa3131f5eb0eac90a32d17b7ea5fe"
   },
   "generatedBy": "core"
 }
