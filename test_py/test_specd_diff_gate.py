@@ -10,6 +10,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class DiffGateTests(unittest.TestCase):
+    def test_vercel_executable_boundary_is_protected(self):
+        import runpy
+        protected = runpy.run_path(str(ROOT / "tools/specd/check-diff.py"))["protected"]
+        for path in ("api/pilot.ts", "tools/build/build-vercel-preview.mjs", "vercel.json"):
+            with self.subTest(path=path):
+                self.assertTrue(protected(path))
+
     def test_protected_change_needs_fresh_native_coverage(self):
         with tempfile.TemporaryDirectory(prefix="dw-specd-diff-") as directory:
             repo = Path(directory)

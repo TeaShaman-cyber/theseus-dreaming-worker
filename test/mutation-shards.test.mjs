@@ -20,6 +20,7 @@ test('heavy mutation is split into explicit hosted shards', () => {
     'source-batch-fixed',
     'source-batch-pooled',
     'source-cycle',
+    'vercel-pilot',
   ]);
 
   assert.deepEqual(MUTATION_SHARDS.checkpoint.mutate, ['src/dreaming/checkpoint-pilot2.ts', 'src/dreaming/durable-pilot2.ts']);

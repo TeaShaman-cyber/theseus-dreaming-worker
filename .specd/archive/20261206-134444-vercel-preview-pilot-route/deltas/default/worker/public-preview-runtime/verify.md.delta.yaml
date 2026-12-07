@@ -1,0 +1,2 @@
+- op: no-op
+  description: Preserve the canonical public Preview runtime verification scenarios; live deployment acceptance is tracked separately.
