@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "check": "./tools/dev/check",
     "pilot0": "node tools/run-pilot0.mjs",
-    "lint": "biome lint src test tools scripts package.json biome.json cloudflare.config.ts vite.config.ts --diagnostic-level=error",
+    "lint": "biome lint api src test tools scripts package.json biome.json cloudflare.config.ts vite.config.ts --diagnostic-level=error",
     "mutation": "./tools/ci/mutation-test",
     "build:check": "./tools/ci/build-check",
     "pilot1": "node tools/agent/run-pilot1.mjs",
@@ -18,7 +18,8 @@
     "cloudflare:check": "tools/dev/cloudflare-check",
     "cloudflare:startup-check": "cf workers check",
     "cloudflare:schema": "node tools/cloudflare/export-postgres-schema.mjs",
-    "pilot2": "node tools/agent/run-pilot2.mjs"
+    "pilot2": "node tools/agent/run-pilot2.mjs",
+    "build:vercel-preview": "node tools/build/build-vercel-preview.mjs"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "1.0.63",
@@ -43,10 +44,11 @@
     "@types/pg": "^8.23.1",
     "cf": "1.0.0-rc.2",
     "typescript": "6.0.3",
-    "vite": "8.3.8"
+    "vite": "8.3.8",
+    "esbuild": "0.28.2"
   },
   "engines": {
-    "node": ">=22.13.0"
+    "node": "22.x"
   },
   "packageManager": "pnpm@11.3.0"
 }

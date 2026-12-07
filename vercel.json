@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "builds": [
+    {
+      "src": "api/pilot.ts",
+      "use": "@vercel/node"
+    }
+  ],
+  "regions": ["fra1"]
+}
