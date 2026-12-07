@@ -1,0 +1,2 @@
+- op: no-op
+  description: Existing bounded inference requirements remain unchanged; replace only the retired CLI adapter.

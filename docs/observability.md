@@ -1,5 +1,7 @@
 # Observability architecture
 
+> Historical Mastra/Cloudflare synthetic-canary instructions below refer to Git main `2d5f7b7` before #223 retirement, not an available launch path. Current research: Vercel Preview (#134). Existing resources, schema data and prior trace evidence are preserved; native Vercel observability is deferred to #225. The retained configuration-only readiness probe does not establish live export.
+
 Theseus Dreaming Worker keeps observability separate from authority.
 
 ## Roles

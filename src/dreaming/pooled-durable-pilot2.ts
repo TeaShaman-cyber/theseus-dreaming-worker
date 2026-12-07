@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { prepareCheckpointedPilot2 } from './checkpoint-pilot2.ts';
 import { readVerifiedCompletion, recoverDurableCompletion,
   type DurablePilot2Input, type WorkCompletion, type WorkStore } from './durable-pilot2.ts';
-import { selectModelPool, type ModelPoolInput } from './model-pool.ts';
+import { selectBaselineModel, selectModelPool, type ModelPoolInput } from './model-pool.ts';
 import { ProviderAdapterError } from './openai-provider-adapter.ts';
 import { runPilot1, type Pilot1Inference, type Pilot1InferenceResult } from './pilot1-runner.ts';
 import { PoolStartDeferred, preparePoolJournal, replayPoolJournal, type PoolJournalEvent } from './pool-attempt-journal.ts';
@@ -21,7 +21,7 @@ type State = ReturnType<typeof replayPoolJournal>;
 type Start = Extract<PoolJournalEvent, {kind:'START'}>;
 type Failure = Extract<PoolJournalEvent, {kind:'KNOWN_FAILURE'}>;
 type Decision = 'NO_DATA' | 'INTAKE_UNKNOWN' | 'CHECKPOINT_UNAVAILABLE' | 'ALREADY_PROCESSED'
-  | 'COMMITTED' | 'LEGACY_UNRESOLVED' | 'BLOCKED_UNKNOWN' | 'STORAGE_UNKNOWN'
+  | 'COMMITTED' | 'BASELINE_VALIDATED' | 'BASELINE_FAILED' | 'LEGACY_UNRESOLVED' | 'BLOCKED_UNKNOWN' | 'STORAGE_UNKNOWN'
   | 'BUDGET_EXHAUSTED' | 'INSUFFICIENT_ELIGIBILITY' | 'DEFERRED' | 'POLICY_CONFLICT';
 
 function failureFromError(start: Start, error: unknown, response: Pilot1InferenceResult | null, now: number): PoolJournalEvent {
@@ -114,7 +114,18 @@ async function executePerspective(request: Parameters<typeof runPilot1>[0],
 }
 
 /** Explicit free-research candidate composition; caller owns adapter bounds and admission evidence. */
-export async function runPooledDurablePilot2(raw: DurablePilot2Input, policy: Policy, journal: Journal, workStore: CompletionStore) {
+export function runPooledDurablePilot2(raw: DurablePilot2Input, policy: Policy, journal: Journal, workStore: CompletionStore) {
+  return runDurablePool(raw, policy, journal, workStore, false);
+}
+
+/** A public baseline has at most one START; it never completes a paired work. */
+export async function runPublicBaseline(raw: DurablePilot2Input, policy: Policy, journal: Journal, workStore: CompletionStore) {
+  if (raw.request.scope !== 'PUBLICATION_SAFE' || policy.maxInvocations > 1)
+    throw Error('PUBLIC_BASELINE_POLICY');
+  return runDurablePool(raw, policy, journal, workStore, true);
+}
+
+async function runDurablePool(raw: DurablePilot2Input, policy: Policy, journal: Journal, workStore: CompletionStore, baseline: boolean) {
   const prepared = prepareCheckpointedPilot2({...raw,checkpoint:{status:'AVAILABLE',committed:null}});
   const {workFingerprint,skipDecision} = prepared;
   let attemptedPasses=0, rotation=policy.rotation;
@@ -136,11 +147,11 @@ export async function runPooledDurablePilot2(raw: DurablePilot2Input, policy: Po
     const attempts=state?.attempts??[];
     const routes=adapters.map(({metadata:r})=>({...r,
       admission:attempts.some(a=>a.route.provider===r.provider&&a.route.model===r.model)?'NOT_AUTHORIZED' as const:r.admission}));
-    const shared = state?.unresolved || Math.min(maxInvocations-attemptedPasses,state?.remainingAttempts??maxAttempts)<(state?.validated.length?1:2)
+    const shared = state?.unresolved || Math.min(maxInvocations-attemptedPasses,state?.remainingAttempts??maxAttempts)<(baseline||state?.validated.length?1:2)
       ? [] : await journal.readCooldowns?.([...new Set(routes.map(r=>r.provider))]) ?? [];
     const all=[...externalCooldowns,...shared,...(state?.failures.flatMap(f=>f.result.cooldown?[f.result.cooldown]:[])??[])];
     const cooldowns=mergeCooldowns(routes,all);
-    return selectModelPool({routes,taskClass,nowMs:time(),rotation,
+    return (baseline ? selectBaselineModel : selectModelPool)({routes,taskClass,nowMs:time(),rotation,
       remainingAttempts:Math.min(maxInvocations-attemptedPasses,state?.remainingAttempts??maxAttempts),
       attemptedRouteIds:attempts.map(a=>a.route.id),cooldowns,
       frozen:state?.validated[0]?.start.route??null,unresolvedAttempt:state?.unresolved??false});
@@ -164,6 +175,8 @@ export async function runPooledDurablePilot2(raw: DurablePilot2Input, policy: Po
     const admission=state.entries[0].event;
     if(admission.kind!=='ADMIT'||admission.maxAttempts!==maxAttempts)return result('POLICY_CONFLICT');
     for(;;){
+      if(baseline && state.attempts.length)
+        return result(state.unresolved?'BLOCKED_UNKNOWN':state.validated.length?'BASELINE_VALIDATED':'BASELINE_FAILED');
       if(state.validated.length===2){
         const completion=buildPoolCompletion(input,state.entries);
         const done=await recoverDurableCompletion({schema:'theseus.dreaming-worker.completion-recovery.v1',ownerToken,candidate:completion},workStore);

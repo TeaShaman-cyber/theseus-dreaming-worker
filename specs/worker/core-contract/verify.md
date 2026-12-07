@@ -27,6 +27,22 @@
 - **WHEN** the worker is invoked
 - **THEN** external model calls equal zero
 
+### Requirement: Bounded public evidence version exclusion
+
+#### Scenario: Exact versions and subsequent updates
+
+- **GIVEN** exact stored candidates and independently validated prior analysis
+- **WHEN** public discovery sees the same bounded excerpt set or a changed set
+- **THEN** the same set is skipped and changed evidence remains eligible
+- **AND** the request bound and explicit admission are preserved
+
+#### Scenario: Incomplete history or pending candidate
+
+- **GIVEN** unstarted, failed, corrupt or unavailable history
+- **WHEN** the discovery cycle derives its exclusion set
+- **THEN** only verified analyzed versions may be excluded
+- **AND** unavailable or over-bound history does not trigger discovery
+
 ### Requirement: Independent first passes remain independent
 
 #### Scenario: Two model families analyze one packet

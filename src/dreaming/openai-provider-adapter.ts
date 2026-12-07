@@ -17,10 +17,19 @@ export type ProviderAdapterErrorCode =
   | 'HTTP_ERROR'
   | 'STREAM_ERROR';
 
+export type ProviderFailureDiagnostics = {
+  limitSource?: string;
+  providerName?: string;
+  providerErrorCode?: number;
+  requestId?: string;
+  rateLimitResetMs?: number;
+};
+
 export class ProviderAdapterError extends Error {
   readonly code: ProviderAdapterErrorCode;
   readonly status?: number;
   readonly retryAfterMs?: number;
+  readonly diagnostics?: ProviderFailureDiagnostics;
   readonly providerState: ProviderExecutionState;
   readonly usage?: Pilot1InferenceResult['usage'];
 
@@ -30,6 +39,7 @@ export class ProviderAdapterError extends Error {
     options: {
       status?: number;
       retryAfterMs?: number;
+      diagnostics?: ProviderFailureDiagnostics;
       providerState: ProviderExecutionState;
       usage?: Pilot1InferenceResult['usage'];
       cause?: unknown;
@@ -40,6 +50,7 @@ export class ProviderAdapterError extends Error {
     this.code = code;
     this.status = options.status;
     this.retryAfterMs = options.retryAfterMs;
+    this.diagnostics = options.diagnostics;
     this.providerState = options.providerState;
     this.usage = options.usage;
   }
@@ -57,6 +68,7 @@ export type ProviderCallEvidence = {
   latencyMs: number;
   status?: number;
   retryAfterMs?: number;
+  diagnostics?: ProviderFailureDiagnostics;
   providerState: ProviderExecutionState;
   usageState: 'PRESENT' | 'ABSENT';
   usage?: Pilot1InferenceResult['usage'];
@@ -165,6 +177,84 @@ function retryAfterMs(value: string | null): number | undefined {
   const dateMs = Date.parse(value);
   if (!Number.isFinite(dateMs)) return undefined;
   return Math.max(0, dateMs - Date.now());
+}
+
+const FAILURE_BODY_CAP = 16 * 1024;
+const limitSources = new Set([
+  'openrouter_free_tier_per_minute', 'openrouter_free_tier_per_day',
+  'upstream_provider_shared_pool', 'openrouter_in_flight_budget',
+  'openrouter_key_limit', 'openrouter_credits',
+  'openrouter_guardrail_budget', 'openrouter_workspace_budget',
+]);
+
+function record(value: unknown): Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
+    ? value as Record<string, unknown> : {};
+}
+
+function safeDiagnosticLabel(value: unknown): string | undefined {
+  return typeof value === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9 ._:/-]{0,95}$/.test(value)
+    && !/^(?:sk-|bearer |eyJ)/i.test(value) ? value : undefined;
+}
+
+function safeNonnegativeInteger(value: unknown): number | undefined {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : undefined;
+}
+
+/** Never retain raw body, provider message, arbitrary metadata or request headers. */
+function failureDiagnostics(headers: Headers, payload: unknown): ProviderFailureDiagnostics | undefined {
+  const err = record(record(payload).error);
+  const meta = record(err.metadata);
+  const reset = headers.get('x-ratelimit-reset');
+  const limitSource = typeof meta.limit_source === 'string' && limitSources.has(meta.limit_source)
+    ? meta.limit_source : undefined;
+  const providerName = safeDiagnosticLabel(meta.provider_name);
+  const providerErrorCode = safeNonnegativeInteger(err.code);
+  const requestId = safeDiagnosticLabel(headers.get('x-request-id'));
+  const rateLimitResetMs = reset && /^\d+$/.test(reset) ? safeNonnegativeInteger(Number(reset)) : undefined;
+  const diagnostics = { limitSource, providerName, providerErrorCode, requestId, rateLimitResetMs };
+  const fields = Object.fromEntries(Object.entries(diagnostics).filter(([, value]) => value !== undefined));
+  return Object.keys(fields).length ? fields : undefined;
+}
+
+async function boundedFailureBody(response: Response): Promise<unknown> {
+  if (!response.body) return undefined;
+  const reader = response.body.getReader();
+  let size = 0;
+  const chunks: Uint8Array[] = [];
+  try {
+    for (;;) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > FAILURE_BODY_CAP) return undefined;
+      chunks.push(value);
+    }
+    const bytes = new Uint8Array(size);
+    let offset = 0;
+    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+    return JSON.parse(new TextDecoder().decode(bytes));
+  } catch {
+    // The status remains authoritative even if the body is malformed or times out.
+    return undefined;
+  } finally {
+    try { await reader.cancel(); } catch { /* preserve original response */ }
+    reader.releaseLock();
+  }
+}
+
+function providerFailure(response: Response, payload: unknown, usage?: Pilot1InferenceResult['usage']) {
+  const diagnostics = failureDiagnostics(response.headers, payload);
+  // The HTTP status controls the existing retry/cooldown policy.
+  // Body metadata explains the failure, but cannot grant retry authority.
+  const code = response.status === 429 ? 'RATE_LIMITED'
+    : response.ok ? 'MALFORMED_RESPONSE' : 'HTTP_ERROR';
+  return new ProviderAdapterError(code, code === 'RATE_LIMITED'
+    ? 'Provider rate limited the request' : response.ok
+      ? 'Provider returned an error envelope' : 'Provider returned HTTP ' + response.status, {
+    status: response.status, providerState: 'RESPONDED', usage, diagnostics,
+    retryAfterMs: response.status === 429 ? retryAfterMs(response.headers.get('retry-after')) : undefined,
+  });
 }
 
 const proposalV1SystemPrompt = [
@@ -303,6 +393,8 @@ async function parseSse(
         providerState: 'RESPONDED',
       });
     }
+    if (record(payload).error != null)
+      throw providerFailure(response, payload, usage);
     const responsePayload = payload as OpenAIResponse;
 
     if (typeof responsePayload.model === 'string' && responsePayload.model.trim().length > 0) {
@@ -414,6 +506,7 @@ export async function executeOpenAIChatTransport(
 
     response = await fetch(baseURL + '/chat/completions', {
       method: 'POST',
+      redirect: 'manual',
       headers,
       body: JSON.stringify({
         model: options.configuredModel,
@@ -439,21 +532,8 @@ export async function executeOpenAIChatTransport(
     });
   }
 
-  if (response.status === 429) {
-    throw new ProviderAdapterError('RATE_LIMITED', 'Provider rate limited the request', {
-      status: response.status,
-      retryAfterMs: retryAfterMs(response.headers.get('retry-after')),
-      providerState: 'RESPONDED',
-    });
-  }
-
-  if (!response.ok) {
-    throw new ProviderAdapterError(
-      'HTTP_ERROR',
-      'Provider returned HTTP ' + response.status,
-      { status: response.status, providerState: 'RESPONDED' },
-    );
-  }
+  if (!response.ok)
+    throw providerFailure(response, await boundedFailureBody(response));
 
   const contentType = response.headers.get('content-type') ?? '';
   let result: OpenAIChatTransportResult;
@@ -490,6 +570,8 @@ export async function executeOpenAIChatTransport(
       });
     }
 
+    if (record(payload).error != null)
+      throw providerFailure(response, payload);
     result = normalizeJsonResponse(
       payload as OpenAIResponse,
       response.status,
@@ -565,6 +647,7 @@ export function createOpenAIChatInference(options: OpenAIChatInferenceOptions): 
       emitEvidence({
         status: failure.status,
         retryAfterMs: failure.retryAfterMs,
+        ...(failure.diagnostics ? { diagnostics: failure.diagnostics } : {}),
         providerState: failure.providerState,
         usageState: failure.usage ? 'PRESENT' : 'ABSENT',
         usage: failure.usage,

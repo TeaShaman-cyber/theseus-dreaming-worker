@@ -12,8 +12,13 @@ on:
     types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
     paths:
       - 'src/dreaming/**'
-      - 'src/mastra/observability-routing.ts'
-      - 'src/mastra/pilot1-tracing.ts'
+      - 'src/runtime/observability-config.ts'
+      - 'src/runtime/pilot1-correlation.ts'
+      - 'src/runtime/vercel-pilot.ts'
+      - 'api/pilot.ts'
+      - 'tools/build/build-vercel-preview.mjs'
+      - 'config/public-discovery-exclusions.json'
+      - 'vercel.json'
       - 'test/**'
       - 'scripts/mutation-shards.mjs'
       - 'tools/ci/mutation-feedback.mjs'
@@ -28,8 +33,13 @@ on:
     branches: [main]
     paths:
       - 'src/dreaming/**'
-      - 'src/mastra/observability-routing.ts'
-      - 'src/mastra/pilot1-tracing.ts'
+      - 'src/runtime/observability-config.ts'
+      - 'src/runtime/pilot1-correlation.ts'
+      - 'src/runtime/vercel-pilot.ts'
+      - 'api/pilot.ts'
+      - 'tools/build/build-vercel-preview.mjs'
+      - 'config/public-discovery-exclusions.json'
+      - 'vercel.json'
       - 'test/**'
       - 'scripts/mutation-shards.mjs'
       - 'tools/ci/mutation-feedback.mjs'
@@ -64,7 +74,7 @@ jobs:
     needs: plan
     name: ${{ needs.plan.outputs.mode == 'full' && 'mutation' || 'mutation feedback' }} (${{ matrix.shard }})
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ startsWith(matrix.shard, 'ledger-') && 60 || 30 }}
+    timeout-minutes: ${{ (startsWith(matrix.shard, 'ledger-') || matrix.shard == 'vercel-pilot') && 60 || 30 }}
     strategy:
       fail-fast: false
       matrix:

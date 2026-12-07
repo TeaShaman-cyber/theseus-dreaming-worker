@@ -27,3 +27,4 @@ specd.local.yaml
 
 # Explicitly provisioned pinned Session Search QA checkout.
 .qa-session-search-native/
+.env*

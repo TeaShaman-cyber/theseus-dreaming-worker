@@ -1,5 +1,7 @@
 # Studio source-batch preview
 
+> Historical experiment: Mastra Studio/Builder and its MCP gateway were retired on 2026-12-07 (#223). Instructions below describe the former setup, not an available or authorized restart path. The exact synthetic source receipt is now tested in `test/native-source-preview.test.mjs`.
+
 Studio is the development surface, not the source or ledger authority.
 The registered workflow `dreaming-source-preview` executes the existing
 portable core with the checked-in synthetic source-reader fixture. Start it

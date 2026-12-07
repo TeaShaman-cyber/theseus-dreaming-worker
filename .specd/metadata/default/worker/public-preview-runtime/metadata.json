@@ -1,0 +1,229 @@
+{
+  "title": "Public Preview Pilot Runtime",
+  "description": "This spec exists so the public research pilot can be operated and recovered through one auditable runtime instead of a frozen, untracked deployment bundle. It defines the existing SSO-protected Vercel Preview route that composes bounded public discovery, exact candidate custody, verified readback and explicit operator-controlled inference.",
+  "dependsOn": [
+    "default:worker/core-contract",
+    "default:ledger/postgres-storage",
+    "default:pilot1/bounded-inference"
+  ],
+  "context": [
+    "This spec exists so the public research pilot can be operated and recovered through one auditable runtime instead of a frozen, untracked deployment bundle. It defines the existing SSO-protected Vercel Preview route that composes bounded public discovery, exact candidate custody, verified readback and explicit operator-controlled inference."
+  ],
+  "rules": [
+    {
+      "requirement": "Preview-only access boundary",
+      "rules": [
+        "The runtime MUST serve only POST requests when VERCEL_ENV is exactly preview. Other environments and methods MUST fail closed. Existing Vercel Preview SSO protection MUST remain enabled. The runtime MUST NOT create public share links, protection bypasses, production aliases or another authentication surface.\n\nThe function MUST use the existing Preview environment bindings, Node 22 runtime and Frankfurt region. It MUST NOT add a service, credential, database, endpoint path, scheduler, private Session Search reader or canonical write."
+      ]
+    },
+    {
+      "requirement": "Read-only probe",
+      "rules": [
+        "The probe action MUST report runtime version, region, ledger schema and candidate-table availability, inference expiry, and current eligibility of the pinned model key/catalog.\n\nProbe MUST NOT write candidate or journal state and MUST make zero model inference calls."
+      ]
+    },
+    {
+      "requirement": "Bounded public discovery",
+      "rules": [
+        "The discover action MUST use the fixed public repository allowlist and the exact versioned historical exclusion roots recovered from the prior discovery deployment. Optional caller exclusions MUST be additive, validated against the same allowlist and bounded.\n\nDiscovery MUST use discoverNextPublicCandidate and the existing PostgreSQL candidate store. It MUST stage only exact validated PUBLICATION_SAFE candidate bytes under their SHA-256 digest, leaving acceptedNewEvidence false.\n\nDiscovery MUST make zero model calls. It MUST NOT accept arbitrary repository lists, private sources, model routes or caller-supplied candidate bytes. Discovery and read-only operations MAY continue after inference expiry; expiry MUST prevent model invocation, not safe candidate inspection."
+      ]
+    },
+    {
+      "requirement": "Exact staged readback",
+      "rules": [
+        "The readback action MUST require an exact staged SHA-256 digest, retrieve the stored candidate and use the existing verified journal readback.\n\nMissing, corrupt or unavailable custody MUST remain distinguishable and MUST NOT be reported as empty history. Readback MUST make zero model calls and MUST NOT change candidate admission or canonical state."
+      ]
+    },
+    {
+      "requirement": "Explicit bounded inference",
+      "rules": [
+        "The run action MUST require both operatorApproved=true and an exact staged SHA-256 digest. It MUST load and validate candidate bytes from PostgreSQL; caller-supplied candidate bytes are forbidden.\n\nReadback MUST precede route selection. A completed or already-started work item MUST NOT trigger a duplicate inference call.\n\nThe only permitted route is the existing pinned baidu/ernie-5.5-flash-preview:free OpenRouter route. Before a new inference call, the runtime MUST verify that the existing key is usable, the exact catalog entry is unique and zero-priced for every pricing field, and PILOT_EXPIRES_AT is a valid future timestamp.\n\nThe runtime MUST make at most one invocation for one explicit operator-approved request. Missing key, unavailable catalog, nonzero price or expiry MUST fail closed with zero inference calls. Provider evidence, physical call count and existing journal readback MUST remain observable. Model output MUST remain a derived proposal, never canonical truth."
+      ]
+    }
+  ],
+  "constraints": [
+    "Candidate staging is not operator admission.",
+    "Discovery is not inference.",
+    "A digest identifies exact content; it is not an authorization credential.",
+    "The pilot is Preview-only and must not be represented as an operating production service."
+  ],
+  "scenarios": [
+    {
+      "requirement": "Preview-only access boundary",
+      "name": "non-Preview or non-POST request",
+      "given": [
+        "the function is deployed outside Preview or receives a non-POST request"
+      ],
+      "when": [
+        "a caller invokes the existing route"
+      ],
+      "then": [
+        "the request fails closed without opening the ledger or contacting a model"
+      ]
+    },
+    {
+      "requirement": "Read-only probe",
+      "name": "probe with existing Preview bindings",
+      "given": [
+        "the existing Preview bindings are present"
+      ],
+      "when": [
+        "the operator requests probe"
+      ],
+      "then": [
+        "runtime, region, ledger schema, candidate table, expiry and pinned-model eligibility are reported",
+        "AND no candidate or journal row is written",
+        "AND physical model calls equal zero"
+      ]
+    },
+    {
+      "requirement": "Bounded public discovery",
+      "name": "discovery with additive exclusions",
+      "given": [
+        "the existing candidate table is available"
+      ],
+      "when": [
+        "the operator requests discover with optional additional public issue exclusions"
+      ],
+      "then": [
+        "the exact 44 historical roots remain excluded",
+        "AND additional roots are validated and added without replacing the historical set",
+        "AND only fixed public repositories are read",
+        "AND the exact unaccepted candidate is staged by SHA-256",
+        "AND the response reports zero external model calls"
+      ]
+    },
+    {
+      "requirement": "Bounded public discovery",
+      "name": "invalid discovery scope",
+      "given": [
+        "a caller supplies repositories, private sources, model routes or candidate bytes"
+      ],
+      "when": [
+        "the operator requests discover"
+      ],
+      "then": [
+        "the request is rejected before source acquisition or model inference"
+      ]
+    },
+    {
+      "requirement": "Exact staged readback",
+      "name": "exact candidate readback",
+      "given": [
+        "an exact staged digest exists"
+      ],
+      "when": [
+        "the operator requests readback"
+      ],
+      "then": [
+        "the byte-identical candidate and verified journal state are returned",
+        "AND inference is not invoked"
+      ]
+    },
+    {
+      "requirement": "Exact staged readback",
+      "name": "missing or corrupt custody",
+      "given": [
+        "the requested digest is absent, corrupt or the database is unavailable"
+      ],
+      "when": [
+        "the operator requests readback"
+      ],
+      "then": [
+        "the runtime distinguishes NOT_FOUND, CORRUPT and STORAGE_UNKNOWN",
+        "AND no inference is invoked"
+      ]
+    },
+    {
+      "requirement": "Explicit bounded inference",
+      "name": "missing explicit approval",
+      "given": [
+        "the request omits operatorApproved=true or a valid digest"
+      ],
+      "when": [
+        "the operator requests run"
+      ],
+      "then": [
+        "the request is rejected before provider eligibility or inference"
+      ]
+    },
+    {
+      "requirement": "Explicit bounded inference",
+      "name": "expired inference window",
+      "given": [
+        "PILOT_EXPIRES_AT is missing, invalid or not in the future"
+      ],
+      "when": [
+        "an otherwise valid run reaches route selection"
+      ],
+      "then": [
+        "the runtime returns EXPIRED",
+        "AND it makes zero key/catalog requests and zero model calls"
+      ]
+    },
+    {
+      "requirement": "Explicit bounded inference",
+      "name": "unavailable or nonzero-priced route",
+      "given": [
+        "the key is unusable, the exact model is absent or duplicated, free allowance is exhausted, or any pricing field is nonzero"
+      ],
+      "when": [
+        "an otherwise valid run reaches route selection"
+      ],
+      "then": [
+        "the runtime rejects the route",
+        "AND physical model calls equal zero"
+      ]
+    },
+    {
+      "requirement": "Explicit bounded inference",
+      "name": "eligible new run",
+      "given": [
+        "the operator explicitly approves the exact staged digest",
+        "AND the key, zero-price catalog entry and expiry are valid",
+        "AND verified readback establishes that the work has never started"
+      ],
+      "when": [
+        "run is invoked"
+      ],
+      "then": [
+        "only the pinned ERNIE route is eligible",
+        "AND at most one physical model call occurs",
+        "AND the existing journal is independently read back"
+      ]
+    },
+    {
+      "requirement": "Explicit bounded inference",
+      "name": "replay",
+      "given": [
+        "the work already has a start, completion or partial result"
+      ],
+      "when": [
+        "run is invoked again with the same exact digest"
+      ],
+      "then": [
+        "the existing readback is returned",
+        "AND no route lookup or second inference occurs"
+      ]
+    },
+    {
+      "requirement": "Separation of authority",
+      "name": "candidate staging does not imply inference",
+      "given": [
+        "discovery has staged a new candidate"
+      ],
+      "when": [
+        "no explicit operator-approved run request is made"
+      ],
+      "then": [
+        "no model inference or canonical write occurs",
+        "AND the candidate remains unaccepted"
+      ]
+    }
+  ],
+  "contentHashes": {
+    "spec.md": "sha256:5375471eb03dd657b0b04b8ed5e11f390171560cc7928425ce1a68562f1140dd",
+    "verify.md": "sha256:50ffe4dceaed8ac7601d98a57848a562343ccc6b579d404abefb17ea2f3cbacc"
+  },
+  "generatedBy": "core"
+}
