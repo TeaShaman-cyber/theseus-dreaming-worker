@@ -1,4 +1,5 @@
-import { exportPublicReadbackGrafanaTrace } from '../src/runtime/grafana-trace.ts';
+import { ProtobufTraceSerializer } from '@opentelemetry/otlp-transformer';
+import { exportPublicReadbackGrafanaTrace, exportSyntheticDualTrace } from '../src/runtime/grafana-trace.ts';
 import { otlpFields, onlyField, otlpSpan } from './otlp-wire-helpers.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -213,4 +214,34 @@ test('dual backend failure and configuration outcomes are independent',async()=>
   if(expectedSends===0)assert.equal(r.body.traceId,null);
   else assert.match(r.body.traceId,/^[a-f0-9]{32}$/);
  }
+});
+
+
+test('Langfuse key validation rejects both prefix and suffix extensions and omits unavailable HTTP status',async()=>{
+ for(const key of ['LANGFUSE_PUBLIC_KEY','LANGFUSE_SECRET_KEY']){
+  for(const invalid of ['x'+langfuseEnv[key],langfuseEnv[key]+'!']){
+   const urls=[];
+   const receipt=await exportSyntheticDualTrace({...env,...langfuseEnv,[key]:invalid},env.SOURCE_HEAD,async url=>{
+    urls.push(url);return new Response(null,{status:200});
+   });
+   assert.deepEqual(urls,[endpoint+'/v1/traces']);
+   assert.equal(receipt.exportStatus,'ACKNOWLEDGED');
+   assert.equal(receipt.langfuseExportStatus,'CONFIG_INVALID');
+   assert.equal(Object.hasOwn(receipt,'langfuseHttpStatus'),false);
+  }
+ }
+});
+
+test('serialization failure preserves independent configuration classifications without sending',async t=>{
+ let sends=0;
+ t.mock.method(ProtobufTraceSerializer,'serializeRequest',()=>{throw Error('fixture serialization failure');});
+ for(const [overrides,g,l] of [
+  [{},'DELIVERY_UNKNOWN','DELIVERY_UNKNOWN'],
+  [{GRAFANA_OTLP_TOKEN:''},'CONFIG_INVALID','DELIVERY_UNKNOWN'],
+  [{LANGFUSE_SECRET_KEY:''},'DELIVERY_UNKNOWN','CONFIG_INVALID'],
+ ]){
+  const receipt=await exportSyntheticDualTrace({...env,...langfuseEnv,...overrides},env.SOURCE_HEAD,async()=>{sends++;throw Error('unexpected');});
+  assert.deepEqual(receipt,{traceId:null,exportStatus:g,langfuseExportStatus:l});
+ }
+ assert.equal(sends,0);
 });
