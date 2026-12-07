@@ -452,7 +452,7 @@
     {
       "id": "OBS-01",
       "title": "External observability is opt-in, scope-gated, minimized, and non-authoritative",
-      "human_promise": "External telemetry is selected only for explicitly safe Pilot 1 runs; Grafana receives operational spans without model input/output, Langfuse is enabled only with explicit credentials, and missing external telemetry never changes the deterministic runtime receipt. Native Vercel exporter wiring and independent live readback are deferred to #225; configuration policy tests are not export acceptance.",
+      "human_promise": "External telemetry requires explicit safe scope; Grafana receives operational spans without model input/output, Langfuse requires explicit credentials, and telemetry failure must not change deterministic runtime receipts. The isolated Vercel synthetic Grafana probe has local wire and failure tests under #225; actual research-operation wiring, Langfuse and independent live readback remain unverified. Configuration policy tests are not export acceptance.",
       "why": "Observability must improve debugging without becoming a new privacy boundary, execution dependency, or source of truth.",
       "status": "PARTIAL",
       "evidence": [
@@ -477,6 +477,21 @@
           "supports": "Correlation excludes evidence and task payload."
         },
         {
+          "kind": "code",
+          "ref": "src/runtime/grafana-trace.ts",
+          "supports": "Explicit synthetic operational span, one bounded OTLP request, no source payload."
+        },
+        {
+          "kind": "test",
+          "ref": "test/grafana-trace.test.mjs",
+          "supports": "Offline binary wire, Preview/scope gate, typed delivery outcomes."
+        },
+        {
+          "kind": "test",
+          "ref": "test/grafana-trace-timeout.test.mjs",
+          "supports": "Actual loopback stalled-response deadline."
+        },
+        {
           "kind": "historical",
           "ref": "Git main 2d5f7b7; issue #8",
           "supports": "Prior dual-backend trace acceptance, not current Vercel export."
@@ -485,6 +500,9 @@
       "watch_paths": [
         "src/runtime/observability-config.ts",
         "src/runtime/pilot1-correlation.ts",
+        "src/runtime/grafana-trace.ts",
+        "test/grafana-trace.test.mjs",
+        "test/grafana-trace-timeout.test.mjs",
         "tools/agent/run-pilot1.mjs",
         "test/observability-routing.test.mjs",
         "test/pilot1-tracing.test.mjs",

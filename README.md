@@ -8,7 +8,7 @@ Architecture coordination: `TeaShaman-cyber/theseus-research#127`. Bootstrap imp
 
 ## Development surface
 
-The active public research candidate is the protected Vercel Preview (#134), using Neon and direct OpenRouter. The obsolete Mastra Studio/Builder/MCP and Cloudflare synthetic canary source/build path are retired under #223. Existing cloud resources and historical evidence are untouched. The portable Cloudflare public baseline is retained. Grafana/Langfuse integration on Vercel is deferred to #225.
+The active public research candidate is the protected Vercel Preview (#134), using Neon and direct OpenRouter. The obsolete Mastra Studio/Builder/MCP and Cloudflare synthetic canary source/build path are retired under #223. Existing cloud resources and historical evidence are untouched. The portable Cloudflare public baseline is retained. Grafana/Langfuse restoration on Vercel is tracked by #225; the synthetic Grafana probe is an isolated source-level acceptance seam, not live exporter acceptance.
 
 Run the repo-owned deterministic checks with Node 22:
 

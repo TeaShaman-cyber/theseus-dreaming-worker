@@ -1,10 +1,26 @@
 # Observability architecture
 
-> Historical Mastra/Cloudflare synthetic-canary instructions below refer to Git main `2d5f7b7` before #223 retirement, not an available launch path. Current research: Vercel Preview (#134). Existing resources, schema data and prior trace evidence are preserved; native Vercel observability is deferred to #225. The retained configuration-only readiness probe does not establish live export.
+> Historical Mastra/Cloudflare synthetic-canary instructions below refer to Git main `2d5f7b7` before #223 retirement, not an available launch path. Current research: Vercel Preview (#134). Existing resources, schema data and prior trace evidence are preserved; native Vercel observability is being restored under #225. The retained configuration-only readiness probe does not establish live export.
 
 Theseus Dreaming Worker keeps observability separate from authority.
 
-## Roles
+## Current Preview synthetic acceptance seam (#225)
+
+The protected Preview handler accepts POST `/api/pilot?action=trace-probe`
+with the exact JSON body `{"operatorApproved":true}`. It creates a single
+synthetic operational span and performs at most one OTLP/HTTP protobuf POST,
+awaited with a three-second timeout, no redirects and no retry. It does not
+read Neon, call models or export caller data. The Preview-only bindings are
+`GRAFANA_OTLP_ENDPOINT`, `GRAFANA_OTLP_INSTANCE_ID`, and the secret
+`GRAFANA_OTLP_TOKEN`. Use the owner-confirmed gateway, not the Tempo query ID.
+The returned trace ID and export status are diagnostic only. ACKNOWLEDGED
+means a valid gateway response, not independent Grafana readback. Missing
+configuration, rejection, partial response and uncertain delivery remain
+distinct. Existing research actions are not instrumented yet; Langfuse is
+a separate subsequent step. The legacy readiness command below does not
+verify these new bindings or live delivery.
+
+## Roles (historical)
 
 - **Mastra trace** is the nearest witness for one concrete run. Deterministic Pilot 1 receipts read it back to verify model/tool/memory/workspace activity.
 - **Grafana** is the operational plane: traces, latency, errors, provider/runtime behavior, and later service-level metrics/log correlation.

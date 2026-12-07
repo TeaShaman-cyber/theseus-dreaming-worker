@@ -107,16 +107,18 @@ export const MUTATION_SHARDS = Object.freeze({
   }),
   'vercel-pilot': Object.freeze({
     mutate: Object.freeze(['src/runtime/vercel-pilot.ts']),
-    tests: Object.freeze(['test/vercel-pilot.test.mjs']),
+    tests: Object.freeze(['test/vercel-pilot.test.mjs', 'test/grafana-trace.test.mjs']),
   }),
   observability: Object.freeze({
     mutate: Object.freeze([
       'src/runtime/observability-config.ts',
       'src/runtime/pilot1-correlation.ts',
+      'src/runtime/grafana-trace.ts',
     ]),
     tests: Object.freeze([
       'test/observability-routing.test.mjs',
       'test/pilot1-tracing.test.mjs',
+      'test/grafana-trace.test.mjs',
     ]),
   }),
 });
