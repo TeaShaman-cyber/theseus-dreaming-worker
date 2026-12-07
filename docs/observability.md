@@ -16,9 +16,27 @@ read Neon, call models or export caller data. The Preview-only bindings are
 The returned trace ID and export status are diagnostic only. ACKNOWLEDGED
 means a valid gateway response, not independent Grafana readback. Missing
 configuration, rejection, partial response and uncertain delivery remain
-distinct. Existing research actions are not instrumented yet; Langfuse is
-a separate subsequent step. The legacy readiness command below does not
-verify these new bindings or live delivery.
+distinct. The direct synthetic transport was independently verified in
+Grafana Tempo on 2026-12-07 (trace `7d53975647f1e64c9de9d94e3de777cf`, #225,
+PR226). The legacy readiness command below does not verify these bindings.
+
+## Opt-in public readback telemetry (#225)
+
+On the existing POST `/api/pilot?action=readback`, supply the exact staged
+digest and optional boolean `traceApproved: true`. Missing or false leaves
+the operation untraced; malformed flags and digests fail before storage or
+export. The existing public readback uses exactly the same custody and
+journal route with zero model calls. The span `public.readback` includes the
+actual readback duration, application HTTP status, fixed PUBLICATION_SAFE
+operation scope, zero model calls and validated source version. No caller
+digest, candidate bytes, report, error messages or private data are exported.
+Correlation and delivery diagnostics are separate headers
+`x-theseus-trace-id` (when available) and `x-theseus-trace-export`.
+The original JSON body and HTTP status are unchanged by telemetry failure.
+A known gateway rejection remains HTTP_REJECTED even if cleanup fails.
+The readback trace has local wire and failure-isolation witnesses; live
+readback trace acceptance, run/discover instrumentation, richer correlation
+and Langfuse remain pending.
 
 ## Roles (historical)
 

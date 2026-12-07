@@ -1,4 +1,4 @@
-import { exportSyntheticGrafanaTrace } from './grafana-trace.ts';
+import { exportSyntheticGrafanaTrace, exportPublicReadbackGrafanaTrace } from './grafana-trace.ts';
 import { Client } from 'pg';
 import historicalExclusions from '../../config/public-discovery-exclusions.json' with { type: 'json' };
 import {
@@ -333,27 +333,45 @@ async function handleDiscover(body: Record<string, unknown>, context: PilotConte
   }, context.sourceHead);
 }
 
-async function handleReadback(body: Record<string, unknown>, context: PilotContext) {
-  exactFields(body, ['digest']);
-  const digest = checkedDigest(body.digest);
+async function readbackResult(digest: string, context: PilotContext) {
   const store = context.storeFactory(context.options);
   const candidate = await store.read(digest);
   if (candidate === null) {
-    response(context.res, 404, { action: 'readback', code: 'NOT_FOUND', digest, externalModelCalls: 0 }, context.sourceHead);
-    return;
+    return { status: 404, payload: { action: 'readback', code: 'NOT_FOUND', digest, externalModelCalls: 0 } };
   }
   const result = await context.runStored(digest, context.options, undefined, context.clock);
   if (result.report?.status === 'STORAGE_UNKNOWN') {
-    response(context.res, 503, { action: 'readback', code: 'PUBLIC_HISTORY_UNKNOWN', digest, externalModelCalls: 0 }, context.sourceHead);
-    return;
+    return { status: 503, payload: { action: 'readback', code: 'PUBLIC_HISTORY_UNKNOWN', digest, externalModelCalls: 0 } };
   }
-  response(context.res, 200, {
+  return { status: 200, payload: {
     action: 'readback',
     digest,
     candidate,
     result,
     externalModelCalls: 0,
-  }, context.sourceHead);
+  } };
+}
+
+async function handleReadback(body: Record<string, unknown>, context: PilotContext) {
+  exactFields(body, ['digest', 'traceApproved']);
+  if (body.traceApproved !== undefined && typeof body.traceApproved !== 'boolean') throw new Error('PILOT_BODY_FIELDS');
+  const digest = checkedDigest(body.digest);
+  const startTime = Date.now();
+  const record = async (status: number) => {
+    if (body.traceApproved !== true) return;
+    const receipt = await exportPublicReadbackGrafanaTrace(context.env, context.sourceHead, context.fetchImpl, startTime, status);
+    context.res.setHeader('x-theseus-trace-export', receipt.exportStatus);
+    if (receipt.traceId) context.res.setHeader('x-theseus-trace-id', receipt.traceId);
+  };
+  let result: Awaited<ReturnType<typeof readbackResult>>;
+  try {
+    result = await readbackResult(digest, context);
+  } catch (error) {
+    await record(errorStatus(errorCode(error)));
+    throw error;
+  }
+  await record(result.status);
+  response(context.res, result.status, result.payload, context.sourceHead);
 }
 
 type RunState = {

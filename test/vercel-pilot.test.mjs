@@ -852,3 +852,93 @@ test('probe accepts a body stream without optional headers',async()=>{
   assert.equal(r.status,200);
   assert.equal(r.body.action,'probe');
 });
+
+
+function otlpFields(bytes){
+ const fields=new Map();let i=0;
+ function varint(){
+  let value=0n,shift=0n;
+  for(;;){assert.ok(i<bytes.length&&shift<70n);const b=bytes[i++];value|=BigInt(b&127)<<shift;if(!(b&128))return value;shift+=7n;}
+ }
+ while(i<bytes.length){
+  const tag=Number(varint()),field=tag>>>3,kind=tag&7;
+  let value;
+  if(kind===0)value=varint();
+  else if(kind===1){assert.ok(i+8<=bytes.length);value=bytes.readBigUInt64LE(i);i+=8;}
+  else if(kind===2){const n=Number(varint());assert.ok(i+n<=bytes.length);value=bytes.subarray(i,i+n);i+=n;}
+  else if(kind===5){assert.ok(i+4<=bytes.length);value=bytes.readUInt32LE(i);i+=4;}
+  else throw Error('unexpected OTLP wire type');
+  if(!fields.has(field))fields.set(field,[]);
+  fields.get(field).push(value);
+ }
+ return fields;
+}
+function onlyField(fields,n){assert.equal(fields.get(n)?.length,1);return fields.get(n)[0];}
+function otlpSpan(wire){
+ const resource=otlpFields(onlyField(otlpFields(wire),1));
+ const scope=otlpFields(onlyField(resource,2));
+ return otlpFields(onlyField(scope,2));
+}
+const traceEnv={GRAFANA_OTLP_ENDPOINT:'https://otlp-gateway-prod-eu-west-2.grafana.net/otlp',GRAFANA_OTLP_INSTANCE_ID:'1891821',GRAFANA_OTLP_TOKEN:'fixture-token-not-in-wire',SOURCE_HEAD:'b'.repeat(40)};
+test('opt-in public readback traces the actual operation without changing its receipt',async()=>{
+ const packets=[];let completed=false;
+ const h=harness({env:traceEnv,runStored:async()=>{
+  await new Promise(resolve=>setTimeout(resolve,12));completed=true;
+  return {decision:'READBACK',attemptedPasses:0,report:{status:'PARTIAL',privateMarker:'do-not-export-research-content'}};
+ },fetchImpl:async(url,init)=>{
+  assert.ok(completed);
+  assert.equal(url,traceEnv.GRAFANA_OTLP_ENDPOINT+'/v1/traces');
+  assert.equal(init.redirect,'error');packets.push(Buffer.from(init.body));return new Response(null,{status:200});
+ }});
+ const legacy=await invoke(h,'readback',{digest});
+ assert.equal(packets.length,0);
+ completed=false;
+ const traced=await invoke(h,'readback',{digest,traceApproved:true});
+ assert.equal(traced.status,legacy.status);assert.deepEqual(traced.body,legacy.body);
+ assert.equal(packets.length,1);assert.equal(traced.headers['x-theseus-trace-export'],'ACKNOWLEDGED');
+ const id=traced.headers['x-theseus-trace-id'];assert.match(id,/^[a-f0-9]{32}$/);
+ const wire=packets[0];
+ for(const marker of ['public.readback','PUBLICATION_SAFE','http.response.status_code','theseus.external_model_calls','service.version',traceEnv.SOURCE_HEAD])assert.ok(wire.includes(Buffer.from(marker)),marker);
+ for(const marker of [digest,'do-not-export-research-content',traceEnv.GRAFANA_OTLP_TOKEN,candidate])assert.ok(!wire.includes(Buffer.from(marker)),marker);
+ const span=otlpSpan(wire);
+ assert.equal(onlyField(span,1).toString('hex'),id);
+ assert.equal(onlyField(span,5).toString(),'public.readback');
+ assert.equal(onlyField(otlpFields(onlyField(span,15)),3),1n);
+ const duration=onlyField(span,8)-onlyField(span,7);
+ assert.ok(duration>=10_000_000n,'span includes actual storage wait');
+ assert.ok(duration<5_000_000_000n,'span excludes export wait and has bounded fixture duration');
+ assert.equal(span.has(11),false);assert.equal(span.has(13),false);
+ assert.equal(h.state.inference,0);
+});
+test('readback trace gate is explicit, typed and only after valid digest',async()=>{
+ let sends=0;const h=harness({env:traceEnv,fetchImpl:async()=>{sends++;return new Response(null,{status:200});}});
+ const disabled=await invoke(h,'readback',{digest,traceApproved:false});
+ assert.equal(disabled.status,200);assert.equal(disabled.headers['x-theseus-trace-export'],undefined);
+ for(const body of [{digest,traceApproved:'true'},{digest:'invalid',traceApproved:true},{digest,traceApproved:true,extra:'private'}]){
+  const r=await invoke(h,'readback',body);assert.equal(r.status,400);
+ }
+ assert.equal(sends,0);assert.equal(h.state.storeReads.length,1);
+});
+test('trace transport failure never overwrites readback or its original failure classification',async()=>{
+ for(const [overrides,expected] of [
+  [{},200],
+  [{storeFactory:()=>({read:async()=>null})},404],
+  [{runStored:async()=>({decision:'READBACK',report:{status:'STORAGE_UNKNOWN'}})},503],
+  [{storeFactory:()=>({read:async()=>{throw Error('PUBLIC_CANDIDATE_CORRUPT');}})},409],
+ ]){
+  let sends=0,wire;
+  const h=harness({...overrides,env:traceEnv,fetchImpl:async(_url,init)=>{
+   sends++;wire=Buffer.from(init.body);throw Error('telemetry failure');
+  }});
+  const baseline=await invoke(h,'readback',{digest});
+  const traced=await invoke(h,'readback',{digest,traceApproved:true});
+  const span=otlpSpan(wire);
+   assert.equal(onlyField(otlpFields(onlyField(span,15)),3),expected>=400?2n:1n);
+   const attrs=span.get(9).map(bytes=>{const kv=otlpFields(bytes);return [onlyField(kv,1).toString(),otlpFields(onlyField(kv,2))];});
+   assert.equal(onlyField(new Map(attrs).get('http.response.status_code'),3),BigInt(expected));
+  assert.equal(traced.status,expected);assert.deepEqual(traced.body,baseline.body);
+  assert.equal(traced.headers['x-theseus-trace-export'],'DELIVERY_UNKNOWN');
+  assert.match(traced.headers['x-theseus-trace-id'],/^[a-f0-9]{32}$/);
+  assert.equal(sends,1);assert.equal(h.state.inference,0);
+ }
+});

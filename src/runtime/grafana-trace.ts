@@ -22,7 +22,9 @@ function configuration(env: Environment) {
   return { url: GATEWAY + '/v1/traces', authorization: 'Basic ' + Buffer.from(instance + ':' + token).toString('base64') };
 }
 
-function syntheticTrace(sourceHead: string | null) {
+type Observation = { scope: 'SYNTHETIC' } | { scope: 'PUBLICATION_SAFE'; startTime: number; status: number };
+
+function operationalTrace(sourceHead: string | null, observation: Observation) {
   const ended: ReadableSpan[] = [];
   const provider = new TracerProvider({
     sampler: new AlwaysOnSampler(),
@@ -38,11 +40,17 @@ function syntheticTrace(sourceHead: string | null) {
       async shutdown() {},
     }],
   });
-  const span = provider.getTracer('theseus.dreaming.operational').startSpan('synthetic.trace-probe', {
-    kind: SpanKind.INTERNAL,
-    attributes: { 'theseus.scope': 'SYNTHETIC', 'theseus.external_model_calls': 0 },
-  }, ROOT_CONTEXT);
-  span.setStatus({ code: SpanStatusCode.OK });
+  const span = provider.getTracer('theseus.dreaming.operational').startSpan(
+    observation.scope === 'SYNTHETIC' ? 'synthetic.trace-probe' : 'public.readback', {
+      kind: SpanKind.INTERNAL,
+      attributes: {
+        'theseus.scope': observation.scope,
+        'theseus.external_model_calls': 0,
+        ...(observation.scope === 'PUBLICATION_SAFE' ? { 'http.response.status_code': observation.status } : {}),
+      },
+      ...(observation.scope === 'PUBLICATION_SAFE' ? { startTime: observation.startTime } : {}),
+    }, ROOT_CONTEXT);
+  span.setStatus({ code: observation.scope === 'PUBLICATION_SAFE' && observation.status >= 400 ? SpanStatusCode.ERROR : SpanStatusCode.OK });
   span.end();
   const bytes = ProtobufTraceSerializer.serializeRequest(ended);
   if (!bytes?.length) throw new Error();
@@ -69,12 +77,12 @@ async function replyBytes(response: Response) {
   }
 }
 
-export async function exportSyntheticGrafanaTrace(env: Environment, sourceHead: string | null, fetchImpl: typeof fetch): Promise<TraceReceipt> {
+async function exportObservation(env: Environment, sourceHead: string | null, fetchImpl: typeof fetch, observation: Observation): Promise<TraceReceipt> {
   const config = configuration(env);
   if (!config) return { traceId: null, exportStatus: 'CONFIG_INVALID' };
   let traceId: string | null = null;
   try {
-    const trace = syntheticTrace(sourceHead);
+    const trace = operationalTrace(sourceHead, observation);
     traceId = trace.traceId;
     const response = await fetchImpl(config.url, {
       method: 'POST',
@@ -84,7 +92,7 @@ export async function exportSyntheticGrafanaTrace(env: Environment, sourceHead: 
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (response.status !== 200) {
-      await response.body?.cancel();
+      try { await response.body?.cancel(); } catch { /* Preserve observed rejection. */ }
       return { traceId, exportStatus: 'HTTP_REJECTED', httpStatus: response.status };
     }
     const bytes = await replyBytes(response);
@@ -99,4 +107,12 @@ export async function exportSyntheticGrafanaTrace(env: Environment, sourceHead: 
   } catch {
     return { traceId, exportStatus: 'DELIVERY_UNKNOWN' };
   }
+}
+
+export function exportSyntheticGrafanaTrace(env: Environment, sourceHead: string | null, fetchImpl: typeof fetch) {
+  return exportObservation(env, sourceHead, fetchImpl, { scope: 'SYNTHETIC' });
+}
+
+export function exportPublicReadbackGrafanaTrace(env: Environment, sourceHead: string | null, fetchImpl: typeof fetch, startTime: number, status: number) {
+  return exportObservation(env, sourceHead, fetchImpl, { scope: 'PUBLICATION_SAFE', startTime, status });
 }

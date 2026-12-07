@@ -452,7 +452,7 @@
     {
       "id": "OBS-01",
       "title": "External observability is opt-in, scope-gated, minimized, and non-authoritative",
-      "human_promise": "External telemetry requires explicit safe scope; Grafana receives operational spans without model input/output, Langfuse requires explicit credentials, and telemetry failure must not change deterministic runtime receipts. The isolated Vercel synthetic Grafana probe has local wire and failure tests under #225; actual research-operation wiring, Langfuse and independent live readback remain unverified. Configuration policy tests are not export acceptance.",
+      "human_promise": "External telemetry requires explicit safe scope; Grafana receives operational spans without model input/output, Langfuse requires explicit credentials, and telemetry failure must not change deterministic runtime receipts. The isolated Vercel synthetic Grafana probe was independently verified in Tempo under #225. Explicit opt-in public readback has local wire and failure-isolation tests; live operational readback, run/discover wiring and Langfuse remain unverified. Configuration policy tests are not export acceptance.",
       "why": "Observability must improve debugging without becoming a new privacy boundary, execution dependency, or source of truth.",
       "status": "PARTIAL",
       "evidence": [
@@ -485,6 +485,11 @@
           "kind": "test",
           "ref": "test/grafana-trace.test.mjs",
           "supports": "Offline binary wire, Preview/scope gate, typed delivery outcomes."
+        },
+        {
+          "kind": "test",
+          "ref": "test/vercel-pilot.test.mjs",
+          "supports": "Explicit readback trace gate, original response invariant, actual span timing and fixed operational wire."
         },
         {
           "kind": "test",

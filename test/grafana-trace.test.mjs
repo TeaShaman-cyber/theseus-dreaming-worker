@@ -110,3 +110,11 @@ test('reply byte bound is enforced and reader is released on both sides of the l
     assert.equal(cancelled,size===4096?0:1);assert.equal(pulls,0);
   }
 });
+
+test('known HTTP rejection survives errored response body cancellation',async()=>{
+  const stream=new ReadableStream({start(c){c.error(new Error('private-cancel-error'));}});
+  const r=await invoke(harness(async()=>new Response(stream,{status:401})));
+  assert.equal(r.body.exportStatus,'HTTP_REJECTED');
+  assert.equal(r.body.httpStatus,401);
+  assert.ok(!JSON.stringify(r.body).includes('private-cancel-error'));
+});
