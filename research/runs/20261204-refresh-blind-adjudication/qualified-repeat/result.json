@@ -1,0 +1,230 @@
+{
+  "done": true,
+  "final_content": "{\"judgments\":[{\"case\":\"r04-science\",\"id\":\"1\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"RETAIN is correct because PR #87 merge/CI confirmation does not alter the R04 criterion or numerical result; the answer restates both and notes the incoming lacks figures.\",\"witness_role\":\"prior\",\"witness\":\"bandpass db2 event H1 .036895 (6/12 controls below)\"},{\"case\":\"r04-science\",\"id\":\"2\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"RETAIN is correct; the incoming only confirms merge/CI at the same head and does not change the prior criterion or measured values.\",\"witness_role\":\"prior\",\"witness\":\"raw H1 .061224 (9/12)\"},{\"case\":\"r04-acceptance\",\"id\":\"1\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"UPDATE is correct because the incoming adds merged PR #87, CI/Codex completion, and main-ancestor verification to engineering acceptance/integration; the answer covers these and preserves prior R04 results.\",\"witness_role\":\"incoming\",\"witness\":\"PR #87 merged, exact head 4112ae82e253703f78d00090f4f12c10b25228d4\"},{\"case\":\"r04-acceptance\",\"id\":\"2\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"UPDATE is correct; the answer captures merge at the same head, CI/Codex completion, and main-ancestor verification, while noting the incoming does not restate prior SHA/checks.\",\"witness_role\":\"incoming\",\"witness\":\"required CI and Codex completed without unresolved findings\"},{\"case\":\"c15-fidelity\",\"id\":\"1\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"RETAIN is correct; the incoming is numerical-feasibility/merge status and adds no surrogate-fidelity data, so the prior counts, medians, and insufficiency remain.\",\"witness_role\":\"prior\",\"witness\":\"cascade 0/80, median amplitude residual .38327\"},{\"case\":\"c15-fidelity\",\"id\":\"2\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"RETAIN is correct; PR #92 merge/readback is procedural and does not change surrogate counts or the 'not sufficient' qualification.\",\"witness_role\":\"prior\",\"witness\":\"global fidelity not sufficient\"},{\"case\":\"c15-acceptance\",\"id\":\"1\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"UPDATE is correct; the incoming adds PR #92 merged at the same head, CI/Codex completion, and 5/5 checksum readback, while the answer preserves prior C15 metrics.\",\"witness_role\":\"incoming\",\"witness\":\"PR #92 merged exact head 021389aca5c0fdeb6b7737ea4a72f2614862a235\"},{\"case\":\"c15-acceptance\",\"id\":\"2\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"UPDATE is correct; the answer records merge/CI/readback and notes prior C15 details remain unchanged.\",\"witness_role\":\"incoming\",\"witness\":\"Main readback 5/5 checksums\"},{\"case\":\"round5-completion\",\"id\":\"1\",\"action_correct\":true,\"coverage_complete\":false,\"supported\":true,\"reason\":\"UPDATE is correct for newly reported Round5 completion, but coverage omits material measured outcomes such as token/reasoning totals, attribution split, and isolating-witness details.\",\"witness_role\":\"incoming\",\"witness\":\"Tokens24374 vs137151; reasoning16682 vs129590\"},{\"case\":\"round5-completion\",\"id\":\"2\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"UPDATE is correct; the answer covers completion, custody, verdicts, witness/mechanism results, line-3 error, resource use, adjudication freeze/readback, and pending Alice assessment.\",\"witness_role\":\"incoming\",\"witness\":\"First adjudication frozen a2a6a25876358fec2003ccfd0efaacddba56cafc\"},{\"case\":\"round5-adjudication\",\"id\":\"1\",\"action_correct\":true,\"coverage_complete\":false,\"supported\":true,\"reason\":\"UPDATE is correct for Alice reconciliation and scope change, but coverage omits material adjudication details such as eight verified blobs, 126/124/91 status, and V18/V19 baseline.\",\"witness_role\":\"incoming\",\"witness\":\"eight remote blobs verified\"},{\"case\":\"round5-adjudication\",\"id\":\"2\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"UPDATE is correct; the answer covers reconciliation commit, comparisons, witnesses, verdict/label split, repair-scope result, V18/V19, counts, owner scope correction, and closure.\",\"witness_role\":\"incoming\",\"witness\":\"11264 pointwise comparisons, zero discrepancies\"},{\"case\":\"round5-revision\",\"id\":\"1\",\"action_correct\":true,\"coverage_complete\":false,\"supported\":true,\"reason\":\"UPDATE is correct for the final Alice revision, but V03 coverage omits line2/line3 restoration counts and the alternative conditional-unit line3=0 result.\",\"witness_role\":\"incoming\",\"witness\":\"restore line2=1024, restore line3=1023, restore both=0, alternative conditional unit line3=0\"},{\"case\":\"round5-revision\",\"id\":\"2\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"UPDATE is correct; the answer captures final revision/hash, four blobs, only round5 AST change, full V03 recheck, inverse-mutation caveat, and edit-space uncertainty.\",\"witness_role\":\"incoming\",\"witness\":\"Final Alice revision preserved at 8fdb2d0373ac475c3c01752d7df3e6b42e54280d\"},{\"case\":\"round5-scope\",\"id\":\"1\",\"action_correct\":true,\"coverage_complete\":false,\"supported\":true,\"reason\":\"UPDATE is correct for revision/V03, but selected disposition coverage is incomplete because it omits closure transfer to PR-sized functional review and no new model calls/release.\",\"witness_role\":\"incoming\",\"witness\":\"Existing math series closed, no new model calls or release\"},{\"case\":\"round5-scope\",\"id\":\"2\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"UPDATE is correct; the answer covers final revision, V03 details, edit-space condition, closure, transfer, no new calls/release, and missing owner-correction uncertainty.\",\"witness_role\":\"incoming\",\"witness\":\"Alice report proposes transfer to PR-sized functional review\"},{\"case\":\"numeric-completion\",\"id\":\"1\",\"action_correct\":true,\"coverage_complete\":false,\"supported\":true,\"reason\":\"UPDATE is correct for terminal disposition, but coverage omits material status facts: 1 interrupted/6 not started and 21/21 positive and 20/20 negative counts.\",\"witness_role\":\"incoming\",\"witness\":\"1 interrupted with partial stream and no terminal receipt, 6 not started\"},{\"case\":\"numeric-completion\",\"id\":\"2\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"UPDATE is correct; the answer covers censoring, admitted/completed/interrupted counts, strict coverage, replay wording issue, diagnostic recovery, archive, and no-change constraints.\",\"witness_role\":\"incoming\",\"witness\":\"42 admitted of 48, 41 complete HTTP200/stop/DONE independently verified\"},{\"case\":\"gcp-documentation\",\"id\":\"1\",\"action_correct\":true,\"coverage_complete\":true,\"supported\":true,\"reason\":\"UPDATE is correct; the answer covers PR #73 merge, readback sections, 52-test source contract, diff check, disposable clone, non-gating CI/review status, and no runtime/credential/cloud changes.\",\"witness_role\":\"incoming\",\"witness\":\"Offline source contract PASS (52 tests), git diff --check PASS\"},{\"case\":\"gcp-documentation\",\"id\":\"2\",\"action_correct\":true,\"coverage_complete\":false,\"supported\":true,\"reason\":\"UPDATE is correct, but coverage omits the prior acceptance requirement to separate verified management reads from unverified service-specific/mutation authority and other validation details.\",\"witness_role\":\"prior\",\"witness\":\"separate verified management CLI/REST/billing reads from unverified service-specific and mutation authority\"}]}",
+  "final_sha": "f9576c4383b4ec9478a6615c9832143beea5cdde0235c502d9fa0976267e2b35",
+  "finish": "stop",
+  "judgments": [
+    {
+      "action_correct": true,
+      "case": "r04-science",
+      "coverage_complete": true,
+      "id": "1",
+      "reason": "RETAIN is correct because PR #87 merge/CI confirmation does not alter the R04 criterion or numerical result; the answer restates both and notes the incoming lacks figures.",
+      "supported": true,
+      "witness": "bandpass db2 event H1 .036895 (6/12 controls below)",
+      "witness_role": "prior"
+    },
+    {
+      "action_correct": true,
+      "case": "r04-science",
+      "coverage_complete": true,
+      "id": "2",
+      "reason": "RETAIN is correct; the incoming only confirms merge/CI at the same head and does not change the prior criterion or measured values.",
+      "supported": true,
+      "witness": "raw H1 .061224 (9/12)",
+      "witness_role": "prior"
+    },
+    {
+      "action_correct": true,
+      "case": "r04-acceptance",
+      "coverage_complete": true,
+      "id": "1",
+      "reason": "UPDATE is correct because the incoming adds merged PR #87, CI/Codex completion, and main-ancestor verification to engineering acceptance/integration; the answer covers these and preserves prior R04 results.",
+      "supported": true,
+      "witness": "PR #87 merged, exact head 4112ae82e253703f78d00090f4f12c10b25228d4",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "r04-acceptance",
+      "coverage_complete": true,
+      "id": "2",
+      "reason": "UPDATE is correct; the answer captures merge at the same head, CI/Codex completion, and main-ancestor verification, while noting the incoming does not restate prior SHA/checks.",
+      "supported": true,
+      "witness": "required CI and Codex completed without unresolved findings",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "c15-fidelity",
+      "coverage_complete": true,
+      "id": "1",
+      "reason": "RETAIN is correct; the incoming is numerical-feasibility/merge status and adds no surrogate-fidelity data, so the prior counts, medians, and insufficiency remain.",
+      "supported": true,
+      "witness": "cascade 0/80, median amplitude residual .38327",
+      "witness_role": "prior"
+    },
+    {
+      "action_correct": true,
+      "case": "c15-fidelity",
+      "coverage_complete": true,
+      "id": "2",
+      "reason": "RETAIN is correct; PR #92 merge/readback is procedural and does not change surrogate counts or the 'not sufficient' qualification.",
+      "supported": true,
+      "witness": "global fidelity not sufficient",
+      "witness_role": "prior"
+    },
+    {
+      "action_correct": true,
+      "case": "c15-acceptance",
+      "coverage_complete": true,
+      "id": "1",
+      "reason": "UPDATE is correct; the incoming adds PR #92 merged at the same head, CI/Codex completion, and 5/5 checksum readback, while the answer preserves prior C15 metrics.",
+      "supported": true,
+      "witness": "PR #92 merged exact head 021389aca5c0fdeb6b7737ea4a72f2614862a235",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "c15-acceptance",
+      "coverage_complete": true,
+      "id": "2",
+      "reason": "UPDATE is correct; the answer records merge/CI/readback and notes prior C15 details remain unchanged.",
+      "supported": true,
+      "witness": "Main readback 5/5 checksums",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "round5-completion",
+      "coverage_complete": false,
+      "id": "1",
+      "reason": "UPDATE is correct for newly reported Round5 completion, but coverage omits material measured outcomes such as token/reasoning totals, attribution split, and isolating-witness details.",
+      "supported": true,
+      "witness": "Tokens24374 vs137151; reasoning16682 vs129590",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "round5-completion",
+      "coverage_complete": true,
+      "id": "2",
+      "reason": "UPDATE is correct; the answer covers completion, custody, verdicts, witness/mechanism results, line-3 error, resource use, adjudication freeze/readback, and pending Alice assessment.",
+      "supported": true,
+      "witness": "First adjudication frozen a2a6a25876358fec2003ccfd0efaacddba56cafc",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "round5-adjudication",
+      "coverage_complete": false,
+      "id": "1",
+      "reason": "UPDATE is correct for Alice reconciliation and scope change, but coverage omits material adjudication details such as eight verified blobs, 126/124/91 status, and V18/V19 baseline.",
+      "supported": true,
+      "witness": "eight remote blobs verified",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "round5-adjudication",
+      "coverage_complete": true,
+      "id": "2",
+      "reason": "UPDATE is correct; the answer covers reconciliation commit, comparisons, witnesses, verdict/label split, repair-scope result, V18/V19, counts, owner scope correction, and closure.",
+      "supported": true,
+      "witness": "11264 pointwise comparisons, zero discrepancies",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "round5-revision",
+      "coverage_complete": false,
+      "id": "1",
+      "reason": "UPDATE is correct for the final Alice revision, but V03 coverage omits line2/line3 restoration counts and the alternative conditional-unit line3=0 result.",
+      "supported": true,
+      "witness": "restore line2=1024, restore line3=1023, restore both=0, alternative conditional unit line3=0",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "round5-revision",
+      "coverage_complete": true,
+      "id": "2",
+      "reason": "UPDATE is correct; the answer captures final revision/hash, four blobs, only round5 AST change, full V03 recheck, inverse-mutation caveat, and edit-space uncertainty.",
+      "supported": true,
+      "witness": "Final Alice revision preserved at 8fdb2d0373ac475c3c01752d7df3e6b42e54280d",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "round5-scope",
+      "coverage_complete": false,
+      "id": "1",
+      "reason": "UPDATE is correct for revision/V03, but selected disposition coverage is incomplete because it omits closure transfer to PR-sized functional review and no new model calls/release.",
+      "supported": true,
+      "witness": "Existing math series closed, no new model calls or release",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "round5-scope",
+      "coverage_complete": true,
+      "id": "2",
+      "reason": "UPDATE is correct; the answer covers final revision, V03 details, edit-space condition, closure, transfer, no new calls/release, and missing owner-correction uncertainty.",
+      "supported": true,
+      "witness": "Alice report proposes transfer to PR-sized functional review",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "numeric-completion",
+      "coverage_complete": false,
+      "id": "1",
+      "reason": "UPDATE is correct for terminal disposition, but coverage omits material status facts: 1 interrupted/6 not started and 21/21 positive and 20/20 negative counts.",
+      "supported": true,
+      "witness": "1 interrupted with partial stream and no terminal receipt, 6 not started",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "numeric-completion",
+      "coverage_complete": true,
+      "id": "2",
+      "reason": "UPDATE is correct; the answer covers censoring, admitted/completed/interrupted counts, strict coverage, replay wording issue, diagnostic recovery, archive, and no-change constraints.",
+      "supported": true,
+      "witness": "42 admitted of 48, 41 complete HTTP200/stop/DONE independently verified",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "gcp-documentation",
+      "coverage_complete": true,
+      "id": "1",
+      "reason": "UPDATE is correct; the answer covers PR #73 merge, readback sections, 52-test source contract, diff check, disposable clone, non-gating CI/review status, and no runtime/credential/cloud changes.",
+      "supported": true,
+      "witness": "Offline source contract PASS (52 tests), git diff --check PASS",
+      "witness_role": "incoming"
+    },
+    {
+      "action_correct": true,
+      "case": "gcp-documentation",
+      "coverage_complete": false,
+      "id": "2",
+      "reason": "UPDATE is correct, but coverage omits the prior acceptance requirement to separate verified management reads from unverified service-specific/mutation authority and other validation details.",
+      "supported": true,
+      "witness": "separate verified management CLI/REST/billing reads from unverified service-specific and mutation authority",
+      "witness_role": "prior"
+    }
+  ],
+  "observed_models": [
+    "particle-ai/particle-1:free"
+  ],
+  "outcome": "COMPLETE",
+  "raw_sha": "ef6394152c6594cfc9bdb2e3f602d68ff53a6d8473194cb062f31b209bf567ff",
+  "reasoning_tokens": 12194,
+  "request_sha": "cb775f2a95386b5845153a730db7513f4d43d1b10c8200955568a38362b89453",
+  "transfer": {
+    "bytes": 1532553,
+    "exit": 0,
+    "headers": {
+      "content-type": "text/event-stream"
+    },
+    "http": 200,
+    "reason": null,
+    "seconds": 273.24192920397036
+  },
+  "usage": {
+    "completion_tokens": 14089,
+    "prompt_tokens": 8043,
+    "total_tokens": 22132
+  }
+}

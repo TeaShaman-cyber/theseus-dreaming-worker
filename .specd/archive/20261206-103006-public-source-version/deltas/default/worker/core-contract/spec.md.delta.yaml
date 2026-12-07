@@ -1,0 +1,12 @@
+- op: added
+  position:
+    parent:
+      type: section
+      matches: '^Requirements$'
+    after:
+      type: section
+      matches: '^Requirement: No accepted evidence means no model work$'
+  content: |
+    ### Requirement: Bounded public evidence version exclusion
+
+    Public discovery MAY omit an exact previously analyzed issue excerpt set for the same fixed research task, based on validated candidate and durable journal readback. Pending candidates and failed or unknown analysis MUST NOT establish analyzed coverage. Changed excerpt identity MUST remain eligible; root-level exclusion is a separate explicit operator choice. Candidate history and discovery reads MUST be bounded; incomplete storage reads MUST NOT masquerade as empty history. This is bounded excerpt deduplication, not full source freshness, admission or scientific novelty.

@@ -61,11 +61,11 @@ def wire(profile,c,*,protocol=None):
     if c not in packet.cohort(protocol)[0]:
         raise ValueError("frozen case required")
     p=PROFILES[profile]
-    if protocol not in (None,packet.PROTOCOL,packet.FRESH_PROTOCOL):
+    if protocol not in (None,packet.PROTOCOL,packet.FRESH_PROTOCOL,packet.FULL_PROTOCOL):
         raise ValueError("proposal protocol")
-    if protocol==packet.FRESH_PROTOCOL and profile!="super":
+    if protocol in (packet.FRESH_PROTOCOL,packet.FULL_PROTOCOL) and profile!="super":
         raise ValueError("fresh study profile")
-    messages=packet.messages(c) if protocol in (packet.PROTOCOL,packet.FRESH_PROTOCOL) else utility.payload(c,2)["messages"]
+    messages=packet.messages(c,protocol=protocol) if protocol in (packet.PROTOCOL,packet.FRESH_PROTOCOL,packet.FULL_PROTOCOL) else utility.payload(c,2)["messages"]
     return json.dumps(dict(model=p["model"],messages=messages,
         max_tokens=p["max_tokens"],stream=True,stream_options={"include_usage":True},
         **p["options"]),ensure_ascii=False,sort_keys=True).encode()
@@ -180,7 +180,7 @@ def project(row,c,events):
     candidate=None
     if outcome=="COMPLETE":
         content=final_content(events)
-        candidate=packet.parse(c,content,"stop",protocol=protocol) if protocol in (packet.PROTOCOL,packet.FRESH_PROTOCOL) else utility.parse(c,content,"stop")
+        candidate=packet.parse(c,content,"stop",protocol=protocol) if protocol in (packet.PROTOCOL,packet.FRESH_PROTOCOL,packet.FULL_PROTOCOL) else utility.parse(c,content,"stop")
     result=dict(outcome=outcome,candidate=candidate)
     if row.get("projection_version",1) in (2,3):
         ids=sorted({e["model"] for e in events if isinstance(e.get("model"),str) and e["model"]})
@@ -423,8 +423,8 @@ def run(root,profile,case,*,protocol=None):
 
 if __name__=="__main__":
     os.umask(0o077)
-    if len(sys.argv)==5 and sys.argv[1] in ("run","run-packet","run-fresh") and sys.argv[2] in PROFILES:
-        run(Path(sys.argv[4]).resolve(),sys.argv[2],sys.argv[3],protocol={"run":None,"run-packet":packet.PROTOCOL,"run-fresh":packet.FRESH_PROTOCOL}[sys.argv[1]])
+    if len(sys.argv)==5 and sys.argv[1] in ("run","run-packet","run-fresh","run-complete") and sys.argv[2] in PROFILES:
+        run(Path(sys.argv[4]).resolve(),sys.argv[2],sys.argv[3],protocol={"run":None,"run-packet":packet.PROTOCOL,"run-fresh":packet.FRESH_PROTOCOL,"run-complete":packet.FULL_PROTOCOL}[sys.argv[1]])
     elif len(sys.argv)==3 and sys.argv[1]=="readback":
         print(json.dumps(readback(Path(sys.argv[2]).resolve()),ensure_ascii=False,sort_keys=True))
     else:

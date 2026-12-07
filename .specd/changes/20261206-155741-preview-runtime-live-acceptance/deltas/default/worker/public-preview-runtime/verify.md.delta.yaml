@@ -1,0 +1,133 @@
+- op: added
+  position:
+    parent:
+      type: section
+      matches: '^Requirement: Preview-only access boundary$'
+    after:
+      type: section
+      matches: '^Scenario: non-Preview or non-POST request$'
+  content: |
+    #### Scenario: protected Preview remains private
+
+    - **GIVEN** the new source revision is deployed to the existing Vercel project
+    - **WHEN** deployment metadata and project protection are read back
+    - **THEN** the deployment is Preview-only and SSO protection remains enabled
+    - **AND** no production alias, public share link or protection bypass exists
+    - **AND** the function is configured for Node 22, fra1 and 300 seconds
+- op: added
+  position:
+    parent:
+      type: section
+      matches: '^Requirement: Preview-only access boundary$'
+    after:
+      type: section
+      matches: '^Scenario: protected Preview remains private$'
+  content: |
+    #### Scenario: raw JSON request body reaches the bounded parser
+
+    - **GIVEN** the function is built for the Vercel Node launcher and the handler parses the raw IncomingMessage async iterator
+    - **WHEN** a JSON POST containing a disallowed field crosses the bundled HTTP handler boundary
+    - **THEN** the Build Output API function config sets `shouldAddHelpers` to false
+    - **AND** the complete request body reaches the handler
+    - **AND** the disallowed field is rejected as `PILOT_BODY_FIELDS`, not misread as an empty body
+- op: added
+  position:
+    parent:
+      type: section
+      matches: '^Requirement: Read-only probe$'
+    after:
+      type: section
+      matches: '^Scenario: probe with existing Preview bindings$'
+  content: |
+    #### Scenario: live probe confirms existing candidate custody
+
+    - **GIVEN** the exact deployment identity and protected Preview URL have been verified
+    - **WHEN** the operator invokes probe
+    - **THEN** the source revision, runtime, region, ledger schema and candidate-table availability are reported
+    - **AND** model eligibility and expiry are reported without inference
+    - **AND** inference-adapter invocations equal zero (externalModelCalls = 0)
+    - **AND** no candidate or journal row is written
+- op: added
+  position:
+    parent:
+      type: section
+      matches: '^Requirement: Bounded public discovery$'
+    after:
+      type: section
+      matches: '^Scenario: invalid discovery scope$'
+  content: |
+    #### Scenario: absent live candidate table stops the pilot
+
+    - **GIVEN** probe reports that dw_ledger.public_candidates is absent or the ledger is unavailable
+    - **WHEN** live acceptance is evaluated
+    - **THEN** discovery is not invoked
+    - **AND** no migration, grant, new binding or inference is attempted
+- op: added
+  position:
+    parent:
+      type: section
+      matches: '^Requirement: Bounded public discovery$'
+    after:
+      type: section
+      matches: '^Scenario: absent live candidate table stops the pilot$'
+  content: |
+    #### Scenario: live discovery stages without inference
+
+    - **GIVEN** probe confirms the existing candidate table is available
+    - **WHEN** discover is invoked against the fixed public repository allowlist
+    - **THEN** one exact validated candidate may be staged under its SHA-256 digest
+    - **AND** the historical exclusions remain applied
+    - **AND** inference-adapter invocations equal zero (`externalModelCalls = 0`)
+    - **AND** candidate staging does not acknowledge the source or change canonical truth
+- op: added
+  position:
+    parent:
+      type: section
+      matches: '^Requirement: Exact staged readback$'
+    after:
+      type: section
+      matches: '^Scenario: missing or corrupt custody$'
+  content: |
+    #### Scenario: live candidate is independently read back
+
+    - **GIVEN** discovery returns a staged candidate digest
+    - **WHEN** readback is invoked with that exact digest
+    - **THEN** candidate bytes and source references match the staged record exactly
+    - **AND** verified journal state is returned
+    - **AND** inference-adapter invocations equal zero (`externalModelCalls = 0`)
+- op: added
+  position:
+    parent:
+      type: section
+      matches: '^Requirement: Explicit bounded inference$'
+    after:
+      type: section
+      matches: '^Scenario: eligible new run$'
+  content: |
+    #### Scenario: runner returns unknown journal state after inference
+
+    - **GIVEN** an explicitly approved run has invoked the inference adapter once and emitted provider evidence
+    - **WHEN** a later journal write or readback cannot be verified and the runner returns STORAGE_UNKNOWN
+    - **THEN** the HTTP response is 503 PUBLIC_HISTORY_UNKNOWN with the exact digest
+    - **AND** physicalCalls and externalModelCalls preserve the same runtime invocation-attempt count
+    - **AND** provider evidence already emitted by the adapter remains in the response
+    - **AND** the response does not claim that the journal write succeeded or failed conclusively
+    - **AND** no retry or second inference invocation occurs
+- op: added
+  position:
+    parent:
+      type: section
+      matches: '^Requirement: Explicit bounded inference$'
+    after:
+      type: section
+      matches: '^Scenario: runner returns unknown journal state after inference$'
+  content: |
+    #### Scenario: final readback exception preserves runtime evidence
+
+    - **GIVEN** an explicitly approved run for an exact staged digest has invoked the inference adapter once and emitted provider evidence
+    - **WHEN** the actual final journal readback throws after the outcome append and the exception escapes the public composition
+    - **THEN** the composition propagates the readback exception after exactly one inference invocation
+    - **AND** the HTTP handler returns the typed failure with the exact digest
+    - **AND** physicalCalls and externalModelCalls preserve the same runtime invocation-attempt count
+    - **AND** provider evidence already emitted by the adapter remains in the response
+    - **AND** no handler-level retry occurs and no unavailable journal readback is invented

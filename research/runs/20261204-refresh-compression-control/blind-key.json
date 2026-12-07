@@ -1,0 +1,42 @@
+{
+  "c15-acceptance": {
+    "1": "full",
+    "2": "baseline"
+  },
+  "c15-fidelity": {
+    "1": "baseline",
+    "2": "full"
+  },
+  "gcp-documentation": {
+    "1": "full",
+    "2": "baseline"
+  },
+  "numeric-completion": {
+    "1": "baseline",
+    "2": "full"
+  },
+  "r04-acceptance": {
+    "1": "full",
+    "2": "baseline"
+  },
+  "r04-science": {
+    "1": "full",
+    "2": "baseline"
+  },
+  "round5-adjudication": {
+    "1": "baseline",
+    "2": "full"
+  },
+  "round5-completion": {
+    "1": "baseline",
+    "2": "full"
+  },
+  "round5-revision": {
+    "1": "baseline",
+    "2": "full"
+  },
+  "round5-scope": {
+    "1": "baseline",
+    "2": "full"
+  }
+}

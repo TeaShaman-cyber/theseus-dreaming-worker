@@ -12,7 +12,8 @@ const read=name=>readFileSync(new URL(name,base));
 const json=name=>JSON.parse(read(name));
 const rows=name=>read(name).toString().trim().split('\n').filter(Boolean).map(line=>JSON.parse(line));
 const sha=b=>createHash('sha256').update(b).digest('hex');
-const manifest=json('heldout-live-v5-manifest.json');
+const manifestBytes=read('heldout-live-v5-manifest.json');
+const manifest=JSON.parse(manifestBytes);
 assert.equal(manifest.schema,'theseus.dreaming-worker.heldout-live-evidence.v5');
 for(const [name,meta] of Object.entries(manifest.files)){
   const bytes=read(name); assert.equal(sha(bytes),meta.sha256,name); assert.equal(bytes.length,meta.bytes,name);
@@ -23,7 +24,7 @@ const observed=rows('heldout-live-v5-observations.jsonl');
 const replay=rows('heldout-live-v5-replay.jsonl');
 const readback=json('heldout-live-v5-readback.json');
 const summary=json('heldout-live-v5-receipt.json');
-verifyDurableV5({manifest,fixture,observed,replay,readback,summary});
+export const verifiedObservation=verifyDurableV5({manifest,fixture,observed,replay,readback,summary});
 
 export function verifyDurableV5({manifest,fixture,observed,replay,readback,summary}){
 assert.equal(readback.schema,'theseus.dreaming-worker.heldout-live-readback.v5');
@@ -159,5 +160,17 @@ assert.deepEqual(summary.authority,[...new Set(completion.records.map(x=>x.autho
 assert.equal(summary.replay.status,'ALREADY_ACKNOWLEDGED'); assert.equal(summary.replay.physical_model_calls,0);
 
 console.log('HELDOUT_LIVE_V5_DURABLE_REPLAY_PASS calls=2 validated=2 proposals=9 source_receipt=reconstructed replay_calls=0 raw_provider_text=NOT_RETAINED');
+return {
+  analysisVersion,workFingerprint:completion.checkpoint.workFingerprint,
+  journalTip:journalState.tip,executionStatus:result.status,
+  attempts:journalState.attempts.length,validated:journalState.validated.length,
+  knownFailures:journalState.failures.length,unresolved:journalState.unresolved,
+  completionStored:true,proposalDisposition:'DERIVED_ONLY_STORED',proposalCount:completion.records.length,
+  sourceReceiptFingerprint:sourceReceipt.receiptFingerprint,
+  checkpointAdvanced:sourceReceipt.checkpointAdvanced,replayCalls:replayResult.physicalCalls,
+};
+
 
 }
+
+export const verifiedManifest=Object.freeze({sha256:sha(manifestBytes),bytes:manifestBytes.length});
