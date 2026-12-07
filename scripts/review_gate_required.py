@@ -17,6 +17,8 @@ PROTECTED_PREFIXES = (
     'tools/reverse_trace/',
     'src/dreaming/',
     'src/runtime/',
+    'api/',
+    'tools/build/',
     'src/mastra/gateways/',
     'config/agents/',
     'contracts/',
@@ -26,6 +28,8 @@ PROTECTED_PREFIXES = (
 PROTECTED_EXACT = {
     'scripts/review_gate_required.py',
     'scripts/verify-repo.mjs',
+    'config/public-discovery-exclusions.json',
+    'vercel.json',
     'tools/dev/check',
     'tools/dev/specd-check',
     'docs/qa.md',

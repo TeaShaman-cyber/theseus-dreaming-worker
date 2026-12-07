@@ -14,7 +14,8 @@ ARCHIVE = ".specd/archive/"
 PREFIXES = ("src/", "tools/agent/", "tools/cloudflare/", "config/", "infra/")
 EXACT = {"cloudflare.config.ts", "vite.config.ts", "package.json", "pnpm-lock.yaml",
          "pnpm-workspace.yaml", "tsconfig.json", "tools/run-pilot0.mjs",
-         "tools/patch_mcp_gate_path.py"}
+         "tools/patch_mcp_gate_path.py", "api/pilot.ts", "tools/build/build-vercel-preview.mjs",
+         "vercel.json"}
 
 
 def git(*args):
